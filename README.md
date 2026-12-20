@@ -43,8 +43,23 @@ renderer that mirrors the Vue markup for the other components, as noted in its s
 The Hero is a 3-slide carousel built on **`C3MotionAxis`** (`axis="x"`, `direction="auto"`,
 `animation-height`). Slides are the component's **named slots** (`#s1`, `#s2`, `#s3`), which is
 how MotionAxis discovers them — so the dot count is always `slides.length` and cannot drift.
-Dots, keyboard arrows and swipe drive the same `selected` model. The side arrows are
-not part of this component yet; they will be added separately.
+Dots, keyboard arrows and swipe drive the same `selected` model.
+
+### Arrow cursor (spec 2834:238832)
+
+There are **no arrow buttons**. Per the spec, the pointer itself becomes a white arrow
+over the left/right part of the banner:
+
+| | 1440+ | 1280+ |
+|---|---|---|
+| Right zone | 380px | 380px |
+| Left zone | 108px | 124px |
+
+The left zone equals the banner's own padding, so the cursor never sits over the copy —
+the asymmetry is intentional. Cursors are the exported `Arrow Cursor` vectors from Figma
+(`Direction=Rigth` / `Direction=Left`, 64×56, stroke 3), rendered to PNG with alpha and
+inlined by Vite as data URIs. Zones are hidden on mobile, where the copy is full width.
+
 
 Images are exported by `scripts/optimize-hero-images.py` into `images/`: cropped to a 3.6:1
 band around each subject, then AVIF + WebP at 1920/1280/960/640 for a `<picture>` srcset.
