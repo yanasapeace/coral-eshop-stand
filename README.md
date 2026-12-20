@@ -75,3 +75,21 @@ by Vite. Zones are hidden below 768px, where the CTA spans the full width.
 
 Images are exported by `scripts/optimize-hero-images.py` into `images/`: cropped to a 3.6:1
 band around each subject, then AVIF + WebP at 1920/1280/960/640 for a `<picture>` srcset.
+
+### Library dependencies
+
+The master is a thin composition over the **common library**, not self-contained: 21 of its 32
+nested components are remote. Anything that looks like a local part is really a library variant,
+and its props are the source of truth:
+
+| Part | Library variant | Consequence |
+|---|---|---|
+| Badges | `Size=md, Type=Text, Style=Secondary, Color=None/Positive` | White surface, no border — **not** outlined |
+| Promo chip | `Color=Positive` | Green `positive-400` = rgb(84,148,30), **not** red |
+| CTA | `Size=xl, Intent=Airy` (mobile `lg`) | 56 high desktop, 48 mobile |
+| Ad Label | `Device=Desktop/Tablet/Mobile, State=Default` | dark pill, `slate-900` |
+| Dots | `Count=4, Background=false` | 8×8, gap 12 |
+| Info icon | `info-circle` | 14×14 |
+
+Earlier the badges were built as `outlined` with a red discount chip — both wrong, because the
+instance-level look was read instead of the library variant it points to.
