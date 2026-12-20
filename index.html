@@ -47,7 +47,11 @@
    ============================================================ */
 .sec-host{container-type:inline-size;container-name:sec;width:100%}
 .sec{
-  --pad-x:8px; --pad-y:8px; --title-gap:0px;
+  /* Side padding is the page gutter, shared with the hero banner, the header and the
+     footer. Its scale is the Figma "Margin" collection (responsive):
+     360+ 16 · 768+ 32 · 1280+ 80 · 1440+ 100 · 1800+ 180 · 2200+ 280.
+     Every block resolves it from its own width, so one page lines up on one grid. */
+  --pad-x:16px; --pad-y:8px; --title-gap:0px;
   --col-w:160px; --col-px:6px; --col-py:8px; --col-gap:0px; --items-px:2px;
   --arrow-inset:12px;
   position:relative; box-sizing:border-box; width:100%;
@@ -125,13 +129,15 @@
 /* ---------- Platforms ---------- */
 /* Tablet 768+ */
 @container sec (min-width:768px){
-  .sec{--pad-x:24px;--col-px:8px}
+  .sec{--pad-x:32px;--col-px:8px}
 }
 /* Tablet (1024) — Section Arrows size=md, “See all” link */
 @container sec (min-width:1024px){
   .sec{--pad-y:8px;--title-gap:8px;--items-px:0px;--arrow-inset:12px;
        --col-w:186px;--col-px:8px}  /* Listing Item sm 170 + 2×8 */
-  .sec .c3-section__header{min-height:56px;padding:0 var(--c3-st-global-distance-space-inline-md)}
+  /* no inline inset here: the section's own --pad-x is the page gutter, and an extra
+     8 px would push the title off the line the hero, the header and the footer share */
+  .sec .c3-section__header{min-height:56px;padding:0}
   .sec .c3-header__label{padding-inline-start:0;font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-150);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-600);--sys-line-height:var(--c3-ot-typography-lineHeight-200);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)}
   .sec-title__chevron{display:none}
   .sec-title__link{display:inline-flex}
@@ -141,7 +147,7 @@
 /* Desktop 1280+ — Section Arrows size=lg */
 @container sec (min-width:1280px){
   .sec{--pad-x:80px;--pad-y:16px;--title-gap:32px;--col-gap:24px;--col-px:0px;--col-py:0px;--items-px:0px;
-       --arrow-inset:48px;--col-w:calc((100cqw - 160px - 72px) / 4)}  /* exactly 4 lg columns across the content width */
+       --arrow-inset:48px;--col-w:calc((100cqw - 2 * var(--pad-x) - 72px) / 4)}  /* exactly 4 lg columns across the content width */
   /* Mask: the strip is clipped to the content area (80px margins) — whatever doesn't fit is hidden */
   .sec-items{margin:0;padding:0;scroll-padding-inline:0}
   .sec .c3-section__header{min-height:60px;padding:0}
@@ -150,6 +156,11 @@
   .sec[data-slider="true"][data-arrows="true"] .sec-arrow--lg{display:inline-flex!important}
   .sec-arrow--md{display:none!important}
 }
+/* Wider desktops keep the same gutter scale as the hero, the header and the footer:
+   1440+ 100 · 1800+ 180 · 2200+ 280 (Figma "Margin" collection). */
+@container sec (min-width:1440px){ .sec{--pad-x:100px} }
+@container sec (min-width:1800px){ .sec{--pad-x:180px} }
+@container sec (min-width:2200px){ .sec{--pad-x:280px} }
 /* Arrows appear on hover over the WHOLE section, and only when there is something to scroll */
 @media (hover:hover){
   .sec:hover .sec-arrow:not([data-off]){opacity:1;pointer-events:auto}
@@ -471,6 +482,15 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
 .b-page{gap:16px}
 @container page (min-width:768px){.b-page{gap:24px}}
 @container page (min-width:1280px){.b-page{gap:40px}}
+/* Page builder → Hero section: the frame is exactly as tall as the banner inside it,
+   never a shorter box. The banner's height is not a constant — on mobile the master
+   derives it from the viewport, and the container queries change it with the section
+   width — so the script measures the mounted component and writes the height.
+   These are the fallback sizes (the component's own min-heights), used when the embed
+   cannot be measured because `file://` blocks reading the same-origin document. */
+#bPage .hero-host iframe{display:block;border:0;width:100%;height:476px}
+@container hero (max-width:1279px){#bPage .hero-host iframe{height:380px}}
+@container hero (max-width:767px){#bPage .hero-host iframe{height:480px}}
 .b-item{background:#f7f9fa;border:1px solid #e6eaed;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px}
 .b-item__head{display:flex;gap:8px;align-items:center}
 .b-num{flex:none;width:24px;height:24px;border-radius:50%;background:#004c50;color:#fff;font:600 12px/24px "Inter";text-align:center}
@@ -577,8 +597,25 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
 .hero-sandbox__frame iframe{display:block;border:0;background:#fff;transform-origin:top left}
 
 /* page builder: site header on top of the page */
-.b-head{position:relative;height:105px;z-index:5}
+/* The real Shop header, embedded as header.html?embed=1. The slot keeps the header's own
+   height so the page below never jumps; the frame is absolute inside it and grows over the
+   page while a menu or the search is open (header.html reports its height via postMessage). */
+.b-head{position:sticky;top:0;z-index:6;height:105px}
+/* Transparent, not white: the header paints its own surface, and a white frame would turn
+   the search scrim opaque instead of letting the page show through it. */
 .b-head iframe{position:absolute;left:0;top:0;width:100%;height:105px;border:0;display:block;background:transparent;color-scheme:normal}
+/* The scrolled shadow is drawn by the component, but it falls outside a frame that is only
+   as tall as the header and gets clipped there. The slot mirrors it instead. */
+.b-head.is-scrolled{box-shadow:0 2px 8px #04080d14,0 2px 2px #04080d14}
+/* The stage clips the scaled preview, but `overflow:hidden` would make it a scroll
+   container — the sticky header would then scroll away with the page instead of
+   parking under the tab bar. `clip` clips without creating one. */
+#view-page .stage{overflow:clip}
+
+/* Footer: the same component at the end of the page, so the page closes the way the
+   real one does and the gutter can be checked against the blocks above it. */
+.b-foot{position:relative;margin-top:16px}
+.b-foot iframe{display:block;width:100%;border:0;background:#fff;color-scheme:normal}
 </style>
 </head>
 <body class="c3-main">
@@ -1119,7 +1156,13 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
   <div class="builder">
     <div class="stage">
       <div class="stage__meta"><span id="bMetaL"></span><span id="bMetaR"></span></div>
-      <div id="bViewport" class="viewport"><div id="bPage" class="b-page"></div></div>
+      <div id="bViewport" class="viewport">
+        <div class="b-head" id="bHead"><iframe id="bHeadFrame" title="Shop header" src="header.html?embed=1" loading="lazy"></iframe></div>
+        <div id="bPage" class="b-page"></div>
+        <!-- no loading="lazy": the footer sits far below the fold and would never report its
+             height, so the frame could not size itself to the component -->
+        <div class="b-foot" id="bFoot"><iframe id="bFootFrame" title="Shop footer" src="header.html?embed=1&amp;view=footer"></iframe></div>
+      </div>
     </div>
   </div>
 </div>
@@ -1452,8 +1495,38 @@ function createSection(host, p){
       + '<iframe title="Hero banner" src="hero-vue/index.html' + (q.toString() ? '?' + q.toString() : '') + '" loading="lazy"'
       + ' style="display:block;border:0;width:100%;height:476px"></iframe></div>';
     const frame = host.querySelector('iframe');
-    const fit = () => { const w = host.clientWidth; frame.style.height = (w < 768 ? 380 : w < 1280 ? 304 : 476) + 'px'; };
-    new ResizeObserver(fit).observe(host); fit();
+
+    /* The frame takes the banner's OWN height — it is not a fixed box.
+       The banner's height is not a constant: on mobile the master calculates it from
+       the viewport (`max(480px, 100svh - 229px)`, 480 px floor) and the container
+       queries change it with the section width. The old table (380 px < 768, 304 px
+       for the 1024 tablet step) was shorter than the component it wrapped, so the
+       bottom of the banner — the CTA and the dots — was cut off on mobile and tablet.
+       Measuring the same-origin iframe cannot drift from the component. */
+    let raf = 0;
+    const measure = () => {
+      raf = 0;
+      let h = 0;
+      try {
+        const hero = frame.contentDocument && frame.contentDocument.querySelector('.hero');
+        if (hero) h = Math.ceil(hero.getBoundingClientRect().height);
+      } catch (e) { return; }          // file:// blocks the read: the CSS fallback sizes the frame
+      if (!h) return;
+      /* the mobile rule reads 100svh, i.e. this frame's own height: only write on a
+         real difference so the two cannot chase each other */
+      if (Math.abs(h - frame.clientHeight) >= 1) frame.style.height = h + 'px';
+    };
+    const fit = () => { if (!raf) raf = requestAnimationFrame(measure); };
+    const watchInner = () => {
+      let hero = null;
+      try { hero = frame.contentDocument && frame.contentDocument.querySelector('.hero'); } catch (e) {}
+      if (!hero) { requestAnimationFrame(watchInner); return; }   // component not mounted yet
+      new ResizeObserver(fit).observe(hero);                      // fonts, images, title edits
+      fit();
+    };
+    frame.addEventListener('load', watchInner);
+    new ResizeObserver(fit).observe(host);                        // section width → container queries
+    fit();
     return;
   }
   host.innerHTML = '';
@@ -2062,18 +2135,113 @@ window.BuilderView = { show(){ drawPage(); } };
 all();
 })();
 
-/* Header on top of the page (Shop → Header, embedded as header.html#embed=1).
-   The frame overlays the page: its slot keeps the header's own height, the frame grows while a menu is open. */
+/* Header on top of the page (Shop → Header, embedded as header.html?embed=1).
+
+   It is the real header component, not a still: it sticks to the top of the preview the
+   way it sticks to the top of the shop page, keeps its own interactions (search, burger,
+   mega menu), and reveals the "scrolled" state — shadow, hidden promo bar, collapsed bar
+   on mobile. That state lives in the header's own window, which never scrolls inside a
+   105 px frame, so the preview feeds it the page scroll position: scrollY is shadowed on
+   the frame's window and a scroll event is dispatched. No wheel is swallowed and the
+   header does not have to be made non-interactive.
+
+   The slot keeps the header's own height so the page below never jumps; the frame is
+   absolute inside it and grows over the page while a menu is open. */
 (() => {
   const root = document.getElementById('view-page');
   const head = root.querySelector('#bHead'), frame = root.querySelector('#bHeadFrame');
   if (!head || !frame) return;
+
   addEventListener('message', e => {
     if (e.source !== frame.contentWindow || !e.data || e.data.type !== 'header:size') return;
     head.style.height = e.data.base + 'px';
-    frame.style.height = Math.max(e.data.base, e.data.h) + 'px';
+    /* An open menu or search is a full-screen layer: let the frame cover the whole visible
+       preview, not just the header's own height, or the scrim and the panel stop where the
+       frame does and the page shows through underneath them. */
+    const open = e.data.h > e.data.base + 4;
+    if (open) {
+      const vh = document.documentElement.clientHeight;
+      frame.style.height = Math.max(e.data.h, vh - head.getBoundingClientRect().top) + 'px';
+    } else {
+      frame.style.height = Math.max(e.data.base, e.data.h) + 'px';
+    }
     dispatchEvent(new Event('resize'));          // re-fit the scaled preview
   });
+
+  /* the stand's tab bar is sticky too: the preview header parks right under it */
+  const tabs = document.querySelector('.tabs');
+  const place = () => { head.style.top = (tabs ? Math.round(tabs.getBoundingClientRect().height) : 0) + 'px'; };
+
+  let win = null;
+  let docTop = null;                 // the header slot's document coordinate, captured while unparked
+  function bind(){
+    win = frame.contentWindow;
+    if (!win) return;
+    try {
+      Object.defineProperty(win, 'scrollY', { configurable: true, get: () => win.__hdY || 0 });
+      Object.defineProperty(win, 'pageYOffset', { configurable: true, get: () => win.__hdY || 0 });
+    } catch (e) { win.__hdY = win.__hdY || 0; }  // already defined: keep going
+    scrollHeader();
+  }
+  function scrollHeader(){
+    /* the frame may have finished loading before this script ran */
+    if (!win) bind();
+    if (!win) return;
+    /* The slot is sticky: once parked its rect stops moving, so the document coordinate
+       is captured while it is still travelling. The scrolled distance is how far the
+       document has gone past the point where the header became stuck. */
+    const parkedAt = parseFloat(head.style.top || '0');
+    const top = head.getBoundingClientRect().top;
+    if (top > parkedAt + 0.5) docTop = scrollY + top;      // not parked yet: measure
+    if (docTop === null) return;
+    const y = Math.max(0, Math.round(scrollY - (docTop - parkedAt)));
+    if (y === win.__hdY) return;
+    win.__hdY = y;
+    win.dispatchEvent(new win.Event('scroll'));
+    /* The component's own shadow falls outside the 105 px frame and is clipped there, so the
+       slot draws the same shadow. The component updates its class in a Vue batch after the
+       event, so read it on the next frame rather than straight away. */
+    requestAnimationFrame(() => {
+      const hd = frame.contentDocument && frame.contentDocument.querySelector('.hd');
+      head.classList.toggle('is-scrolled', !!(hd && hd.classList.contains('is-scrolled')));
+    });
+  }
+
+  frame.addEventListener('load', bind);
+  addEventListener('scroll', scrollHeader, { passive: true });
+  addEventListener('resize', () => { place(); scrollHeader(); });
+  place();
+  bind();
+  /* a reload of the frame (Restart, embed) resets the shadowed offset */
+  frame.addEventListener('load', () => { win.__hdY = 0; });
+
+  /* The footer in the same preview: the embed reports its own height, so the frame is
+     exactly as tall as the component and nothing is cut or left blank.
+     It announces the size once on mount, which can happen before this listener exists,
+     so the same-origin frame is measured directly as well — and re-measured whenever the
+     component itself resizes (accordions on mobile, font loading). */
+  const foot = root.querySelector('#bFootFrame');
+  if (foot) {
+    const setFoot = h => {
+      h = Math.ceil(h);
+      if (h > 0 && Math.abs(h - foot.clientHeight) >= 1) foot.style.height = h + 'px';
+    };
+    addEventListener('message', e => {
+      if (e.source !== foot.contentWindow || !e.data || e.data.type !== 'header:size') return;
+      setFoot(e.data.h);
+      dispatchEvent(new Event('resize'));
+    });
+    const measureFoot = () => {
+      let node = null;
+      try { node = foot.contentDocument && (foot.contentDocument.querySelector('.ft') || foot.contentDocument.body); } catch (e) { return; }
+      if (!node) return;
+      setFoot(node.getBoundingClientRect().height);
+    };
+    foot.addEventListener('load', () => {
+      measureFoot();
+      try { new ResizeObserver(measureFoot).observe(foot.contentDocument.body); } catch (e) {}
+    });
+  }
 })();
 
 </script>

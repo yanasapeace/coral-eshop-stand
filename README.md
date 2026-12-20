@@ -34,6 +34,12 @@ radius and type step from `--c3-*` tokens.
 - `#hero` shows both versions side by side: the real components and the legacy static copy.
 - The page builder's Hero section embeds the same bundle in an iframe, so its container
   queries respond to the section width; `?title=` and `?cta=` override the copy.
+- The page builder's Hero wrapper takes the banner's **measured** height, not a fixed box.
+  The old table (380 px below 768, 304 px for the 1024 tablet step) was shorter than the
+  component it wrapped — the mobile variant is at least 480 px — so the CTA and dots were
+  clipped on mobile and tablet. `createSection()` reads `.hero` inside the same-origin
+  frame and watches it with a `ResizeObserver`; the CSS `@container hero` rules on
+  `#bPage .hero-host iframe` are only a `file://` fallback.
 
 `index.html` itself stays a static, build-free page. Its `C3` object remains a thin HTML
 renderer that mirrors the Vue markup for the other components, as noted in its source.
@@ -46,11 +52,18 @@ layout; it is rebuilt from the master:
 
 | Variant | Frame | Padding (t/r/b/l) | Title | Button |
 |---|---|---|---|---|
-| 1440+ | 1440×476 | 40 / 32 / 64 / 108 | 40/48 | 125×56 |
-| 1280+ | 1280×476 | 40 / 32 / 64 / 124 | 40/48 | 56 high |
+| 1440+ | 1440×476 | 40 / 100 / 64 / 100 | 40/48 | 125×56 |
+| 1280+ | 1280×476 | 40 / 80 / 64 / 80 | 40/48 | 56 high |
 | 1024+ | 1024×380 | 32 / 32 / 56 / 32 | 32/40, max 440 | 48 high |
 | 768+ | 768×380 | 32 / 32 / 56 / 32 | 32/40, max 440 | 48 high |
 | 360+ | 376×480 | 20 / 16 / 56 / 16 | 24/32, full width | **full width** 48 |
+
+The side padding is the **page gutter**, not the isolated master's own inset. The master keeps
+the product to the right (108 left / 32 right on 1440+, 124 / 32 on 1280+), but on a page the
+banner has to line up with the sections below it, and the page design says so explicitly: in
+*DSGN — E-shop 2.0* the Promo Carousel is bound to the same `Margin` variables as the sections
+(`Desctop/L` = 100 at 1440+, `Desctop/M` = 80 at 1280+). The master's asymmetric inset is
+therefore a component-in-isolation value; see **Page gutters** below for the shared scale.
 
 Each slide has two rows inside a space-between column: the top row holds the badges on the
 left and the **Ad Label** ("Реклама", dark pill 96×24, radius 160, 13/16 Medium + 14px info
@@ -63,10 +76,10 @@ Slides come from **named slots** of `C3MotionAxis` (`#s1`, `#s2`, …), so the d
 
 There are **no arrow buttons**. The pointer itself becomes a white arrow over each side:
 
-| | 1440+ | 1280+ |
-|---|---|---|
-| Right zone | 380px | 380px |
-| Left zone | 108px | 124px |
+| | 1440+ | 1280+ | 1024+ / 768+ |
+|---|---|---|---|
+| Right zone | 380px | 380px | 380px |
+| Left zone | = left gutter (100px) | = left gutter (80px) | 32px |
 
 The left zone equals the banner's own left padding, so the cursor never covers the copy —
 the asymmetry is intentional. Cursors are the exported `Arrow Cursor` vectors
@@ -75,6 +88,61 @@ by Vite. Zones are hidden below 768px, where the CTA spans the full width.
 
 Images are exported by `scripts/optimize-hero-images.py` into `images/`: cropped to a 3.6:1
 band around each subject, then AVIF + WebP at 1920/1280/960/640 for a `<picture>` srcset.
+
+### Desktop crop is anchored to the right
+
+The banner frame is usually narrower than the 3.78:1 export, so `object-fit: cover` crops the
+photo horizontally. Centring that crop ate the product — on the 768–1024 steps the bottle lost
+its right edge (up to 268 source px at 900 wide). Desktop art direction places the product on
+the right, so the image is anchored there (`object-position: right center`): the product keeps
+its designed margin and only empty background is lost. The 360+ art direction stacks the
+product above the copy, so it keeps `object-position: center` — otherwise the stack would slide
+sideways.
+
+## Page gutters — one scale for every block
+
+The side padding is a **page** property, not a component's own: on one page the hero banner, the
+sections, the header and the footer all start on the same vertical line. The scale comes from
+Figma → *DSGN - E-shop 2.0* → variables → collection **Margin** (the responsive one):
+
+| Viewport | 360+ | 768+ | 1024+ | 1280+ | 1440+ | 1800+ | 2200+ |
+|---|---|---|---|---|---|---|---|
+| Gutter | 16 | 32 | 32 | 80 | 100 | 180 | 280 |
+
+Before this, the blocks disagreed: sections used 8/24/80, the header 8–16/24/32/80–100, the
+footer 16/32/80 and the hero its own 16/32/108–124 — so on one page four different grids met.
+
+- `header.html` owns the scale as `--page-pad` (one `:root` block, mobile-first media queries),
+  feeding `--pad-l`/`--pad-r` for the header and the padding of `.ft__in` / `.ft__bar-in`.
+- `.sec` resolves the same steps from its own width through `@container sec`, so a section
+  works both on a page and on its own in the Section tab.
+- `Hero.vue` resolves them through `@container hero`; its side padding is the gutter, so the
+  banner's content is inset exactly like the sections below it. The arrow hit zone on the left
+  reuses `--hero-pad-x`, keeping the "cursor never covers the copy" rule.
+  The variable is declared on `.hero`, not on `.hero__slide`: the two arrow zones are siblings
+  of the slide, so a slide-scoped variable left the left zone 0 px wide and its arrow cursor
+  never appeared.
+- The footer's `max-width: 1640px` cap was removed: it stopped the scale from growing on
+  1800/2200 screens and broke the shared line.
+
+## Page builder shows the whole page
+
+The preview is the page, not a still: the real header (`header.html?embed=1`, sticky) and the
+real footer (`…&view=footer`) are mounted around the sections.
+
+- The header sticks under the tab bar. The stage clips with `overflow: clip` — `hidden` would
+  make it a scroll container and the sticky header would scroll away with the page.
+- The header's "scrolled" state lives in its own window, which never scrolls inside a 105 px
+  frame, so the preview shadows `scrollY` on the frame's window and dispatches a `scroll` event
+  with the page's real offset. Nothing is re-implemented and no wheel is swallowed.
+- Two things cannot be drawn from inside a 105 px frame, so the preview mirrors them:
+  the **scrolled shadow** (it falls below the frame and is clipped — the slot copies the
+  `.is-scrolled` class from the component on the next frame) and the **overlays**
+  (`.sp-overlay`, `.mega-overlay`, the mobile drawer are `position: fixed` to the frame, so
+  the frame is stretched to the bottom of the visible preview while one is open, and it stays
+  transparent so the scrims keep their real opacity instead of turning opaque).
+- The footer has no `loading="lazy"`: far below the fold it would never report its height, so
+  the frame sizes itself by measuring the component (plus its `header:size` message).
 
 ### Library dependencies
 
