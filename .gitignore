@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build output of the Hero bundle (the compiled copy in hero-vue/ IS committed,
+# because the stand must open without a build step)
+coral-hero-vue/dist/
+coral-hero-vue/node_modules/
+
+# Generated images and scratch work
+.gen/
+.shots/
+imgwork/
+
+# Deploy key for pushing this repository — never commit it
+.ssh-deploy/
+*.pem
+
+# OS noise
+.DS_Store
