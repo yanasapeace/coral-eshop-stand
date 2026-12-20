@@ -21,3 +21,19 @@ Static prototype, no backend. Open `index.html` in a browser (or serve the folde
 - Pickup: desktop full-screen picker (list + map), mobile drawer; map is a static Google-style SVG with pins from the `map-marker` component (a real map provider is needed in production).
 - Many products (>3): photo strip + full list in a popup/drawer.
 - Focus ring only for keyboard (`:focus-visible`). Prices in USD.
+
+## Hero banner — real C3 components
+
+`hero-vue/` is a compiled **Vue 3 + @coralclub/c3 0.100.5** bundle (built with Vite and the
+official `uiC3VitePlugin`). The Hero uses the published `C3Badge` and `C3Button` components —
+not the hand-written HTML copies in `index.html`'s `C3` renderer — and takes every colour,
+radius and type step from `--c3-*` tokens.
+
+- Source: `../coral-hero-vue/src/Hero.vue`
+- Rebuild: `cd ../coral-hero-vue && npm run build && cp -R dist/* ../coral-eshop-stand/hero-vue/`
+- `#hero` shows both versions side by side: the real components and the legacy static copy.
+- The page builder's Hero section embeds the same bundle in an iframe, so its container
+  queries respond to the section width; `?title=` and `?cta=` override the copy.
+
+`index.html` itself stays a static, build-free page. Its `C3` object remains a thin HTML
+renderer that mirrors the Vue markup for the other components, as noted in its source.

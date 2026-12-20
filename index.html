@@ -1062,9 +1062,18 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
   </div>
 
   <section class="block">
-    <h2>Live</h2>
-    <p class="note">The component renders at the chosen width; layout changes come from its own container queries, not from the viewport.</p>
-    <div class="hero-stage" id="hStage"></div>
+    <h2>Live · real @coralclub/c3 components</h2>
+    <p class="note">Rendered by <b>Vue 3 + @coralclub/c3 0.100.5</b> — the real <code>C3Badge</code> and <code>C3Button</code> components from the published package, built with Vite and <code>uiC3VitePlugin</code>. Nothing here is a hand-written HTML copy. The frame below is a separate document, so the component's own container queries respond to the chosen width.</p>
+    <div class="hero-stage" id="hStage">
+      <iframe id="hFrame" title="Hero banner — Vue + C3" src="hero-vue/index.html"
+        style="display:block;border:0;width:1800px;height:476px;font:0"></iframe>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Live · static HTML copy (legacy)</h2>
+    <p class="note">The earlier hand-written renderer kept for comparison. It shares the tokens and the C3 CSS, but not the components.</p>
+    <div id="hStageStatic"></div>
   </section>
 
   <section class="block">
@@ -1441,7 +1450,19 @@ const RENDER = {
    item  = { type:'product'|'banner'|'promo'|'tile', span?:number, ...data }
    ============================================================ */
 function createSection(host, p){
-  if (p.content === 'hero'){ host.innerHTML = Hero.render(p.hero || {}); return; }   /* full-bleed: no section header, no strip */
+  if (p.content === 'hero'){
+    /* full-bleed: no section header, no strip. The real Vue + C3 component renders
+       inside its own document so its container queries use the section width. */
+    const hero = Object.assign({}, HERO, p.hero || {});
+    const q = new URLSearchParams({ title: hero.title || HERO.title, cta: hero.cta || '' });
+    host.innerHTML = '<div class="hero-host" style="container-type:inline-size">'
+      + '<iframe title="Hero banner" src="hero-vue/index.html?' + q.toString() + '" loading="lazy"'
+      + ' style="display:block;border:0;width:100%;height:476px"></iframe></div>';
+    const frame = host.querySelector('iframe');
+    const fit = () => { const w = host.clientWidth; frame.style.height = (w < 768 ? 380 : w < 1280 ? 304 : 476) + 'px'; };
+    new ResizeObserver(fit).observe(host); fit();
+    return;
+  }
   host.innerHTML = '';
   const sec = document.createElement('section');
   sec.className = 'sec c3-section';
@@ -1811,10 +1832,14 @@ draw();
 const HV = document.getElementById('view-hero');
 if (!HV) return;
 const st = { device: innerWidth < 900 ? '375' : '1800', state:'normal' };
+/* the Vue bundle owns its own heights per width; the frame mirrors them */
+const FRAME_H = { '1800': 476, '1440': 476, '1024': 304, '768': 304, '375': 380 };
 function draw(){
-  const w = st.device + 'px';
-  HV.querySelector('#hStage').innerHTML =
-    '<div class="hero-stage__inner" style="width:' + w + '">' + Hero.render({ state: st.state }) + '</div>';
+  const w = +st.device;
+  const frame = HV.querySelector('#hFrame');
+  if (frame){ frame.style.width = w + 'px'; frame.style.height = (FRAME_H[st.device] || 476) + 'px'; }
+  HV.querySelector('#hStageStatic').innerHTML =
+    '<div class="hero-stage__inner" style="width:' + w + 'px">' + Hero.render({ state: st.state }) + '</div>';
   HV.querySelectorAll('[data-hctl] button').forEach(b =>
     b.setAttribute('aria-pressed', String(st[b.parentElement.dataset.hctl] === b.dataset.v)));
 }
