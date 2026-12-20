@@ -444,7 +444,8 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
 .tabs__brand{font:600 14px/20px "Inter";color:#004c50;white-space:nowrap;padding:16px 8px 16px 0}
 /* level 1 — product area: Shop / Checkout */
 /* level 1 — product area: Shop / Checkout tabs (same tab style as level 2, larger) */
-.areas{display:flex;gap:4px;align-self:stretch;align-items:flex-end}
+.areas{display:flex;gap:4px;align-self:stretch;align-items:flex-end;overflow-x:auto;scrollbar-width:none}
+.areas::-webkit-scrollbar{display:none}
 .tabs .areas a{padding:15px 16px 13px;font:600 15px/20px "Inter"}
 .tabs a{display:block;padding:14px 14px 12px;border-bottom:2px solid transparent;font:500 14px/20px "Inter";color:#5b6872;text-decoration:none;white-space:nowrap}
 .tabs a:hover{color:#39444c}
@@ -556,15 +557,24 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
 }
 
 /* ---------- Hero playground ---------- */
-.b-hint-inline{font:400 12px/16px "Inter";color:#75828b}
-.hero-stage{overflow-x:auto;max-width:100%;background:#fff;border-radius:12px;box-shadow:0 1px 2px #0000000d}
-.hero-stage__inner{margin:0 auto}
-.h-spec{width:100%;border-collapse:collapse;font:400 13px/18px "Inter";color:#39444c;background:#fff;
-  border-radius:10px;overflow:hidden;box-shadow:0 1px 2px #0000000d}
-.h-spec th,.h-spec td{text-align:left;padding:8px 12px;border-bottom:1px solid #eef1f3;vertical-align:top}
-.h-spec th{font-weight:600;background:#f7f9fa;white-space:nowrap}
-.h-spec code{font:400 12px/18px ui-monospace,SFMono-Regular,Menlo,monospace;color:#004c50}
-.h-spec tr:last-child td{border-bottom:0}
+/* A full-height sandbox: the window minus the app chrome. Nothing inside it
+   scrolls; the preview is scaled down to fit instead. */
+.hero-sandbox{display:flex;flex-direction:column;min-height:0;
+  height:calc(100dvh - var(--sandbox-chrome,102px));overflow:hidden}
+.hero-sandbox__bar{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;
+  padding:6px 12px;background:#fff;border-bottom:1px solid #e6eaed}
+.hero-sandbox__bar h1{font-size:14px}
+.hero-sandbox__bar .seg button{padding:4px 8px;font-size:12px;line-height:16px}
+.hero-sandbox__bar h1{margin:0;font:600 16px/22px "Inter";color:#1b1f22}
+.hero-sandbox__bar .grp{display:flex;align-items:center;gap:8px}
+.hero-sandbox__bar .grp b{font:500 12px/16px "Inter";color:#5b6872;white-space:nowrap}
+.hero-sandbox__meta{margin-left:auto;font:500 12px/16px "Inter";color:#5b6872;white-space:nowrap}
+
+/* the stage is the only scroll container, and it is centred */
+.hero-sandbox__stage{flex:1;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;background:#eef1f3}
+.hero-sandbox__frame{position:relative;flex:none;line-height:0}
+.hero-sandbox__frame iframe{display:block;border:0;background:#fff;transform-origin:top left}
 
 /* page builder: site header on top of the page */
 .b-head{position:relative;height:105px;z-index:5}
@@ -1050,45 +1060,23 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
 
 </div>
 <div class="view" id="view-hero" hidden>
-<div class="stand">
-  <h1>Hero banner</h1>
-  <p class="lead">Promo carousel banner from Figma (<b>Promo Carousel → Promo Banner</b>, node 6258:1429289), built on <b>@coralclub/c3</b> primitives — <code>C3Button</code>, <code>C3Badge</code> and <code>.c3-font--heading--xl</code> — with colours and radii taken from the design tokens rather than raw values: a 1800 × 476 photo with an 18% navy overlay, padding <b>40 / 180 / 64</b>, badges pinned to the top and the CTA block to the bottom. Title is Inter Semi Bold 40/48 with −1.4% tracking; the primary pill button is 56 high with a 160 radius. Pagination dots sit 24 px above the bottom edge, the active one at full opacity and the rest at 35%. Layout adapts by container width: ≤1279 keeps the photo and drops the title to 32/40, ≤767 pins the content to the bottom edge.</p>
-
-  <div class="panel">
+<div class="hero-sandbox">
+  <div class="hero-sandbox__bar">
+    <h1>Hero banner</h1>
     <div class="grp"><b>Width</b>
       <div class="seg" data-hctl="device"><button data-v="1800">1800</button><button data-v="1440">1440</button><button data-v="1024">1024</button><button data-v="768">768</button><button data-v="375">375</button></div></div>
+    <div class="grp"><b>Viewport height</b>
+      <div class="seg" data-hctl="vh"><button data-v="812">iPhone 812</button><button data-v="740">740</button><button data-v="900">900</button></div></div>
     <div class="grp"><b>State</b>
       <div class="seg" data-hctl="state"><button data-v="normal">Normal</button><button data-v="hover">Hover</button></div></div>
+    <span class="hero-sandbox__meta" id="hMeta"></span>
   </div>
 
-  <section class="block">
-    <h2>Live · real @coralclub/c3 components</h2>
-    <p class="note">Rendered by <b>Vue 3 + @coralclub/c3 0.100.5</b> — the real <code>C3Badge</code> and <code>C3Button</code> components from the published package, built with Vite and <code>uiC3VitePlugin</code>. Nothing here is a hand-written HTML copy. The frame below is a separate document, so the component's own container queries respond to the chosen width.</p>
-    <div class="hero-stage" id="hStage">
-      <iframe id="hFrame" title="Hero banner — Vue + C3" src="hero-vue/index.html"
-        style="display:block;border:0;width:1800px;height:476px;font:0"></iframe>
+  <div class="hero-sandbox__stage">
+    <div class="hero-sandbox__frame" id="hStage">
+      <iframe id="hFrame" title="Hero banner — Vue + C3" src="hero-vue/index.html"></iframe>
     </div>
-  </section>
-
-  <section class="block">
-    <h2>Live · static HTML copy (legacy)</h2>
-    <p class="note">The earlier hand-written renderer kept for comparison. It shares the tokens and the C3 CSS, but not the components.</p>
-    <div id="hStageStatic"></div>
-  </section>
-
-  <section class="block">
-    <h2>Spec</h2>
-    <table class="h-spec">
-      <tr><th>Frame</th><td><code>1800 × 476</code> · background <code>--c3-st-content-background-color-neutral-mute</code> (53,81,107) + photo, overlay at <code>.18</code></td></tr>
-      <tr><th>Padding</th><td><code>40px 10% 64px</code> — content column <code>792</code> wide, <code>372</code> high</td></tr>
-      <tr><th>Title</th><td><code>.c3-font--heading--xl</code> — 40/48, weight 600, tracking −1.4%, colour <code>--c3-st-content-foreground-color-neutral-invert-primary</code> at <code>.94</code></td></tr>
-      <tr><th>Button</th><td><code>C3Button</code> size <code>xl</code> · <code>roundedFull</code> · <code>outlined</code> — white pill 56 high, radius <code>--c3-st-selectable-borderRadius-size-pill</code></td></tr>
-      <tr><th>Badges</th><td><code>C3Badge</code> size <code>md</code> · 24 high · radius pill · Inter Medium 14/16 (from the badge's own tokens)</td></tr>
-      <tr><th>Promo badge</th><td><code>look="secondary" palette="negative"</code> → <code>--c3-st-content-background-color-negative-explicit</code> (224,59,0)</td></tr>
-      <tr><th>Neutral badge</th><td><code>look="outlined" palette="neutral"</code> → <code>--c3-st-content-foreground-color-neutral-secondary</code> (117,130,139)</td></tr>
-      <tr><th>Dots</th><td><code>8 × 8</code> · gap <code>12</code> · bottom <code>24</code> · inactive opacity <code>.35</code></td></tr>
-    </table>
-  </section>
+  </div>
 </div>
 
 </div>
@@ -1831,28 +1819,100 @@ draw();
 </script>
 <script>
 /* ============================================================
-   HERO VIEW — width and state switcher
+   HERO VIEW — full-height sandbox, no page scroll
    ============================================================ */
 (() => {
 const HV = document.getElementById('view-hero');
 if (!HV) return;
-const st = { device: innerWidth < 900 ? '375' : '1800', state:'normal' };
-/* the Vue bundle owns its own heights per width; the frame mirrors them */
-const FRAME_H = { '1800': 476, '1440': 476, '1024': 304, '768': 304, '375': 380 };
-function draw(){
+
+const FRAME_H = { '1800': 476, '1440': 476, '1024': 380, '768': 380 };
+const MOBILE_OFFSET = 229;            /* header 145 + spacer 32 + half stories 52 */
+
+const st = { device: '1800', vh: '812', state: 'normal' };
+
+const frame = HV.querySelector('#hFrame');
+const box = HV.querySelector('.hero-sandbox__frame');
+const stage = HV.querySelector('.hero-sandbox__stage');
+
+function sizeFor(){
   const w = +st.device;
-  const frame = HV.querySelector('#hFrame');
-  if (frame){ frame.style.width = w + 'px'; frame.style.height = (FRAME_H[st.device] || 476) + 'px'; }
-  HV.querySelector('#hStageStatic').innerHTML =
-    '<div class="hero-stage__inner" style="width:' + w + 'px">' + Hero.render({ state: st.state }) + '</div>';
-  HV.querySelectorAll('[data-hctl] button').forEach(b =>
-    b.setAttribute('aria-pressed', String(st[b.parentElement.dataset.hctl] === b.dataset.v)));
+  if (st.device === '375') return { w, h: Math.max(480, (+st.vh) - MOBILE_OFFSET) };
+  return { w, h: FRAME_H[st.device] || 476 };
 }
+
+let loadedSrc = '';
+function syncSrc(){
+  const src = 'hero-vue/index.html' + (st.state === 'hover' ? '?state=hover' : '');
+  if (src !== loadedSrc){ loadedSrc = src; frame.src = src; }
+}
+
+/* the chrome above the sandbox: the tab bar's real height */
+function setChrome(){
+  const tabs = document.querySelector('.tabs');
+  const h = tabs ? Math.round(tabs.getBoundingClientRect().height) : 102;
+  document.documentElement.style.setProperty('--sandbox-chrome', h + 'px');
+}
+
+function fit(){
+  const { w, h } = sizeFor();
+
+  /* the iframe keeps its real size; it is scaled down inside a box that takes
+     exactly the scaled size, so nothing overflows and nothing scrolls */
+  frame.style.width = w + 'px';
+  frame.style.height = h + 'px';
+
+  const availW = stage.clientWidth;
+  const availH = stage.clientHeight;
+  /* the preview may shrink, but not below a readable floor */
+  const scale = Math.max(0.25, Math.min(1, availW / w, availH / h));
+
+  frame.style.transform = scale < 1 ? 'scale(' + scale + ')' : '';
+  box.style.width = Math.round(w * scale) + 'px';
+  box.style.height = Math.round(h * scale) + 'px';
+
+  const meta = HV.querySelector('#hMeta');
+  if (meta) meta.textContent = w + ' × ' + h + (scale < 1 ? ' · ' + Math.round(scale * 100) + '%' : '');
+
+  HV.querySelectorAll('[data-hctl] button').forEach(b => {
+    const g = b.parentElement.dataset.hctl;
+    b.setAttribute('aria-pressed', String(st[g] === b.dataset.v));
+  });
+}
+
 HV.querySelectorAll('[data-hctl]').forEach(seg => seg.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  st[seg.dataset.hctl] = b.dataset.v; draw();
+  st[seg.dataset.hctl] = b.dataset.v;
+  if (seg.dataset.hctl === 'state') syncSrc();
+  fit();
 }));
-draw();
+
+/* choose the starting device once, from the WINDOW (not the stage: the sandbox
+   is still 0-wide until its tab becomes visible, which would pick 375 on a desktop) */
+let picked = false;
+function pickDevice(){
+  if (picked) return;
+  picked = true;
+  if (innerWidth < 900){
+    st.device = '375';
+    st.vh = String(Math.round(innerHeight));
+  }
+}
+
+setChrome();
+pickDevice();
+syncSrc();
+fit();
+
+new ResizeObserver(() => { setChrome(); fit(); }).observe(stage);
+addEventListener('resize', () => { setChrome(); fit(); });
+/* the tab starts hidden: refit as soon as it becomes visible */
+new MutationObserver(() => {
+  if (HV.hidden) return;
+  requestAnimationFrame(() => {
+    setChrome();
+    fit();
+  });
+}).observe(HV, { attributes: true, attributeFilter: ['hidden'] });
 })();
 
 </script>
