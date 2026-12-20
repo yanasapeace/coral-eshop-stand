@@ -37,3 +37,19 @@ radius and type step from `--c3-*` tokens.
 
 `index.html` itself stays a static, build-free page. Its `C3` object remains a thin HTML
 renderer that mirrors the Vue markup for the other components, as noted in its source.
+
+### Carousel
+
+The Hero is a 3-slide carousel built on **`C3MotionAxis`** (`axis="x"`, `direction="auto"`,
+`animation-height`). Slides are the component's **named slots** (`#s1`, `#s2`, `#s3`), which is
+how MotionAxis discovers them — so the dot count is always `slides.length` and cannot drift.
+Dots, arrows (desktop only), keyboard arrows and swipe all drive the same `selected` model.
+
+Images are exported by `scripts/optimize-hero-images.py` into `images/`: cropped to a 3.6:1
+band around each subject, then AVIF + WebP at 1920/1280/960/640 for a `<picture>` srcset.
+
+**Contrast note.** White copy needs 3:1 (WCAG AA, large text). Measured over each photo with
+only the design's 18% overlay: silvermax 1.81:1, libidextra 6.44:1, dspray 1.94:1 — two of
+three fail. A token-based left gradient (55% held to 50% width, fading to 0 at 78%) lifts the
+worst case to 3.06:1, at the cost of darkening the left of those photos. If the design prefers
+no darkening, the alternative is placing the copy on a surface or over a darker part of the photo.

@@ -1454,9 +1454,14 @@ function createSection(host, p){
     /* full-bleed: no section header, no strip. The real Vue + C3 component renders
        inside its own document so its container queries use the section width. */
     const hero = Object.assign({}, HERO, p.hero || {});
-    const q = new URLSearchParams({ title: hero.title || HERO.title, cta: hero.cta || '' });
+    /* the master's own copy means "use the real 3-slide carousel"; a custom
+       headline means a single slide with that headline */
+    const isMaster = !p.hero || !p.hero.title || p.hero.title === HERO.title;
+    const q = isMaster
+      ? new URLSearchParams()
+      : new URLSearchParams({ title: hero.title, cta: hero.cta || '' });
     host.innerHTML = '<div class="hero-host" style="container-type:inline-size">'
-      + '<iframe title="Hero banner" src="hero-vue/index.html?' + q.toString() + '" loading="lazy"'
+      + '<iframe title="Hero banner" src="hero-vue/index.html' + (q.toString() ? '?' + q.toString() : '') + '" loading="lazy"'
       + ' style="display:block;border:0;width:100%;height:476px"></iframe></div>';
     const frame = host.querySelector('iframe');
     const fit = () => { const w = host.clientWidth; frame.style.height = (w < 768 ? 380 : w < 1280 ? 304 : 476) + 'px'; };
