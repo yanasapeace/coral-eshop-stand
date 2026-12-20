@@ -93,3 +93,23 @@ and its props are the source of truth:
 
 Earlier the badges were built as `outlined` with a red discount chip — both wrong, because the
 instance-level look was read instead of the library variant it points to.
+
+### Mobile height is calculated, not fixed
+
+The master's `360+` variant is `376×480` — that is the isolated component. On a real screen
+the banner follows the rule in `DSGN - E-shop 2.0` → `Main Height - 360+` (18606:40831):
+
+> Main banner's height depends on the browser's height. It should be calculated thus 50% of
+> the Stories block is visible no matter how high is the User Device's browser.
+
+```
+banner = viewport - header(145) - spacer(32) - half(stories 104 / 2 = 52) = viewport - 229
+```
+
+Implemented as `min-height: max(480px, calc(100svh - 229px))`; `svh` keeps it stable while the
+mobile browser chrome expands. The 480 px floor comes from the master so the banner never
+collapses. Verified: 568/640/700 → 480, 740 → 511, 812 → 583, 900 → 671.
+
+Note: the spec frame itself is 421 px tall for a 635 px content area, which shows 36% of the
+Stories block — the frame predates the annotation. The rule was implemented as written,
+because the note is explicit and repeated three times.
