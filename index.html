@@ -509,6 +509,55 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
 .hd-sw{display:inline-flex;align-items:center;gap:6px;font:500 13px/20px "Inter";color:#39444c;cursor:pointer}
 .hd-sw input{accent-color:#004c50;margin:0}
 
+/* ---------- Hero banner (Figma: Promo Carousel → Promo Banner, 1800 × 476) ---------- */
+.hero-host{container-type:inline-size;container-name:hero;width:100%}
+.hero{position:relative;display:flex;align-items:center;box-sizing:border-box;isolation:isolate;
+  min-height:476px;padding:40px 10% 64px;background:#35516b;overflow:hidden}
+.hero__media{position:absolute;inset:0;z-index:0}
+.hero__media img{display:block;width:100%;height:100%;object-fit:cover}
+.hero__media::after{content:"";position:absolute;inset:0;background:rgba(53,81,107,.18)}
+.hero__content{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;
+  gap:32px;width:min(792px,100%);min-height:372px;box-sizing:border-box}
+.hero__badges{display:flex;flex-wrap:wrap;gap:6px}
+.hero__badge{display:inline-flex;align-items:center;gap:4px;height:24px;padding:2px 10px;border-radius:160px;
+  background:#fff;color:#75828b;font:500 14px/16px "Inter";white-space:nowrap}
+.hero__badge--sale{background:#e03b00;color:rgba(255,255,255,.84)}
+.hero__cta{display:flex;flex-direction:column;align-items:flex-start;gap:32px}
+.hero .hero__title{margin:0;max-width:680px;font:600 40px/48px "Inter";letter-spacing:-.014em;
+  color:rgba(255,255,255,.94);text-wrap:balance}
+.hero__btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:16px;border:0;
+  border-radius:160px;background:#fff;color:#39444c;font:500 18px/24px "Inter";text-decoration:none;
+  cursor:pointer;transition:background .2s}
+.hero.is-hover .hero__btn,.hero__btn:hover{background:rgba(255,255,255,.86)}
+.hero__btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hero__dots{position:absolute;left:0;right:0;bottom:24px;z-index:2;display:flex;justify-content:center;gap:12px;padding:4px 6px}
+.hero__dot{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.94);
+  opacity:.35;cursor:pointer;transition:opacity .2s}
+.hero__dot[aria-current="true"]{opacity:1}
+.hero__dot:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@container hero (max-width:1279px){
+  .hero{min-height:0;padding:32px 6% 56px}
+  .hero__content{min-height:0;gap:24px}
+  .hero .hero__title{font-size:32px;line-height:40px}
+}
+@container hero (max-width:767px){
+  .hero{align-items:flex-end;padding:24px 20px 56px;min-height:380px}
+  .hero__content{width:100%;gap:20px}
+  .hero .hero__title{font-size:24px;line-height:32px;max-width:none}
+  .hero__btn{height:48px;padding:12px 16px;font-size:16px;line-height:24px}
+}
+
+/* ---------- Hero playground ---------- */
+.b-hint-inline{font:400 12px/16px "Inter";color:#75828b}
+.hero-stage{overflow-x:auto;max-width:100%;background:#fff;border-radius:12px;box-shadow:0 1px 2px #0000000d}
+.hero-stage__inner{margin:0 auto}
+.h-spec{width:100%;border-collapse:collapse;font:400 13px/18px "Inter";color:#39444c;background:#fff;
+  border-radius:10px;overflow:hidden;box-shadow:0 1px 2px #0000000d}
+.h-spec th,.h-spec td{text-align:left;padding:8px 12px;border-bottom:1px solid #eef1f3;vertical-align:top}
+.h-spec th{font-weight:600;background:#f7f9fa;white-space:nowrap}
+.h-spec code{font:400 12px/18px ui-monospace,SFMono-Regular,Menlo,monospace;color:#004c50}
+.h-spec tr:last-child td{border-bottom:0}
+
 /* page builder: site header on top of the page */
 .b-head{position:relative;height:105px;z-index:5}
 .b-head iframe{position:absolute;left:0;top:0;width:100%;height:105px;border:0;display:block;background:transparent;color-scheme:normal}
@@ -529,6 +578,7 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
   <a href="#card">Listing Item</a>
   <a href="#announce">Announce Item</a>
   <a href="#banner">Banner</a>
+  <a href="#hero">Hero banner</a>
   <a href="#page">Page builder</a>
   <a href="#header">Header</a>
   <a href="#suggest">Search suggest</a>
@@ -991,6 +1041,39 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
 </div>
 
 </div>
+<div class="view" id="view-hero" hidden>
+<div class="stand">
+  <h1>Hero banner</h1>
+  <p class="lead">Promo carousel banner from Figma (<b>Promo Carousel → Promo Banner</b>, node 6258:1429289): a 1800 × 476 photo with an 18% navy overlay, padding <b>40 / 180 / 64</b>, badges pinned to the top and the CTA block to the bottom. Title is Inter Semi Bold 40/48 with −1.4% tracking; the primary pill button is 56 high with a 160 radius. Pagination dots sit 24 px above the bottom edge, the active one at full opacity and the rest at 35%. Layout adapts by container width: ≤1279 keeps the photo and drops the title to 32/40, ≤767 pins the content to the bottom edge.</p>
+
+  <div class="panel">
+    <div class="grp"><b>Width</b>
+      <div class="seg" data-hctl="device"><button data-v="1800">1800</button><button data-v="1440">1440</button><button data-v="1024">1024</button><button data-v="768">768</button><button data-v="375">375</button></div></div>
+    <div class="grp"><b>State</b>
+      <div class="seg" data-hctl="state"><button data-v="normal">Normal</button><button data-v="hover">Hover</button></div></div>
+  </div>
+
+  <section class="block">
+    <h2>Live</h2>
+    <p class="note">The component renders at the chosen width; layout changes come from its own container queries, not from the viewport.</p>
+    <div class="hero-stage" id="hStage"></div>
+  </section>
+
+  <section class="block">
+    <h2>Spec</h2>
+    <table class="h-spec">
+      <tr><th>Frame</th><td><code>1800 × 476</code> · background <code>#35516B</code> + photo, overlay <code>rgba(53,81,107,.18)</code></td></tr>
+      <tr><th>Padding</th><td><code>40px 180px 64px</code> — content column <code>792</code> wide, <code>372</code> high</td></tr>
+      <tr><th>Badges</th><td><code>24</code> high · radius <code>160</code> · padding <code>2px 10px</code> · gap <code>6</code> · Inter Medium 14/16</td></tr>
+      <tr><th>Sale badge</th><td>background <code>#E03B00</code> · label <code>rgba(255,255,255,.84)</code></td></tr>
+      <tr><th>Title</th><td>Inter Semi Bold <code>40/48</code> · tracking <code>−1.4%</code> · <code>rgba(255,255,255,.94)</code> · max <code>680</code></td></tr>
+      <tr><th>Button</th><td>pill <code>129 × 56</code> · radius <code>160</code> · padding <code>16</code> · Inter Medium <code>18/24</code> · <code>#39444C</code> on white</td></tr>
+      <tr><th>Dots</th><td><code>8 × 8</code> · gap <code>12</code> · bottom <code>24</code> · inactive opacity <code>.35</code></td></tr>
+    </table>
+  </section>
+</div>
+
+</div>
 <div class="view" id="view-page" hidden>
 <div class="stand">
   <h1>Page builder</h1>
@@ -1008,6 +1091,7 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
     </div>
     <div class="grp"><b>Add section</b>
       <div class="seg" id="bAdd">
+        <button data-v="hero">+ Hero banner</button>
         <button data-v="categories">+ Popular categories</button>
         <button data-v="products">+ Cards</button>
         <button data-v="mixed">+ Mix</button>
@@ -1289,7 +1373,41 @@ const IMG = ["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAFnCAYAAAB9+laY
    CONTENT RENDERERS FOR THE Col SLOT
    ============================================================ */
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ============================================================
+   HERO — promo carousel banner
+   Figma: Promo Carousel / Promo Banner (6258:1429289)
+   1800 × 476 · padding 40 / 180 / 64 · photo + 18% navy overlay
+   ============================================================ */
+const HERO = {
+  img: 'assets/hero-photo.png',
+  title: 'Silver-Max for Reduction of Tissue regeneration Time',
+  cta: 'Buy now',
+  badges: [{ text: 'Coral-Mine -50%' }, { text: '\u221220%', sale: true }],
+  dots: 4,
+  activeDot: 0
+};
+const Hero = (() => {
+  function render(d){
+    const o = Object.assign({}, HERO, d || {});
+    const badges = (o.badges || []).map(b =>
+      '<span class="hero__badge' + (b.sale ? ' hero__badge--sale' : '') + '">' + esc(b.text) + '</span>').join('');
+    const dots = Array.from({ length: o.dots || 0 }, (_, i) =>
+      '<button class="hero__dot" type="button" aria-current="' + (i === (o.activeDot || 0)) + '" aria-label="Banner ' + (i + 1) + '"></button>').join('');
+    return '<div class="hero-host"><section class="hero' + (o.state === 'hover' ? ' is-hover' : '') + '" aria-label="' + esc(o.title) + '">'
+      + '<div class="hero__media">' + (o.img ? '<img src="' + o.img + '" alt="">' : '') + '</div>'
+      + '<div class="hero__content">'
+      + (badges ? '<div class="hero__badges">' + badges + '</div>' : '<span></span>')
+      + '<div class="hero__cta"><h2 class="hero__title">' + esc(o.title) + '</h2>'
+      + (o.cta ? '<a class="hero__btn" href="#" onclick="return false">' + esc(o.cta) + '</a>' : '')
+      + '</div></div>'
+      + (dots ? '<div class="hero__dots">' + dots + '</div>' : '')
+      + '</section></div>';
+  }
+  return { render, data: HERO };
+})();
+
 const RENDER = {
+  hero(d){ return Hero.render(d); },
   product(d, ctx){ return ListingItem.render(d, ctx.cardOpts); },
   banner(d){ return Banner.render(d, { size:'auto', align: d.img ? 'end' : 'between' }); },
   promo(d){ return AnnounceItem.render(d, { size:'auto' }); },
@@ -1307,6 +1425,7 @@ const RENDER = {
    item  = { type:'product'|'banner'|'promo'|'tile', span?:number, ...data }
    ============================================================ */
 function createSection(host, p){
+  if (p.content === 'hero'){ host.innerHTML = Hero.render(p.hero || {}); return; }   /* full-bleed: no section header, no strip */
   host.innerHTML = '';
   const sec = document.createElement('section');
   sec.className = 'sec c3-section';
@@ -1458,6 +1577,7 @@ const CAT_IMG = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQY
 const C = (n, i) => ({type:'category', name:n, img:CAT_IMG[i]});
 
 const PRESETS = {
+  hero:{ title:'Hero banner', link:null, content:'hero', groups:[[]] },
   mixed:{ title:'Bestsellers', link:'See all products', content:'mixed', groups:[
     [B({span:2}), P(0), P(1,{cart:true, old:null, points:'11.7', badges:[{text:'New'}]}), BI()],
     [P(2,{cart:true, points:'11.7'}), A(1), B({eyebrow:'New', title:'Beauty collection', cta:'Browse', bg:'linear-gradient(135deg,rgb(var(--c3-ot-light-asemantic-color-orchid-600)),rgb(var(--c3-ot-light-asemantic-color-cerise-500)))'}), P(3)]
@@ -1669,16 +1789,40 @@ draw();
 </script>
 <script>
 /* ============================================================
+   HERO VIEW — width and state switcher
+   ============================================================ */
+(() => {
+const HV = document.getElementById('view-hero');
+if (!HV) return;
+const st = { device: innerWidth < 900 ? '375' : '1800', state:'normal' };
+function draw(){
+  const w = st.device + 'px';
+  HV.querySelector('#hStage').innerHTML =
+    '<div class="hero-stage__inner" style="width:' + w + '">' + Hero.render({ state: st.state }) + '</div>';
+  HV.querySelectorAll('[data-hctl] button').forEach(b =>
+    b.setAttribute('aria-pressed', String(st[b.parentElement.dataset.hctl] === b.dataset.v)));
+}
+HV.querySelectorAll('[data-hctl]').forEach(seg => seg.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  st[seg.dataset.hctl] = b.dataset.v; draw();
+}));
+draw();
+})();
+
+</script>
+<script>
+/* ============================================================
    PAGE BUILDER — several stacked sections
    ============================================================ */
 (() => {
 const root = document.getElementById('view-page');
-const PRESET_NAMES = { categories:'Popular categories', products:'Cards', mixed:'Mix', banners:'Banners', promos:'Announcements', tiles:'Tiles' };
-const KEY = 'eshop-page-builder-en-v2';   // new key: earlier saved layouts had Russian titles
+const PRESET_NAMES = { hero:'Hero banner', categories:'Popular categories', products:'Cards', mixed:'Mix', banners:'Banners', promos:'Announcements', tiles:'Tiles' };
+const KEY = 'eshop-page-builder-en-v3';   // v3: the sample starts with the hero banner   // new key: earlier saved layouts had Russian titles
 let uid = 1;
-const mk = (preset, o = {}) => Object.assign({ id: uid++, preset, title: PRESETS[preset].title, showTitle: true, slider: true, arrows: true, more: true }, o);
+const mk = (preset, o = {}) => Object.assign({ id: uid++, preset, title: PRESETS[preset].title, showTitle: true, slider: true, arrows: true, more: true },
+  preset === 'hero' ? { showTitle: false, slider: false, arrows: false, more: false, heroTitle: HERO.title, cta: HERO.cta } : {}, o);
 const sample = () => ({ device: '1440', catsAdded: true, sections: [
-  mk('categories', { arrows: false }), mk('products'), mk('banners'), mk('promos'), mk('mixed', { title: 'You may also like' }), mk('tiles', { slider: false })
+  mk('hero'), mk('categories', { arrows: false }), mk('products'), mk('banners'), mk('promos'), mk('mixed', { title: 'You may also like' }), mk('tiles', { slider: false })
 ]});
 
 let B;
@@ -1697,7 +1841,22 @@ const locked = () => B.device === '1440' || B.device === '1024' || (B.device ===
 const escA = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function drawList(){
-  list.innerHTML = B.sections.length ? B.sections.map((s, i) => `
+  list.innerHTML = B.sections.length ? B.sections.map((s, i) => {
+    const isHero = s.preset === 'hero';
+    const fields = isHero
+      ? `<input class="b-title" id="b-title-${s.id}" data-f="heroTitle" value="${escA(s.heroTitle || HERO.title)}" aria-label="Section ${i + 1} headline" placeholder="Banner headline">
+      <div class="chk">
+        <label><input type="checkbox" data-f="hasCta" ${s.cta ? 'checked' : ''}> Button</label>
+        <span class="b-hint-inline">photo, badges and dots come from the master</span>
+      </div>`
+      : `<input class="b-title" id="b-title-${s.id}" data-f="title" value="${escA(s.title)}" aria-label="Section ${i + 1} title" ${s.showTitle ? '' : 'disabled'}>
+      <div class="chk">
+        <label><input type="checkbox" data-f="showTitle" ${s.showTitle ? 'checked' : ''}> Title</label>
+        <label><input type="checkbox" data-f="slider" ${s.slider ? 'checked' : ''}> Slider</label>
+        <label><input type="checkbox" data-f="arrows" ${s.arrows ? 'checked' : ''}> Arrows</label>
+        <label><input type="checkbox" data-f="more" ${s.more ? 'checked' : ''}> + from API</label>
+      </div>`;
+    return `
     <div class="b-item" data-id="${s.id}">
       <div class="b-item__head">
         <span class="b-num">${i + 1}</span>
@@ -1711,14 +1870,9 @@ function drawList(){
           <button type="button" data-a="del" aria-label="Delete">✕</button>
         </span>
       </div>
-      <input class="b-title" id="b-title-${s.id}" data-f="title" value="${escA(s.title)}" aria-label="Section ${i + 1} title" ${s.showTitle ? '' : 'disabled'}>
-      <div class="chk">
-        <label><input type="checkbox" data-f="showTitle" ${s.showTitle ? 'checked' : ''}> Title</label>
-        <label><input type="checkbox" data-f="slider" ${s.slider ? 'checked' : ''}> Slider</label>
-        <label><input type="checkbox" data-f="arrows" ${s.arrows ? 'checked' : ''}> Arrows</label>
-        <label><input type="checkbox" data-f="more" ${s.more ? 'checked' : ''}> + from API</label>
-      </div>
-    </div>`).join('')
+      ${fields}
+    </div>`;
+  }).join('')
     : `<p class="b-empty">The page has no sections. Add the first one with a “+” button above.</p>`;
 }
 
@@ -1731,6 +1885,7 @@ function drawPage(){
     page.appendChild(host);
     const pr = PRESETS[s.preset];
     createSection(host, { title: s.title || pr.title, link: pr.link, content: pr.content, groups: pr.groups,
+      hero: s.preset === 'hero' ? { title: s.heroTitle || HERO.title, cta: s.cta === undefined ? HERO.cta : s.cta } : null,
       extra: s.more ? (pr.extra || []) : [], showTitle: s.showTitle, slider: lock ? true : s.slider, arrows: s.arrows,
       groupOn: [true, true], colOn: [[true,true,true,true],[true,true,true,true]] });
   });
@@ -1781,17 +1936,18 @@ list.addEventListener('click', e => {
   all();
 });
 list.addEventListener('change', e => {
-  const f = e.target.dataset.f; if (!f || f === 'title') return;
+  const f = e.target.dataset.f; if (!f || f === 'title' || f === 'heroTitle') return;
   const s = B.sections.find(x => x.id === +e.target.closest('.b-item').dataset.id);
-  if (e.target.type === 'checkbox') s[f] = e.target.checked;
+  if (f === 'hasCta') s.cta = e.target.checked ? HERO.cta : null;
+  else if (e.target.type === 'checkbox') s[f] = e.target.checked;
   else { s[f] = e.target.value; if (f === 'preset') s.title = PRESETS[s.preset].title; }
   all();
 });
 let tmr;
 list.addEventListener('input', e => {
-  if (e.target.dataset.f !== 'title') return;
+  const f = e.target.dataset.f; if (f !== 'title' && f !== 'heroTitle') return;
   const s = B.sections.find(x => x.id === +e.target.closest('.b-item').dataset.id);
-  s.title = e.target.value; save();
+  s[f] = e.target.value; save();
   clearTimeout(tmr); tmr = setTimeout(drawPage, 200);   // don't redraw the list — focus stays in the field
 });
 new ResizeObserver(fitB).observe(vp);
@@ -1820,8 +1976,8 @@ all();
    TABS / ROUTING BY #hash
    ============================================================ */
 (() => {
-  const ROUTES = { section:'view-section', card:'view-card', announce:'view-announce', banner:'view-banner', page:'view-page', checkout:'view-checkout', dashboard:'view-dashboard', header:'view-header', suggest:'view-suggest', footer:'view-footer' };
-  const NAMES = { section:'Section', card:'Listing Item', announce:'Announce Item', banner:'Banner', page:'Page builder', checkout:'Checkout', dashboard:'Dashboard', header:'Header', suggest:'Search suggest', footer:'Footer' };
+  const ROUTES = { section:'view-section', card:'view-card', announce:'view-announce', banner:'view-banner', hero:'view-hero', page:'view-page', checkout:'view-checkout', dashboard:'view-dashboard', header:'view-header', suggest:'view-suggest', footer:'view-footer' };
+  const NAMES = { section:'Section', card:'Listing Item', announce:'Announce Item', banner:'Banner', hero:'Hero banner', page:'Page builder', checkout:'Checkout', dashboard:'Dashboard', header:'Header', suggest:'Search suggest', footer:'Footer' };
   function go(){
     const r = ROUTES[location.hash.slice(1)] ? location.hash.slice(1) : 'section';
     Object.entries(ROUTES).forEach(([k, id]) => { document.getElementById(id).hidden = k !== r; });
