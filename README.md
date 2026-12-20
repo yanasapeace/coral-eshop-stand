@@ -38,29 +38,40 @@ radius and type step from `--c3-*` tokens.
 `index.html` itself stays a static, build-free page. Its `C3` object remains a thin HTML
 renderer that mirrors the Vue markup for the other components, as noted in its source.
 
-### Carousel
+### Promo Carousel — five device variants
 
-The Hero is a 3-slide carousel built on **`C3MotionAxis`** (`axis="x"`, `direction="auto"`,
-`animation-height`). Slides are the component's **named slots** (`#s1`, `#s2`, `#s3`), which is
-how MotionAxis discovers them — so the dot count is always `slides.length` and cannot drift.
-Dots, keyboard arrows and swipe drive the same `selected` model.
+Source of truth: **Figma "Rich components" → Promo Carousel (1926:544351)**, the component set
+with five device variants. The earlier build only had two breakpoints and the wrong mobile
+layout; it is rebuilt from the master:
+
+| Variant | Frame | Padding (t/r/b/l) | Title | Button |
+|---|---|---|---|---|
+| 1440+ | 1440×476 | 40 / 32 / 64 / 108 | 40/48 | 125×56 |
+| 1280+ | 1280×476 | 40 / 32 / 64 / 124 | 40/48 | 56 high |
+| 1024+ | 1024×380 | 32 / 32 / 56 / 32 | 32/40, max 440 | 48 high |
+| 768+ | 768×380 | 32 / 32 / 56 / 32 | 32/40, max 440 | 48 high |
+| 360+ | 376×480 | 20 / 16 / 56 / 16 | 24/32, full width | **full width** 48 |
+
+Each slide has two rows inside a space-between column: the top row holds the badges on the
+left and the **Ad Label** ("Реклама", dark pill 96×24, radius 160, 13/16 Medium + 14px info
+icon) on the right; the CTA block holds the title and the button, 32 px apart (24 px on mobile).
+
+Slides come from **named slots** of `C3MotionAxis` (`#s1`, `#s2`, …), so the dot count equals
+`slides.length` and cannot drift. Dots, keyboard arrows and swipe drive the same `selected`.
 
 ### Arrow cursor (spec 2834:238832)
 
-There are **no arrow buttons**. Per the spec, the pointer itself becomes a white arrow
-over the left/right part of the banner:
+There are **no arrow buttons**. The pointer itself becomes a white arrow over each side:
 
 | | 1440+ | 1280+ |
 |---|---|---|
 | Right zone | 380px | 380px |
 | Left zone | 108px | 124px |
 
-The left zone equals the banner's own padding, so the cursor never sits over the copy —
-the asymmetry is intentional. Cursors are the exported `Arrow Cursor` vectors from Figma
-(`Direction=Rigth` / `Direction=Left`, 64×56, stroke 3), rendered to PNG with alpha and
-inlined by Vite as data URIs. Zones are hidden on mobile, where the copy is full width.
-
+The left zone equals the banner's own left padding, so the cursor never covers the copy —
+the asymmetry is intentional. Cursors are the exported `Arrow Cursor` vectors
+(`Direction=Rigth` / `Direction=Left`, 64×56, stroke 3), rendered to PNG with alpha and inlined
+by Vite. Zones are hidden below 768px, where the CTA spans the full width.
 
 Images are exported by `scripts/optimize-hero-images.py` into `images/`: cropped to a 3.6:1
 band around each subject, then AVIF + WebP at 1920/1280/960/640 for a `<picture>` srcset.
-
