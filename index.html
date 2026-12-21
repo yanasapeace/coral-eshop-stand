@@ -689,6 +689,40 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
    real one does and the gutter can be checked against the blocks above it. */
 .b-foot{position:relative;margin-top:16px}
 .b-foot iframe{display:block;width:100%;border:0;background:#fff;color-scheme:normal}
+
+/* ============================================================
+   BACK OFFICE LAYOUT — menu bar + header + dashboard
+   Composition from Figma "Личный кабинет 3.0" (frame 20258:60717, Desk 〉Персональные данные).
+   Only the ARRANGEMENT comes from the mockup; the three blocks are the stand's own
+   pages, embedded as-is: menubar.html (284 px column, full height), boheader.html
+   (inside the right column, NOT above the menu) and dashboard.html (content area).
+
+   Figma: root HORIZONTAL gap 0 · Menu Bar 284 wide, pad 20/16/20/16, SPACE_BETWEEN ·
+   Container VERTICAL pad 0/36/24/36 → Header Backoffice 1084 wide on top, Content below.
+   ============================================================ */
+.bol{display:flex;align-items:stretch;height:var(--bol-h,760px);background:#fff;
+  border-radius:12px;overflow:hidden;box-shadow:0 1px 2px #0000000d}
+/* Menu bar: fixed 284 px column, full height, its own scroll */
+.bol__aside{flex:none;width:284px;display:flex;min-height:0;border-right:1px solid #e5ecf1}
+.bol__aside iframe{display:block;width:284px;height:100%;border:0;background:#fff}
+/* Right column: header on top, content below (Figma pad 0/36/24/36) */
+.bol__main{flex:1;min-width:0;display:flex;flex-direction:column;padding:0 36px 24px}
+/* The header occupies exactly the column's content width — no negated margins */
+.bol__head{flex:none}
+/* Header height follows the component's own platforms: 52 below 1280, 88 from 1280 */
+.bol__head iframe{display:block;width:100%;height:52px;border:0;background:#fff}
+.bol__body{flex:1;min-height:0;margin-top:16px;overflow:hidden;border-radius:12px;
+  background:#fff;box-shadow:0 1px 2px #0000000d}
+.bol__body iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+@media (min-width:1280px){
+  .bol__head iframe{height:88px}
+}
+/* Below 1024 the sidebar would leave no room for the content, so it becomes the 84 px icon rail */
+@media (max-width:1023px){
+  .bol__aside{width:84px}
+  .bol__aside iframe{width:84px}
+  .bol__main{padding:0 16px 16px}
+}
 </style>
 </head>
 <body class="c3-main">
@@ -716,6 +750,7 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
   <a href="#dashboard">Dashboard</a>
   <a href="#menubar">Menu Bar</a>
   <a href="#boheader">Header</a>
+  <a href="#bolayout">Layout</a>
 </div></nav>
 <main>
 <div class="view" id="view-checkout" hidden>
@@ -1120,6 +1155,88 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
     const msg = e.data, view = document.getElementById('view-boheader');
     if (!msg || msg.source !== 'boheader' || !view || view.offsetParent === null) return;
     if (msg.event) meta.textContent = `${meta.textContent.split(' · last:')[0]} · last: ${msg.event}`;
+  });
+  addEventListener('resize', fit); new ResizeObserver(fit).observe(stage); fit();
+})();
+</script>
+
+</div>
+<div class="view" id="view-bolayout" hidden>
+<div class="co-bar">
+  <div class="seg" id="bolDev" aria-label="Viewport">
+    <button data-w="auto" aria-pressed="true">Auto</button>
+    <button data-w="1440" aria-pressed="false">Desktop 1440</button>
+    <button data-w="1280" aria-pressed="false">Desktop 1280</button>
+    <button data-w="1024" aria-pressed="false">Tablet 1024</button>
+    <button data-w="768" aria-pressed="false">Tablet 768</button>
+  </div>
+  <div class="seg" id="bolMenu" aria-label="Menu state">
+    <button type="button" data-open="1" aria-pressed="true">Menu open</button>
+    <button type="button" data-open="0" aria-pressed="false">Menu rail</button>
+  </div>
+  <span class="co-bar__meta" id="bolMeta"></span>
+  <span class="co-bar__sp"></span>
+  <button class="btn-ghost" type="button" onclick="var f=document.getElementById('bolFrame');f.src=f.getAttribute('src')">Restart</button>
+  <a class="btn-ghost co-bar__open" href="bolayout.html" target="_blank" rel="noopener">Open full screen ↗</a>
+</div>
+<div class="co-stage" id="bolStage">
+<div class="bol" id="bolFrame">
+  <div class="bol__aside"><iframe src="menubar.html?open=1" title="Back Office menu bar"></iframe></div>
+  <div class="bol__main">
+    <div class="bol__head"><iframe id="bolHead" src="boheader.html?notifications=0&menu=0&bare=1" title="Back Office header"></iframe></div>
+    <div class="bol__body"><iframe src="dashboard.html" title="Back Office dashboard"></iframe></div>
+  </div>
+</div>
+</div>
+<details class="co-notes">
+  <summary>Notes — composition, sources, deviations from Figma</summary>
+  <div class="co-notes__in">
+    <p><b>Source of the composition:</b> Figma “Личный кабинет 3.0”, frame <code>20258:60717</code> (Desk 〉Персональные данные). Only the <b>arrangement</b> is taken from it — the blocks themselves are the stand’s own pages, embedded unchanged, exactly as the other sections of this stand are built.</p>
+    <p><b>Layout:</b> a horizontal flex with no gap — <code>menubar.html</code> as a fixed 284 px column over the full height (Figma: pad 20/16/20/16, <code>SPACE_BETWEEN</code>), and a right-hand column (Figma: pad 0/36/24/36) that stacks the header on top of the content. The header therefore begins to the <b>right</b> of the menu and spans only the content width — it is not a full-page bar, which is the one thing worth copying from this mockup.</p>
+    <p><b>Header:</b> the mockup shows the <b>Desktop</b> platform of “Header Backoffice” (logo + four actions, no burger), while the column here is 1084 px — below the component’s own 1280 px desktop breakpoint. The header is embedded with <code>?menu=0</code>, which drops the burger, and its height (52 px below 1280, 88 px from 1280) follows the component.</p>
+    <p><b>Content:</b> the stand’s <code>dashboard.html</code> (Business Pulse) fills the remaining area and scrolls inside it, so the header stays put — the way the mockup’s own content frame behaves.</p>
+    <p><b>Below 1024 px</b> the 284 px sidebar leaves too little room for the dashboard, so the menu collapses to its 84 px icon rail (the same state as Menu Bar <code>?open=0</code>) and the column padding drops to 16 px. This is a stand affordance — the mockup only defines the 1440 px desktop frame.</p>
+  </div>
+</details>
+<script>
+(() => {
+  const stage = document.getElementById('bolStage'), frame = document.getElementById('bolFrame'), meta = document.getElementById('bolMeta');
+  let w = 'auto', open = '1';
+  /* Сама шапка выбирает высоту (52 px до 1280, 88 px от 1280) по ширине
+     своего кадра, поэтому фиксированная высота оставила бы пустую полосу:
+     высота берётся у содержимого кадра (страницы одного origin). */
+  const headFrame = document.getElementById('bolHead');
+  function fitHead(){
+    try {
+      const root = headFrame.contentDocument.querySelector('.boHeader');
+      if (root) headFrame.style.height = root.getBoundingClientRect().height + 'px';
+    } catch (e) { /* смотрим стенд с другого origin — остаётся высота из CSS */ }
+  }
+  headFrame.addEventListener('load', fitHead);
+  function fit(){
+    if (stage.offsetParent === null) return;
+    const avail = stage.clientWidth;
+    const target = w === 'auto' ? avail : +w;
+    const k = Math.min(1, avail / target);
+    frame.style.width = target + 'px';
+    frame.style.transform = k < 1 ? `scale(${k})` : '';
+    frame.style.transformOrigin = 'top left';
+    frame.style.height = target >= 1280 ? '760px' : '640px';
+    fitHead();
+    const kind = target >= 1280 ? 'Desktop layout' : target >= 1024 ? 'Tablet layout' : 'Mobile layout';
+    meta.textContent = `${target}px · ${kind}, menu ${open === '1' ? 'open' : 'rail'}${k < 1 ? ` · scaled to ${Math.round(k * 100)}%` : ''}`;
+  }
+  document.querySelectorAll('#bolDev button').forEach(b => b.onclick = () => {
+    w = b.dataset.w; document.querySelectorAll('#bolDev button').forEach(x => x.setAttribute('aria-pressed', x === b)); fit();
+  });
+  /* The menu owns its open/closed state, so the toolbar reloads its frame with `open`. */
+  document.querySelectorAll('#bolMenu button').forEach(b => b.onclick = () => {
+    open = b.dataset.open;
+    document.querySelectorAll('#bolMenu button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    document.querySelector('.bol__aside iframe').src = 'menubar.html?open=' + open;
+    document.querySelector('.bol__aside').style.width = open === '1' ? '284px' : '84px';
+    document.querySelector('.bol__aside iframe').style.width = open === '1' ? '284px' : '84px';
+    fit();
   });
   addEventListener('resize', fit); new ResizeObserver(fit).observe(stage); fit();
 })();
@@ -2503,12 +2620,12 @@ all();
    TABS / ROUTING BY #hash
    ============================================================ */
 (() => {
-  const ROUTES = { section:'view-section', card:'view-card', announce:'view-announce', banner:'view-banner', hero:'view-hero', page:'view-page', checkout:'view-checkout', dashboard:'view-dashboard', menubar:'view-menubar', boheader:'view-boheader', header:'view-header', suggest:'view-suggest', footer:'view-footer' };
-  const NAMES = { section:'Section', card:'Listing Item', announce:'Announce Item', banner:'Banner', hero:'Hero banner', page:'Page builder', checkout:'Checkout', dashboard:'Dashboard', menubar:'Menu Bar', boheader:'Header', header:'Header', suggest:'Search suggest', footer:'Footer' };
+  const ROUTES = { section:'view-section', card:'view-card', announce:'view-announce', banner:'view-banner', hero:'view-hero', page:'view-page', checkout:'view-checkout', dashboard:'view-dashboard', menubar:'view-menubar', boheader:'view-boheader', bolayout:'view-bolayout', header:'view-header', suggest:'view-suggest', footer:'view-footer' };
+  const NAMES = { section:'Section', card:'Listing Item', announce:'Announce Item', banner:'Banner', hero:'Hero banner', page:'Page builder', checkout:'Checkout', dashboard:'Dashboard', menubar:'Menu Bar', boheader:'Header', bolayout:'Backoffice layout', header:'Header', suggest:'Search suggest', footer:'Footer' };
   function go(){
     const r = ROUTES[location.hash.slice(1)] ? location.hash.slice(1) : 'section';
     Object.entries(ROUTES).forEach(([k, id]) => { document.getElementById(id).hidden = k !== r; });
-    const area = r === 'checkout' ? 'checkout' : (r === 'dashboard' || r === 'menubar' || r === 'boheader') ? 'backoffice' : 'shop';
+    const area = r === 'checkout' ? 'checkout' : (r === 'dashboard' || r === 'menubar' || r === 'boheader' || r === 'bolayout') ? 'backoffice' : 'shop';
     document.querySelectorAll('#shopTabs a, #boTabs a').forEach(a => a.setAttribute('aria-current', a.hash === '#' + r ? 'page' : 'false'));
     document.querySelectorAll('.areas a').forEach(a => a.setAttribute('aria-current', a.dataset.area === area ? 'page' : 'false'));
     document.getElementById('shopTabs').hidden = area !== 'shop';
