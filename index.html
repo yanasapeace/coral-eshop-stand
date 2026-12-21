@@ -715,6 +715,7 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
 <div class="tabs__in" id="boTabs" hidden>
   <a href="#dashboard">Dashboard</a>
   <a href="#menubar">Menu Bar</a>
+  <a href="#boheader">Header</a>
 </div></nav>
 <main>
 <div class="view" id="view-checkout" hidden>
@@ -1049,6 +1050,76 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
     if (!msg || msg.source !== 'menubar' || !view || view.offsetParent === null) return;
     open = msg.open ? '1' : '0';
     document.querySelectorAll('#mbState button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.open === open)));
+  });
+  addEventListener('resize', fit); new ResizeObserver(fit).observe(stage); fit();
+})();
+</script>
+
+</div>
+<div class="view" id="view-boheader" hidden>
+<div class="co-bar">
+  <div class="seg" id="bhDev" aria-label="Viewport">
+    <button data-w="auto" aria-pressed="true">Auto</button>
+    <button data-w="1440" aria-pressed="false">Desktop 1440</button>
+    <button data-w="1280" aria-pressed="false">Desktop 1280</button>
+    <button data-w="768" aria-pressed="false">Tablet 768</button>
+    <button data-w="375" aria-pressed="false">Mobile 375</button>
+  </div>
+  <div class="seg" id="bhState" aria-label="Notifications">
+    <button type="button" data-n="0" aria-pressed="true">Notifications off</button>
+    <button type="button" data-n="3" aria-pressed="false">Notifications on</button>
+  </div>
+  <span class="co-bar__meta" id="bhMeta"></span>
+  <span class="co-bar__sp"></span>
+  <button class="btn-ghost" type="button" onclick="var f=document.getElementById('bhFrame');f.src=f.getAttribute('src')">Restart</button>
+  <a class="btn-ghost co-bar__open" href="boheader.html" target="_blank" rel="noopener">Open full screen ↗</a>
+</div>
+<div class="co-stage" id="bhStage">
+<iframe id="bhFrame" src="boheader.html?notifications=0" title="Back Office header — C3 components"></iframe>
+</div>
+<details class="co-notes">
+  <summary>Notes — structure, components, deviations from Figma</summary>
+  <div class="co-notes__in">
+    <p><b>Source:</b> Figma “Rich components”, component set <code>1102:18737</code> “Header Backoffice”. The three platforms of the mockup are one adaptive Vue 3 component on <b>@coralclub/c3</b> — <code>C3Button</code> (ghost) for every action and <code>C3Avatar</code> for the account. Colours, radii, spacing and type come from <code>--c3-st-*</code> / <code>--c3-ot-*</code> tokens with no hard-coded values.</p>
+    <p><b>Breakpoints:</b> the Figma platforms map 1:1 onto design-system breakpoints — Mobile below 768 px, Tablet 768–1279, Desktop from 1280 (<code>ui.mediaMinWidth('md')</code> / <code>('xl')</code>). The burger is part of the mockup’s “menu group”, so it only exists below 1280; on desktop the logo stands alone.</p>
+    <p><b>Metrics:</b> heights are never set — they add up the way the mockup does: 8 + 36 + 4 + 4 = 52 px on mobile and tablet, 24 + (8 + 36 + 8) + 4 + 8 = 88 px on desktop. Action buttons are 40×36 with a 24 px glyph: <code>size="xs"</code> already gives the 36 px height and centring, so only the mockup’s 8 px radius and 40 px width are added. The logo is 24 px on mobile (Size=xxs) and 28 px from 768 (Size=xs).</p>
+    <p><b>Divider:</b> the mockup’s Spacer with <code>isDivider</code> is an 8 px band (4 px on mobile/tablet) with a 1 px line on its centre. It is drawn as a pseudo-element, so the line never adds height, and takes <code>--c3-st-content-border-color-neutral-onsubtle</code> — the slate-60 the vector uses.</p>
+    <p><b>Notifications:</b> the mockup’s notification button is <code>visible:false</code>, so it renders only when <code>notifications &gt; 0</code>. The toolbar button switches that prop to show the component’s fourth state.</p>
+    <p><b>Deviation (cart):</b> the mockup’s cart glyph is not the design system’s <code>cart-01</code>. Rendered at the same size and compared as masks, <code>heart</code>, <code>notification</code> and <code>menu-01</code> match the mockup at 0.91–0.96 IoU, while the mockup cart differs from <code>cart-01</code> and every other DS icon (best match 0.64, all others ≤ 0.43): it is a squared basket with a straight handle and two separate wheel circles, where <code>cart-01</code> is an angled trolley with a curved handle. The design-system icon is used on purpose — redrawing a one-off glyph would leave the DS — so this is the one visible difference from the mockup.</p>
+    <p><b>Logo:</b> the Coral Club mark is a brand vector, not a design-system icon, so its nine contours live in <code>CoralLogo.vue</code> exactly as in the mockup, filled with <code>currentColor</code> and coloured by the parent’s foreground token.</p>
+  </div>
+</details>
+<script>
+(() => {
+  const stage = document.getElementById('bhStage'), frame = document.getElementById('bhFrame'), meta = document.getElementById('bhMeta');
+  /* The header is a full-width bar. “Auto” fills the stage; the named widths are
+     the platforms of the mockup, scaled down only when they cannot fit. */
+  let w = 'auto', notes = '0';
+  function fit(){
+    if (stage.offsetParent === null) return;
+    const avail = stage.clientWidth;
+    const target = w === 'auto' ? avail : +w;
+    const k = Math.min(1, avail / target);
+    frame.style.width = target + 'px';
+    frame.style.transform = k < 1 ? `scale(${k})` : '';
+    frame.style.height = Math.max(96, frame.clientHeight) + 'px';
+    const kind = target >= 1280 ? 'Desktop' : target >= 768 ? 'Tablet' : 'Mobile';
+    meta.textContent = `${target}px · ${kind}${k < 1 ? ` · scaled to ${Math.round(k * 100)}%` : ''}`;
+  }
+  document.querySelectorAll('#bhDev button').forEach(b => b.onclick = () => {
+    w = b.dataset.w; document.querySelectorAll('#bhDev button').forEach(x => x.setAttribute('aria-pressed', x === b)); fit();
+  });
+  /* Notification state is a prop, so the frame is reloaded with it in the query. */
+  document.querySelectorAll('#bhState button').forEach(b => b.onclick = () => {
+    notes = b.dataset.n;
+    document.querySelectorAll('#bhState button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    frame.src = 'boheader.html?notifications=' + notes;
+  });
+  /* The frame reports clicks back, so the toolbar shows the same last event. */
+  addEventListener('message', e => {
+    const msg = e.data, view = document.getElementById('view-boheader');
+    if (!msg || msg.source !== 'boheader' || !view || view.offsetParent === null) return;
+    if (msg.event) meta.textContent = `${meta.textContent.split(' · last:')[0]} · last: ${msg.event}`;
   });
   addEventListener('resize', fit); new ResizeObserver(fit).observe(stage); fit();
 })();
@@ -2432,12 +2503,12 @@ all();
    TABS / ROUTING BY #hash
    ============================================================ */
 (() => {
-  const ROUTES = { section:'view-section', card:'view-card', announce:'view-announce', banner:'view-banner', hero:'view-hero', page:'view-page', checkout:'view-checkout', dashboard:'view-dashboard', menubar:'view-menubar', header:'view-header', suggest:'view-suggest', footer:'view-footer' };
-  const NAMES = { section:'Section', card:'Listing Item', announce:'Announce Item', banner:'Banner', hero:'Hero banner', page:'Page builder', checkout:'Checkout', dashboard:'Dashboard', menubar:'Menu Bar', header:'Header', suggest:'Search suggest', footer:'Footer' };
+  const ROUTES = { section:'view-section', card:'view-card', announce:'view-announce', banner:'view-banner', hero:'view-hero', page:'view-page', checkout:'view-checkout', dashboard:'view-dashboard', menubar:'view-menubar', boheader:'view-boheader', header:'view-header', suggest:'view-suggest', footer:'view-footer' };
+  const NAMES = { section:'Section', card:'Listing Item', announce:'Announce Item', banner:'Banner', hero:'Hero banner', page:'Page builder', checkout:'Checkout', dashboard:'Dashboard', menubar:'Menu Bar', boheader:'Header', header:'Header', suggest:'Search suggest', footer:'Footer' };
   function go(){
     const r = ROUTES[location.hash.slice(1)] ? location.hash.slice(1) : 'section';
     Object.entries(ROUTES).forEach(([k, id]) => { document.getElementById(id).hidden = k !== r; });
-    const area = r === 'checkout' ? 'checkout' : (r === 'dashboard' || r === 'menubar') ? 'backoffice' : 'shop';
+    const area = r === 'checkout' ? 'checkout' : (r === 'dashboard' || r === 'menubar' || r === 'boheader') ? 'backoffice' : 'shop';
     document.querySelectorAll('#shopTabs a, #boTabs a').forEach(a => a.setAttribute('aria-current', a.hash === '#' + r ? 'page' : 'false'));
     document.querySelectorAll('.areas a').forEach(a => a.setAttribute('aria-current', a.dataset.area === area ? 'page' : 'false'));
     document.getElementById('shopTabs').hidden = area !== 'shop';
