@@ -10,6 +10,7 @@ Static prototype, no backend. Open `index.html` in a browser (or serve the folde
 | `checkout.html` | Checkout: Vue 3 app built on `@coralclub/c3` (Storybook components), compiled into one file. |
 | `header.html` | Shop header, search suggestions, burger menu. |
 | `dashboard.html` | Backoffice page. |
+| `menubar.html` | Backoffice menu bar (Vue 3 + `@coralclub/c3`), `?open=0` for the collapsed state. Build: `cd ../menubar-vue && npm run build:stand && cp dist-stand/menubar.html .` |
 
 ## Important
 - Every page is a **compiled, minified build**: Vue runtime, c3 components, CSS and images (base64) are inlined. This archive has only the built files; this is a prototype, not production code. Use it as a behaviour and layout reference, and take components from `@coralclub/c3` (npm, tested on 0.100.5).
