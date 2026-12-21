@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Back Office — Layout</title>
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+/*
+ * Компоновка бэк-офиса: боковое меню, шапка и контент.
+ * Источник расположения — Figma «Личный кабинет 3.0», фрейм 20258:60717.
+ * Три блока — это готовые страницы стенда, включённые как есть.
+ */
+html, body { height: 100%; margin: 0; }
+body { background: #eef1f3; }
+
+.bol { display: flex; align-items: stretch; height: 100%; background: #fff; }
+
+/* Меню — колонка 284 px во всю высоту (в макете pad 20/16/20/16, SPACE_BETWEEN) */
+.bol__aside { flex: none; width: 284px; display: flex; min-height: 0; border-right: 1px solid #e5ecf1; }
+.bol__aside iframe { display: block; width: 284px; height: 100%; border: 0; background: #fff; }
+
+/* Правая колонка: шапка сверху, контент под ней (в макете pad 0/36/24/36) */
+.bol__main { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 0 36px 24px; }
+
+/* Шапка занимает ровно ширину колонки — не растягивается над меню */
+.bol__head { flex: none; }
+.bol__head iframe { display: block; width: 100%; height: 52px; border: 0; background: #fff; }
+
+/* Контент прокручивается сам, поэтому шапка остаётся на месте */
+.bol__body { flex: 1; min-height: 0; margin-top: 16px; overflow: hidden; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px #0000000d; }
+.bol__body iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+
+/* От 1280 px шапка переходит на свою десктопную платформу (88 px) */
+@media (min-width: 1280px) { .bol__head iframe { height: 88px; } }
+
+/* Ниже 1024 px меню сворачивается в полосу иконок 84 px, поля колонки — 16 px */
+@media (max-width: 1023px) {
+  .bol__aside { width: 84px; }
+  .bol__aside iframe { width: 84px; }
+  .bol__main { padding: 0 16px 16px; }
+}
+</style>
+</head>
+<body>
+<div class="bol">
+  <div class="bol__aside"><iframe src="menubar.html?open=1" title="Back Office menu bar"></iframe></div>
+  <div class="bol__main">
+    <div class="bol__head" id="bolHead"><iframe src="boheader.html?notifications=0&menu=0&bare=1" title="Back Office header"></iframe></div>
+    <div class="bol__body"><iframe src="dashboard.html" title="Back Office dashboard"></iframe></div>
+  </div>
+</div>
+<script>
+/*
+ * Шапка сама решает, какая у неё высота: на планшете 52 px, на десктопе 88 px,
+ * и зависит это от ШИРИНЫ САМОГО КАДРА, а не окна. Фиксированная высота тут
+ * оставила бы пустую полосу, поэтому высота кадра берётся у его содержимого.
+ * Страницы свои (один origin), поэтому размер читается напрямую; при открытии
+ * файлом без сервера доступ бросит исключение — тогда остаётся высота из CSS.
+ */
+const head = document.getElementById('bolHead')
+const frame = head.querySelector('iframe')
+
+function fitHead () {
+  try {
+    const root = frame.contentDocument.querySelector('.boHeader')
+    if (root) frame.style.height = root.getBoundingClientRect().height + 'px'
+  } catch (e) { /* другой origin — оставляем высоту из CSS */ }
+}
+
+frame.addEventListener('load', () => {
+  fitHead()
+  // ширина кадра меняется при повороте экрана и сворачивании меню
+  try { new ResizeObserver(fitHead).observe(frame.contentDocument.body) } catch (e) {}
+})
+addEventListener('resize', fitHead)
+</script>
+</body>
+</html>
