@@ -428,6 +428,39 @@
 @media (hover:hover){ .tile:hover .tile__pic img{transform:scale(1.2);transition:transform 8s ease-out} }   /* category: image grows 20% over 8s */
 .tile__name{color:var(--sec-fg)}   /* label--xs */
 
+/* ---------- Columns — how many columns share the content width ----------
+   Page builder → Section settings → Columns puts the chosen count on the section (--cols, 1–6).
+   This block sits after every content type on purpose: each type sets its own count and its own
+   gutter (4 for cards, banners and announcements, 6 for popular categories, a full-width banner),
+   and a section's own choice has to win over all of them. Without the attribute nothing changes. */
+.sec[data-cols]{
+  /* a column never gets narrower than the smallest card the design has (Listing Item xs = 148):
+     on a phone a strip of 4 would squash the cards, so it keeps 148 px and scrolls instead */
+  --col-min:148px;
+  /* the strip's inner inset: the page gutter plus its own 2 px, or just 2 px when it wraps */
+  --col-inset:calc(var(--pad-x) + var(--items-px));
+  /* the gutter lives in the gap, not in the column padding, so the outer columns keep their
+     edges on the page gutter — the same line as the title, the hero, the header and the footer.
+     Mobile had 6 px of padding on each side, i.e. a 12 px gutter. */
+  --col-px:0px;
+  --col-gap:var(--c3-st-global-distance-space-inline-xl);
+}
+/* tiny square tiles (the Slider=false category tile) stay small — 80 px, as in their grid rule */
+.sec[data-cols][data-content="tiles"]{--col-min:80px}
+.sec[data-cols] .sec-items{
+  --col-w:max(var(--col-min), calc((100cqw - 2 * var(--col-inset) - (var(--cols) - 1) * var(--col-gap)) / var(--cols)));
+}
+/* Slider=false: the same column width, but wrapping — a narrow screen gets fewer per row
+   instead of columns squeezed below the card's own size. The grid starts at the same edges,
+   so --col-inset stays as it is: the track is already measured from the section's inner width. */
+.sec[data-cols][data-slider="false"] .sec-items{
+  grid-template-columns:repeat(auto-fill, minmax(min(100%, var(--col-w)), 1fr));
+}
+/* The gutter between chosen columns follows the same steps as the rest of the page:
+   12 px on mobile, 16 on tablet, 24 on desktop and above. */
+@container sec (min-width:768px){.sec[data-cols]{--col-gap:var(--c3-st-global-distance-space-inline-2xl)}}
+@container sec (min-width:1280px){.sec[data-cols]{--col-gap:var(--c3-st-global-distance-space-inline-4xl)}}
+
 /* ============================================================
    DEMO PLAYGROUND (not part of the component)
    ============================================================ */
@@ -529,7 +562,16 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
 .b-item *{box-sizing:border-box}
 .b-title{height:36px;border:1px solid #d3dade;border-radius:8px;padding:0 10px;font:500 16px "Inter";color:#39444c;width:100%}
 .b-title:disabled{background:#f4f6f7;color:#a3adb4}
-.b-item select:focus-visible,.b-title:focus-visible,.b-tools button:focus-visible,.btn-ghost:focus-visible{outline:2px solid #004c50;outline-offset:1px}
+/* Columns — one segment per count, under the same label style as the panel groups */
+.b-cols{display:flex;flex-direction:column;gap:6px}
+.b-cols__head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.b-cols__label{font:600 11px/16px "Inter";text-transform:uppercase;letter-spacing:.06em;color:#75828b}
+.b-cols .seg{background:#e8ecef}
+.b-cols .seg button{flex:1;padding:5px 2px;min-width:0;font-variant-numeric:tabular-nums}
+/* Seven narrow segments in a row: the stand's white pill needs a hairline to read clearly */
+.b-cols .seg button[aria-pressed="true"]{box-shadow:inset 0 0 0 1px #cfd8dd,0 1px 2px #00000014}
+.b-hint-inline{font:400 12px/16px "Inter";color:#8e9aa4}
+.b-item select:focus-visible,.b-title:focus-visible,.b-tools button:focus-visible,.b-cols button:focus-visible,.btn-ghost:focus-visible{outline:2px solid #004c50;outline-offset:1px}
 .btn-ghost{height:32px;padding:0 12px;border:1px solid #d3dade;border-radius:8px;background:#fff;font:500 13px "Inter";color:#39444c;cursor:pointer}
 .b-empty{margin:0;padding:16px;background:#f7f9fa;border-radius:10px;color:#75828b;grid-column:1/-1}
 .b-empty--page{text-align:center;padding:64px 16px}
@@ -1228,7 +1270,7 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
 <div class="view" id="view-page" hidden>
 <div class="stand">
   <h1>Page builder</h1>
-  <p class="lead">Build a page out of several stacked sections: add sections, set each one's content, title and properties, and reorder them. The preview shows the page on the chosen platform. The page layout is remembered in this browser.</p>
+  <p class="lead">Build a page out of several stacked sections: add sections, set each one's content, title and properties, and reorder them. Every section also picks how many columns share its width. The preview shows the page on the chosen platform. The page layout is remembered in this browser.</p>
 
   <div class="panel">
     <div class="grp"><b>Device</b>
@@ -1257,7 +1299,7 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
   </div>
 
   <details class="b-settings" id="bSettings">
-    <summary><span>Section settings</span> <span class="b-count" id="bCount"></span><span class="b-hint">order, content, titles and properties</span></summary>
+    <summary><span>Section settings</span> <span class="b-count" id="bCount"></span><span class="b-hint">order, content, titles, columns and properties</span></summary>
     <div class="b-list" id="bList" aria-label="Page sections"></div>
   </details>
 
@@ -1585,8 +1627,10 @@ const RENDER = {
 /* ============================================================
    COMPONENT: createSection(host, props)
    props = { title, link, showTitle, slider, arrows, content, groups:[[item×4],[item×4]],
-             groupOn:[bool,bool], colOn:[[bool×4],[bool×4]] }
+             groupOn:[bool,bool], colOn:[[bool×4],[bool×4]], cols:1…6 (optional) }
    item  = { type:'product'|'banner'|'promo'|'tile', span?:number, ...data }
+   cols — how many columns share the content width. Left out (or 0), the content type keeps
+   its own count: 4 for cards, banners and announcements, 6 for popular categories.
    ============================================================ */
 function createSection(host, p){
   if (p.content === 'hero'){
@@ -1643,6 +1687,10 @@ function createSection(host, p){
   sec.dataset.slider = String(p.slider);
   sec.dataset.arrows = String(p.arrows);
   sec.dataset.content = p.content || '';
+  /* Columns: the chosen count, unless the content type keeps its own (see the CSS block).
+     The span clamp below needs the number, so keep it on the props the loop reads. */
+  p.cols = Math.max(0, Math.min(6, +p.cols || 0));
+  if (p.cols) { sec.dataset.cols = String(p.cols); sec.style.setProperty('--cols', p.cols); }
   sec.setAttribute('aria-label', p.title);
 
   if (p.showTitle){
@@ -1659,6 +1707,8 @@ function createSection(host, p){
   const all = p.groups.flat().concat(p.extra || []);
   const ctx = { cardOpts: ListingItem.blockOptions(all, { size:'auto' }) };
 
+  // a card that spans two columns still fits: never wider than the strip itself
+  const spanOf = item => (p.cols > 0 && item.span > 0 ? Math.min(item.span, p.cols) : item.span);
   const items = document.createElement('div');
   items.className = 'sec-items';
   items.tabIndex = 0;
@@ -1669,7 +1719,7 @@ function createSection(host, p){
       const col = document.createElement('div');
       col.className = 'sec-col';
       col.dataset.group = gi + 1; col.dataset.col = ci + 1;
-      if (item.span > 1) col.style.setProperty('--span', item.span);
+      if (spanOf(item) > 1) col.style.setProperty('--span', spanOf(item));
       col.hidden = !p.colOn[gi][ci];                    // Col N = false
       col.innerHTML = RENDER[item.type](item, ctx);
       items.appendChild(col);
@@ -1678,7 +1728,7 @@ function createSection(host, p){
   (p.extra||[]).forEach(item => {                      // remaining strip items (from the API)
     const col = document.createElement('div');
     col.className = 'sec-col'; col.dataset.extra = '';
-    if (item.span > 1) col.style.setProperty('--span', item.span);
+    if (spanOf(item) > 1) col.style.setProperty('--span', spanOf(item));
     col.innerHTML = RENDER[item.type](item, ctx);
     items.appendChild(col);
   });
@@ -2106,7 +2156,9 @@ const root = document.getElementById('view-page');
 const PRESET_NAMES = { hero:'Hero banner', categories:'Popular categories', products:'Cards', mixed:'Mix', banners:'Banners', promos:'Announcements', tiles:'Tiles' };
 const KEY = 'eshop-page-builder-en-v3';   // v3: the sample starts with the hero banner   // new key: earlier saved layouts had Russian titles
 let uid = 1;
-const mk = (preset, o = {}) => Object.assign({ id: uid++, preset, title: PRESETS[preset].title, showTitle: true, slider: true, arrows: true, more: true },
+const COLS = [1, 2, 3, 4, 5, 6];          // how many columns a section can share its width between
+const COL_DEFAULT = { categories: 6 };    // the count a content type uses when the section has no choice of its own
+const mk = (preset, o = {}) => Object.assign({ id: uid++, preset, title: PRESETS[preset].title, showTitle: true, slider: true, arrows: true, more: true, cols: 0 },
   preset === 'hero' ? { showTitle: false, slider: false, arrows: false, more: false, heroTitle: HERO.title, cta: HERO.cta } : {}, o);
 const sample = () => ({ device: '1440', catsAdded: true, sections: [
   mk('hero'), mk('categories', { arrows: false }), mk('products'), mk('banners'), mk('promos'), mk('mixed', { title: 'You may also like' }), mk('tiles', { slider: false })
@@ -2116,7 +2168,11 @@ let B;
 try { B = JSON.parse(localStorage.getItem(KEY)); } catch (e) { B = null; }
 if (window.claude?.hot?.data?.builder) B = window.claude.hot.data.builder;
 if (!B || !Array.isArray(B.sections)) B = sample();
-B.sections.forEach(s => { if (!PRESETS[s.preset]) s.preset = 'products'; uid = Math.max(uid, (s.id || 0) + 1); });
+B.sections.forEach(s => {
+  if (!PRESETS[s.preset]) s.preset = 'products';
+  if (s.cols === undefined) s.cols = 0;      // layouts saved before the column control keep their content type's count
+  uid = Math.max(uid, (s.id || 0) + 1);
+});
 // Popular categories block goes on top of the page (added once to layouts saved before it existed)
 if (!B.catsAdded) { if (!B.sections.some(s => s.preset === 'categories')) B.sections.unshift(mk('categories', { arrows: false })); B.catsAdded = true; }
 
@@ -2142,6 +2198,16 @@ function drawList(){
         <label><input type="checkbox" data-f="slider" ${s.slider ? 'checked' : ''}> Slider</label>
         <label><input type="checkbox" data-f="arrows" ${s.arrows ? 'checked' : ''}> Arrows</label>
         <label><input type="checkbox" data-f="more" ${s.more ? 'checked' : ''}> + from API</label>
+      </div>
+      <div class="b-cols">
+        <div class="b-cols__head">
+          <span class="b-cols__label">Columns</span>
+          <span class="b-hint-inline">${s.cols ? '' : `default ${COL_DEFAULT[s.preset] || 4}`}</span>
+        </div>
+        <div class="seg" role="group" aria-label="Section ${i + 1} columns">
+          <button type="button" data-f="cols" data-n="0" aria-pressed="${!s.cols}" title="As many columns as the content type uses">Auto</button>
+          ${COLS.map(n => `<button type="button" data-f="cols" data-n="${n}" aria-pressed="${(+s.cols || 0) === n}" title="${n} column${n > 1 ? 's' : ''} across the content width">${n}</button>`).join('')}
+        </div>
       </div>`;
     return `
     <div class="b-item" data-id="${s.id}">
@@ -2174,6 +2240,7 @@ function drawPage(){
     createSection(host, { title: s.title || pr.title, link: pr.link, content: pr.content, groups: pr.groups,
       hero: s.preset === 'hero' ? { title: s.heroTitle || HERO.title, cta: s.cta === undefined ? HERO.cta : s.cta } : null,
       extra: s.more ? (pr.extra || []) : [], showTitle: s.showTitle, slider: lock ? true : s.slider, arrows: s.arrows,
+      cols: +s.cols || 0,
       groupOn: [true, true], colOn: [[true,true,true,true],[true,true,true,true]] });
   });
   if (!B.sections.length) page.innerHTML = '<p class="b-empty b-empty--page">Empty page</p>';
@@ -2214,6 +2281,13 @@ root.querySelector('#bAdd').addEventListener('click', e => {
 });
 root.querySelector('#bReset').addEventListener('click', () => { B = sample(); all(); });
 list.addEventListener('click', e => {
+  const colBtn = e.target.closest('button[data-f="cols"]');
+  if (colBtn) {
+    const s = B.sections.find(x => x.id === +colBtn.closest('.b-item').dataset.id);
+    s.cols = +colBtn.dataset.n || 0;
+    all();
+    return;
+  }
   const btn = e.target.closest('button[data-a]'); if (!btn) return;
   const id = +btn.closest('.b-item').dataset.id, i = B.sections.findIndex(s => s.id === id), S = B.sections;
   if (btn.dataset.a === 'up' && i > 0) [S[i - 1], S[i]] = [S[i], S[i - 1]];
