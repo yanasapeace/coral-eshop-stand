@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pages — E-shop 2.0</title>
+<meta name="color-scheme" content="light">
+<meta name="claude:search" content="List of assembled Coral Club e-shop pages, separate from the component stand.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+/* ============================================================
+   PAGES — the list of assembled pages.
+   Kept separate from the component stand: the stand shows components, this list
+   shows whole pages. Every page is its own file, so opening one never loads its
+   bundle into the stand.
+   ============================================================ */
+:root{--page-pad:280px}
+@media (width<=2199px){:root{--page-pad:180px}}
+@media (width<=1799px){:root{--page-pad:100px}}
+@media (width<=1439px){:root{--page-pad:80px}}
+@media (width<=1279px){:root{--page-pad:32px}}
+@media (width<=767px){:root{--page-pad:16px}}
+*{box-sizing:border-box}
+body{margin:0;background:#eef1f3;color:#1b1f22;font:400 14px/20px Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid #004c50;outline-offset:2px;border-radius:4px}
+.pg-top{display:flex;align-items:center;gap:12px;padding:16px var(--page-pad);background:#fff;border-bottom:1px solid #e1e6ea}
+.pg-top h1{margin:0;font:600 20px/28px Inter,system-ui,sans-serif}
+.pg-top .pg-top__sp{margin-left:auto}
+.pg-top a{font:500 14px/20px Inter,system-ui,sans-serif;color:#004c50}
+.pg-wrap{max-width:1520px;margin:0 auto;padding:32px var(--page-pad)}
+.pg-lead{margin:0 0 24px;max-width:70ch;color:#5b6872}
+.pg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.pg-card{display:flex;flex-direction:column;gap:8px;padding:20px;background:#fff;border:1px solid #e1e6ea;border-radius:12px;transition:box-shadow .16s ease}
+.pg-card:hover{box-shadow:0 8px 24px #00000014}
+.pg-card__t{font:600 16px/22px Inter,system-ui,sans-serif;color:#004c50}
+.pg-card__d{color:#5b6872}
+.pg-card__tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.pg-tag{padding:2px 8px;border-radius:999px;background:#eef1f3;color:#5b6872;font:500 12px/18px Inter,system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div class="pg-top">
+  <h1>Pages</h1>
+  <span class="pg-top__sp"></span>
+  <a href="../index.html#section">← Component stand</a>
+</div>
+<div class="pg-wrap">
+  <p class="pg-lead">Assembled pages live in their own files, outside the component stand — the stand stays a catalogue of components and never carries a page bundle.</p>
+  <div class="pg-grid">
+    <a class="pg-card" href="main-page.html">
+      <span class="pg-card__t">Main page</span>
+      <span class="pg-card__d">Hero banner, categories and navigation — the default layout every new page starts from.</span>
+      <span class="pg-card__tags"><span class="pg-tag">Hero banner</span><span class="pg-tag">Categories</span><span class="pg-tag">Navigation</span></span>
+    </a>
+  </div>
+</div>
+</body>
+</html>

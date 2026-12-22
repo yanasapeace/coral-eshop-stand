@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Main page — E-shop 2.0</title>
+<meta name="color-scheme" content="light">
+<meta name="claude:search" content="Assembled Coral Club e-shop main page: site header, hero banner carousel, product categories and navigation menu.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+/* ============================================================
+   MAIN PAGE — an ASSEMBLED page, kept out of the component stand.
+   The stand (../index.html) is the catalogue of components; this file is a real
+   page built from them. Separate file on purpose: a page is a ~1 MB bundle, and
+   loading pages into the stand is what makes the stand heavy.
+
+   The page owns nothing but the composition:
+     · header and footer are the real components, embedded from ../header.html;
+     · the hero banner is the real coral-hero-vue build (../hero-vue/);
+     · sections between them are placeholders for now — the shells are here, the
+       content lands next.
+   ============================================================ */
+
+/* The page gutter — the same scale as header.html and every section on the stand
+   (Figma "Margin": Mobile 16 · Tablet 32 · desktops 80 / 100 / 180 / 280).
+   Never introduce a second gutter: the header, the hero and the sections must all
+   start on one vertical line. */
+:root{--page-pad:280px}
+@media (width<=2199px){:root{--page-pad:180px}}
+@media (width<=1799px){:root{--page-pad:100px}}
+@media (width<=1439px){:root{--page-pad:80px}}
+@media (width<=1279px){:root{--page-pad:32px}}
+@media (width<=767px){:root{--page-pad:16px}}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#1b1f22;font:400 14px/20px Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid #004c50;outline-offset:2px;border-radius:4px}
+img{max-width:100%;display:block}
+
+/* ---------- Header slot ----------
+   The real Shop header, embedded as ../header.html?embed=1. The slot keeps the
+   header's own height so the page below never jumps, while the frame is absolute
+   inside it and grows over the page whenever a menu or the search opens — the
+   component reports its height through postMessage({type:'header:size'}).
+   Transparent, not white: the header paints its own surface. */
+.mp-head{position:sticky;top:0;z-index:20;height:105px}
+.mp-head iframe{position:absolute;inset:0;width:100%;height:105px;border:0;display:block;background:transparent;color-scheme:normal}
+.mp-head.is-scrolled{box-shadow:0 2px 8px #04080d14,0 2px 2px #04080d14}
+
+/* ---------- Section shell ----------
+   Every block on the page sits in one of these, so gutters and vertical rhythm
+   are decided in a single place. Sections are independent: they adapt to their
+   own width, not the viewport. */
+.mp-sec{padding:0 var(--page-pad)}
+.mp-sec + .mp-sec{margin-top:40px}
+@media (width<=1279px){.mp-sec + .mp-sec{margin-top:32px}}
+@media (width<=767px){.mp-sec + .mp-sec{margin-top:24px}}
+
+.mp-sec__head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 16px}
+.mp-sec__title{margin:0;font:600 24px/32px Inter,system-ui,sans-serif}
+@media (width<=767px){.mp-sec__title{font:600 20px/28px Inter,system-ui,sans-serif}}
+.mp-sec__more{font:500 14px/20px Inter,system-ui,sans-serif;color:#004c50;white-space:nowrap}
+
+/* ---------- Hero slot ----------
+   The hero is the real coral-hero-vue component. It derives its own height (on
+   mobile from the viewport), so the slot is measured after load instead of being
+   given a magic number. */
+.mp-hero{position:relative;background:#f2f4f5;min-height:200px}
+.mp-hero.is-fitted{min-height:0}
+.mp-hero iframe{display:block;width:100%;height:100%;border:0}
+.mp-hero__sk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:500 13px/18px Inter,system-ui,sans-serif;color:#75828b}
+/* `hidden` must win over `display:flex` — otherwise the placeholder stays painted on
+   top of the banner even after the hero has been measured. */
+.mp-hero__sk[hidden]{display:none}
+
+/* ---------- Placeholder blocks ----------
+   Marked so they are impossible to mistake for finished sections. */
+.mp-ph{border:1px dashed #cfd8dd;border-radius:12px;background:#f7f9fa;padding:24px;color:#75828b;font:400 14px/20px Inter,system-ui,sans-serif}
+.mp-ph b{display:block;font:600 16px/22px Inter,system-ui,sans-serif;color:#39444c;margin-bottom:4px}
+
+/* categories: a responsive grid of tiles, the shape the real section will take */
+.mp-cats{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+@media (width<=1279px){.mp-cats{grid-template-columns:repeat(4,1fr)}}
+@media (width<=767px){.mp-cats{grid-template-columns:repeat(2,1fr);gap:12px}}
+.mp-cat{display:flex;flex-direction:column;gap:12px}
+.mp-cat__ph{aspect-ratio:1/1;border-radius:12px;background:linear-gradient(135deg,#eef1f3,#e3e8ea)}
+.mp-cat__t{font:500 14px/20px Inter,system-ui,sans-serif;color:#39444c;text-align:center}
+
+/* ---------- Footer slot ---------- */
+.mp-foot{position:relative;margin-top:64px;background:#f7f9fa}
+.mp-foot iframe{display:block;width:100%;border:0}
+@media (width<=767px){.mp-foot{margin-top:40px}}
+
+/* ---------- Page badge ----------
+   Marks this as an assembled page, with the way back to the stand. */
+.mp-top{display:flex;align-items:center;gap:8px;padding:8px var(--page-pad);background:#eef1f3;border-bottom:1px solid #e1e6ea;font:500 12px/16px Inter,system-ui,sans-serif;color:#5b6872}
+.mp-top a{color:#004c50}
+.mp-top .mp-top__sp{margin-left:auto}
+</style>
+</head>
+<body>
+
+<!-- Way back to the stand: pages are separate files, so this rail explains where you are -->
+<div class="mp-top">
+  <span>Main page — assembled page</span>
+  <span class="mp-top__sp"></span>
+  <a href="../index.html#section">← Component stand</a>
+</div>
+
+<!-- Header: the real component, embedded -->
+<div class="mp-head" id="mpHead">
+  <iframe id="mpHeadFrame" src="../header.html?embed=1" title="Site header"></iframe>
+</div>
+
+<main>
+  <!-- Hero banner: the real coral-hero-vue component -->
+  <div class="mp-hero" id="mpHero">
+    <div class="mp-hero__sk" id="mpHeroSk">Hero banner…</div>
+    <iframe id="mpHeroFrame" src="../hero-vue/index.html" title="Hero banner"></iframe>
+  </div>
+
+  <!-- Categories -->
+  <section class="mp-sec" id="categories">
+    <div class="mp-sec__head">
+      <h2 class="mp-sec__title">Popular categories</h2>
+      <a class="mp-sec__more" href="#categories">All categories</a>
+    </div>
+    <div class="mp-cats" id="mpCats"></div>
+  </section>
+
+  <!-- Navigation to the new pages -->
+  <section class="mp-sec" id="navigation">
+    <div class="mp-sec__head">
+      <h2 class="mp-sec__title">Pages</h2>
+    </div>
+    <div class="mp-ph">
+      <b>Navigation</b>
+      The default navigation block for every new page: links to the assembled pages.
+      Shell only — the finished block lands next.
+    </div>
+  </section>
+
+  <!-- Remaining sections of the main page -->
+  <section class="mp-sec" id="bestsellers">
+    <div class="mp-sec__head">
+      <h2 class="mp-sec__title">Bestsellers</h2>
+      <a class="mp-sec__more" href="#bestsellers">All products</a>
+    </div>
+    <div class="mp-ph"><b>Section shell</b>Cards of the “Section” component from the stand go here.</div>
+  </section>
+
+  <section class="mp-sec" id="promos">
+    <div class="mp-sec__head">
+      <h2 class="mp-sec__title">Promotions</h2>
+    </div>
+    <div class="mp-ph"><b>Section shell</b>Banners and announcements go here.</div>
+  </section>
+</main>
+
+<!-- Footer: the real component, embedded -->
+<div class="mp-foot" id="mpFoot">
+  <iframe id="mpFootFrame" src="../header.html?embed=1&amp;view=footer" title="Site footer"></iframe>
+</div>
+
+<script>
+(() => {
+  /* ---------- Header height ----------
+     header.html reports its own height (the bar, or more while a menu is open) and
+     the slot follows it, so an open mega-menu overlays the page instead of being
+     clipped by a frame that is only as tall as the bar. */
+  const head = document.getElementById('mpHead');
+  const headFrame = document.getElementById('mpHeadFrame');
+  addEventListener('message', e => {
+    const d = e.data;
+    if (d && d.type === 'header:size' && e.source === headFrame.contentWindow) {
+      headFrame.style.height = Math.max(105, d.h || 0) + 'px';
+    }
+  });
+  addEventListener('scroll', () => {
+    head.classList.toggle('is-scrolled', scrollY > 8);
+  }, { passive: true });
+
+  /* ---------- Hero height ----------
+     The banner computes its own height — on mobile it derives it from the viewport
+     and container queries change it with the width — so the slot is measured
+     instead of being given a constant. The hero is a Vue app that mounts AFTER the
+     frame's `load` event, so a one-shot measurement races it; a ResizeObserver on
+     the frame's body keeps the slot correct through mount, image decode and resize. */
+  const hero = document.getElementById('mpHero');
+  const heroFrame = document.getElementById('mpHeroFrame');
+  const heroSk = document.getElementById('mpHeroSk');
+  function adoptHeroHeight() {
+    try {
+      const doc = heroFrame.contentDocument;
+      if (!doc || !doc.body) return;
+      const h = Math.ceil(Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight));
+      if (h > 0) { hero.style.height = h + 'px'; hero.classList.add('is-fitted'); heroSk.hidden = true; }
+    } catch (_) { /* cross-origin (file://) — keep the fallback height */ }
+  }
+  function watchHero() {
+    adoptHeroHeight();
+    try {
+      const doc = heroFrame.contentDocument;
+      if (!doc || !doc.body || !window.ResizeObserver) return;
+      if (watchHero._ro) watchHero._ro.disconnect();
+      watchHero._ro = new ResizeObserver(adoptHeroHeight);
+      watchHero._ro.observe(doc.body);
+      watchHero._ro.observe(doc.documentElement);
+    } catch (_) { /* fall back to the load + resize handlers below */ }
+  }
+  heroFrame.addEventListener('load', () => { watchHero(); setTimeout(adoptHeroHeight, 300); setTimeout(adoptHeroHeight, 1200); });
+  /* The iframe usually finishes loading BEFORE this script runs — it sits at the end
+     of <body> — and a `load` listener attached now would never fire. So measure at
+     once when the frame is already complete, and keep the listener for reloads. */
+  if (heroFrame.contentDocument && heroFrame.contentDocument.readyState === 'complete') {
+    watchHero();
+    setTimeout(adoptHeroHeight, 300);
+    setTimeout(adoptHeroHeight, 1200);
+  }
+  addEventListener('resize', () => { clearTimeout(adoptHeroHeight._t); adoptHeroHeight._t = setTimeout(adoptHeroHeight, 150); });
+
+  /* ---------- Footer height ----------
+     Same Vue-mounts-after-load race as the hero: measure once, then keep the frame
+     in step with the footer through a ResizeObserver. */
+  const footFrame = document.getElementById('mpFootFrame');
+  function adoptFootHeight() {
+    try {
+      const doc = footFrame.contentDocument;
+      if (!doc || !doc.body) return;
+      const h = Math.ceil(Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight));
+      if (h > 0) footFrame.style.height = h + 'px';
+    } catch (_) { footFrame.style.height = '560px'; }
+  }
+  function watchFoot() {
+    adoptFootHeight();
+    setTimeout(adoptFootHeight, 400);
+    try {
+      const doc = footFrame.contentDocument;
+      if (doc && doc.body && window.ResizeObserver) {
+        new ResizeObserver(adoptFootHeight).observe(doc.body);
+      }
+    } catch (_) { /* the load-time measurements already applied */ }
+  }
+  footFrame.addEventListener('load', watchFoot);
+  /* same late-listener trap as the hero: the frame is already complete here */
+  if (footFrame.contentDocument && footFrame.contentDocument.readyState === 'complete') watchFoot();
+  addEventListener('resize', () => { clearTimeout(adoptFootHeight._t); adoptFootHeight._t = setTimeout(adoptFootHeight, 200); });
+
+  /* ---------- Categories ----------
+     Placeholder tiles until the real section is assembled from the stand. */
+  const CATS = ['Health', 'Beauty', 'Nutrition', 'Home', 'Sports', 'Kids'];
+  document.getElementById('mpCats').innerHTML = CATS.map(n =>
+    '<a class="mp-cat" href="#categories">' +
+      '<span class="mp-cat__ph"></span>' +
+      '<span class="mp-cat__t">' + n + '</span>' +
+    '</a>').join('');
+})();
+</script>
+</body>
+</html>
