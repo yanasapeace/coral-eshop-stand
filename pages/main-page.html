@@ -145,9 +145,16 @@ img{max-width:100%;display:block}
       <h2 class="mp-sec__title">Pages</h2>
     </div>
     <div class="mp-ph">
-      <b>Navigation</b>
-      The default navigation block for every new page: links to the assembled pages.
-      Shell only — the finished block lands next.
+      <b>Navigation — waiting for a source</b>
+      The storefront navigation already works on this page: it is the header's own
+      <code>nav.hd__items</code> (Products with its mega-menu, Events, Promotions),
+      loaded with <code>../header.html</code> — not re-drawn here.
+      It is not a separate block yet because <code>header.html</code> is a finished build
+      with no source in this tree: the mega-menu is rendered by Vue on click and is not
+      in the DOM while closed, so there is no markup to lift, and the file is shared with
+      the stand and the back office. Once a <code>header-vue</code> source exists, the nav
+      moves into its own component and the stand and this page load that one component.
+      See the README, “Storefront navigation”.
     </div>
   </section>
 
