@@ -12,6 +12,38 @@ Static prototype, no backend. Open `index.html` in a browser (or serve the folde
 | `dashboard.html` | Backoffice page. |
 | `menubar.html` | Backoffice menu bar (Vue 3 + `@coralclub/c3`), `?open=0` for the collapsed state. Build: `cd ../menubar-vue && npm run build:stand && cp dist-stand/menubar.html .` |
 
+## Pages — assembled pages live outside the stand
+
+The stand is a **catalogue of components**; whole pages are assembled in `pages/` as
+their own files. Keeping them apart is deliberate: a page carries its own ~1 MB
+bundle, and loading pages inside the stand is exactly what makes the stand heavy.
+
+The stand links to them through the **Pages dropdown** in the top tab bar (next to
+Shop / Checkout / Backoffice) — it only links out, so opening a page never loads
+its bundle into the stand.
+
+| File | What |
+|---|---|
+| `pages/index.html` | The list of assembled pages. |
+| `pages/main-page.html` | Main page: header, hero banner, categories, navigation, footer. The default layout every new page starts from. |
+
+A page owns nothing but the composition — it reuses the real components:
+
+- header and footer are **`../header.html?embed=1`** (footer: `&view=footer`), the same
+  components the stand shows. The header reports its height via
+  `postMessage({type:'header:size'})`, so an open mega-menu overlays the page instead of
+  being clipped by a frame that is only as tall as the bar;
+- the hero is the real **`../hero-vue/`** build;
+- the page gutter is the **same `--page-pad` scale** as `header.html` and every section
+  (16 / 32 / 80 / 100 / 180 / 280 px), so header, hero and sections start on one line.
+
+Both embedded frames are Vue apps that **mount after the iframe's `load` event**, and the
+iframe is usually already `complete` by the time the page's script runs — so a slot height
+adopted only in a `load` listener never gets applied. Each slot therefore measures on
+`load` **and** immediately when the frame is already complete, then keeps in step through a
+`ResizeObserver`. A `[hidden]` placeholder needs an explicit `display:none` rule, or it
+stays painted on top of the loaded banner.
+
 ## Important
 - Every page is a **compiled, minified build**: Vue runtime, c3 components, CSS and images (base64) are inlined. This archive has only the built files; this is a prototype, not production code. Use it as a behaviour and layout reference, and take components from `@coralclub/c3` (npm, tested on 0.100.5).
 - Fonts load from cdn.jsdelivr.net; everything else is offline.
