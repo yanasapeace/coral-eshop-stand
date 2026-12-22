@@ -34,8 +34,46 @@ A page owns nothing but the composition — it reuses the real components:
   `postMessage({type:'header:size'})`, so an open mega-menu overlays the page instead of
   being clipped by a frame that is only as tall as the bar;
 - the hero is the real **`../hero-vue/`** build;
+- **Popular categories** is the Section component itself, loaded from
+  `assets/section-component.js` + `assets/section-component.css` and called the same way
+  the stand's Page builder calls it. The page holds no markup, spacing or hover of its
+  own for that section;
 - the page gutter is the **same `--page-pad` scale** as `header.html` and every section
   (16 / 32 / 80 / 100 / 180 / 280 px), so header, hero and sections start on one line.
+
+### Never re-implement a section — take it
+
+`assets/section-component.js` and `.css` are the stand's **own source**, extracted verbatim
+from `index.html` (line ranges are noted per block in the JS). Re-typing a section by hand
+drifts immediately: the copy gets the markup roughly right but loses the component's own
+spacing, its per-breakpoint column maths and its hover, and it has to be re-fixed by hand
+every time the component changes. Loading the component instead means a page and the stand
+cannot disagree.
+
+Only two edits were needed to lift it out of the stand:
+
+1. the `<script>` wrappers that separate the blocks in the stand's HTML are dropped —
+   they belong to the document, not to the module;
+2. the modules the component closes over (`C3`, `ListingItem`, `AnnounceItem`, `Banner`,
+   `RENDER`, `esc`, `HERO`) are carried along, plus the two things the Page builder passes
+   in as props rather than data: `groupOn` / `colOn` (its Col Group / Col toggles) and
+   `extra` (the "more" switch, off for this preset).
+
+To call it, copy the builder's own call — `render()` in `index.html` — not a guess at the
+props. `createSection(host, { title, link, content, groups, extra, showTitle, slider,
+arrows, groupOn, colOn })`.
+
+Two things to know when a page reuses a section from the stand:
+
+1. **Sections need the C3 tokens.** The stand carries them inline; a page links
+   `assets/c3-tokens.css` instead (the same block, split out so both share one copy).
+   Without it every `--c3-st-*` reference resolves to nothing and the section collapses.
+   The body needs `class="c3-main"`, or the layout variables the tokens depend on are missing.
+2. **An element cannot match its own `@container` query.** The categories rules live in
+   `@container sec (min-width: …)`, so the container has to be a separate wrapper
+   (`.mp-cats-host`) around the styled element — the same `.sec-host > .sec` shape the
+   stand uses. Putting `container-name` on the styled element itself silently kills every
+   breakpoint inside it.
 
 Both embedded frames are Vue apps that **mount after the iframe's `load` event**, and the
 iframe is usually already `complete` by the time the page's script runs — so a slot height
