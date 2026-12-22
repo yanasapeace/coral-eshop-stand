@@ -70,12 +70,13 @@ img{max-width:100%;display:block}
 .mp-hero + .mp-sec{margin-top:64px}
 
 /* The Section component brings its own surface and its own gutters, because on the
-   stand it is a block on a page of its own. Here it already sits inside .mp-sec,
-   which supplies the page gutter, so its padding would double the indent and its
-   white surface would paint a card the page does not want. Zero its own box and let
-   the page own both — the component's internals (grid, gaps, hover) stay untouched.
-   `--pad-x` is what .sec computes its side padding from; `--pad-y` its vertical. */
-.mp-cats .sec{--pad-x:0px;--pad-y:0px;background:none}
+   stand it is a block on a page of its own. Here every section already sits inside
+   .mp-sec, which supplies the page gutter, so the component's padding would double
+   the indent and its white surface would paint a card the page does not want. Zero
+   its box and let the page own both — the component's internals (grid, gaps, hover)
+   stay untouched. `--pad-x` is what .sec computes its side padding from; `--pad-y`
+   its vertical. */
+.mp-section .sec{--pad-x:0px;--pad-y:0px;background:none}
 
 .mp-sec__head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 16px}
 .mp-sec__title{margin:0;font:600 24px/32px Inter,system-ui,sans-serif}
@@ -135,7 +136,7 @@ img{max-width:100%;display:block}
 
   <!-- Popular categories — the Section component from the stand, rendered as-is -->
   <section class="mp-sec">
-    <div class="sec-host mp-cats" id="mpCats"></div>
+    <div class="sec-host mp-section" id="mpCats"></div>
   </section>
 
   <!-- Navigation to the new pages -->
@@ -150,20 +151,22 @@ img{max-width:100%;display:block}
     </div>
   </section>
 
-  <!-- Remaining sections of the main page -->
-  <section class="mp-sec" id="bestsellers">
-    <div class="mp-sec__head">
-      <h2 class="mp-sec__title">Bestsellers</h2>
-      <a class="mp-sec__more" href="#bestsellers">All products</a>
-    </div>
-    <div class="mp-ph"><b>Section shell</b>Cards of the “Section” component from the stand go here.</div>
+  <!-- Remaining sections of the main page, each the stand's own Section component
+       with one of its own presets (see render() in index.html). -->
+  <section class="mp-sec">
+    <div class="sec-host mp-section" id="mpBestsellers"></div>
   </section>
 
-  <section class="mp-sec" id="promos">
-    <div class="mp-sec__head">
-      <h2 class="mp-sec__title">Promotions</h2>
-    </div>
-    <div class="mp-ph"><b>Section shell</b>Banners and announcements go here.</div>
+  <section class="mp-sec">
+    <div class="sec-host mp-section" id="mpPromos"></div>
+  </section>
+
+  <section class="mp-sec">
+    <div class="sec-host mp-section" id="mpTiles"></div>
+  </section>
+
+  <section class="mp-sec">
+    <div class="sec-host mp-section" id="mpBenefits"></div>
   </section>
 </main>
 
@@ -258,25 +261,65 @@ img{max-width:100%;display:block}
   if (footFrame.contentDocument && footFrame.contentDocument.readyState === 'complete') watchFoot();
   addEventListener('resize', () => { clearTimeout(adoptFootHeight._t); adoptFootHeight._t = setTimeout(adoptFootHeight, 200); });
 
-  /* ---------- Popular categories ----------
-     The Section component is NOT re-implemented here: it is the stand's own code,
-     loaded from ../assets/section-component.js and called exactly the way the stand's
-     Page builder calls it (see `render()` in index.html). The props below are the
-     same ones the builder passes for "+ Popular categories":
-       · the data is the stand's PRESETS.categories;
-       · groupOn / colOn are the builder's Col Group / Col toggles, all on;
-       · `extra` is the "more" switch — the builder passes PRESETS.categories.extra
-         only when it is on, and this preset has none.
-     So markup, spacing and hover come from the component rather than from a copy. */
-  const { createSection, categoriesPreset } = window.CoralSection;
-  createSection(document.getElementById('mpCats'), {
-    title: categoriesPreset.title, link: categoriesPreset.link, content: categoriesPreset.content,
-    groups: categoriesPreset.groups,
-    extra: categoriesPreset.extra || [],
-    showTitle: true, slider: true, arrows: false,
-    groupOn: [true, true],
-    colOn: [[true, true, true, true], [true, true, true, true]]
+  /* ---------- Sections ----------
+     None of these sections is re-implemented here: they are the stand's own Section
+     component, loaded from ../assets/section-component.js and driven by the stand's
+     own PRESETS. This mirrors `render()` in index.html — the same props, in the same
+     shape:
+
+       · title / link / content / groups / stretch come straight from the preset;
+       · `extra` is the builder's "more" switch: it passes the preset's extra items
+         when the switch is on, and an empty list when it is off. On, here.
+       · `groupOn` / `colOn` are its Col Group / Col toggles, all on;
+       · `arrows` is off for Popular categories in the builder itself
+         (`mk('categories', { arrows:false })`) and on for the rest.
+
+     So the markup, the spacing and the hover all come from the component. A section
+     on this page and the same section on the stand are the same code. */
+  const { createSection, PRESETS } = window.CoralSection;
+
+  function place(hostId, presetName, opts = {}) {
+    const preset = PRESETS[presetName];
+    if (!preset || !document.getElementById(hostId)) return;
+    createSection(document.getElementById(hostId), {
+      title: preset.title, link: preset.link, content: preset.content,
+      groups: preset.groups, stretch: preset.stretch,
+      extra: preset.extra || [],
+      showTitle: opts.showTitle !== false,
+      slider: opts.slider !== false,
+      arrows: !!opts.arrows,
+      /* `cols` is how many columns share the content width. It is not in the preset —
+         the builder adds it in mk() (1 for the benefits banner, 0 = the content type's
+         own count otherwise). The CSS derives --col-w from it, so leaving it out
+         collapses the full-width banner into a single narrow column. */
+      cols: opts.cols || 0,
+      groupOn: [true, true],
+      colOn: [[true, true, true, true], [true, true, true, true]]
+    });
+  }
+
+  /* The stand's data carries root-relative paths ('assets/…', 'hero-vue/…'), because
+     in the stand the page IS the root. This page lives one level down, so those
+     resolve to pages/assets/… and 404. Rewrite them once, here, instead of editing
+     the extracted data — the component and its data stay exactly as the stand has
+     them, and anything already absolute is left alone. */
+  const rebase = p => (!p || /^(https?:|data:|\/|\.\.\/|#)/.test(p) ? p : '../' + p);
+  Object.values(PRESETS).forEach(preset => {
+    preset.groups.flat().forEach(item => {
+      if (!item) return;
+      if (item.img) item.img = rebase(item.img);
+      if (item.bg && /^assets\//.test(item.bg)) item.bg = rebase(item.bg);
+    });
   });
+
+  place('mpCats', 'categories');                              // Popular categories
+  place('mpBestsellers', 'mixed');                            // Bestsellers
+  place('mpPromos', 'promos');                                // Coral Blog
+  place('mpTiles', 'tiles');                                  // Categories
+  /* One full-width photo banner: the preset carries its own headline, so the section
+     title is off and there is nothing to slide — both as in the builder's mk(), which
+     also pins it to a single column across the whole width. */
+  place('mpBenefits', 'benefits', { showTitle: false, slider: false, cols: 1 });
 })();
 </script>
 </body>
