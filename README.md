@@ -41,6 +41,38 @@ A page owns nothing but the composition — it reuses the real components:
 - the page gutter is the **same `--page-pad` scale** as `header.html` and every section
   (16 / 32 / 80 / 100 / 180 / 280 px), so header, hero and sections start on one line.
 
+### Storefront navigation — why it is not a separate block yet
+
+The page's navigation is the header's own: `<nav class="hd__items">` inside
+`header.html`, which the page already loads. It is **not** extracted into a block, and
+deliberately so:
+
+- the navigation is **not a component** in the build. `App` in `header.html` branches only
+  on `view=suggest` and `view=footer` — there is no `view=nav`;
+- the **mega-menu is not in the DOM** while closed (0 `.mega` nodes). Vue renders it on
+  click — 5.4 KB of markup across three L1 groups (*Our products* / *Shop by need* /
+  *Special Diet*), plus the mobile `.mm-*` screens. There is no static markup to lift;
+- **`header.html` has no source** in this tree. `boheader-vue/` is the *back-office*
+  header, a different component. Per the skill: `header.html`, `checkout.html` and
+  `dashboard.html` are finished builds without sources;
+- the file is **shared** — `index.html` and `bolayout.html` load it too, so patching the
+  minified bundle for one page would reach the stand and the back office.
+
+So extracting the nav would mean hand-editing a shared minified bundle: the exact
+re-implementation this project avoids. The path is to wait for a `header-vue` source and
+lift `<nav class="hd__items">` + the mega-menu into a `Nav` component, so the stand and a
+page load one component. What that component has to keep, as measured today:
+
+| Contract | Value |
+|---|---|
+| nav root | `nav.hd__items`, items `div.hd__mega-anchor` + `a.hd__item` |
+| top level | Products (mega) · Events · Promotions |
+| mega L1 | Our products · Shop by need · Special Diet |
+| mobile menu | `.mm-wrap` / `.mm__screen` / `.mm__l1` |
+| parent messages | `header:size` (height to reserve), `header:state` (`{auth}`) |
+| incoming | `header:set` (`{auth, checkout}`); query `embed`, `view`, `auth`, `checkout` |
+| gutters | the shared `--page-pad` scale — never a second one |
+
 ### Never re-implement a section — take it
 
 `assets/section-component.js` and `.css` are the stand's **own source**, extracted verbatim
