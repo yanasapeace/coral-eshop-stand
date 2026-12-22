@@ -9,6 +9,13 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<!-- The @coralclub/c3 tokens the stand ships inline, split out so a page and the stand
+     share one copy instead of each carrying its own. Without it every --c3-st-* / --c3-ot-*
+     reference below resolves to nothing and the sections collapse. -->
+<link rel="stylesheet" href="../assets/c3-tokens.css">
+<!-- The Section component's own styles, taken from the stand as-is: this is the
+     stand's stylesheet, not a re-typed copy, so spacing and hover are identical. -->
+<link rel="stylesheet" href="../assets/section-component.css">
 <style>
 /* ============================================================
    MAIN PAGE — an ASSEMBLED page, kept out of the component stand.
@@ -59,6 +66,8 @@ img{max-width:100%;display:block}
 .mp-sec + .mp-sec{margin-top:40px}
 @media (width<=1279px){.mp-sec + .mp-sec{margin-top:32px}}
 @media (width<=767px){.mp-sec + .mp-sec{margin-top:24px}}
+/* Space between the hero banner and the first section below it: 64px. */
+.mp-hero + .mp-sec{margin-top:64px}
 
 .mp-sec__head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 16px}
 .mp-sec__title{margin:0;font:600 24px/32px Inter,system-ui,sans-serif}
@@ -82,13 +91,6 @@ img{max-width:100%;display:block}
 .mp-ph{border:1px dashed #cfd8dd;border-radius:12px;background:#f7f9fa;padding:24px;color:#75828b;font:400 14px/20px Inter,system-ui,sans-serif}
 .mp-ph b{display:block;font:600 16px/22px Inter,system-ui,sans-serif;color:#39444c;margin-bottom:4px}
 
-/* categories: a responsive grid of tiles, the shape the real section will take */
-.mp-cats{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-@media (width<=1279px){.mp-cats{grid-template-columns:repeat(4,1fr)}}
-@media (width<=767px){.mp-cats{grid-template-columns:repeat(2,1fr);gap:12px}}
-.mp-cat{display:flex;flex-direction:column;gap:12px}
-.mp-cat__ph{aspect-ratio:1/1;border-radius:12px;background:linear-gradient(135deg,#eef1f3,#e3e8ea)}
-.mp-cat__t{font:500 14px/20px Inter,system-ui,sans-serif;color:#39444c;text-align:center}
 
 /* ---------- Footer slot ---------- */
 .mp-foot{position:relative;margin-top:64px;background:#f7f9fa}
@@ -102,7 +104,7 @@ img{max-width:100%;display:block}
 .mp-top .mp-top__sp{margin-left:auto}
 </style>
 </head>
-<body>
+<body class="c3-main">
 
 <!-- Way back to the stand: pages are separate files, so this rail explains where you are -->
 <div class="mp-top">
@@ -123,13 +125,9 @@ img{max-width:100%;display:block}
     <iframe id="mpHeroFrame" src="../hero-vue/index.html" title="Hero banner"></iframe>
   </div>
 
-  <!-- Categories -->
-  <section class="mp-sec" id="categories">
-    <div class="mp-sec__head">
-      <h2 class="mp-sec__title">Popular categories</h2>
-      <a class="mp-sec__more" href="#categories">All categories</a>
-    </div>
-    <div class="mp-cats" id="mpCats"></div>
+  <!-- Popular categories — the Section component from the stand, rendered as-is -->
+  <section class="mp-sec">
+    <div class="sec-host" id="mpCats"></div>
   </section>
 
   <!-- Navigation to the new pages -->
@@ -166,6 +164,8 @@ img{max-width:100%;display:block}
   <iframe id="mpFootFrame" src="../header.html?embed=1&amp;view=footer" title="Site footer"></iframe>
 </div>
 
+<!-- The Section component itself, loaded from the stand's own source -->
+<script src="../assets/section-component.js"></script>
 <script>
 (() => {
   /* ---------- Header height ----------
@@ -250,14 +250,25 @@ img{max-width:100%;display:block}
   if (footFrame.contentDocument && footFrame.contentDocument.readyState === 'complete') watchFoot();
   addEventListener('resize', () => { clearTimeout(adoptFootHeight._t); adoptFootHeight._t = setTimeout(adoptFootHeight, 200); });
 
-  /* ---------- Categories ----------
-     Placeholder tiles until the real section is assembled from the stand. */
-  const CATS = ['Health', 'Beauty', 'Nutrition', 'Home', 'Sports', 'Kids'];
-  document.getElementById('mpCats').innerHTML = CATS.map(n =>
-    '<a class="mp-cat" href="#categories">' +
-      '<span class="mp-cat__ph"></span>' +
-      '<span class="mp-cat__t">' + n + '</span>' +
-    '</a>').join('');
+  /* ---------- Popular categories ----------
+     The Section component is NOT re-implemented here: it is the stand's own code,
+     loaded from ../assets/section-component.js and called exactly the way the stand's
+     Page builder calls it (see `render()` in index.html). The props below are the
+     same ones the builder passes for "+ Popular categories":
+       · the data is the stand's PRESETS.categories;
+       · groupOn / colOn are the builder's Col Group / Col toggles, all on;
+       · `extra` is the "more" switch — the builder passes PRESETS.categories.extra
+         only when it is on, and this preset has none.
+     So markup, spacing and hover come from the component rather than from a copy. */
+  const { createSection, categoriesPreset } = window.CoralSection;
+  createSection(document.getElementById('mpCats'), {
+    title: categoriesPreset.title, link: categoriesPreset.link, content: categoriesPreset.content,
+    groups: categoriesPreset.groups,
+    extra: categoriesPreset.extra || [],
+    showTitle: true, slider: true, arrows: false,
+    groupOn: [true, true],
+    colOn: [[true, true, true, true], [true, true, true, true]]
+  });
 })();
 </script>
 </body>
