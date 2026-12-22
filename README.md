@@ -18,14 +18,40 @@ The stand is a **catalogue of components**; whole pages are assembled in `pages/
 their own files. Keeping them apart is deliberate: a page carries its own ~1 MB
 bundle, and loading pages inside the stand is exactly what makes the stand heavy.
 
-The stand links to them through the **Pages dropdown** in the top tab bar (next to
-Shop / Checkout / Backoffice) — it only links out, so opening a page never loads
-its bundle into the stand.
+Pages are grouped **by project**, and so is the stand's navigation. The stand has
+three projects — the storefront (**Shop**), the **Checkout** and the **Backoffice**
+— and each has its own components and its own assembled pages. So the **Pages
+dropdown belongs to the project, not to the bar**: it sits immediately after that
+project's own tab, and lists only that project's pages. The menus only link out, so
+opening a page never loads its bundle into the stand.
 
-| File | What |
-|---|---|
-| `pages/index.html` | The list of assembled pages. |
-| `pages/main-page.html` | Main page: header, hero banner, categories, navigation, footer. The default layout every new page starts from. |
+| File | Project | What |
+|---|---|---|
+| `pages/index.html` | — | The list of assembled pages, grouped by project. |
+| `pages/main-page.html` | Shop | Main page: header, hero banner, categories, navigation, footer. The default layout every new page starts from. |
+| `pages/product-page.html` | Shop | Product page: gallery, Product Top, the purchase block, product details and Product Info. |
+| `pages/backoffice-dashboard.html` | Backoffice | The back office as a page: menu bar, header and Business Pulse in the Figma layout. |
+
+### The three levels of tabs
+
+Navigation answers three questions, one per row, so the nesting is visible instead of
+flattened into one long strip:
+
+1. **`.tabs__top` — the project.** Shop / Checkout / Backoffice, each followed by its
+   own `.tabs__pages` menu (`data-pages="<area>"`). One row of components per project
+   lives below it (`.tabs__in`: `#shopTabs`, `#coTabs`, `#boTabs`).
+2. **`.tabs__sub` — the children of one group**, shown only while a member of that
+   group is open: `#subProductPage` (Product Top / Info / Description) and
+   `#subPurchase` (Purchase block, Price Item, Product CTA, CTA Button,
+   Notifications, CTA Floating).
+3. `All pages` is a link out to `pages/index.html`, set apart at the end — it is not
+   a fourth project.
+
+One router at the end of `index.html` (`TABS / ROUTING BY #hash`) drives all three
+rows from three tables — `AREA` (route → project), `CHILD` (route → child row) and
+`ROW` (project → component row) — so a row can never disagree with the open view.
+**When adding a section, add it to `ROUTES` and `NAMES`, and to `CHILD` if it is a
+child**; the rows are derived, not hand-maintained.
 
 A page owns nothing but the composition — it reuses the real components:
 
@@ -34,6 +60,12 @@ A page owns nothing but the composition — it reuses the real components:
   `postMessage({type:'header:size'})`, so an open mega-menu overlays the page instead of
   being clipped by a frame that is only as tall as the bar;
 - the hero is the real **`../hero-vue/`** build;
+- the product blocks are the stand's own **`assets/product-components.js`** +
+  `assets/product-components.css`, copied verbatim out of `index.html` (see
+  “Never re-implement a section”);
+- the back office page embeds **`menubar.html`**, **`boheader.html`** and
+  **`dashboard.html`** as they are, and only arranges them — the composition itself is
+  the same one the stand's `#bolayout` tab shows;
 - **Popular categories** is the Section component itself, loaded from
   `assets/section-component.js` + `assets/section-component.css` and called the same way
   the stand's Page builder calls it. The page holds no markup, spacing or hover of its

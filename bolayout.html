@@ -11,17 +11,32 @@
 <style>
 /*
  * Компоновка бэк-офиса: боковое меню, шапка и контент.
- * Источник расположения — Figma «Личный кабинет 3.0», фрейм 20258:60717.
+ *
+ * Источник — Figma «Шаблоны и компоненты», страница «Лэйауты»:
+ *   • «Back Office: 1440+ (Main+Side)» (353:119905) — горизонталь: меню 284 +
+ *     колонка (шапка и контент в одной коробке, поля 36 px, разрыв 0);
+ *   • «Back Office: tablet 1024» (9:8784) и «tablet 768» (4:4599) — вертикаль
+ *     БЕЗ сайдбара: шапка сверху (бургер открывает меню), следом контент;
+ *   • «Back Office: 360+» (507:80720) — вертикаль: мобильная шапка, контент,
+ *     нижняя таб-полоса.
  * Три блока — это готовые страницы стенда, включённые как есть.
  */
 html, body { height: 100%; margin: 0; }
 body { background: #eef1f3; }
 
-.bol { display: flex; align-items: stretch; height: 100%; background: #fff; }
+.bol { position: relative; display: flex; align-items: stretch; height: 100%; background: #fff; }
 
-/* Меню — колонка 284 px во всю высоту (в макете pad 20/16/20/16, SPACE_BETWEEN) */
-.bol__aside { flex: none; width: 284px; display: flex; min-height: 0; border-right: 1px solid #e5ecf1; }
-.bol__aside iframe { display: block; width: 284px; height: 100%; border: 0; background: #fff; }
+/*
+ * Меню — колонка 284 px во всю высоту (в макете pad 20/16/20/16, SPACE_BETWEEN).
+ * Ширина колонки следует за состоянием меню: в макете Menu Bar имеет размер HUG
+ * (284 px раскрытым, 84 px свёрнутым), а контейнер справа — FILL, то есть растёт
+ * на освободившееся место. Поэтому здесь колонка сжимается вместе с меню: иначе
+ * свёрнутая полоса 84 px оставляла бы справа пустой промежуток в 200 px.
+ */
+.bol__aside { flex: none; width: 284px; display: flex; min-height: 0; border-right: 1px solid #e5ecf1;
+  transition: width .2s ease; }
+.bol__aside iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+.bol--rail .bol__aside { width: 84px; }
 
 /* Правая колонка: шапка сверху, контент под ней (в макете pad 0/36/24/36) */
 .bol__main { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 0 36px 24px; }
@@ -30,39 +45,126 @@ body { background: #eef1f3; }
 .bol__head { flex: none; }
 .bol__head iframe { display: block; width: 100%; height: 52px; border: 0; background: #fff; }
 
-/* Контент прокручивается сам, поэтому шапка остаётся на месте */
-.bol__body { flex: 1; min-height: 0; margin-top: 16px; overflow: hidden; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px #0000000d; }
+/*
+ * Контент занимает остаток высоты и прокручивается сам, поэтому шапка остаётся
+ * на месте. Ни карточки, ни радиуса, ни отступов: в макете компоновки шапка и
+ * контент занимают ОДНУ коробку, а внутренний отступ 8 px даёт только сам хедер.
+ * Поэтому текст контента начинается на той же линии, что логотип, и заканчивается
+ * на линии иконок.
+ */
+.bol__body { flex: 1; min-height: 0; overflow: auto; background: #fff; }
 .bol__body iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
 
-/* От 1280 px шапка переходит на свою десктопную платформу (88 px) */
-@media (min-width: 1280px) { .bol__head iframe { height: 88px; } }
+/* Таб-полоса существует только в мобильной компоновке */
 
-/* Ниже 1024 px меню сворачивается в полосу иконок 84 px, поля колонки — 16 px */
+/* От 1280 px шапка переходит на свою десктопную платформу: в макете высота 80 px */
+@media (min-width: 1280px) { .bol__head iframe { height: 80px; } }
+
+/*
+ * Ниже 1280 px сайдбара нет: это вертикальная компоновка планшета, где меню
+ * открывается бургером поверх страницы. Поля колонки уменьшаются, а на мобильном
+ * внизу появляется таб-полоса.
+ */
+@media (max-width: 1279px) {
+  .bol { flex-direction: column; }
+  .bol__aside { display: none; }
+  /*
+   * Планшет и мобильный: боковое поле несёт контент, а не колонка — так шапка
+   * остаётся во всю ширину со своими внутренними отступами (в мобильном макете
+   * Container pad 0/16/0/8), а контент получает 16 px, как блоки header-page
+   * мобильного макета (pad 8/16/8/16).
+   */
+  .bol__main { padding: 0; }
+}
+/* Below 1280 the menu is not a column but a slide-over drawer opened by the header's
+   burger (the tablet mockup keeps the burger and no permanent sidebar). */
+.bol__scrim{position:absolute;inset:0;z-index:5;background:rgb(9 22 32 / .45);
+  opacity:0;pointer-events:none;transition:opacity .2s ease}
+.bol--drawer .bol__scrim{opacity:1;pointer-events:auto}
+@media (max-width:1279px){
+  .bol--drawer .bol__aside{display:flex;position:absolute;z-index:6;inset-block:0;
+    inset-inline-start:0;width:284px;box-shadow:0 8px 32px rgb(9 22 32 / .22)}
+  .bol--drawer.bol--rail .bol__aside{width:84px}
+}
 @media (max-width: 1023px) {
-  .bol__aside { width: 84px; }
-  .bol__aside iframe { width: 84px; }
-  .bol__main { padding: 0 16px 16px; }
 }
 </style>
 </head>
 <body>
-<div class="bol">
-  <div class="bol__aside"><iframe src="menubar.html?open=1" title="Back Office menu bar"></iframe></div>
+<div class="bol" id="bol"><div class="bol__scrim" id="bolScrim"></div>
+  <div class="bol__aside" id="bolAside"><iframe id="bolMenuFrame" src="menubar.html?open=1" title="Back Office menu bar"></iframe></div>
   <div class="bol__main">
-    <div class="bol__head" id="bolHead"><iframe src="boheader.html?notifications=0&menu=0&bare=1" title="Back Office header"></iframe></div>
+    <div class="bol__head" id="bolHead"><iframe src="boheader.html?notifications=0&menu=1&bare=1" title="Back Office header"></iframe></div>
     <div class="bol__body"><iframe src="dashboard.html" title="Back Office dashboard"></iframe></div>
   </div>
 </div>
 <script>
 /*
- * Шапка сама решает, какая у неё высота: на планшете 52 px, на десктопе 88 px,
+ * Меню — управляемый компонент: оно только эмитит «свернуть» / «развернуть»,
+ * а ширину колонки держит компоновка. Свёрнутое меню сообщает о своём
+ * состоянии наружу ({source:'menubar', open}), и по этому сообщению
+ * переключается класс .bol--rail: колонка сжимается вместе с меню, а правая
+ * часть забирает освободившееся место — как FILL-контейнер в макете.
+ * Так одинаково работают и стрелка самого меню, и внешний переключатель.
+ */
+const bol = document.getElementById('bol')
+const menuFrame = document.getElementById('bolMenuFrame')
+
+window.addEventListener('message', (e) => {
+  const msg = e.data
+  if (!msg || msg.source !== 'menubar') return
+  bol.classList.toggle('bol--rail', !msg.open)
+})
+
+/*
+ * Страница дашборда приносит собственный отступ страницы
+ * (.page{padding-inline:36px;max-width:1356px}). В макете компоновки контент уже
+ * лежит внутри контейнера с полями 36 px, поэтому второй отступ отодвинул бы его
+ * от шапки, а ограничение 1356 px не дало бы дойти до иконок справа.
+ */
+const dashFrame = document.querySelector('.bol__body iframe')
+const wide = matchMedia('(min-width: 1280px)')
+function fitDash () {
+  try {
+    const d = dashFrame.contentDocument
+    if (!d) return
+    if (!d.getElementById('bol-flush')) {
+      const st = d.createElement('style')
+      st.id = 'bol-flush'
+      st.textContent = '.page{max-width:none !important;padding-inline:var(--bol-gutter,0px) !important}'
+      d.head.appendChild(st)
+    }
+    /* Боковое поле задаёт компоновка, а не страница: на десктопе его уже даёт
+       контейнер с полями 36 px, на планшете и мобильном странице нужно 16 px —
+       как у блоков header-page в мобильном макете (8/16/8/16). Ширина iframe
+       не равна ширине окна, поэтому медиазапрос внутри кадра не годится:
+       значение приходит переменной. */
+    d.documentElement.style.setProperty('--bol-gutter', wide.matches ? '0px' : '16px')
+  } catch (e) { /* другой origin — оставляем как есть */ }
+}
+dashFrame.addEventListener('load', fitDash)
+
+/*
+ * Шапка сама решает, какая у неё высота: на планшете 52 px, на десктопе 80 px,
  * и зависит это от ШИРИНЫ САМОГО КАДРА, а не окна. Фиксированная высота тут
  * оставила бы пустую полосу, поэтому высота кадра берётся у его содержимого.
  * Страницы свои (один origin), поэтому размер читается напрямую; при открытии
  * файлом без сервера доступ бросит исключение — тогда остаётся высота из CSS.
  */
+/*
+ * Шапка сама знает свои платформы, но её кадр в горизонтальной компоновке
+ * 1083 px — ниже её собственного десктопного брейкпоинта 1280. Поэтому
+ * горизонтальная компоновка просит десктопную платформу явно (в макете
+ * «Back Office: 1440+» стоит именно она), а вертикальная не просит ничего и
+ * получает планшетную/мобильную по обычным брейкпоинтам.
+ */
 const head = document.getElementById('bolHead')
 const frame = head.querySelector('iframe')
+const headSrc = () => wide.matches
+  ? 'boheader.html?notifications=0&bare=1&platform=desktop'
+  : 'boheader.html?notifications=0&bare=1'
+if (frame.getAttribute('src') !== headSrc()) frame.src = headSrc()
+wide.addEventListener('change', () => { frame.src = headSrc() })
 
 function fitHead () {
   try {
@@ -71,11 +173,26 @@ function fitHead () {
   } catch (e) { /* другой origin — оставляем высоту из CSS */ }
 }
 
+/* Ниже 1280 px меню — выдвижная панель: бургер в шапке открывает её,
+   клик по затемнению закрывает. Шапка сообщает о нажатии сама. */
+const scrim = document.getElementById('bolScrim')
+const setDrawer = (on) => bol.classList.toggle('bol--drawer', on)
+window.addEventListener('message', (e) => {
+  const msg = e.data
+  if (!msg || msg.source !== 'boheader') return
+  if (msg.event === 'menu') setDrawer(!bol.classList.contains('bol--drawer'))
+})
+scrim.addEventListener('click', () => setDrawer(false))
+addEventListener('keydown', (e) => { if (e.key === 'Escape') setDrawer(false) })
+matchMedia('(min-width: 1280px)').addEventListener('change', (e) => { if (e.matches) setDrawer(false) })
+
 frame.addEventListener('load', () => {
   fitHead()
   // ширина кадра меняется при повороте экрана и сворачивании меню
   try { new ResizeObserver(fitHead).observe(frame.contentDocument.body) } catch (e) {}
 })
+// ширина кадра может измениться и без перезагрузки — при сворачивании меню
+new ResizeObserver(fitHead).observe(frame)
 addEventListener('resize', fitHead)
 </script>
 </body>

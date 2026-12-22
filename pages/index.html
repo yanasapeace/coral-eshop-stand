@@ -32,6 +32,11 @@ a:focus-visible{outline:2px solid #004c50;outline-offset:2px;border-radius:4px}
 .pg-top a{font:500 14px/20px Inter,system-ui,sans-serif;color:#004c50}
 .pg-wrap{max-width:1520px;margin:0 auto;padding:32px var(--page-pad)}
 .pg-lead{margin:0 0 24px;max-width:70ch;color:#5b6872}
+/* grouped by project, like the stand's tabs: the project name is a heading, not a tag */
+.pg-h{margin:32px 0 12px;font:600 16px/22px Inter,system-ui,sans-serif;color:#39444c}
+.pg-h:first-of-type{margin-top:0}
+.pg-none{margin:0;max-width:70ch;color:#5b6872}
+.pg-none code{font:500 12px/16px ui-monospace,Menlo,monospace;background:#eef1f3;border-radius:4px;padding:1px 5px}
 .pg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .pg-card{display:flex;flex-direction:column;gap:8px;padding:20px;background:#fff;border:1px solid #e1e6ea;border-radius:12px;transition:box-shadow .16s ease}
 .pg-card:hover{box-shadow:0 8px 24px #00000014}
@@ -48,14 +53,33 @@ a:focus-visible{outline:2px solid #004c50;outline-offset:2px;border-radius:4px}
   <a href="../index.html#section">← Component stand</a>
 </div>
 <div class="pg-wrap">
-  <p class="pg-lead">Assembled pages live in their own files, outside the component stand — the stand stays a catalogue of components and never carries a page bundle.</p>
+  <p class="pg-lead">Assembled pages live in their own files, outside the component stand — the stand stays a catalogue of components and never carries a page bundle. Like the stand's tabs, they are grouped by project: the storefront, the checkout and the back office.</p>
+
+  <h2 class="pg-h">Shop</h2>
   <div class="pg-grid">
     <a class="pg-card" href="main-page.html">
       <span class="pg-card__t">Main page</span>
       <span class="pg-card__d">Hero banner, categories and navigation — the default layout every new page starts from.</span>
       <span class="pg-card__tags"><span class="pg-tag">Hero banner</span><span class="pg-tag">Categories</span><span class="pg-tag">Navigation</span></span>
     </a>
+    <a class="pg-card" href="product-page.html">
+      <span class="pg-card__t">Product page</span>
+      <span class="pg-card__d">A product: gallery, the Product Top block, the purchase block, product details and Product Info, on the stand's own components.</span>
+      <span class="pg-card__tags"><span class="pg-tag">Gallery</span><span class="pg-tag">Product Top</span><span class="pg-tag">Purchase</span><span class="pg-tag">Details</span></span>
+    </a>
   </div>
+
+  <h2 class="pg-h">Backoffice</h2>
+  <div class="pg-grid">
+    <a class="pg-card" href="backoffice-dashboard.html">
+      <span class="pg-card__t">Backoffice dashboard</span>
+      <span class="pg-card__d">The back office as a page: the menu bar, the header and Business Pulse composed into the Figma layout, each block embedded as it is.</span>
+      <span class="pg-card__tags"><span class="pg-tag">Menu bar</span><span class="pg-tag">Header</span><span class="pg-tag">Dashboard</span></span>
+    </a>
+  </div>
+
+  <h2 class="pg-h">Checkout</h2>
+  <p class="pg-none">No assembled page yet — the checkout is still a prototype, embedded whole from <code>checkout.html</code>.</p>
 </div>
 </body>
 </html>
