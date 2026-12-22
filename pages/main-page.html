@@ -69,6 +69,14 @@ img{max-width:100%;display:block}
 /* Space between the hero banner and the first section below it: 64px. */
 .mp-hero + .mp-sec{margin-top:64px}
 
+/* The Section component brings its own surface and its own gutters, because on the
+   stand it is a block on a page of its own. Here it already sits inside .mp-sec,
+   which supplies the page gutter, so its padding would double the indent and its
+   white surface would paint a card the page does not want. Zero its own box and let
+   the page own both — the component's internals (grid, gaps, hover) stay untouched.
+   `--pad-x` is what .sec computes its side padding from; `--pad-y` its vertical. */
+.mp-cats .sec{--pad-x:0px;--pad-y:0px;background:none}
+
 .mp-sec__head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 16px}
 .mp-sec__title{margin:0;font:600 24px/32px Inter,system-ui,sans-serif}
 @media (width<=767px){.mp-sec__title{font:600 20px/28px Inter,system-ui,sans-serif}}
@@ -127,7 +135,7 @@ img{max-width:100%;display:block}
 
   <!-- Popular categories — the Section component from the stand, rendered as-is -->
   <section class="mp-sec">
-    <div class="sec-host" id="mpCats"></div>
+    <div class="sec-host mp-cats" id="mpCats"></div>
   </section>
 
   <!-- Navigation to the new pages -->
