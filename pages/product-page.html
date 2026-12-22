@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product page</title>
+<meta name="color-scheme" content="light">
+<meta name="claude:search" content="Product page">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<!-- The @coralclub/c3 tokens the stand ships inline, split out so a page and the stand
+     share one copy instead of each carrying its own. Without it every --c3-st-* / --c3-ot-*
+     reference below resolves to nothing and the sections collapse. -->
+<link rel="stylesheet" href="../assets/c3-tokens.css">
+<!-- The Section component's own styles, taken from the stand as-is: this is the
+     stand's stylesheet, not a re-typed copy, so spacing and hover are identical. -->
+<link rel="stylesheet" href="../assets/section-component.css">
+<!-- The product-page components' own styles — Product Gallery, Purchase module,
+     Product Top and Product Info — copied verbatim out of the stand's index.html.
+     Without it the components render as unstyled markup: the star SVG below grows
+     to the width of its container, and the blocks lose every token they bind to. -->
+<link rel="stylesheet" href="../assets/product-components.css">
+<style>
+/* ============================================================
+   MAIN PAGE — an ASSEMBLED page, kept out of the component stand.
+   The stand (../index.html) is the catalogue of components; this file is a real
+   page built from them. Separate file on purpose: a page is a ~1 MB bundle, and
+   loading pages into the stand is what makes the stand heavy.
+
+   The page owns nothing but the composition:
+     · header and footer are the real components, embedded from ../header.html;
+     · the hero banner is the real coral-hero-vue build (../hero-vue/);
+     · sections between them are placeholders for now — the shells are here, the
+       content lands next.
+   ============================================================ */
+
+/* The page gutter — the same scale as header.html and every section on the stand
+   (Figma "Margin": Mobile 16 · Tablet 32 · desktops 80 / 100 / 180 / 280).
+   Never introduce a second gutter: the header, the hero and the sections must all
+   start on one vertical line. */
+:root{--page-pad:280px}
+@media (width<=2199px){:root{--page-pad:180px}}
+@media (width<=1799px){:root{--page-pad:100px}}
+@media (width<=1439px){:root{--page-pad:80px}}
+@media (width<=1279px){:root{--page-pad:32px}}
+@media (width<=767px){:root{--page-pad:16px}}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#1b1f22;font:400 14px/20px Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid #004c50;outline-offset:2px;border-radius:4px}
+img{max-width:100%;display:block}
+
+/* ---------- Header slot ----------
+   The real Shop header, embedded as ../header.html?embed=1. The slot keeps the
+   header's own height so the page below never jumps, while the frame is absolute
+   inside it and grows over the page whenever a menu or the search opens — the
+   component reports its height through postMessage({type:'header:size'}).
+   Transparent, not white: the header paints its own surface. */
+.mp-head{position:sticky;top:0;z-index:20;height:105px}
+.mp-head iframe{position:absolute;inset:0;width:100%;height:105px;border:0;display:block;background:transparent;color-scheme:normal}
+.mp-head.is-scrolled{box-shadow:0 2px 8px #04080d14,0 2px 2px #04080d14}
+
+/* ---------- Section shell ----------
+   Every block on the page sits in one of these, so gutters and vertical rhythm
+   are decided in a single place. Sections are independent: they adapt to their
+   own width, not the viewport. */
+.mp-sec{padding:0 var(--page-pad)}
+.mp-sec + .mp-sec{margin-top:40px}
+@media (width<=1279px){.mp-sec + .mp-sec{margin-top:32px}}
+@media (width<=767px){.mp-sec + .mp-sec{margin-top:24px}}
+/* Air between the header and the product itself: the header is sticky, so the
+   first section below it needs its own top margin. */
+.mp-head + main > .mp-sec:first-child{margin-top:40px}
+@media (width<=767px){.mp-head + main > .mp-sec:first-child{margin-top:24px}}
+
+/* The Section component brings its own surface and its own gutters, because on the
+   stand it is a block on a page of its own. Here every section already sits inside
+   .mp-sec, which supplies the page gutter, so the component's padding would double
+   the indent and its white surface would paint a card the page does not want. Zero
+   its box and let the page own both — the component's internals (grid, gaps, hover)
+   stay untouched. `--pad-x` is what .sec computes its side padding from; `--pad-y`
+   its vertical. */
+.mp-section .sec{--pad-x:0px;--pad-y:0px;background:none}
+
+.mp-sec__head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 16px}
+.mp-sec__title{margin:0;font:600 24px/32px Inter,system-ui,sans-serif}
+@media (width<=767px){.mp-sec__title{font:600 20px/28px Inter,system-ui,sans-serif}}
+.mp-sec__more{font:500 14px/20px Inter,system-ui,sans-serif;color:#004c50;white-space:nowrap}
+
+/* ---------- Product page composition ----------
+   This page is not the main page: instead of a hero it opens on the product
+   itself. The page owns the two-column grid and the vertical rhythm between the
+   product blocks; every block inside is the stand's component, sized by its own
+   CSS (the gallery rail 680, the text column 592, Product Info 428).
+
+   No component rule is re-declared here — the components come from
+   ../assets/product-components.css and keep their own widths. The page only
+   decides where those columns sit and how far apart they are. */
+
+/* Gallery rail | 592 px buying column.
+   `max-content` on both tracks, not a fixed px: the components set their own
+   width and refuse to shrink (.pg is width:var(--pg-w);flex:none, .pt is a 592
+   column), so the grid has to size to them rather than the other way round.
+   `justify-content:space-between` then pushes the two columns to the page edges
+   and the gap is only a minimum.
+
+   The two-column layout needs 680 + 592 + 64 = 1336 px of CONTENT width, and the
+   page gutter (--page-pad) grows to 80 at 1439 and 100 at 1799. So the layout only
+   fits once the viewport is comfortably wide; below 1536 it stacks. That is not a
+   taste call — at 1280 with an 80 px gutter the available content is 1120 and the
+   pair overflows the document by 216. */
+.pp__cols{display:grid;grid-template-columns:max-content max-content;
+  gap:48px 64px;align-items:start;justify-content:space-between}
+/* The gallery is NOT width-constrained on the stand: .pg fixes itself at 680 and
+   .pg__grid inside it is a fixed 680 too, while the hero photo and the tiles that
+   hang off it total 1364. On the stand that is contained by the playground's
+   `.row{overflow-x:auto}` — the gallery is a rail you can drag. In a page the
+   equivalent is to crop the rail here, so the gallery keeps its own geometry and
+   the PAGE does not gain a horizontal scrollbar. */
+.pp__gallery{min-width:0;max-width:680px;overflow-x:auto;scrollbar-width:none}
+.pp__gallery::-webkit-scrollbar{display:none}
+/* the buying column: the overview, then the purchase block, then the page gap.
+   Width: the text column is 592 (.pt sets it) and the product details block is
+   the same 592, so the column box is 592.
+   The purchase block is the one child that needs more: its two 343 px Club /
+   Regular cards plus a 10 px gap come to 697, and the component neither wraps nor
+   shrinks them. That is not a page bug — on the stand the same block overflows its
+   597 px cell and the playground crops it at the row (`.row{overflow-x:auto}`), so
+   the cards always read as a pair you scroll. The page reproduces that behaviour
+   for this one row instead of widening the whole column and pushing the layout
+   around: the cards stay at their own size, the row scrolls. */
+.pp__buy{display:flex;flex-direction:column;gap:40px;min-width:0;max-width:592px}
+.pp__buy>{min-width:0}
+.pp__buy .pm-block{overflow-x:auto;scrollbar-width:none}
+.pp__buy .pm-block::-webkit-scrollbar{display:none}
+@media (width<=1439px){.pp__cols{gap:40px}}
+
+/* Product details | Product Info. The details block is the 592 column, Product
+   Info its own 428; side by side they need 592 + 428 + 64 = 1084 of content
+   width, so they stack at the same point the gallery does. */
+.pp__lower{display:grid;grid-template-columns:max-content max-content;
+  gap:48px 64px;align-items:start;justify-content:space-between}
+@media (width<=1439px){.pp__lower{gap:40px}}
+
+/* One breakpoint for the whole page: below it every block is a single column.
+   1536 is where 1336 of content plus the 100 px gutter starts to fit. */
+@media (width<=1535px){
+  .pp__cols,.pp__lower{grid-template-columns:minmax(0,1fr);gap:32px}
+  .pp__buy{gap:32px;max-width:none}
+  .pp__gallery{max-width:100%}
+  /* stacked: the components must be allowed to give way, since the track is 1fr */
+  .pp__buy,.pp__lower>*{min-width:0;max-width:100%}
+  .pp__buy .pt,.pp__lower .pt,.pp__lower .pi,.pp__lower .pt-sec{max-width:100%}
+  /* the composition table's fixed first column would force the page wider */
+  .pp__lower .pt-table__row{grid-template-columns:minmax(0,1.9fr) 96px 72px}
+}
+
+/* ---------- Footer slot ---------- */
+.mp-foot{position:relative;margin-top:64px;background:#f7f9fa}
+.mp-foot iframe{display:block;width:100%;border:0}
+@media (width<=767px){.mp-foot{margin-top:40px}}
+
+/* ---------- Page badge ----------
+   Marks this as an assembled page, with the way back to the stand. */
+.mp-top{display:flex;align-items:center;gap:8px;padding:8px var(--page-pad);background:#eef1f3;border-bottom:1px solid #e1e6ea;font:500 12px/16px Inter,system-ui,sans-serif;color:#5b6872}
+.mp-top a{color:#004c50}
+.mp-top .mp-top__sp{margin-left:auto}
+</style>
+</head>
+<body class="c3-main">
+
+<!-- Way back to the stand: pages are separate files, so this rail explains where you are -->
+<div class="mp-top">
+  <span>Product page — assembled page</span>
+  <span class="mp-top__sp"></span>
+  <a href="../index.html#section">← Component stand</a>
+</div>
+
+<!-- Header: the real component, embedded -->
+<div class="mp-head" id="mpHead">
+  <iframe id="mpHeadFrame" src="../header.html?embed=1" title="Site header"></iframe>
+</div>
+
+<main>
+  <!-- ============================================================
+       PRODUCT PAGE — an ASSEMBLED page, kept out of the component stand.
+       Everything between the header and the footer is a component the stand
+       already has, rendered by the stand's own module (../assets/product-components.js)
+       and styled by the stand's own stylesheet (../assets/product-components.css).
+       This file owns the COMPOSITION only — which block goes where, in what column,
+       and the data the blocks are given. No component is re-implemented here.
+
+       The blocks, in page order:
+         1. Product Gallery      — ProductGallery.render()          (680 px rail)
+         2. Product Top          — ProductTop.overview()            (592 px column)
+         3. Purchase             — PurchaseModule.purchaseBlock()   (592 px column)
+         4. Product details      — ProductTop.details()             (592 px column)
+         5. Product Info         — ProductInfo.manufacturing()      (428 px column)
+         6. Product Description  — ProductDescription.render()      (full width)
+       Right-hand slot (sticky buy column) is EMPTY on purpose: the mock puts the
+       gallery on the left and the buying column on the right, and the gallery is
+       what exists today. The grid below already reserves the slot.
+       ============================================================ -->
+
+  <!-- ============================================================
+       Product top: gallery | buying column.
+       Two columns from the mock — the gallery rail and a 592 px text column.
+       ============================================================ -->
+  <section class="mp-sec pp">
+    <div class="pp__cols">
+      <div class="pp__gallery" id="ppGallery"></div>
+      <div class="pp__buy">
+        <div id="ppOverview"></div>
+        <div id="ppPurchase"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Product details and Product Info — the lower half of the page.
+       ============================================================ -->
+  <section class="mp-sec pp">
+    <div class="pp__lower">
+      <div id="ppDetails"></div>
+      <div id="ppInfo"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Product Description — the long copy block with its sticky media card.
+       Full width: the block pads itself (280 px outer inset) and carries its
+       own two columns, so it is not put inside the .pp__lower grid.
+       ============================================================ -->
+  <section class="mp-sec pp">
+    <div id="ppDescription"></div>
+  </section>
+
+  <!-- ============================================================
+       Shelf below the product — the stand's own Section component,
+       exactly as the main page pulls it.
+       ============================================================ -->
+  <section class="mp-sec">
+    <div class="sec-host mp-section" id="ppRelated"></div>
+  </section>
+</main>
+
+<!-- Footer: the real component, embedded -->
+<div class="mp-foot" id="mpFoot">
+  <iframe id="mpFootFrame" src="../header.html?embed=1&amp;view=footer" title="Site footer"></iframe>
+</div>
+
+<!-- The Section component (the shelf below the product), loaded from the stand's own source -->
+<script src="../assets/section-component.js"></script>
+<!-- The product-page components — Product Gallery, Product Top, Product Info and the
+     Purchase module — copied verbatim out of the stand's index.html. A page loads
+     these instead of re-declaring their markup, so a block here and the same block
+     on the stand are the same code. -->
+<script src="../assets/product-components.js"></script>
+<script>
+(() => {
+  /* ---------- Header height ----------
+     header.html reports its own height (the bar, or more while a menu is open) and
+     the slot follows it, so an open mega-menu overlays the page instead of being
+     clipped by a frame that is only as tall as the bar. */
+  const head = document.getElementById('mpHead');
+  const headFrame = document.getElementById('mpHeadFrame');
+  addEventListener('message', e => {
+    const d = e.data;
+    if (d && d.type === 'header:size' && e.source === headFrame.contentWindow) {
+      headFrame.style.height = Math.max(105, d.h || 0) + 'px';
+    }
+  });
+  addEventListener('scroll', () => {
+    head.classList.toggle('is-scrolled', scrollY > 8);
+  }, { passive: true });
+
+  /* ---------- Footer height ----------
+     The footer is a Vue app that mounts AFTER the frame's `load` event, so a
+     one-shot measurement races it: measure on load, again shortly after, then
+     keep the frame in step through a ResizeObserver. */
+  const footFrame = document.getElementById('mpFootFrame');
+  function adoptFootHeight() {
+    try {
+      const doc = footFrame.contentDocument;
+      if (!doc || !doc.body) return;
+      const h = Math.ceil(Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight));
+      if (h > 0) footFrame.style.height = h + 'px';
+    } catch (_) { footFrame.style.height = '560px'; }
+  }
+  function watchFoot() {
+    adoptFootHeight();
+    setTimeout(adoptFootHeight, 400);
+    try {
+      const doc = footFrame.contentDocument;
+      if (doc && doc.body && window.ResizeObserver) {
+        new ResizeObserver(adoptFootHeight).observe(doc.body);
+      }
+    } catch (_) { /* the load-time measurements already applied */ }
+  }
+  footFrame.addEventListener('load', watchFoot);
+  /* The iframe usually finishes loading BEFORE this script runs — it sits at the end
+     of <body> — and a `load` listener attached now would never fire. So measure at
+     once when the frame is already complete, and keep the listener for reloads. */
+  if (footFrame.contentDocument && footFrame.contentDocument.readyState === 'complete') watchFoot();
+  addEventListener('resize', () => { clearTimeout(adoptFootHeight._t); adoptFootHeight._t = setTimeout(adoptFootHeight, 200); });
+
+  /* ---------- Sections ----------
+     None of these sections is re-implemented here: they are the stand's own Section
+     component, loaded from ../assets/section-component.js and driven by the stand's
+     own PRESETS. This mirrors `render()` in index.html — the same props, in the same
+     shape:
+
+       · title / link / content / groups / stretch come straight from the preset;
+       · `extra` is the builder's "more" switch: it passes the preset's extra items
+         when the switch is on, and an empty list when it is off. On, here.
+       · `groupOn` / `colOn` are its Col Group / Col toggles, all on;
+       · `arrows` is off for Popular categories in the builder itself
+         (`mk('categories', { arrows:false })`) and on for the rest.
+
+     So the markup, the spacing and the hover all come from the component. A section
+     on this page and the same section on the stand are the same code. */
+  const { createSection, PRESETS } = window.CoralSection;
+
+  function place(hostId, presetName, opts = {}) {
+    const preset = PRESETS[presetName];
+    if (!preset || !document.getElementById(hostId)) return;
+    createSection(document.getElementById(hostId), {
+      title: preset.title, link: preset.link, content: preset.content,
+      groups: preset.groups, stretch: preset.stretch,
+      extra: preset.extra || [],
+      showTitle: opts.showTitle !== false,
+      slider: opts.slider !== false,
+      arrows: !!opts.arrows,
+      /* `cols` is how many columns share the content width. It is not in the preset —
+         the builder adds it in mk() (1 for the benefits banner, 0 = the content type's
+         own count otherwise). The CSS derives --col-w from it, so leaving it out
+         collapses the full-width banner into a single narrow column. */
+      cols: opts.cols || 0,
+      groupOn: [true, true],
+      colOn: [[true, true, true, true], [true, true, true, true]]
+    });
+  }
+
+  /* The stand's data carries root-relative paths ('assets/…', 'hero-vue/…'), because
+     in the stand the page IS the root. This page lives one level down, so those
+     resolve to pages/assets/… and 404. Rewrite them once, here, instead of editing
+     the extracted data — the component and its data stay exactly as the stand has
+     them, and anything already absolute is left alone. */
+  const rebase = p => (!p || /^(https?:|data:|\/|\.\.\/|#)/.test(p) ? p : '../' + p);
+  Object.values(PRESETS).forEach(preset => {
+    preset.groups.flat().forEach(item => {
+      if (!item) return;
+      if (item.img) item.img = rebase(item.img);
+      if (item.bg && /^assets\//.test(item.bg)) item.bg = rebase(item.bg);
+    });
+  });
+
+  place('ppRelated', 'mixed');
+
+  /* ============================================================
+     PRODUCT PAGE BLOCKS
+     Each block below is one call into the stand's own module. The page's job is
+     the data and the order — never the markup. The copy is the one the stand's
+     Product Top demo already carries (index.html, PRODUCT TOP — stand), so the
+     page and the stand render the same product and any difference between them
+     is a real difference in the component, not in the sample text.
+     ============================================================ */
+  const { ProductGallery, ProductTop, PurchaseModule } = window;
+
+  /* ---------- 1 · Product Gallery ----------
+     Images come from the section component's own demo set — the same photos the
+     Listing Item cards use on the stand — so the gallery shows a real product
+     rather than a placeholder. `pages/` sits one level below the stand root, so
+     the paths that are root-relative there are rebased here. */
+  const photo = i => '../assets/hero-photo.png';
+  const GALLERY_IMAGES = ProductGallery.fromImages(
+    Array.from({ length: 6 }, (_, i) => photo(i)), 'Oh! Mega-3 TG');
+
+  document.getElementById('ppGallery').innerHTML = ProductGallery.render(
+    { images: GALLERY_IMAGES, badges: [{ text: '−20%', sale: true }, { text: 'New' }] },
+    { type: 'desktop', showBadges: true }
+  );
+
+  /* ---------- 2 · Product Top (Overview) ----------
+     Breadcrumbs, category, title, SKU with its copy action, favourite and share,
+     the rating line, the release-form parameters and the synopsis. */
+  const OVERVIEW = {
+    crumbs: ['Main', 'Catalog', 'Phytonutrients', 'Oh! Mega-3 TG'],
+    category: 'Emu Oil',
+    title: 'Oh! Mega-3 TG to support the Cardiovascular, Immune and Nervous Systems',
+    sku: '#571567780',
+    note: '#5710, Emu Oil',
+    rating: 3.4,
+    caption: '25 ratings, 12 reviews',
+    params: [
+      { label: 'Release form:', value: '10 ml, 170 doses',
+        previews: Array.from({ length: 10 }, (_, i) => i), selected: 1 },
+      { label: 'Release form:', value: '10 ml, 170 doses',
+        chips: ['90 Capsules', '30 Capsules'], chipSelected: '90 Capsules', group: 'form' }
+    ],
+    synopsis: 'Fat-soluble vitamin <b>D3</b> in spray form. Regulates many physiological processes in the body, easily absorbed due to the convenient and <b>highly bioavailable</b> spray form'
+  };
+
+  const overviewHost = document.getElementById('ppOverview');
+  /* The page's own heading is the product name, so the component renders it at
+     level 1 here. On the stand it defaults to h2, where an h1 already belongs to
+     the demo page — the level is a parameter for exactly this reason. */
+  overviewHost.innerHTML = ProductTop.overview({ data: OVERVIEW, level: 'h1' });
+
+  /* ---------- 3 · Purchase ----------
+     One purchase block belongs on a product page. `cart` is the composition for
+     a customer who already has items in the cart: Club and Regular price cards,
+     the counter and the action in one row. */
+  document.getElementById('ppPurchase').innerHTML = PurchaseModule.purchaseBlock({
+    type: 'cart', value: 1
+  });
+
+  /* ---------- 4 · Product details ----------
+     Parameter chips, About the product, the composition table that shows its
+     first rows until "Show all", the collapsible rows and the disclaimer. */
+  const ATTRS = [
+    { label: 'Suitable for pescatarians', icon: 'check-md' },
+    { label: 'Lactose-free', icon: 'check-md' },
+    { label: 'Soy-free', icon: 'check-md' },
+    { label: 'Bovine gelatin', icon: 'check-md' }
+  ];
+  const TABLE_ROWS = [
+    ['Vitamin C (ascorbyl palmitate)', '50 mg', '56%'],
+    ['Bamboo (Bambusa vulgaris) extract', '7.5 mg', '—'],
+    ['Manganese (manganese gluconate)', '0.3 mg', '13%'],
+    ['Bamboo (Bambusa vulgaris) extract', '7.5 mg', '—'],
+    ['Manganese (manganese gluconate)', '0.3 mg', '13%'],
+    ['Bamboo (Bambusa vulgaris) extract', '7.5 mg', '—'],
+    ['Manganese (manganese gluconate)', '0.3 mg', '13%'],
+    ['Bamboo (Bambusa vulgaris) extract', '7.5 mg', '—'],
+    ['Bamboo (Bambusa vulgaris) extract', '7.5 mg', '—'],
+    ['Manganese (manganese gluconate)', '0.3 mg', '13%']
+  ];
+
+  document.getElementById('ppDetails').innerHTML = ProductTop.details({ data: {
+    attributes: ATTRS,
+    aboutTitle: 'About the product',
+    about: 'Helps improve memory and concentration, contributing to more effective intellectual activity.<br><br><b>Patented complex Memophenol™</b><br>The Memophenol™ complex, made from extracts of French grapes and wild Canadian blueberries, supports the brain and the nervous system.',
+    ingTitle: 'Ingredients & supplement facts',
+    ingText: 'Vitamin C (ascorbyl palmitate), bamboo extract (Bambusa vulgaris), manganese (manganese gluconate).',
+    table: {
+      caption: 'Amount per serving: 1 capsule',
+      head: ['Ingredients', 'Amount', '%DV*'],
+      rows: TABLE_ROWS, visible: 6,
+      notes: ['* Percent Daily Values are based on a 2.000 calorie diet', '† Daily Value not established.']
+    },
+    tabs: [
+      { title: 'How to use', caption: 'Cell Caption', text: 'Take 1 capsule a day with meals.' },
+      { title: 'Manufactoring details', caption: 'Cell Caption', text: 'Manufactured for Coral Club. Store in a cool, dry place.' }
+    ],
+    disclaimer: 'Dietary supplement. Not intended to diagnose, treat, cure, or prevent any disease'
+  }});
+
+  /* ---------- 5 · Product Info ----------
+     The "Manufactoring details" variant: label/value rows followed by the
+     ingredient table, exactly as the stand assembles it. */
+  document.getElementById('ppInfo').innerHTML = window.ProductInfo.manufacturing({ data: {
+    rows: [
+      { icon: 'location-pin', title: 'Country of Origin', desc: 'Germany, Australia', cap: 'Cell Caption' },
+      { icon: 'delivery-package-01', title: 'Shipping weight', desc: '0.61 kg', cap: 'Cell Caption' },
+      { icon: 'calendar', title: 'Expiration date', desc: '2 years from the date of manufacture', cap: 'Cell Caption' },
+      { icon: 'safe', title: 'Storage method', desc: 'Store in a dry place, protected from direct sunlight, out of reach of children at a temperature not exceeding +25°C.', cap: 'Cell Caption' },
+      { icon: 'location-globe', title: 'Region of register', desc: 'Source', cap: 'Cell Caption' }
+    ],
+    listTitle: 'Ingridient list',
+    list: 'Vitamin C (ascorbyl palmitate), bamboo extract (Bambusa vulgaris), manganese (manganese gluconate).',
+    factsTitle: 'Supplement Facts',
+    table: {
+      head: ['Amount Per Serving 1 capsule', '%DV*'],
+      rows: [
+        ['Vitamin C (ascorbyl palmitate)', '50 mg', '56%'],
+        ['Bamboo (Bambusa vulgaris) extract', '7.5 mg', '-'],
+        ['Manganese (manganese gluconate)', '0.3 mg', '13%'],
+        ['Bamboo (Bambusa vulgaris) extract', '7.5 mg', '-'],
+        ['Manganese (manganese gluconate)', '0.3 mg', '13%'],
+        ['Bamboo (Bambusa vulgaris) extract', '7.5 mg', '-']
+      ]
+    },
+    legal: 'Dietary supplement. Not a medicine.'
+  }});
+
+  /* ---------- 6. Product Description ----------
+     The long copy block with the sticky media card. It carries its own two
+     columns and its own 280 px outer inset, so it spans the page and is not
+     wrapped in a grid of the page's making. */
+  document.getElementById('ppDescription').innerHTML = ProductDescription.render({ data: {
+    paragraphs: [
+      { title: 'Why you will love Collagen Promarine Tripeptides',
+        text: 'Forget complicated beauty approaches. You like results? We, too!' },
+      { title: 'What it gives you', kind: 'bullet', list: [
+        'You want radiant, well-hydrated skin that feels plump and youthful',
+        'You’re looking for stronger nails and shinier hair without extra effort',
+        'You value quick absorption and visible results with advanced tripeptides',
+        'You prefer a clean formula: natural flavors, lactose-free, non-GMO, pescatarian-friendly',
+        'Your beauty routine on the go'
+      ]},
+      { title: 'Why it is convenient', kind: 'icon', list: [
+        'Visible results in only 7 days',
+        'Can be combined with our Ocean glow face masks'
+      ]},
+      { title: 'What Collagen Promarine Tripeptides does for you',
+        text: 'Collagen Promarine Tripeptides delivers 15,000 mg of advanced liquid collagen enriched with hyaluronic acid, hibiscus, white currant extract, and essential vitamins – supporting beauty from the inside out.' },
+      { title: 'Benefits at a glance', kind: 'bullet', list: [
+        'Keeps your skin plump & radiant — locks in hydration and helps maintain elasticity',
+        'Supports stronger nails & shinier hair — with biotin and B-vitamins for daily care from within',
+        'Boosts collagen production naturally — vitamin C contributes to normal collagen formation',
+        'Notice results faster — tripeptides with ultra-low molecular weight ensure optimal absorption',
+        'Simple, clean & convenient — easy daily use, naturally flavored, non-GMO'
+      ]},
+      { title: 'Clean formula', kind: 'icon', list: [
+        'Naturally flavored & sweetened', 'Suitable for pescatarians', 'Non-GMO'
+      ]}
+    ],
+    features: {
+      /* the page sits a level below the stand, so the stand's root-relative path is rebased */
+      src: '../assets/hero-photo.png',
+      alt: 'Clean & Conscious Beauty',
+      title: 'Clean & Conscious Beauty',
+      items: ['Naturally flavored & sweetened', 'Suitable for pescatarians', 'Non-GMO']
+    }
+  }});
+
+  /* ---------- Behaviour ----------
+     Bind once for the whole page: chips, previews, "See more", the collapsible
+     rows, "Show all", the counter and the price radio group are all driven by
+     the stand's own handlers, scoped to the element they are given. */
+  const page = document.querySelector('main');
+  ProductTop.bind(page);
+  PurchaseModule.bind(page);
+})();
+</script>
+</body>
+</html>

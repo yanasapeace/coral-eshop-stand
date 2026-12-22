@@ -1,0 +1,381 @@
+/* Product-page component styles, taken from the stand as-is.
+ *
+ * Copied VERBATIM out of coral-eshop-stand/index.html (the consecutive style block
+ * that runs from the Product Gallery rules to the last Product Info rule). Nothing
+ * inside is edited: every rule keeps its own @coralclub/c3 tokens, so a component
+ * looks on a page exactly as it looks on the stand.
+ *
+ * Everything below is component-scoped — .pg-* (Product Gallery), .pm-* (Purchase
+ * module), .pt-* and .pt-del (Product Top, delivery rows), .pi-* (Product Info).
+ * The stand's own chrome (the tab bar, .view, .cell, .row and the playground) stays
+ * in index.html and is deliberately not carried over.
+ *
+ * Requires ../assets/c3-tokens.css: without it every var(--c3-*) below resolves to
+ * nothing. The matching markup lives in ../assets/product-components.js.
+ */
+/* ---------- Product Gallery (Figma “Product Gallery”, node 2772:36039) ----------
+   Geometry comes from the Type variants through --pg-*: Desctop 680 = hero 453 over a
+   2 × 338 line with a 4 px gap; Mobile 360 = a single square frame plus the dots row.
+   Badge inset is the variant inset (32 / 16), so the component keeps its own padding. */
+.pg{width:var(--pg-w);flex:none}
+.pg__grid{position:relative;display:flex;flex-direction:column;gap:var(--pg-gap);width:var(--pg-w)}
+.pg__line{display:flex;gap:var(--pg-gap)}
+.pg__cell{position:relative;margin:0;overflow:hidden;border-radius:var(--pg-radius);background:rgb(var(--c3-st-content-background-color-neutral-surface))}
+.pg__cell--hero{height:var(--pg-hero)}
+.pg__cell:not(.pg__cell--hero){width:var(--pg-tile);height:var(--pg-tile);flex:none}
+.pg__img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.pg__img--empty{width:100%;height:100%}
+.pg__badges{position:absolute;top:var(--pg-inset);left:var(--pg-inset);display:flex;flex-wrap:wrap;gap:var(--c3-st-global-distance-space-stack-xs) var(--c3-st-global-distance-space-inline-xs)}
+/* the video tile dims the picture, the play mark sits in the middle (Figma “Video Button”) */
+.pg__cell.is-video .pg__img{filter:brightness(.55)}
+.pg__play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgb(var(--c3-ot-light-semantic-color-alpha-white-1000))}
+.pg__dots{display:flex;justify-content:center;gap:var(--c3-st-global-distance-space-inline-xl);padding:var(--c3-st-global-distance-space-inset-xl) var(--pg-inset)}
+.pg__dot{width:8px;height:8px;border-radius:50%;background:rgb(var(--c3-ot-light-semantic-color-alpha-white-1000));opacity:.94}
+.pg__dot[aria-selected="true"]{opacity:1}
+.pg__sk{width:100%;height:var(--pg-hero)}
+.pg__sk:not(:first-child){width:var(--pg-tile);height:var(--pg-tile)}
+/* ---------- Purchase module (Figma “Purchase module”, node 2778:37618) ----------
+   Sizes and tokens follow the component set and its specification sheet
+   (1.2 Purchase module — Спецификации): CTA Button 40/48/56 px pill; Price Item
+   343 px, radius 8, club 60 / regular 56 / mobile 76; inset 12 vertical, 16 horizontal.
+   Colour roles from the same sheet: button #004c50, accent and selected border
+   #006b70, text #39444c, secondary #75828b, default border #d1d8dd, badge #6fac45. */
+/* the module root class carries no variables of its own: every rule below binds
+   straight to the design-system token, so a component used on its own still works */
+/* --- Product CTA Button: one primary action, pill, icon + label.
+   Fill, label and icon come from the C3 button (look=primary); these rules only
+   fix the height of each placement — Header 40, Desktop 48, Mobile 56 full width. --- */
+.pm-cta--header{--pm-cta-h:40px}
+.pm-cta--desctop{--pm-cta-h:48px}
+.pm-cta--mobile{--pm-cta-h:56px}
+.pm-cta{height:var(--pm-cta-h);--sys-height:var(--pm-cta-h)}
+.pm-cta--mobile{width:100%}
+/* the spec sheet requires a 48 x 48 hit area for every size but Header (40 x 40) */
+.pm-cta::after{content:"";position:absolute;inset:calc((var(--pm-cta-h) - max(40px, var(--pm-cta-h))) / 2) 0;min-height:40px}
+/* --- counter: − input + , buttons 6 px radius, 20/24 px glyph --- */
+.pm-count{display:inline-flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-md)}
+.pm-count__btn{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;
+ border-radius:var(--c3-st-selectable-borderRadius-size-sm);border:0;background:none;cursor:pointer;
+ color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pm-count__btn:disabled{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary));cursor:default}
+.pm-count__input{width:var(--c3-ot-dimension-125);height:48px;text-align:center;border:0;background:none;
+ color:rgb(var(--c3-st-content-foreground-color-neutral-primary));font:inherit;-moz-appearance:textfield}
+.pm-count__input::-webkit-outer-spin-button,.pm-count__input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+/* --- Product CTA: counter + button, horizontal or vertical.
+   Heights from the specification sheet: Horizontal 64 (desktop) and 72 (mobile),
+   Vertical 144. The 8 px inset against the 48 px button and 56 px mobile button
+   gives those totals, so the box is padded rather than fixed in height. --- */
+.pm-cta-row{display:flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-2xl);
+ padding:var(--c3-st-global-distance-space-inset-md) 0}
+/* Vertical is 144: the counter row and the button row are equal halves (72 each) */
+.pm-cta-col{display:flex;flex-direction:column;gap:0}
+.pm-cta-col>.pm-count{height:72px;align-items:center}
+.pm-cta-col>.pm-cta-grow{height:72px}
+.pm-cta-col .pm-cta{height:100%;width:100%}
+.pm-cta-row--stack{padding:var(--c3-st-global-distance-space-inset-md) 0}
+/* --- Price Item: radiogroup card. Selected = accent border + filled indicator + shadow --- */
+.pm-prices{display:flex;gap:var(--c3-st-global-distance-space-inline-lg)}
+.pm-price{display:flex;align-items:center;width:343px;flex:none;box-sizing:border-box;
+ padding:var(--c3-st-global-distance-space-inset-xl) var(--c3-st-global-distance-space-inset-2xl);
+ border-radius:var(--c3-st-selectable-borderRadius-size-md);border:1px solid rgb(var(--c3-st-interaction-border-color-neutral-normal));
+ background:rgb(var(--c3-st-content-background-color-default-solid-normal));cursor:pointer;text-align:left}
+.pm-price[aria-checked="true"]{border-width:2px;border-color:rgb(var(--c3-st-content-foreground-color-primary-secondary));
+ box-shadow:0 8px 16px -2px rgb(4 8 13 / .12),0 2px 4px -2px rgb(4 8 13 / .12)}
+/* heights from the specification sheet: Club 60, Regular 56, mobile 76 */
+.pm-price--club{height:60px}
+.pm-price--regular{height:56px}
+.pm-price--mobile{height:76px}
+.pm-price--mobile.pm-price--club,.pm-price--mobile.pm-price--regular{height:76px}
+.pm-price__body{display:flex;align-items:center;justify-content:space-between;width:100%;gap:var(--c3-st-global-distance-space-inline-xl)}
+.pm-price__lead{display:flex;flex-direction:column;min-width:0}
+.pm-price__right{display:flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-lg)}
+.pm-price__title{color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pm-price__save{color:rgb(var(--c3-st-content-foreground-color-primary-secondary))}
+.pm-price__amount{color:rgb(var(--c3-st-content-foreground-color-neutral-primary));white-space:nowrap}
+/* the indicator is not colour-only: a filled dot inside the ring marks the choice */
+.pm-price__radio{flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;
+ border-radius:50%;border:2px solid rgb(var(--c3-st-interaction-border-color-neutral-normal))}
+.pm-price[aria-checked="true"] .pm-price__radio{border-color:rgb(var(--c3-st-content-foreground-color-primary-secondary))}
+.pm-price[aria-checked="true"] .pm-price__radio::after{content:"";width:8px;height:8px;border-radius:50%;
+ background:rgb(var(--c3-st-content-foreground-color-primary-secondary))}
+/* --- Notifications: out-of-stock subscribe form --- */
+.pm-notify{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-2xl);width:433px}
+.pm-notify__title{color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pm-notify__text{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+.pm-notify__form{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-sm)}
+.pm-notify__input{height:48px;padding-inline:var(--c3-st-global-distance-space-inset-2xl);border-radius:var(--c3-st-selectable-borderRadius-size-md);
+ border:1px solid rgb(var(--c3-st-interaction-border-color-neutral-normal));background:none;font:inherit;
+ color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pm-notify__input::placeholder{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+/* --- points chip over the price: light accent pill with dark accent text (Figma 9518:33092) --- */
+.pm-points{display:inline-flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-xs);
+ padding:var(--c3-st-global-distance-space-inset-xs) var(--c3-st-global-distance-space-inset-sm);
+ border-radius:var(--c3-st-selectable-borderRadius-size-pill);background:rgb(var(--c3-ot-light-asemantic-color-jade-40));
+ color:rgb(var(--c3-ot-light-asemantic-color-jade-700))}
+/* --- Purchase block: price, counter, action --- */
+.pm-block{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-2xl)}
+.pm-block__price{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-xs)}
+.pm-block__line{display:flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-xl)}
+.pm-block__amount{color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pm-block__desc{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+.pm-block__bottom{display:flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-2xl)}
+/* --- CTA Floating: sticky bar with the product name and a compact action --- */
+.pm-float{display:flex;align-items:center;justify-content:space-between;gap:var(--c3-st-global-distance-space-inline-2xl);
+ width:100%;height:72px;padding-inline:var(--c3-st-global-distance-space-inset-9xl);
+ background:rgb(var(--c3-st-content-background-color-default-solid-normal));
+ border-top:1px solid rgb(var(--c3-st-interaction-border-color-neutral-normal))}
+.pm-float--mobile{height:88px;padding-inline:var(--c3-st-global-distance-space-inset-2xl)}
+.pm-float__name{color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+/* ---------- Product Top · Overview (Figma “Product Top”, node 3871:61224) ----------
+   The upper block of the product page: breadcrumbs, category, title, SKU with
+   favourite and share links, the rating line, the release-form parameters with
+   chips, and the synopsis. Geometry from the Device=Desctop variant (592 px
+   column, 24 px between the blocks of Overview, 8 px inside the heading group);
+   type and colours from the mock: title 40/44 Semi Bold #39444c, category 18
+   #75828b, rating 13 #8e9aa4, parameters 14/16 #39444c. */
+.pt{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-9xl);width:592px;max-width:100%}
+.pt__overview{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-4xl)}
+.pt__head{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-md)}
+.pt__cat{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+.pt__title{color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+/* the stand paints every h2 inside a .block card with its own 18 px heading, so the
+   component title has to out-specify that rule to keep its 40/48 scale */
+.pt .pt__title{font-size:var(--c3-ot-typography-fontSize-size-scale-250);line-height:var(--c3-ot-typography-lineHeight-300);font-weight:var(--c3-ot-typography-fontWeight-600)}
+/* meta row: SKU, a divider, the note, then the two link buttons */
+.pt__meta{display:flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-4xl);flex-wrap:wrap}
+.pt__sku{display:flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-xs);
+ color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pt__sku-copy{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:0;background:none;cursor:pointer;
+ color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+.pt__divider{width:1px;height:16px;background:rgb(var(--c3-st-interaction-border-color-neutral-normal))}
+.pt__note{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+.pt__links{display:flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-4xl)}
+.pt__link{display:inline-flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-xs);
+ border:0;background:none;cursor:pointer;padding:0;color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pt__link:hover{color:rgb(var(--c3-st-content-foreground-color-primary-secondary))}
+/* rating line: score, five stars, caption */
+.pt__rating{display:flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-2xl)}
+.pt__score{color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pt__stars{display:flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-xs)}
+.pt__star{display:block;width:20px;height:20px;color:rgb(var(--c3-st-content-foreground-color-primary-secondary))}
+.pt__star--empty{color:rgb(var(--c3-st-interaction-border-color-neutral-normal))}
+.pt__caption{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+/* key facts: two parameter rows plus the synopsis */
+.pt__facts{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-2xl)}
+.pt__param{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-2xl)}
+.pt__param-line{display:flex;gap:var(--c3-st-global-distance-space-inline-xs)}
+.pt__param-label{color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pt__param-value{color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+/* release-form previews: 80 x 64 tiles, the chosen one carries the accent border */
+.pt__previews{display:flex;flex-wrap:wrap;gap:var(--c3-st-global-distance-space-inline-md)}
+.pt__preview{width:80px;height:64px;border-radius:var(--c3-st-selectable-borderRadius-size-xs);flex:none;cursor:pointer;
+ border:1px solid rgb(var(--c3-st-interaction-border-color-neutral-normal));
+ background:rgb(var(--c3-st-content-background-color-neutral-surface));
+ background-image:repeating-linear-gradient(45deg,rgb(var(--c3-st-interaction-border-color-neutral-normal)) 0 1px,transparent 1px 6px)}
+.pt__preview[aria-pressed="true"]{border:2px solid rgb(var(--c3-st-content-foreground-color-primary-secondary));background-image:none}
+.pt__chips{display:flex;flex-wrap:wrap;gap:var(--c3-st-global-distance-space-inline-md)}
+/* Figma shows the chosen release form as an outlined chip with a 2 px accent
+   border and no fill, while C3Chip--selected paints a solid background.
+   The outlined variant is kept and only the border and the label change. */
+.pt__chips .c3-chip--selected{border:2px solid rgb(var(--c3-st-content-foreground-color-primary-secondary))}
+.pt__chips .c3-chip--selected .c3-chip__label{color:rgb(var(--c3-st-content-foreground-color-primary-secondary))}
+.pt__syn{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-sm)}
+.pt__syn-text{color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pt__syn-text b{font-weight:600}
+.pt__syn-more{align-self:flex-start;display:inline-flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-xs);
+ border:0;background:none;padding:0;cursor:pointer;color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pt__syn-more .c3-icon{transition:transform .15s ease}
+.pt__syn-more[aria-expanded="true"] .c3-icon{transform:rotate(180deg)}
+/* ---------- Product Top · Purchase (Delivery & availability) ----------
+   Reuses PurchaseModule for the buy box; this part is the two delivery rows.
+   Geometry from Figma: heading 20/28 Semi Bold, rows 16 px vertical inset with a
+   1 px divider between them, row label 16, sub-rows 14, trailing chevron 24. */
+.pt-del{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-md);width:592px;max-width:100%}
+.pt-del__head{color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pt-del__rows{display:flex;flex-direction:column}
+.pt-del__row{display:flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-xl);
+ width:100%;padding:var(--c3-st-global-distance-space-inset-2xl) 0;border:0;background:none;cursor:pointer;text-align:left}
+.pt-del__row + .pt-del__row{border-top:1px solid rgb(var(--c3-ot-light-semantic-color-slate-60))}
+.pt-del__lead{display:flex;gap:var(--c3-st-global-distance-space-inline-2xl);flex:1;min-width:0}
+.pt-del__ico{flex:none;color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pt-del__body{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-md);flex:1;min-width:0}
+.pt-del__label{color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pt-del__quote{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-xs)}
+.pt-del__quote-line{display:flex;align-items:baseline;justify-content:space-between;gap:var(--c3-st-global-distance-space-inline-md)}
+.pt-del__method{color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pt-del__time{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+.pt-del__free{color:rgb(var(--c3-st-content-foreground-color-primary-secondary))}
+.pt-del__chev{flex:none;color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+.pt-del__state{display:flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-sm);
+ color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pt-del__state .c3-icon{color:rgb(var(--c3-st-content-foreground-color-primary-secondary))}
+/* ---------- Product Top · Product details ----------
+   Parameter chips, the About paragraph, the composition table, the collapsible
+   rows and the closing disclaimer. Figma: chip 40 px pill with a 5 % blue tint,
+   section heading 20/28 Semi Bold, table header tinted with 1 px #e5ecf1 grid. */
+.pt-attr{display:flex;flex-wrap:wrap;gap:var(--c3-st-global-distance-space-inline-sm)}
+.pt-attr__item{display:inline-flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-md);
+ min-height:40px;padding:var(--c3-st-global-distance-space-inset-md) var(--c3-st-global-distance-space-inset-2xl) var(--c3-st-global-distance-space-inset-md) var(--c3-st-global-distance-space-inset-xl);
+ border-radius:var(--c3-st-selectable-borderRadius-size-pill);
+ /* the tint token is an rgb triple with its own opacity token: 5 % of the blue */
+ background:rgba(var(--c3-ot-light-semantic-color-alpha-slate-20), var(--c3-ot-light-semantic-color-alpha-slate-20-opacity));
+ color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pt-sec{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-2xl);width:592px;max-width:100%}
+.pt-sec__title{color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pt .pt-sec__title{font-size:var(--c3-ot-typography-fontSize-size-scale-125);line-height:var(--c3-ot-typography-lineHeight-175);font-weight:var(--c3-ot-typography-fontWeight-600)}
+.pt-sec__text{color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pt-sec__text b{font-weight:600}
+/* composition table: tinted header, 1 px grid, the amount column right-aligned */
+.pt-table{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-xl)}
+.pt-table__caption{color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pt-table__grid{display:flex;flex-direction:column;border:1px solid rgb(var(--c3-ot-light-semantic-color-slate-60));
+ border-radius:var(--c3-st-selectable-borderRadius-size-sm);overflow:hidden}
+.pt-table__row{display:grid;grid-template-columns:368px 128px 1fr}
+.pt-table__row + .pt-table__row{border-top:1px solid rgb(var(--c3-ot-light-semantic-color-slate-60))}
+.pt-table__cell{padding:var(--c3-st-global-distance-space-inset-xl);border-left:1px solid rgb(var(--c3-ot-light-semantic-color-slate-60));
+ color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pt-table__cell:first-child{border-left:0}
+.pt-table__cell--num{text-align:right}
+.pt-table__head{background:rgb(var(--c3-ot-light-asemantic-color-jade-80));font-weight:600}
+.pt-table__notes{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-xs);
+ color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+/* collapsible rows: a title, an optional caption and a +/− control */
+.pt-acc{display:flex;flex-direction:column}
+.pt-acc__row{display:flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-xl);width:100%;
+ padding:var(--c3-st-global-distance-space-inset-3xl) 0;border:0;background:none;cursor:pointer;text-align:left;
+ border-top:1px solid rgb(var(--c3-ot-light-semantic-color-slate-60))}
+.pt-acc__body{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-xs);flex:1;min-width:0}
+.pt-acc__title{color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pt-acc__cap{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+.pt-acc__ico{flex:none;color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pt-acc__panel{padding-bottom:var(--c3-st-global-distance-space-inset-3xl);
+ color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+.pt-acc__panel[hidden]{display:none}
+.pt-acc__more{display:inline-flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-xs);
+ margin-top:var(--c3-st-global-distance-space-stack-md);border:0;background:none;padding:0;cursor:pointer;
+ color:rgb(var(--c3-st-content-foreground-color-primary-secondary))}
+.pt__disclaimer{padding-top:var(--c3-st-global-distance-space-inset-2xl);border-top:1px solid rgb(var(--c3-ot-light-semantic-color-slate-60));
+ color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+/* ---------- Product Info (Figma “Product Info”, node 3017:21561) ----------
+   Four variants of the product information block, all built from the C3 list and
+   table components: Manufactoring details and How to Use are label/value rows,
+   Delivery is a shipping-method list, Certificates is a file list. Figma: rows are
+   separated by a 1 px #e5ecf1 line, the title is 16 Medium, the description 14
+   Regular, and the trailing caption 13 in the secondary colour. */
+.pi{display:flex;flex-direction:column;width:428px;max-width:100%}
+.pi__push{margin-top:var(--c3-st-global-distance-space-stack-4xl)}
+/* one list row: icon, title + description, optional trailing action */
+.pi__row{display:flex;align-items:flex-start;gap:var(--c3-st-global-distance-space-inline-xl);
+ width:100%;padding:var(--c3-st-global-distance-space-inset-xl) 0;border:0;background:none;text-align:left;
+ border-top:1px solid rgb(var(--c3-ot-light-semantic-color-slate-60))}
+.pi__row:first-child{border-top:0}
+.pi__ico{flex:none;display:inline-flex;align-items:center;justify-content:center;
+ width:48px;height:48px;color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pi__body{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-md);flex:1;min-width:0;
+ padding:var(--c3-st-global-distance-space-inset-xl) 0}
+.pi__title{color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pi__desc{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+.pi__cap{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+.pi__num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+ border-radius:50%;background:rgb(var(--c3-ot-light-semantic-color-slate-200));color:rgb(var(--c3-ot-light-semantic-color-alpha-white-1000))}
+/* numbered instruction steps sit under their number */
+.pi__steps{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-2xl);
+ padding:var(--c3-st-global-distance-space-inset-xl) 0}
+.pi__step{display:flex;align-items:flex-start;gap:var(--c3-st-global-distance-space-inline-2xl)}
+.pi__step-text{color:rgb(var(--c3-st-content-foreground-color-neutral-primary));flex:1;min-width:0}
+/* video poster with the duration pill, the mute glyph and the progress bar */
+.pi__video{position:relative;width:100%;border-radius:var(--c3-st-selectable-borderRadius-size-xs);overflow:hidden;background:rgb(var(--c3-ot-light-semantic-color-slate-200))}
+.pi__video img{display:block;width:100%;height:241px;object-fit:cover}
+.pi__video-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgb(var(--c3-ot-light-semantic-color-slate-100))}
+.pi__video-bar span{display:block;height:100%;width:2%;background:rgb(var(--c3-ot-light-asemantic-color-indigo-400))}
+.pi__video-pill{position:absolute;top:var(--c3-st-global-distance-space-inset-2xl);left:var(--c3-st-global-distance-space-inset-2xl);
+ display:inline-flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-md);
+ height:28px;padding:var(--c3-st-global-distance-space-inset-xs) var(--c3-st-global-distance-space-inset-md);
+ border-radius:var(--c3-st-selectable-borderRadius-size-xs);
+ background:rgb(var(--c3-st-content-foreground-color-neutral-primary));
+ color:rgb(var(--c3-ot-light-semantic-color-alpha-white-1000))}
+/* file rows: the PDF mark and the underlined file name */
+.pi__file{display:flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-2xl);
+ padding:var(--c3-st-global-distance-space-inset-md) 0}
+.pi__pdf{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;
+ border-radius:var(--c3-st-selectable-borderRadius-size-xs);border:1px solid rgb(var(--c3-ot-light-semantic-color-carmine-100));
+ color:rgb(var(--c3-ot-light-semantic-color-carmine-400))}
+.pi__file-name{color:rgb(var(--c3-st-content-foreground-color-neutral-primary));text-decoration:underline}
+.pi__file-name:hover{color:rgb(var(--c3-st-content-foreground-color-primary-secondary))}
+.pi__group{margin-top:var(--c3-st-global-distance-space-stack-4xl)}
+.pi__group-title{color:rgb(var(--c3-st-content-foreground-color-neutral-primary));
+ padding-bottom:var(--c3-st-global-distance-space-inset-md)}
+.pi__sub{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+ padding-bottom:var(--c3-st-global-distance-space-inset-md)}
+/* the ingredient table inside Manufactoring details */
+.pi__tbl{display:flex;flex-direction:column;width:100%}
+.pi__tbl-row{display:grid;grid-template-columns:1.9fr 0.9fr 0.6fr;
+ border-top:1px solid rgb(var(--c3-ot-light-semantic-color-slate-60))}
+.pi__tbl-row:first-child{border-top:0}
+.pi__tbl-cell{padding:var(--c3-st-global-distance-space-inset-2xl) var(--c3-st-global-distance-space-inset-2xl) var(--c3-st-global-distance-space-inset-2xl) 0;
+ color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+/* the serving label spans the ingredient and amount columns */
+.pi__tbl-cell--span{grid-column:span 2}
+.pi__tbl-head .pi__tbl-cell{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary));font-weight:600}
+.pi__note{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary));padding-top:var(--c3-st-global-distance-space-inset-md)}
+
+/* ---------- C3 layout entry point ----------
+   Body class of the stand (<body class="c3-main">), copied verbatim out of
+   @coralclub/c3's main.css as inlined in index.html. On the stand it lives in the
+   package style block and only sets layout variables + the base font/colour; the
+   product-page styles above are written against it, so without this rule the
+   components lose their type scale and the base foreground colour.
+   Every viewport-specific override (@media) still lives in ../assets/c3-tokens.css. */
+.c3-main{--c3-layout-paddingX:var(--c3-st-global-distance-space-inset-2xl);--c3-layout-paddingY:var(--c3-st-global-distance-space-inset-2xl);--c3-layout-marginX:var(--c3-layout-paddingX);--c3-layout-marginY:var(--c3-layout-paddingY);--c3-layout-window-paddingX:var(--c3-layout-paddingX);--c3-layout-window-paddingY:var(--c3-layout-paddingX);--c3-layout-bleed:var(--c3-layout-marginX);--c3-layout-gapX:var(--c3-st-global-distance-space-inset-md);--c3-layout-gapY:var(--c3-st-global-distance-space-inset-md);--c3-layout-width:min(100vw, 1640px);--c3-layout-opacity-disabled:.5;font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-100);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-400);--sys-line-height:var(--c3-ot-typography-lineHeight-150);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75);--sys-color:var(--c3-st-content-foreground-color-neutral-primary);--sys-color-opacity-custom:var(--c3-st-content-foreground-color-neutral-primary-opacity);color:rgba(var(--sys-color), var(--sys-color-opacity,var(--sys-color-opacity-custom,1)));--sys-background:var(--c3-st-content-background-color-default-solid-normal);--sys-background-opacity-custom:var(--c3-st-content-background-color-default-solid-normal-opacity);background-color:rgba(var(--sys-background), var(--sys-background-opacity,var(--sys-background-opacity-custom,1)))}
+
+/* ---------- Product Description (Figma “Product Description”, node 12941:177821) ----------
+   A long copy column with a sticky media card beside it. The column is a run of
+   Paragraph blocks (title + text, or title + list) separated by 32 px spacers;
+   lists come in two kinds — a 6 px bullet dot, and a 40 px ringed icon. The card
+   is an image with a black gradient overlay and the feature list on top.
+   Figma geometry: outer padding 280 px, 24 px between the columns, 808 px text
+   column, paragraph title 32/36, body 16/24, list items 16/24, dot 6 px. */
+.pd{display:flex;gap:var(--c3-st-global-distance-space-stack-4xl);width:100%;
+ padding:0 var(--c3-st-global-distance-space-inset-9xl);box-sizing:border-box}
+/* The mock only defines the wide layout. Below 1280 the two columns stack and the
+   card stops being a fixed 628 px rail, so the page stays usable on tablet and
+   phone without the fixed card pushing the document sideways. */
+@media screen and (max-width:1279px){
+ .pd{flex-direction:column;padding:0 var(--c3-st-global-distance-space-inset-4xl)}
+ .pd__col{flex:1 1 auto;max-width:none}
+ .pd__float{position:static;flex:1 1 auto;width:100%}
+ .pd__card{width:100%;height:auto;min-height:420px}
+}
+.pd__col{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-4xl);flex:1 1 808px;min-width:0;max-width:808px}
+.pd__p{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-md)}
+.pd__title{color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pd__text{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+/* the two list kinds share the C3 list structure and differ by their leading */
+.pd__list{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-md);
+ padding:var(--c3-st-global-distance-space-inset-md) 0}
+.pd__item{display:flex;align-items:flex-start;gap:var(--c3-st-global-distance-space-inline-xs)}
+.pd__dot{flex:none;display:inline-flex;justify-content:center;width:6px;padding-top:var(--c3-st-global-distance-space-inset-md)}
+.pd__dot::before{content:"";width:6px;height:6px;border-radius:50%;
+ background:rgb(var(--c3-ot-light-semantic-color-carmine-300))}
+.pd__item-text{color:rgb(var(--c3-st-content-foreground-color-neutral-primary));flex:1;min-width:0}
+/* icon rows: a 40 px ring around a 24 px glyph, 24 px to the label */
+.pd__item--icon{gap:var(--c3-st-global-distance-space-inline-2xl);align-items:center}
+.pd__ring{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;
+ border-radius:50%;border:1px solid rgb(var(--c3-ot-light-semantic-color-slate-200));
+ color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pd__item--icon .pd__item-text{padding:var(--c3-st-global-distance-space-inset-md) 0}
+/* the media card: image, gradient scrim, then the content on top */
+.pd__float{flex:0 0 628px;align-self:flex-start;position:sticky;top:var(--c3-st-global-distance-space-inset-9xl)}
+.pd__card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;
+ width:628px;height:837px;max-width:100%;border-radius:var(--c3-st-selectable-borderRadius-size-xs);overflow:hidden;
+ background:rgb(var(--c3-ot-light-semantic-color-slate-200))}
+.pd__card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pd__scrim{position:absolute;inset:0;
+ background:linear-gradient(to top, rgb(0 0 0 / 1), rgb(0 0 0 / .4))}
+.pd__card-body{position:relative;display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-2xl);
+ padding:var(--c3-st-global-distance-space-inset-9xl)}
+.pd__card-title{color:rgb(var(--c3-ot-light-semantic-color-alpha-white-1000))}
+.pd__feats{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-2xl)}
+.pd__feat{display:flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-2xl);
+ color:rgb(var(--c3-ot-light-semantic-color-alpha-white-1000))}
+.pd__feat .c3-icon{flex:none;opacity:.94}
