@@ -95,8 +95,32 @@
   .sec[data-content="categories"]{--col-gap:0px;--col-px:8px;--col-w:calc((100cqw - 2 * var(--pad-x)) / 6)}   /* 8px col padding → 16px between tiles, edges aligned with the title */
   .sec[data-content="categories"] .ai--auto .ai__title{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-112);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-150);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)}
 }
-@container sec (min-width:1280px){
+/* The category strip at its desktop step: 24 px between tiles and no side padding,
+   so the row starts and ends flush with the title above it (Figma Category Slider,
+   Platform=Desctop: 8 tiles of 137 with 24 between = 1264 across).
+
+   The threshold is the section's OWN width, so it has to clear the page gutter:
+   at 1440 the content is 1240 (1440 − 2 × 100), and at 1280 it is 1216. A 1280
+   threshold therefore never fired on a real page — the strip silently kept the
+   1024 step (8 px of side padding, 16 px between tiles) on every desktop, which is
+   what made the row look inset and the last tile run past the content edge. 1024
+   is the honest boundary: below it the gutter is 80 or less and the tighter step
+   is the intended one. */
+@container sec (min-width:1024px){
   .sec[data-content="categories"]{--col-gap:24px;--col-px:0px;--col-w:calc((100cqw - 2 * var(--pad-x) - 5 * 24px) / 6)}
+}
+/* The same desktop step for a strip that carries its own column count (data-cols).
+   The mockup's catalog head has EIGHT categories, not six, so the six-column formula
+   above cannot lay it out: the row would total more than the section is wide and the
+   last tile would run past the content edge. `--col-min` is dropped here too — it
+   guards Listing Item cards (148 px), while a category tile is a picture and may be
+   narrower than that on a narrow desktop. */
+@container sec (min-width:1024px){
+  .sec[data-cols][data-content="categories"]{
+    --col-min:0px;
+    --col-gap:24px;
+    --col-px:0px;
+  }
 }
 
 /* ---------- Section Arrows — C3Button outlined · roundedFull · icon (md at 1024, lg on desktop) ---------- */
@@ -113,7 +137,7 @@
 
 /* ---------- Platforms ---------- */
 /* Tablet 768+ */
-@container sec (min-width:768px){
+@container sec (min-width:704px){
   .sec{--pad-x:32px;--col-px:8px}
 }
 /* Tablet (1024) — Section Arrows size=md, “See all” link */
@@ -130,7 +154,7 @@
   .sec-arrow--lg{display:none!important}
 }
 /* Desktop 1280+ — Section Arrows size=lg */
-@container sec (min-width:1280px){
+@container sec (min-width:1120px){
   .sec{--pad-x:80px;--pad-y:16px;--title-gap:32px;--col-gap:24px;--col-px:0px;--col-py:0px;--items-px:0px;
        --arrow-inset:48px;--col-w:calc((100cqw - 2 * var(--pad-x) - 72px) / 4)}  /* exactly 4 lg columns across the content width */
   /* Mask: the strip is clipped to the content area (80px margins) — whatever doesn't fit is hidden */
@@ -143,9 +167,9 @@
 }
 /* Wider desktops keep the same gutter scale as the hero, the header and the footer:
    1440+ 100 · 1800+ 180 · 2200+ 280 (Figma "Margin" collection). */
-@container sec (min-width:1440px){ .sec{--pad-x:100px} }
-@container sec (min-width:1800px){ .sec{--pad-x:180px} }
-@container sec (min-width:2200px){ .sec{--pad-x:280px} }
+@container sec (min-width:1240px){ .sec{--pad-x:100px} }
+@container sec (min-width:1240px){ .sec{--pad-x:180px} }
+@container sec (min-width:1640px){ .sec{--pad-x:280px} }
 /* Arrows appear on hover over the WHOLE section, and only when there is something to scroll */
 @media (hover:hover){
   .sec:hover .sec-arrow:not([data-off]){opacity:1;pointer-events:auto}
@@ -298,7 +322,7 @@
 .sec .ai--auto{--ai-gap:var(--c3-st-global-distance-space-stack-2xl);--ai-tg:var(--c3-st-global-distance-space-stack-sm);--ai-clamp:3}
 .sec .ai--auto .ai__title{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-100);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-125);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)}
 .sec[data-content="promos"]{--col-w:252px}                       /* Mobile column 240 + 6 padding */
-@container sec (min-width:768px){
+@container sec (min-width:704px){
   .sec .ai--auto{--ai-clamp:2}
   .sec .ai--auto .ai__title{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-112);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-150);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)}
   .sec[data-content="promos"]{--col-w:256px}                     /* 240 + 8 padding */
@@ -308,14 +332,14 @@
   .sec .ai--auto .ai__title{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-125);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-600);--sys-line-height:var(--c3-ot-typography-lineHeight-175);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-62)}
   .sec[data-content="promos"]{--col-w:calc((100cqw - 48px) / 3)} /* Tablet 1024: 3 announcements per row, as in the mockup */
 }
-@container sec (min-width:1280px){
+@container sec (min-width:1120px){
   .sec[data-content="promos"]{--col-w:calc((100cqw - 160px - 72px) / 4)}
 }
 
 /* Listing Item .li--auto inside the section: C3Badge / C3Button sizes per platform (xs → sm at 1024 → lg on desktop) */
 .sec .li--auto .li__cart{--c3-button-padding:var(--c3-st-global-distance-space-inset-xl);--sys-height:var(--c3-ot-dimension-225);height:var(--sys-height);font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-87);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-100);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75);border-radius:var(--c3-st-selectable-borderRadius-size-sm);border-radius:var(--c3-st-selectable-borderRadius-size-pill)}
 @container sec (min-width:1024px){ .sec .li--auto .li__cart{--c3-button-padding:var(--c3-st-global-distance-space-inset-2xl);--sys-height:var(--c3-ot-dimension-250);height:var(--sys-height);font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-87);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-100);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75);border-radius:var(--c3-st-selectable-borderRadius-size-sm);border-radius:var(--c3-st-selectable-borderRadius-size-pill)} }
-@container sec (min-width:1280px){ .sec .li--auto .li__cart{--c3-button-padding:calc(var(--c3-st-global-distance-space-inset-3xl) - var(--c3-ot-dimension-12));--sys-height:calc(var(--c3-ot-dimension-300) - var(--c3-ot-dimension-25));height:var(--sys-height);font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-100);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-125);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75);border-radius:var(--c3-st-selectable-borderRadius-size-md);border-radius:var(--c3-st-selectable-borderRadius-size-pill)} .sec .li--auto .li__badge{--c3-badge-padding:var(--c3-st-global-distance-space-inset-lg);--sys-height:var(--c3-ot-dimension-150);height:var(--sys-height);font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-87);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-100);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)} }
+@container sec (min-width:1120px){ .sec .li--auto .li__cart{--c3-button-padding:calc(var(--c3-st-global-distance-space-inset-3xl) - var(--c3-ot-dimension-12));--sys-height:calc(var(--c3-ot-dimension-300) - var(--c3-ot-dimension-25));height:var(--sys-height);font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-100);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-125);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75);border-radius:var(--c3-st-selectable-borderRadius-size-md);border-radius:var(--c3-st-selectable-borderRadius-size-pill)} .sec .li--auto .li__badge{--c3-badge-padding:var(--c3-st-global-distance-space-inset-lg);--sys-height:var(--c3-ot-dimension-150);height:var(--sys-height);font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-87);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-100);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)} }
 
 /* --- 2. Banner — separate module (banner.css / banner.js) --- */
 /* ============================================================
@@ -419,14 +443,14 @@
 .sec .bn--auto.has-img{min-height:max(var(--bn-minh), 300px)}
 .sec[data-content="banners"]{--col-w:calc(100cqw - 20px)}           /* Mobile: full-width banner, as in the mockup (343) */
 .sec[data-content="banners"] .sec-col{--span:1 !important}
-@container sec (min-width:768px){
+@container sec (min-width:704px){
   .sec[data-content="banners"]{--col-w:calc((100cqw - 52px) / 2)}    /* Tablet 768: 2 per row */
 }
 @container sec (min-width:1024px){
   .sec[data-content="banners"]{--col-w:calc((100cqw - 48px) / 3)}
   .sec[data-content="banners"] .sec-col{--span:initial}
 }
-@container sec (min-width:1280px){
+@container sec (min-width:1120px){
   .sec .bn--auto{--bn-pt:var(--c3-st-global-distance-space-inset-6xl);--bn-px:var(--c3-st-global-distance-space-inset-7xl);--bn-pb:var(--c3-st-global-distance-space-inset-7xl);--bn-gap:var(--c3-st-global-distance-space-stack-5xl);--bn-tg:var(--c3-st-global-distance-space-stack-xl);--bn-minh:228px}
   .sec .bn--auto .bn__title{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-200);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-600);--sys-line-height:var(--c3-ot-typography-lineHeight-250);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-100)}
   .sec .bn--auto.has-img{min-height:max(var(--bn-minh), 380px)}
@@ -447,7 +471,7 @@
 .sec[data-stretch="true"][data-content="banners"] .bn--auto{--bn-minh:256px}
 /* Desktop: the Image size box is 368 px tall at 1440 wide, and the card reads as xl
    (padding 40/48/48/48, gap 32, title 36/44 Semi Bold) */
-@container sec (min-width:1280px){
+@container sec (min-width:1120px){
   .sec[data-stretch="true"][data-content="banners"]{--col-w:calc(100cqw - 2 * var(--items-px))}
   .sec[data-stretch="true"][data-content="banners"] .bn--auto.has-img{min-height:max(var(--bn-minh), 368px)}
   .sec[data-stretch="true"][data-content="banners"] .bn--auto{--bn-minh:368px;--bn-pt:var(--c3-st-global-distance-space-inset-8xl);--bn-px:var(--c3-st-global-distance-space-inset-9xl);--bn-pb:var(--c3-st-global-distance-space-inset-9xl);--bn-gap:var(--c3-st-global-distance-space-stack-6xl);--bn-tg:var(--c3-st-global-distance-space-stack-xl)}
@@ -492,13 +516,18 @@
 }
 /* The gutter between chosen columns follows the same steps as the rest of the page:
    12 px on mobile, 16 on tablet, 24 on desktop and above. */
-@container sec (min-width:768px){.sec[data-cols]{--col-gap:var(--c3-st-global-distance-space-inline-2xl)}}
-@container sec (min-width:1280px){.sec[data-cols]{--col-gap:var(--c3-st-global-distance-space-inline-4xl)}}
+@container sec (min-width:704px){.sec[data-cols]{--col-gap:var(--c3-st-global-distance-space-inline-2xl)}}
+@container sec (min-width:1120px){.sec[data-cols]{--col-gap:var(--c3-st-global-distance-space-inline-4xl)}}
 
 /* ============================================================
    DEMO PLAYGROUND (not part of the component)
    ============================================================ */
-body{margin:0;background:#eef1f3;font:400 14px/20px "Inter",system-ui,sans-serif;color:#1d262d}
+/* NB: no `background` here. This block is the stand's demo canvas, and this
+   stylesheet is linked by the assembled PAGES — which paint their own surface.
+   A background on `body` here would leak the stand's grey onto every page and
+   beat the page's own rule by order, so the canvas is left to the stand, which
+   carries its own inline copy of this block. */
+body{margin:0;font:400 14px/20px "Inter",system-ui,sans-serif;color:#1d262d}
 .stand{max-width:1520px;margin:0 auto;padding:24px 16px 64px}
 .stand h1{font:600 24px/32px "Inter";margin:0 0 4px}
 .stand .lead{margin:0 0 20px;color:#5b6872;max-width:900px}
@@ -650,8 +679,9 @@ body{margin:0;background:#eef1f3;font:400 14px/20px "Inter",system-ui,sans-serif
 .pm-float--mobile{height:88px;padding-inline:var(--c3-st-global-distance-space-inset-2xl)}
 .pm-float__name{color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
 code{font:500 12px/16px ui-monospace,Menlo,monospace;background:#eef1f3;border-radius:4px;padding:1px 5px}
-/* playground chrome keeps its own compact type; .c3-main on <body> provides the C3 tokens and Inter */
-body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:normal}
+/* playground chrome keeps its own compact type; .c3-main on <body> provides the C3 tokens and Inter.
+   No background: the pages share this stylesheet and paint their own surface. */
+body.c3-main{font-size:14px;line-height:20px;letter-spacing:normal}
 
 /* ---------- Tabs ---------- */
 .tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e1e6ea}

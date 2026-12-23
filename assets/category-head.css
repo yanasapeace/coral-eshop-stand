@@ -1,0 +1,450 @@
+/* ============================================================
+   CATEGORY HEAD — styles
+   Figma "Category Head" (RFD — Catalog — E-shop 2.0, 10169:43222).
+   Every colour, radius, distance and type step is a @coralclub/c3 token:
+   nothing here is a raw value, and no second gutter is introduced — the block
+   sits inside the page's own .mp-sec, which already supplies --page-pad.
+
+   The three platforms differ only in the spacer rungs, so the spacer is a
+   custom property (--ch-sp, set inline per block by category-head.js) and this
+   sheet only chooses the value at each breakpoint. Container queries, not
+   viewport media queries: a section must render correctly on its own, at any
+   width it is given.
+   ============================================================ */
+
+.ch {
+  display: flex;
+  flex-direction: column;
+  /* the block is a column of blocks; the gaps come from the spacers, so the
+     flex gap stays 0 and the rungs are readable straight off the mockup */
+  gap: 0;
+  min-width: 0;
+}
+
+/* The measurable box. Same split the Section uses (`.sec-host > .sec`): a block
+   cannot query its own container, so the wrapper is the container and `.ch` the
+   element whose spacers the queries below switch. */
+.ch-host { container-type: inline-size; container-name: ch; width: 100% }
+
+/* The wrapper the pinned row is moved into. It has to satisfy two rules that pull against
+   each other:
+
+     · it must be the `@container ch` the row's own rules query — its per-device padding
+       and the pill size are container queries, and a query only reaches the container's
+       descendants, so the row cannot be moved out bare;
+     · it must not shorten the row's travel. A sticky element moves only inside its
+       nearest ancestor box, so a wrapper the row's own height pins it for that height
+       and no further.
+
+   It is taken OUT of the flow and stretched over the rest of the catalog, from the point
+   where the head ends downwards. `top` is that point, which the script writes as
+   `--ch-row-top` — the row's own offset inside the head, measured after layout. The flow
+   position is preserved exactly (the row starts where the head left it, after the
+   synopsis) while the box it lives in reaches the bottom of the page, which is what the
+   sticky travel needs. */
+.ch-host--row {
+  position: absolute;
+  inset-inline: 0;
+  inset-block: var(--ch-row-top, 0px) 0;
+  pointer-events: none;
+}
+.ch-host--row > * { pointer-events: auto }
+
+/* the spacer between two blocks: one rung of the mockup's own scale */
+.ch__sp { flex: none; height: var(--ch-sp, 16px) }
+
+/* Preset rungs per platform, matching the three variants of the mockup:
+     Mobile    0 /  8 /  8 /  8 / 16
+     Tablet    8 /  4 /  8 /  8 /  8
+     Desctop  16 / 16 / 16 / 20 / 40
+
+   Each spacer names its own slot (`--top`, `--crumbs`, `--title`, `--slider`,
+   `--syn`), so the rung binds to the spacer's place in the flow rather than to a
+   positional selector — the blocks between them are divs too, and any nth-based
+   rule would have to count those as well. */
+.ch > .ch__sp--top    { --ch-sp: var(--ch-sp-top, 16px) }
+.ch > .ch__sp--crumbs { --ch-sp: var(--ch-sp-crumbs, 16px) }
+.ch > .ch__sp--title  { --ch-sp: var(--ch-sp-title, 16px) }
+.ch > .ch__sp--slider { --ch-sp: var(--ch-sp-slider, 20px) }
+.ch > .ch__sp--syn    { --ch-sp: var(--ch-sp-syn, 40px) }
+@container ch (max-width:767px) {
+  .ch { --ch-sp-top: 0px;  --ch-sp-crumbs: 8px;  --ch-sp-title: 8px;  --ch-sp-slider: 8px;  --ch-sp-syn: 16px }
+}
+@container ch (min-width:768px) {
+  .ch { --ch-sp-top: 8px;  --ch-sp-crumbs: 4px;  --ch-sp-title: 8px;  --ch-sp-slider: 8px;  --ch-sp-syn: 8px }
+}
+/* The mockup draws Platform=Tablet and Platform=Desctop at the SAME width (1024),
+   so width alone cannot tell them apart: the desktop step is the third variant of
+   one component, not a wider tablet. The caller names it with `platform: 'desktop'`.
+
+   It is scoped to `min-width:768px` on purpose: a page asks for the desktop step
+   once, but the block still has to become the MOBILE variant when that same page is
+   viewed on a phone. Without this the modifier outranked the width queries at every
+   size, and the phone got desktop rungs (16/16/16/20/40) and a desktop title. */
+@container ch (min-width:768px) {
+  .ch-host--desktop .ch { --ch-sp-top: 16px; --ch-sp-crumbs: 16px; --ch-sp-title: 16px; --ch-sp-slider: 20px; --ch-sp-syn: 40px }
+}
+/* A rung the caller passed explicitly wins over every preset above. */
+.ch > .ch__sp[style*="--ch-sp"] { height: var(--ch-sp) }
+
+/* ---------- 1 · Breadcrumbs ----------
+   C3Breadcrumbs / C3BreadcrumbItem. The trail is label--md (16/20) on the secondary
+   foreground, and it wraps rather than overflowing on a narrow page.
+
+   The mockup's block is 64 tall and its own frame explains why: pad [16,20,16,20]
+   around a row of 32 px item boxes (Figma 10169:42787 — each item is a Content frame
+   with pad [6,0,6,0] around a 16/20 label and a 16 px chevron). Both paddings belong
+   to the block; the spacers that separate it from its neighbours are siblings of it,
+   not part of it. */
+.ch .c3-breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--c3-st-global-distance-space-inset-md);
+  min-width: 0;
+  max-width: 100%;
+  padding-block: var(--c3-st-global-distance-space-inset-2xl);
+}
+/* Each item is a flex row itself, so the label and the chevron sit on one baseline.
+   Without this the item keeps `display:block`, the chevron's inline SVG drops to the
+   text baseline and grows the line box to 21 px, and the current page — the one item
+   with no chevron — is 20 px: the trail then drifts by a pixel from item to item.
+   The 6 px of block padding is the mockup's own (its Breadcrumb Item is a Content
+   frame with pad [6,0,6,0] around a 16/20 label and a 16 px chevron = 32 tall), and
+   it doubles as the link's touch target. */
+.ch .c3-breadcrumbItem {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  padding-block: var(--c3-st-global-distance-space-inset-sm);
+}
+.ch .c3-breadcrumbItem__label { overflow-wrap: anywhere; min-width: 0 }
+/* States. Only the CURRENT step is grey — it is not a link, it is where you already
+   are. Every step before it is a link and reads as normal content, turning secondary
+   on hover. The mockup's Breadcrumb Item has exactly two states for this reason
+   (`State=Default` for the trail, `State=Current` for the last one), and C3 marks the
+   last one with `--readonly`, which is what both rules below key off. */
+.ch .c3-breadcrumbItem__label { color: rgb(var(--c3-st-content-foreground-color-neutral-primary)) }
+.ch .c3-breadcrumbItem--readonly .c3-breadcrumbItem__label,
+.ch .c3-breadcrumbItem[aria-current] .c3-breadcrumbItem__label {
+  color: rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+}
+.ch .c3-breadcrumbItem:not(.c3-breadcrumbItem--readonly):hover .c3-breadcrumbItem__label {
+  color: rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+}
+.ch .c3-breadcrumbItem:focus-visible {
+  outline: 2px solid rgb(var(--c3-st-content-foreground-color-primary-primary));
+  outline-offset: 2px;
+  border-radius: var(--c3-st-selectable-borderRadius-size-xs);
+}
+.ch .c3-breadcrumbItem__iconArrow { --sys-color: var(--c3-st-content-foreground-color-neutral-secondary) }
+
+/* ---------- 2 · Page Title ----------
+   Title left, the list/filter toggle right (mobile only, as in the mockup),
+   and the item count under the title.
+   The mockup's Page Title carries 16 px of vertical padding in its content frame
+   (Figma 10169:43209, pad [16,20,16,20] around title 44 + 8 + count 20 = 104), so
+   the block is a box, not bare text. */
+.ch__title-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--c3-st-global-distance-space-stack-md);
+  padding-block: var(--c3-st-global-distance-space-inset-2xl);
+}
+.ch__title-row { display: flex; align-items: center; gap: var(--c3-st-global-distance-space-inline-xl) }
+.ch__title {
+  margin: 0;
+  min-width: 0;
+  flex: 1 1 auto;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+}
+/* The title steps down with the block, the way Page Title does in the mockup, where
+   the three device variants are 92 / 96 / 104 tall and the difference is entirely the
+   title's own line box (32 / 36 / 44 after the 16+16 padding, the 8 gap and the 20
+   count line). Those three map onto the C3 heading scale exactly:
+     Mobile  heading--md  32/32   → block 92
+     Tablet  heading--sm  28/36   → block 96
+     Desctop heading--lg  36/44   → block 104
+   The markup carries `heading--xl` as a sensible standalone default; these three
+   rules are what make it a phone, a tablet or a desktop. The mobile one has to be
+   explicit — the class on the element already sets a size, and a bare `font-size`
+   in a rule of equal weight would lose to it. */
+.ch .ch__title { font-size: var(--c3-ot-typography-fontSize-size-scale-200); line-height: var(--c3-ot-typography-lineHeight-200) }
+@container ch (min-width:768px) { .ch .ch__title { font-size: var(--c3-ot-typography-fontSize-size-scale-175); line-height: var(--c3-ot-typography-lineHeight-225) } }
+@container ch (min-width:1024px) { .ch .ch__title { font-size: var(--c3-ot-typography-fontSize-size-scale-225); line-height: var(--c3-ot-typography-lineHeight-275) } }
+/* The mockup draws Platform=Tablet and Platform=Desctop at the same 1024 width, so
+   the width query above hands them the same title. The stand shows the two side by
+   side and needs them to differ, so a caller that knows it is showing the tablet
+   variant says so — `1` in the media-ish sense of outranking the query above. */
+.ch-host--tablet .ch .ch__title { font-size: var(--c3-ot-typography-fontSize-size-scale-175); line-height: var(--c3-ot-typography-lineHeight-225) }
+.ch__count {
+  margin: 0;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+}
+/* The trailing toggle is the mobile affordance: on tablet and desktop the chip
+   row is always visible, so the control would have nothing to do. */
+.ch__toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: var(--c3-st-selectable-borderRadius-size-sm);
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+  --sys-color: var(--c3-st-content-foreground-color-neutral-primary);
+}
+.ch__toggle:hover { background: rgba(var(--c3-st-content-background-color-neutral-surface), 1) }
+.ch__toggle:focus-visible {
+  outline: 2px solid rgb(var(--c3-st-content-foreground-color-primary-primary));
+  outline-offset: 2px;
+}
+@container ch (min-width:768px) { .ch__toggle { display: none } }
+
+/* ---------- 3 · Category Slider ----------
+   Figma "Category Slider" (10169:43156): a strip of Announce Item (square
+   preview, title only) with the section arrows. The Section component already
+   renders exactly that — the items, the scroll strip and the arrows — so the
+   block is that component, stripped back to a bare strip: no section header
+   (the Page Title above is the heading) and no surface of its own. */
+.ch__slider { min-width: 0 }
+.ch__slider .sec { --pad-x: 0px; --pad-y: 0px; background: none }
+.ch__slider .c3-section__header { display: none }
+/* The mockup shows no section header here, so the strip is the first thing in
+   the block and needs no top margin of its own. */
+.ch__slider .sec-items { margin-block: 0 }
+
+/* ---------- 4 · Synopsis ----------
+   The lead paragraph, clamped to three lines on the narrow platforms as the
+   mockup does, with the "Read more" control under it.
+   The mockup's synopsis is a box too (Figma 10169:43240, pad [8,20,16,20] around
+   the text and its link, gap 6 = 102 tall), so it carries its own vertical
+   padding rather than leaning on the spacers alone. */
+.ch__syn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--c3-st-global-distance-space-stack-sm);
+  padding-block: var(--c3-st-global-distance-space-inset-md) var(--c3-st-global-distance-space-inset-2xl);
+}
+.ch__syn-text {
+  margin: 0;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+}
+.ch__syn-text.is-clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ch__syn-more {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--c3-st-global-distance-space-inline-xs);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ch__syn-more:hover { text-decoration: none }
+.ch__syn-more:focus-visible {
+  outline: 2px solid rgb(var(--c3-st-content-foreground-color-primary-primary));
+  outline-offset: 2px;
+  border-radius: var(--c3-st-selectable-borderRadius-size-xs);
+}
+
+/* ---------- 5 · Filter Category ----------
+   Figma "Filter Category" (10169:43242): a Chip Group of outlined pills that
+   scrolls sideways, led by the icon-only sort chip and a divider. It is the row that
+   pins under the header while the catalog scrolls.
+
+   The mockup gives the block its own padding per device (Figma 10169:43502, the
+   "Category Header" component set), and the side padding is part of the block — the
+   pills do not run to the block's edge:
+
+     Mobile   pad [ 4,16, 8,16]  → 44 tall
+     Tablet   pad [10, 0,10, 0]  → 52      (the page gutter already indents it)
+     Desctop  pad [16,16,16,16]  → 64
+
+   Rounded to the C3 scale below; the side values are spelled out rather than taken
+   from one shorthand, because the three devices disagree about them. */
+/* The block's side padding is what puts the first chip ON the gutter line, not inside it.
+   Measured off the catalog frame (10169:42785): the page edge is at 0, the block starts at
+   80, and the first chip lands at 100 — the same line as the "Supplements" title — because
+   the block carries 20 of padding. So the box starts 20 BEFORE the gutter and its padding
+   brings the pills back onto it; the strip can then bleed to the edge while scrolling
+   without the pills ever appearing misaligned on first paint.
+
+     Mobile   pad [ 4,16, 8,16]  → 44 tall
+     Tablet   pad [10, 0,10, 0]  → 52
+     Desctop  pad [16,20,16,20]  → the catalog frame's own numbers
+
+   `--page-pad` is the gutter; the pinned copy is outside the page's padding box, so it
+   subtracts the same amount itself. */
+.ch__filter {
+  position: relative;
+  min-width: 0;
+}
+/* `--ch-row-pad` is how much the block insets its content horizontally. The strip reads
+   it to cancel the inset and re-apply it as its own padding, so the pills stay on the
+   gutter while the strip bleeds to the page edges — see `.ch__chips`. */
+/* Mobile: 10 above and below. The chips are 32 tall, so the row is 52.
+   (The Category Header component set carries 4/8 here, but the catalog's own mobile
+   frames — "Catalog - All Products - 360+", "Catalog - Sorting - 360+" — set the row to
+   48 with [8,16,8,16], and the design calls for 10; 10 is what this follows.) */
+.ch__filter {
+  --ch-row-pad: var(--c3-st-global-distance-space-inset-2xl);
+  padding-block: var(--c3-st-global-distance-space-inset-lg);
+  padding-inline: var(--ch-row-pad);
+}
+/* Tablet: 10 / 0 — the pills already sit on the gutter, so the block adds none */
+@container ch (min-width:768px) {
+  .ch__filter {
+    --ch-row-pad: 0px;
+    padding-block: var(--c3-st-global-distance-space-inset-lg);
+    padding-inline: var(--ch-row-pad);
+  }
+  .ch__filter--pinned {
+    --ch-row-pad: var(--page-pad, 0px);
+    padding-inline: var(--ch-row-pad);
+  }
+}
+/* The pinned row is taken out of the flow, so it is no longer inside the page's own
+   padding box: it starts at the very edge of the wrapper and carries the gutter itself. */
+@container ch (min-width:1024px) {
+  .ch__filter {
+    --ch-row-pad: var(--c3-st-global-distance-space-inset-3xl);
+    padding-block: var(--c3-st-global-distance-space-inset-2xl);
+    padding-inline: var(--ch-row-pad);
+  }
+  .ch__filter--pinned {
+    --ch-row-pad: var(--page-pad, 0px);
+    padding-inline: var(--ch-row-pad);
+  }
+}
+/* The row pins under the header: it is the control you reach for while scrolling the
+   grid, and the mockup draws it as the last band of the head for exactly that reason.
+
+   A `position: sticky` element only travels inside its own containing block, and the
+   block's `.ch` is about 334 px tall — pinning the row there let it come unstuck as
+   soon as the head had scrolled past. So the row is pinned against the PAGE instead:
+   `pin` moves it out of the head and into a wrapper that spans the catalog, and this
+   rule is what does the pinning. `--ch-sticky-top` is the header's height, which the
+   page writes because the header is a separate component.
+
+   The layers are a deliberate ladder, not a guessed number. A card's badge sits at
+   `z-index: 4` in the C3 stylesheet, so the row has to clear that or the badges punch
+   through its lower edge as they pass under it. It must also stay BELOW the header and
+   everything the header opens: the search row and the menu are overlays, and a chip row
+   that outranked them cut straight across an open menu. The header sits at 40 on the
+   page, so the row is 20 — above the cards, under the bar and its panels. */
+.cat-layer-header { --cat-z-header: 40 }
+.cat-layer-row    { --cat-z-row: 20 }
+.ch__filter--pinned {
+  position: sticky;
+  top: var(--ch-sticky-top, 0px);
+  z-index: var(--cat-z-row, 20);
+  background: rgb(var(--c3-st-content-background-color-default-solid-normal));
+}
+/* The row grows a hairline along its bottom edge ONLY while it is pinned. In the head it
+   needs no line: the header already draws one at its own edge (`.cp-head::before`), and a
+   second line through the row's box cut straight across the pills — visible in the mockup
+   as a rule running behind the chips. Once the row is stuck it is the moving band's lower
+   edge, and there the line is what tells the reader the cards are passing underneath. */
+.ch__filter--pinned::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  height: 1px;
+  background: rgb(var(--c3-st-interaction-border-color-neutral-normal));
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+.ch__filter--pinned.is-pinned::after { opacity: 1 }
+.ch__chips {
+  display: flex;
+  align-items: center;
+  gap: var(--c3-st-global-distance-space-inline-md);
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  /* A sideways strip must run to the EDGES of the page, not stop at the gutter: the
+     pills scroll under the edge and the next one is half-visible, which is what tells a
+     reader the row continues. The block's own padding is cancelled here and re-applied
+     as the strip's padding, so the first chip still starts ON the gutter line while the
+     strip itself bleeds past it — the same technique the stand's Section uses for its
+     card strips (`.sec-items`).
+     `scroll-padding-inline` keeps the snapped position on the gutter too. */
+  margin-inline: calc(-1 * var(--ch-row-pad, 0px));
+  padding-inline: var(--ch-row-pad, 0px);
+  scroll-padding-inline: var(--ch-row-pad, 0px);
+  /* the pills must not be clipped by the container's radius while scrolling */
+  padding-block: var(--c3-st-global-distance-space-inset-xs);
+  margin-block: calc(-1 * var(--c3-st-global-distance-space-inset-xs));
+}
+.ch__chips::-webkit-scrollbar { display: none }
+.ch__chips > .c3-chip { flex: none }
+/* The group is the component's own markup and class, but its package rule wraps
+   (`flex-wrap: wrap`), which is right for a group that sits in a column and wrong here:
+   in the mockup this row is a single line that scrolls sideways, and at 390 px the wrap
+   broke it into five rows and pushed the sort control out of place. Inside this row the
+   group therefore does not wrap — it stays one line and lets the strip scroll. */
+.ch__chips > .c3-chipGroup {
+  flex: none;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+/* The chip's inline padding. The mockup's chip looks like "8 px of padding", but its
+   anatomy has two nested frames and both carry 8, so the text sits 16 px from the edge
+   (Figma 10169:43502, a Chip on the catalog frame):
+
+     chip 77
+      ├─ Content   pad [6, 8, 6, 8]
+      │   ├─ leading-icon 20   (visible: false, still occupies its slot)
+      │   ├─ Chip Label 61, pad [0, 8, 0, 8]
+      │   │     └─ Label TEXT 45
+      │   └─ trailing-icon 20  (visible: false)
+      └─
+
+   chip = 8 + 61 + 8, and 61 = 8 + 45 + 8. Measured against the mockup's own widths
+   (Detox 77, Hydration 106, Immunity 102) that is 16 per side — which is what C3's
+   `--size--md` already sets (`--c3-chip-padding` = inset-2xl). Re-pointing it at
+   inset-md made every pill 16 px narrower than the mockup, so it is left alone.
+
+   The sort control is the exception and is handled on its own below: it is icon-only,
+   and C3 derives its padding from the height instead. */
+.ch__chips .c3-chip { --c3-chip-padding: var(--c3-st-global-distance-space-inset-2xl) }
+/* The sort control is the icon-only chip and it is the tightest thing in the row. C3
+   works an icon-only chip's padding out from its height (`--sys-height / 2` = 16), which
+   gives a 54 px disc here; the mockup's is 36 — a 20 px glyph plus 8 and 8. The chip does
+   not carry `c3-chip--icon` in its own markup (C3 derives the icon-only form in CSS), so
+   the class cannot be used as a hook: `.ch__sort` is the marker, and it is scoped to the
+   row so it cannot leak into another chip group. */
+.ch__chips .ch__sort { --c3-chip-padding: var(--c3-st-global-distance-space-inset-md) }
+.ch__sort .c3-chip__label { display: inline-flex; align-items: center }
+/* The separator between the sort control and the filter chips. It is NOT a dark rule:
+   in the mockup it is a hairline of the same weight as a chip's own outline
+   (`--c3-st-action-border-color-neutral-subtle-normal`, which is what C3Chip paints its
+   border with — sampled off the mockup at rgb(233,233,233)). Using the chip's token
+   rather than an ink colour is also what keeps the two in step if the palette moves.
+   It is shorter than the pills, so it reads as a divider and not as a third chip. */
+.ch__divider {
+  flex: none;
+  width: 1px;
+  block-size: var(--c3-st-global-distance-space-inset-4xl);
+  background: rgba(var(--c3-st-action-border-color-neutral-subtle-normal), var(--c3-st-action-border-color-neutral-subtle-normal-opacity, 1));
+}
+.ch__chips .c3-chip:focus-visible {
+  outline: 2px solid rgb(var(--c3-st-content-foreground-color-primary-primary));
+  outline-offset: 2px;
+}

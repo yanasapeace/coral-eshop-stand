@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalog page — E-shop 2.0</title>
+<meta name="color-scheme" content="light">
+<meta name="claude:search" content="Assembled Coral Club catalog page: site header, the Category Head (breadcrumbs, page title, category slider, synopsis, filter chips), two product sections in a four-column grid, and the footer.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<!-- The @coralclub/c3 tokens the stand ships inline, split out so a page and the stand
+     share one copy instead of each carrying its own. Without it every --c3-st-* / --c3-ot-*
+     reference below resolves to nothing and the sections collapse. -->
+<link rel="stylesheet" href="../assets/c3-tokens.css">
+<!-- The C3 components c3-tokens.css does not carry: Chip and Breadcrumbs. Without
+     this the chips render unstyled — square corners, 22 px tall, display:block. -->
+<link rel="stylesheet" href="../assets/c3-addon.css">
+<!-- The Section component's own styles, taken from the stand as-is: this is the
+     stand's stylesheet, not a re-typed copy, so spacing and hover are identical. -->
+<link rel="stylesheet" href="../assets/section-component.css">
+<!-- The Category Head's own styles: its breadcrumbs, page title, synopsis and chips
+     bind the same tokens, and the slider inside it is the Section component. -->
+<link rel="stylesheet" href="../assets/category-head.css">
+<style>
+/* ============================================================
+   CATALOG PAGE — an ASSEMBLED page, kept out of the component stand.
+   Figma: "Main - 1440+" (RFD — Catalog — E-shop 2.0, node 10169:42785),
+   the catalog page, which stacks exactly these blocks:
+
+     Header          1440 x 105
+     Category Head   1440 x 406    breadcrumbs · page title · slider · synopsis · chips
+     Spacer            24
+     Section         1440 x 555    "Energy & Longevity"   + 4-column card grid
+     Section         1440 x 463    "Digestion & Detox"    + 4-column card grid
+     Spacer            64
+     Footer          1440 x 665
+
+   The page owns nothing but the composition: the header and the footer are the real
+   components embedded from ../header.html; the Category Head is window.CategoryHead;
+   the two sections are the stand's own Section component with the `products` preset
+   (its two Col Groups of two visible Cols are the mockup's 4-card row), so the cards,
+   the columns and the hover are the component's, not a copy.
+   ============================================================ */
+
+/* The page gutter — the same scale as header.html and every section on the stand
+   (Figma "Margin": Mobile 16 · Tablet 32 · desktops 80 / 100 / 180 / 280).
+   The catalog frame is 1440 wide with a 100 px margin, which is the 1440 step below.
+   Never introduce a second gutter: the header, the Category Head and the sections
+   must all start on one vertical line. */
+:root{--page-pad:280px}
+@media (width<=2199px){:root{--page-pad:180px}}
+@media (width<=1799px){:root{--page-pad:100px}}
+@media (width<=1439px){:root{--page-pad:80px}}
+@media (width<=1279px){:root{--page-pad:32px}}
+@media (width<=767px){:root{--page-pad:16px}}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#1b1f22;font:400 14px/20px Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid #004c50;outline-offset:2px;border-radius:4px}
+img{max-width:100%;display:block}
+
+/* ---------- Header slot ----------
+   The real Shop header, embedded as ../header.html?embed=1. The slot keeps the
+   header's own height so the page below never jumps, while the frame is absolute
+   inside it and grows over the page whenever a menu or the search opens — the
+   component reports its height through postMessage({type:'header:size'}).
+
+   The slot is a MINIMUM, not a fixed 105: the header is 105 tall on desktop but
+   taller on a phone (the search field drops to its own row, 156 at 390 wide), and a
+   pinned height let the frame spill out of the slot and cover the breadcrumbs below
+   it. The script writes the reported height onto the frame; the slot follows.
+
+   It stays `sticky`, not `relative`: the header is what the chip row pins itself
+   under (`--ch-sticky-top`), and a pinned row needs its anchor to hold still.
+
+   The layer ladder is explicit, because equality would make the outcome depend on DOM
+   order: the row (45) sits ABOVE the header (40), so the chips are never dimmed by the
+   header's own edge. The shadow is not on the header either — a shadow on a layer above
+   the row falls across the chips. The page paints it separately, below the row and above
+   the cards, so the row reads as a clean white band and the shadow still separates the
+   header from the content scrolling under it. */
+/* Same shape as the stand's `.b-head`: sticky, and a FIXED height that the slot
+   reserves while the frame is absolute inside it. */
+/* No fixed height: the slot's height is written by `page-header.js` as the frame's
+   height changes. A hard `height: 105px` was the reason a collapsed bar still left a
+   32 px empty band — the script lowered `min-height`, but a fixed height beats it, and
+   the slot's lower part then covered the content scrolling under it. The frame is
+   absolutely positioned inside, so the slot has no in-flow child to hold it open; the
+   script is what gives it its height. */
+.cp-head{position:sticky;top:0;z-index:40}
+/* The mockup's header ends with a 1 px divider (Figma 10169:42933, the Header instance's
+   last child is a "Spacer" of height 1 holding a line-container), and the Category Head
+   sits directly against it with no gap. Without it the bar and the page below meet with
+   no line at all once the scroll shadow is gone.
+
+   The line belongs to the BAR's lower edge, so it is placed at `--cp-bar-h` — the height
+   of the bar itself — and NOT at the slot's bottom. The two are not the same once the
+   header opens a panel: the frame is stretched to the viewport so its scrim can cover the
+   page, while the bar inside stays at the top of it. Anchoring to the slot's bottom put
+   the rule 100-odd px down, straight through the mega-menu.
+
+   It sits BELOW the frame, not on top of it: drawn above (z-index 1) the rule ran across
+   the menu and the search panel. Under the frame it still shows along the closed bar's
+   edge — the frame is transparent there — and can never cross a panel the header opens.
+   The chip row is untouched: it is a different layer entirely (z-index 20). */
+.cp-head::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: var(--cp-bar-h, 100%);
+  height: 1px;
+  background: rgb(var(--c3-st-interaction-border-color-neutral-normal));
+  pointer-events: none;
+  z-index: 0;
+}
+.cp-head::before { opacity: 0 }
+/* The rule appears only once the chip row has stuck under the bar — `is-pinned` is the
+   row's own state, which the page already tracks. Before that the row is still travelling
+   up the page and the header has no lower edge to mark: the bar simply ends and the page
+   continues, which is what the mockup draws. With the rule on from the start, the bar's
+   line and the pills' outlines read as two edges at once.
+   It stays on while the row is stuck, and the row's own hairline marks its bottom. */
+.cp-head.has-pinned-row::before { opacity: 1 }
+/* And while the header has a panel open — the mega-menu or the search — the rule goes
+   again. The panel is the surface the reader is on, and a rule across it is the one
+   artefact that survives every z-index fix, because the panel and the bar are inside the
+   same frame while the rule is drawn by the page outside it. There is nothing to divide
+   at that moment either: the panel is already the boundary between bar and page.
+   Opacity, not `visibility` or `display`, so the element keeps its box. */
+.cp-head.is-panel-open::before { opacity: 0 }
+/* The frame is lifted explicitly so the order is stated, not inherited from DOM order:
+   frame above the divider, both below the chip row. */
+.cp-head iframe { z-index: 1 }
+/* The frame is taken OUT OF FLOW so the slot reserves the bar's height instead. In flow,
+   an open menu or search — which stretches the frame to the whole viewport so its scrim
+   covers the page — also stretched the sticky slot to that height and pushed everything
+   below it down by ~750px. The slot must reserve the CLOSED bar only; an open panel floats
+   over the page and needs no room. Same shape as .mp-head on the other pages. */
+/* No `color-scheme` on the frame. It reads as a harmless hint, but a frame with
+   `color-scheme: normal` paints an opaque white backing of its own, whatever
+   `background: transparent` says — and the backing is the frame's full box, not the
+   document inside it. The bar collapses from 105 to 73 as the page scrolls (its top
+   strip hides), so the frame's lower 32 px is empty; that white backing then shows as a
+   blank band across the cards. `light` keeps the widgets' colours and drops the backing. */
+.cp-head iframe{position:absolute;inset:0;display:block;width:100%;height:105px;border:0;background:transparent;color-scheme:light}
+/* The shadow belongs to the BAR's lower edge, so it is drawn on the frame. The slot
+   reserves the closed bar height (117) while the frame follows the bar as it collapses,
+   so a shadow anchored to the slot's bottom hangs below the visible bar and reads as
+   detached — sitting on the content instead of under the header. The frame is exactly as
+   tall as the bar. It is absolutely positioned, so the shadow is not clipped by the slot,
+   and the pinned chip row below still reads as a clean white band. */
+.cp-head.is-scrolled iframe {
+  box-shadow: 0 2px 8px #04080d14, 0 2px 2px #04080d14;
+}
+/* …and the shadow goes away entirely once the chip row is docked against the header.
+   The row scrolls up to meet the bar and comes to rest directly under it, so the shadow
+   lands on the row itself — a soft grey band across a white strip — instead of on the
+   content it is meant to separate. There is nothing left to separate at that point: the
+   bar and the row are one block, and the row's own hairline marks its lower edge. */
+.cp-head.is-docked iframe { box-shadow: none }
+
+/* ---------- Section shell ----------
+   The vertical rhythm is NOT invented here: it is the mockup's own Spacer blocks,
+   read off the frame (RFD — Catalog, 10169:42785), which stacks its children with
+   gap 0 and lets dedicated spacers do the work:
+
+     Header 105 → Category Head 406      gap 0
+     Category Head → Spacer 24           gap 0
+     Spacer 24 → Section 555             gap 0
+     Section 555 → Section 463           gap 0   ← the two run edge to edge
+     Section 463 → Spacer 64             gap 0
+     Spacer 64 → Section 555             gap 0
+     Section 555 → Section 463           gap 0
+     Section 463 → Spacer 56             gap 0
+     Spacer 56 → Footer 665              gap 0
+
+   So there are exactly three distances between blocks — 24, 64 and 56 — and the
+   sections inside a group touch. The first draft of this page used a blanket 40 px
+   between every block, which both invented a gap the mockup does not have (between
+   the two sections) and lost the three that it does. */
+.cp-sec{padding:0 var(--page-pad)}
+/* The header sits directly on the Category Head — the mockup has no spacer there. */
+.cp-head + main > .cp-sec:first-child{margin-top:0}
+/* …and the Category Head carries the mockup's spacer before the first section. It is not
+   one number: the two frames disagree.
+     Main - 1440+ (desktop)       24 px, and the section's own top padding is 16
+     Catalog - All Products 360+  12 px, and the section's own top padding is 8
+   The gap from the chips to the first section title is therefore 48 on a desktop and 28
+   on a phone, which is what the mockup draws in each. */
+#catalogHead{margin-bottom:12px}
+@media (width>767px){ #catalogHead{margin-bottom:24px} }
+
+/* ---------- The pinned chip row ----------
+   The mockup's Category Header is a sticky band: its Filter Category is the last row
+   of the head and it stays under the header while the grid scrolls (Figma 10169:43502,
+   and the Scroll/Sorting frames show it pinned).
+
+   A `position: sticky` element travels only inside its own containing block, and the
+   head is about 334 px tall — pinning the row there let it come unstuck the moment the
+   head had scrolled past. This wrapper is the containing block instead: it spans the
+   head slot, the row and both product sections, so the row stays put for as long as the
+   catalog scrolls. It carries no padding of its own — the sections inside it keep their
+   own gutter, and the row brings its own. */
+/* The containing block for the pinned row's wrapper, which is taken out of the flow and
+   stretched from the end of the head to the bottom of the catalog — see `.ch-host--row`.
+   It must be positioned, since the wrapper measures itself against it. */
+.cp-scroll { position: relative }
+/* The pinned row is a direct child of the wrapper, so its containing block is the whole
+   catalog and it stays put for as long as the page scrolls. Its padding is the
+   component's own business — the block reads the page gutter from `--page-pad` and adds
+   its own inset on top, per device, exactly as the mockup does. A rule here would fight
+   those container queries and win, because it is later and more specific. */
+/* Sections inside one group run edge to edge: the 64 px spacer is the separator. */
+.cp-sec + .cp-sec{margin-top:0}
+/* The mockup's spacers after the last group: 64 px between the two groups, 56 px
+   before the footer. The footer is a sibling of <main>, not of the section, so the
+   selector reaches it through main rather than with a plain `+`. */
+main:has(> .cp-sec--last) + .cp-foot{margin-top:56px}
+
+/* The Section component brings its own surface and its own gutters, because on the
+   stand it is a block on a page of its own. Here every section already sits inside
+   .cp-sec, which supplies the page gutter, so the component's padding would double
+   the indent and its white surface would paint a card the page does not want. Zero
+   its horizontal box and let the page own it — the component's internals (grid,
+   gaps, hover) stay untouched. The vertical 16 px is the mockup's own section
+   padding, kept as is. */
+/* The section adds no gutter of its own: every block already sits inside `.cp-sec`, which
+   supplies the page gutter. `--pad-x` therefore stays 0 — and it has to, because the
+   Section derives BOTH its column width and its strip inset from it:
+
+     --col-w:    calc((100cqw - 2 * var(--pad-x) - 72px) / 4)
+     --col-inset: calc(var(--pad-x) + var(--items-px))
+
+   With the gutter in `--pad-x` the width was subtracted twice — once by `.cp-sec` and
+   again inside the formula — and the four cards came out 242 wide instead of 292, ending
+   200 px short of the row. */
+/* The section's vertical padding is the mockup's own: 8 on the phone frames, 16 on the
+   desktop frame. With the head's spacer above it that gives the 28 / 48 px the mockup
+   draws between the chip row and the first section title. */
+.cp-section .sec{--pad-x:0px;--pad-y:8px;background:none}
+@media (width>767px){ .cp-section .sec{--pad-y:16px} }
+
+/* The strips bleed to the page edges, exactly as the chips row does: the strip is pulled
+   out by the page gutter and given the same amount back as its own padding, so the cards
+   scroll under the screen edge while the first one stays on the gutter line — the line the
+   title, the chips and the header all share.
+
+   The padding is the gutter ALONE. The stand's own strip adds `--items-px` (a 2 px hair
+   space meant for a section that owns its gutter), but here the grip is the page's, and
+   the extra 2 pushed the first card 2 px past the line. `--pad-x` stays 0 so the column
+   width keeps its correct 292.
+
+   The section's own `overflow: hidden` has to go with it. On the stand the Section is the
+   outermost box and clipping keeps its strip from spilling; here the strip is deliberately
+   wider than the section — it is the page that owns the edges — so the clip cut the cards
+   off at the gutter again, which is exactly what this is meant to undo.
+
+   `--col-px` is the column's own padding, and on the narrow platforms it is 6 (the mockup
+   gives its Col pad [8,6,8,6]). That padding sits INSIDE the column, so the first card was
+   pushed 6 px in from the line the title sits on. The strip subtracts it, which puts the
+   card back on the gutter while keeping the designed spacing between cards. */
+.cp-section .sec { overflow: visible }
+.cp-section .sec-items {
+  margin-inline: calc(-1 * var(--page-pad));
+  padding-inline: calc(var(--page-pad) - var(--col-px, 0px));
+  scroll-padding-inline: calc(var(--page-pad) - var(--col-px, 0px));
+}
+/* The section's own title carries 8 px of inline start padding, which pushes its TEXT off
+   the line the cards, the chips and the head all sit on: the box is on the gutter, the
+   words are 8 px inside it. The stand's sheet sets `padding-inline-start: 0` for this, but
+   that rule loses to the one above it, so it is zeroed here as well. */
+.cp-section .sec .c3-header__label { padding-inline-start: 0 }
+
+/* ---------- Footer slot ---------- */
+.cp-foot{position:relative;background:#f7f9fa}
+.cp-foot iframe{display:block;width:100%;border:0}
+
+/* ---------- Page badge ---------- */
+.cp-top{display:flex;align-items:center;gap:8px;padding:8px var(--page-pad);background:#eef1f3;border-bottom:1px solid #e1e6ea;font:500 12px/16px Inter,system-ui,sans-serif;color:#5b6872}
+.cp-top a{color:#004c50}
+.cp-top .cp-top__sp{margin-left:auto}
+
+/* ---------- Loading placeholder ---------- */
+.cp-sk{display:flex;align-items:center;justify-content:center;min-height:420px;color:#75828b;font:500 13px/18px Inter,system-ui,sans-serif}
+.cp-sk[hidden]{display:none}
+</style>
+</head>
+<body class="c3-main">
+
+<!-- Way back to the stand: pages are separate files, so this rail explains where you are -->
+<div class="cp-top">
+  <span>Catalog page — assembled page</span>
+  <span class="cp-top__sp"></span>
+  <a href="../index.html#category-head">← Category Head on the stand</a>
+</div>
+
+<!-- Header: the real component, embedded -->
+<div class="cp-head" id="cpHead">
+  <iframe id="cpHeadFrame" src="../header.html?embed=1" title="Site header"></iframe>
+</div>
+
+<main>
+  <!-- The pinned chip row lives inside this wrapper. A sticky element travels only
+       within its own containing block, and the head is ~334 px tall — the row came
+       unstuck as soon as the head had scrolled past. This wrapper spans the head, the
+       row and both product sections, so the row stays under the header for as long as
+       the catalog scrolls. The script moves `CategoryHead`'s own row in here; nothing
+       is re-drawn. -->
+  <div class="cp-scroll">
+    <!-- Category Head — breadcrumbs, page title, synopsis, filter chips. The block is
+         window.CategoryHead, and its chip row is moved out into this wrapper below. -->
+    <section class="cp-sec" id="catalogHead">
+      <div class="cp-sk" id="cpHeadSk">Category Head…</div>
+      <div id="cpHeadHost" hidden></div>
+    </section>
+
+    <!-- "Energy & Longevity" — the stand's own Section, `products` preset: 4 columns
+         of Listing Item (lg), two groups of two visible columns, exactly the mockup's
+         row. The copy is the page's own; the cards are the component's. -->
+    <section class="cp-sec">
+      <div class="sec-host cp-section" id="cpSecEnergy"></div>
+    </section>
+
+    <!-- "Digestion & Detox" — the same component and preset with its own copy. -->
+    <section class="cp-sec cp-sec--last">
+      <div class="sec-host cp-section" id="cpSecDetox"></div>
+    </section>
+  </div>
+</main>
+
+<!-- Footer: the real component, embedded -->
+<div class="cp-foot" id="cpFoot">
+  <iframe id="cpFootFrame" src="../header.html?embed=1&amp;view=footer" title="Site footer"></iframe>
+</div>
+
+<!-- The components the page composes. Order matters: category-head.js resolves the C3
+     renderers and the icon registry from window.CoralSection, which section-component.js
+     publishes — and that registry must know the two glyphs the block uses
+     (arrow-sorting-v, layout-list). -->
+<!-- The header's own wiring — its height, its full-screen menu overlay and the mobile
+     hide-on-scroll — is shared by every Shop page, so it lives in one file rather than
+     being re-declared per page. The stand's Page builder is the reference for it.
+     The catalog names its slot differently and wants the bar height reported back (its
+     pinned chip row uses it as the sticky offset), so those two things are declared
+     here, BEFORE the module loads — it reads them as it runs. -->
+<script>
+  window.PAGE_HEADER = {
+    slot: '.cp-head',
+    onSize: () => window.__cpSyncSticky && window.__cpSyncSticky(),
+    /* The bar hides itself on scroll (from inside its own frame), so the slot keeps its
+       full height while part of it is empty. When that happens the pinned row has to come
+       up with the bar — otherwise it parks at the full height and leaves a hole where the
+       bar used to be. `onVisible` reports the bar height that is really on screen, and
+       that is what the row offsets by. */
+    onVisible: v => { window.__cpVisibleHeader = v; if (window.__cpSyncSticky) window.__cpSyncSticky(); }
+  };
+</script>
+<script src="../assets/page-header.js"></script>
+<script src="../assets/section-component.js"></script>
+<script src="../assets/category-head.js"></script>
+<script>
+(() => {
+  /* The header (its height, its full-screen menu overlay and the mobile hide-on-scroll)
+     is wired by ../assets/page-header.js, which every Shop page loads — the same code
+     the stand's Page builder uses. The catalog adds one thing to it: the pinned chip
+     row uses the bar height as its sticky offset, so the module reports it back.
+     `pinned` and `syncStickyTop` are declared below and called through this hook. */
+  let pinned = null;
+  let syncStickyTop = () => {};
+  window.__cpSyncSticky = () => syncStickyTop();
+
+  /* ---------- Footer height ----------
+     The footer is a Vue app that mounts AFTER the frame's `load`, and the frame is
+     usually already complete by the time this script runs — so measure once, keep
+     the listener for reloads, and hold the height with a ResizeObserver. */
+  const footFrame = document.getElementById('cpFootFrame');
+  function adoptFootHeight() {
+    try {
+      const doc = footFrame.contentDocument;
+      if (!doc || !doc.body) return;
+      const h = Math.ceil(Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight));
+      if (h > 0) footFrame.style.height = h + 'px';
+    } catch (_) { footFrame.style.height = '560px'; }
+  }
+  function watchFoot() {
+    adoptFootHeight();
+    setTimeout(adoptFootHeight, 400);
+    try {
+      const doc = footFrame.contentDocument;
+      if (doc && doc.body && window.ResizeObserver) new ResizeObserver(adoptFootHeight).observe(doc.body);
+    } catch (_) { /* the load-time measurements already applied */ }
+  }
+  footFrame.addEventListener('load', watchFoot);
+  if (footFrame.contentDocument && footFrame.contentDocument.readyState === 'complete') watchFoot();
+  addEventListener('resize', () => { clearTimeout(adoptFootHeight._t); adoptFootHeight._t = setTimeout(adoptFootHeight, 800); });
+
+  /* ---------- Paths ----------
+     The stand's data carries root-relative paths ('assets/…'), because in the stand
+     the page IS the root. This page lives one level down, so those resolve to
+     pages/assets/… and 404. Rewrite them here rather than editing the shared preset —
+     the component and its data stay exactly as the stand has them. */
+  const rebase = p => (!p || /^(https?:|data:|\/|\.\.\/|#)/.test(p) ? p : '../' + p);
+  function rebaseImages(root){
+    root.querySelectorAll('img').forEach(img => {
+      const s = img.getAttribute('src');
+      if (s) img.setAttribute('src', rebase(s));
+    });
+  }
+
+  const { createSection, PRESETS } = window.CoralSection;
+
+  /* ---------- Card copy ----------
+     The mockup's card is Hit badge · favourite · photo · cart · title · price — with
+     no category line under the title, which the stand's demo data carries. The preset
+     is shared, so this page maps its own copy over it instead of editing the stand:
+     same data, one difference, and the component stays the stand's. */
+  function withoutCategory(groups){
+    return groups.map(g => g.map(item => (item && item.type === 'product' ? { ...item, category: null } : item)));
+  }
+
+  /* ---------- Category Head ----------
+     The copy is the mockup's (Category Head instance 10169:42787): the trail is
+     Catalog › All products › Supplements, the heading is the category, and the chips
+     are the categories the section filters by. The block renders its own .ch-host,
+     which is the container its spacers query — nothing here pins a width: it takes
+     the page's content width and switches its rungs by itself. */
+  const HEAD = {
+    crumbs: ['Catalog', 'All products', 'Supplements'],
+    title: 'Supplements',
+    count: '56 items',
+    synopsis: {
+      text: 'The immune system is a complex system that helps protect the body from harmful viruses, bacteria, parasites and fungi. Divided into the types — innate and adaptive — this complex system must constantly differentiate between friendly and unfriendly bugs.',
+      clamp: true,
+      moreLabel: 'Read more'
+    },
+    chips: ['Energy & Longevity', 'Digestion & Detox', 'Beauty', 'Sport & Performance', 'Body Defense', 'Programs', 'Beauty & Care'],
+    /* A LIST: the row is a multi-select, so more than one category can be on. */
+    chipSelected: ['Energy & Longevity'],
+    sort: true,
+    sortLabel: 'Sort'
+  };
+
+  /* The mockup's Platform=Desctop step: the page frame is 1440 wide, and the mockup
+     draws Tablet and Desctop at the same width, so the step has to be named rather
+     than inferred. Its rungs are 16 / 16 / 16 / 20 / 40 (Figma 10169:42787).
+     The title size and the list toggle are NOT named here — the stylesheet steps the
+     title down and shows the toggle below 768 px on its own, so the same page still
+     becomes the phone variant on a phone. */
+  const headHost = document.getElementById('cpHeadHost');
+  /* The header slot — the pinned row measures itself against it. Declared here rather
+     than taken from the header module, which owns only its own frame. */
+  const head = document.getElementById('cpHead');
+  const headHeight = () => (head ? Math.ceil(head.getBoundingClientRect().height) : 0);
+  headHost.innerHTML = CategoryHead.render({
+    data: HEAD, level: 'h1', platform: 'desktop', slider: false, toggle: true
+  });
+  CategoryHead.bind(headHost);
+  /* The head must be VISIBLE before the row is pinned. `pin` measures where the row sits
+     inside the head so it can hold that place after the move, and a hidden host reports
+     zeroes for every rect — the measurement came out negative and the row was pinned to
+     the wrong line. Reveal first, then pin. */
+  document.getElementById('cpHeadSk').hidden = true;
+  headHost.hidden = false;
+
+  /* Pin the head's own chip row under the header. The mockup's Category Header is a
+     sticky band (Figma 10169:43502), and the row has to outlive the head — so it is
+     moved into a slot that spans the catalog rather than re-drawn there. The offset is
+     the header's height, which the page knows because it embeds the header. */
+  pinned = CategoryHead.pin(headHost, document.querySelector('.cp-scroll'), headHeight());
+  /* Keep the pinned row's offset in step with the header — but by the part of the header
+     that is ON SCREEN, not by the slot's height. The bar hides itself as the page
+     scrolls, and offsetting by the full height parked the row at a line the bar had
+     already left, leaving a hole between them.
+
+     The visible height is measured here rather than taken from the module's report: the
+     bar hides on an animation frame, so a single reported value is stale by the time the
+     row moves and the hole reappears. The slot's own box is the reference — the bar slides
+     up inside it — so the overlap of the two is the real height. */
+  function visibleHeaderHeight(){
+    const frame = head && head.querySelector('iframe');
+    let doc = null, bar = null;
+    try {
+      doc = frame && frame.contentDocument;
+      bar = doc && doc.querySelector('.hd');
+    } catch (e) { /* cross-origin: fall back to the slot */ }
+    if (!bar) return headHeight();
+    const r = bar.getBoundingClientRect();
+    const box = head.getBoundingClientRect();
+    const visible = Math.round(Math.min(r.bottom, box.bottom) - Math.max(r.top, box.top));
+    return Math.max(0, Math.min(headHeight(), visible));
+  }
+  syncStickyTop = function(){
+    if (!pinned) return;
+    pinned.setTop(visibleHeaderHeight());
+  };
+  addEventListener('resize', syncStickyTop);
+  /* The bar animates its own hide, so the offset is refreshed while the page scrolls —
+     one rAF per scroll keeps it in step without re-rendering the block. */
+  let stickyRaf = 0;
+  addEventListener('scroll', () => {
+    if (stickyRaf) return;
+    stickyRaf = requestAnimationFrame(() => { stickyRaf = 0; syncStickyTop(); });
+  }, { passive: true });
+  setTimeout(syncStickyTop, 400);
+  setTimeout(syncStickyTop, 1500);
+
+  /* ---------- The category slider inside the head — OFF on this page ----------
+     The mockup's Category Head on the catalog frame carries a Category Slider, but
+     with `visible: false` (Figma 10169:42787): the layer exists in the file and is
+     switched off on this page, which is why the reference render shows breadcrumbs
+     straight into the synopsis with no category strip between them. The head is the
+     component either way — the page asks it for no slider:
+
+       16 Spacer · 64 Breadcrumbs · 16 · 104 Page Title · 16 ·
+       102 synopsis · 40 · 48 Filter Category   = 406, the mockup's own height.
+
+     Without the slider the spacer that sat between the title and the strip goes too,
+     so the block collapses to the mockup's flow instead of leaving a 16 px hole.
+     The stand's own Category Head view still renders the slider. */
+
+  /* ---------- The two product sections ----------
+     Both are the same component and the same preset (`products`: two Col Groups of
+     four columns, the first two of each visible — the mockup's 4-card row), with the
+     page's own title and "Show all (12)" link. Building them from one call keeps the
+     two sections identical by construction instead of by a copy-paste. */
+  function placeProducts(hostId, title, link){
+    const host = document.getElementById(hostId);
+    if (!host || !PRESETS.products) return;
+    const p = PRESETS.products;
+    createSection(host, {
+      title, link,
+      content: p.content,
+      groups: withoutCategory(p.groups),
+      /* `extra` is the builder's "load more" switch: it appends the preset's remaining
+         items to the strip. The mockup shows one row of four, so the switch is OFF —
+         an empty list, not the preset's extra items. */
+      extra: [],
+      stretch: p.stretch,
+      showTitle: true, slider: true, arrows: true, cols: 0,
+      groupOn: [true, true],
+      /* Two Col Groups of four columns, the first two of each visible — the mockup's
+         4-card row. The hidden pair are the component's placeholder Cols. */
+      colOn: [
+        [true, true, false, false],
+        [true, true, false, false]
+      ]
+    });
+    rebaseImages(host);
+  }
+
+  placeProducts('cpSecEnergy', 'Energy & Longevity', 'Show all (12)');
+  placeProducts('cpSecDetox', 'Digestion & Detox', 'Show all (12)');
+})();
+</script>
+</body>
+</html>
