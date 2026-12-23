@@ -181,17 +181,9 @@
        the header's window had not been bound yet: the footer's zero was read as an open
        panel, the header frame was stretched to the viewport, and the page's content was
        pushed below the fold until the reader scrolled. */
-    /* The footer no longer shares header.html after the Regions feature is
-       installed. Never let its size message enter the header's sizing pipeline. */
-    if (e.source === frame.contentWindow) {
-      const d = e.data;
-      if (d && d.type === 'header:size') applySize(d);
-    }
-    const footer = document.querySelector('#mpFootFrame');
-    if (footer && e.source === footer.contentWindow && e.data?.type === 'header:size') {
-      const h = Math.ceil(e.data.h || 0);
-      if (h > 0 && h < 5000) footer.style.height = h + 'px';
-    }
+    if (!frame.contentWindow || e.source !== frame.contentWindow) return;
+    const d = e.data;
+    if (d && d.type === 'header:size') applySize(d);
   });
 
   /* ---------- 3: let the component see the page scroll ---------- */

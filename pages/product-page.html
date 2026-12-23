@@ -13,6 +13,9 @@
      share one copy instead of each carrying its own. Without it every --c3-st-* / --c3-ot-*
      reference below resolves to nothing and the sections collapse. -->
 <link rel="stylesheet" href="../assets/c3-tokens.css">
+<!-- The C3 components c3-tokens.css does not carry: Chip and Breadcrumbs. Without
+     this the chips render unstyled — square corners, 22 px tall, display:block. -->
+<link rel="stylesheet" href="../assets/c3-addon.css">
 <!-- The Section component's own styles, taken from the stand as-is: this is the
      stand's stylesheet, not a re-typed copy, so spacing and hover are identical. -->
 <link rel="stylesheet" href="../assets/section-component.css">
@@ -59,9 +62,21 @@ img{max-width:100%;display:block}
    inside it and grows over the page whenever a menu or the search opens — the
    component reports its height through postMessage({type:'header:size'}).
    Transparent, not white: the header paints its own surface. */
+/* Taken from the stand's own Page builder (`.b-head`, index.html): the slot is STICKY,
+   so the bar parks at the top of the viewport instead of scrolling away with the page —
+   that is what keeps the header on screen. A fixed `height: 105px` is right there because
+   the frame is absolute inside it and the component draws the bar at its own height; the
+   slot only has to reserve the room. The script writes the reported height onto the frame,
+   so a taller mobile bar (156px at 390 wide) is covered too. */
 .mp-head{position:sticky;top:0;z-index:20;height:105px}
 .mp-head iframe{position:absolute;inset:0;width:100%;height:105px;border:0;display:block;background:transparent;color-scheme:normal}
-.mp-head.is-scrolled{box-shadow:0 2px 8px #04080d14,0 2px 2px #04080d14}
+/* The scrolled shadow belongs to the BAR's lower edge, so it is drawn on the frame, not on
+   the slot. The slot reserves the closed bar height (117) while the frame follows the bar as
+   it collapses (down to 73) — a shadow on the slot therefore hangs 44px below the visible bar
+   and reads as detached, sitting on the content instead of under the header. The frame is
+   exactly as tall as the bar, so its bottom edge is the right place. It is absolutely
+   positioned, so the shadow is not clipped by the slot. */
+.mp-head.is-scrolled iframe{box-shadow:0 2px 8px #04080d14,0 2px 2px #04080d14}
 
 /* ---------- Section shell ----------
    Every block on the page sits in one of these, so gutters and vertical rhythm
@@ -253,6 +268,10 @@ img{max-width:100%;display:block}
 </div>
 
 <!-- The Section component (the shelf below the product), loaded from the stand's own source -->
+<!-- The header's own wiring — its height, its full-screen menu overlay and the mobile
+     hide-on-scroll — is shared by every Shop page, so it lives in one file rather than
+     being re-declared per page. The stand's Page builder is the reference for it. -->
+<script src="../assets/page-header.js"></script>
 <script src="../assets/section-component.js"></script>
 <!-- The product-page components — Product Gallery, Product Top, Product Info and the
      Purchase module — copied verbatim out of the stand's index.html. A page loads
@@ -261,21 +280,9 @@ img{max-width:100%;display:block}
 <script src="../assets/product-components.js"></script>
 <script>
 (() => {
-  /* ---------- Header height ----------
-     header.html reports its own height (the bar, or more while a menu is open) and
-     the slot follows it, so an open mega-menu overlays the page instead of being
-     clipped by a frame that is only as tall as the bar. */
-  const head = document.getElementById('mpHead');
-  const headFrame = document.getElementById('mpHeadFrame');
-  addEventListener('message', e => {
-    const d = e.data;
-    if (d && d.type === 'header:size' && e.source === headFrame.contentWindow) {
-      headFrame.style.height = Math.max(105, d.h || 0) + 'px';
-    }
-  });
-  addEventListener('scroll', () => {
-    head.classList.toggle('is-scrolled', scrollY > 8);
-  }, { passive: true });
+  /* The header (its height, its full-screen menu overlay and the mobile hide-on-scroll)
+     is wired by ../assets/page-header.js, which every Shop page loads — the same code
+     the stand's Page builder uses. It is not repeated here. */
 
   /* ---------- Footer height ----------
      The footer is a Vue app that mounts AFTER the frame's `load` event, so a

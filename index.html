@@ -33,6 +33,7 @@
 
 /* --- added for Product Top (Overview): Chip, Breadcrumbs, BreadcrumbItem, TextLabel, TextDescription --- */
 .c3-chip{--c3-chip-padding:0;--c3-chip-compressed:1;box-sizing:border-box;min-width:var(--sys-height,0);cursor:pointer;background-color:#0000;border:none;justify-content:center;align-items:center;max-width:100%;padding:0;text-decoration:none;display:inline-flex;position:relative}.c3-chip:not(:disabled,.c3-chip--disabled,.c3-chip--readonly,.c3-chip--loading):hover{text-decoration:none}.c3-chip:focus-visible{outline-style:solid}.c3-chip:disabled,.c3-chip.c3-chip--disabled,.c3-chip--disabled,.c3-chip.c3-chip--readonly,.c3-chip--readonly{cursor:default}.c3-chip__label{min-width:0;transition:opacity var(--d-sys-transitionDuration-standard) linear;text-overflow:ellipsis;white-space:nowrap;order:4;padding-inline-start:calc(var(--c3-chip-padding) * var(--c3-chip-compressed));padding-inline-end:calc(var(--c3-chip-padding) * var(--c3-chip-compressed));display:block;overflow:hidden}.c3-chip__icon,.c3-chip__trailing{--c3-chip-margin:calc((var(--sys-height) - var(--c3-icon-_width)) / 2);margin-inline-start:calc(var(--c3-chip-margin) * var(--c3-chip-compressed));margin-inline-end:calc(var(--c3-chip-margin) * var(--c3-chip-compressed))}.c3-chip__label:has(~.c3-chip__icon){padding-inline-start:var(--c3-chip-padding)}.c3-chip__label~.c3-chip__icon{margin-inline-end:calc(var(--c3-chip-margin) - var(--c3-chip-padding))}.c3-chip__label:has(~.c3-chip__trailing){padding-inline-end:var(--c3-chip-padding)}.c3-chip__label~.c3-chip__trailing{margin-inline-start:calc(var(--c3-chip-margin) - var(--c3-chip-padding))}.c3-chip__loading.c3-progress--visible~*{opacity:var(--c3-chip-colorOpacity,0)}.c3-chip--icon{--c3-chip-padding:calc(var(--sys-height) / 2)}.c3-chip--loading{cursor:default}.c3-chip--grid{grid-template-rows:1fr;grid-template-columns:repeat(auto-fit,minmax(0,auto));display:inline-grid}.c3-chip--inverse{--sys-color:unset!important;--sys-background:var(--sys-color)!important;--sys-gradient:var(--sys-color)!important}.c3-chip{--c3-chip-transitionFunction:var(--d-sys-transitionFunction-standard);--c3-icon-factor:1.2;--sys-palette-color:var(--sys-palette,var(--c3-st-action-foreground-color-neutral-normal));--sys-palette-color-opacity:var(--sys-palette-opacity,var(--c3-st-action-foreground-color-neutral-normal-opacity));--sys-color:var(--sys-palette-color);--sys-color-opacity-custom:var(--sys-palette-color-opacity);color:rgba(var(--sys-color), var(--sys-color-opacity,var(--sys-color-opacity-custom,1)));border-radius:var(--c3-st-selectable-borderRadius-size-xs);--sys-palette-border:var(--sys-palette,var(--c3-st-action-border-color-neutral-subtle-normal));--sys-palette-border-opacity:var(--sys-palette-opacity,var(--c3-st-action-border-color-neutral-subtle-normal-opacity));--sys-border:var(--sys-palette-border);--sys-border-opacity-custom:var(--sys-palette-border-opacity);border-style:solid;border-width:1px;border-color:rgba(var(--sys-border), var(--sys-border-opacity,var(--sys-border-opacity-custom,1)));transition-duration:var(--d-sys-transitionDuration-fade-enter);transition-property:grid-template-columns,background-color,background-image,border,box-shadow}.c3-chip:not(:disabled,.c3-chip--disabled,.c3-chip--readonly,.c3-chip--loading):hover{--sys-palette-background:var(--sys-palette,var(--c3-st-action-background-color-neutral-subtle-hover));--sys-palette-background-opacity:var(--sys-palette-opacity,var(--c3-st-action-background-color-neutral-subtle-hover-opacity));--sys-background:var(--sys-palette-background);--sys-background-opacity-custom:var(--sys-palette-background-opacity);background-color:rgba(var(--sys-background), var(--sys-background-opacity,var(--sys-background-opacity-custom,1)));--sys-border-opacity:0;border-color:rgba(var(--sys-border), var(--sys-border-opacity,var(--sys-border-opacity-custom,1)));transition-duration:var(--d-sys-transitionDuration-sm)}.c3-chip:not(:disabled,.c3-chip--disabled,.c3-chip--readonly,.c3-chip--loading):active{transition-duration:var(--d-sys-transitionDuration-sm)}.c3-chip:disabled,.c3-chip.c3-chip--disabled,.c3-chip--disabled{opacity:.5;transition-duration:var(--d-sys-transitionDuration-sm)}.c3-chip:focus-visible{box-shadow:var(--c3-st-elevation-onLight-focus-sm)}.c3-chip--adaptive--iconAlways{justify-content:flex-start}.c3-chip--adaptive--iconAlways>.c3-chip__icon{--c3-chip-padding:calc((var(--sys-height) - var(--c3-iconWidth)) / 2)!important}.c3-chip--adaptive--iconAlways>:not(.c3-chip__icon){display:none}.c3-chip--adaptive--block{--sys-width:100%;width:var(--sys-width)}.c3-chip--adaptive--auto{--sys-width:fit-content;width:var(--sys-width)}@media screen and (min-width:640px){.c3-chip--adaptive--iconSm{justify-content:flex-start}.c3-chip--adaptive--iconSm>.c3-chip__icon{--c3-chip-padding:calc((var(--sys-height) - var(--c3-iconWidth)) / 2)!important}.c3-chip--adaptive--iconSm>:not(.c3-chip__icon){display:none}}@media screen and (min-width:768px){.c3-chip--adaptive--iconMd{justify-content:flex-start}.c3-chip--adaptive--iconMd>.c3-chip__icon{--c3-chip-padding:calc((var(--sys-height) - var(--c3-iconWidth)) / 2)!important}.c3-chip--adaptive--iconMd>:not(.c3-chip__icon){display:none}}@media screen and (min-width:1024px){.c3-chip--adaptive--iconLg{justify-content:flex-start}.c3-chip--adaptive--iconLg>.c3-chip__icon{--c3-chip-padding:calc((var(--sys-height) - var(--c3-iconWidth)) / 2)!important}.c3-chip--adaptive--iconLg>:not(.c3-chip__icon){display:none}}@media screen and (min-width:1280px){.c3-chip--adaptive--iconXl{justify-content:flex-start}.c3-chip--adaptive--iconXl>.c3-chip__icon{--c3-chip-padding:calc((var(--sys-height) - var(--c3-iconWidth)) / 2)!important}.c3-chip--adaptive--iconXl>:not(.c3-chip__icon){display:none}}@media screen and (min-width:1536px){.c3-chip--adaptive--icon2xl{justify-content:flex-start}.c3-chip--adaptive--icon2xl>.c3-chip__icon{--c3-chip-padding:calc((var(--sys-height) - var(--c3-iconWidth)) / 2)!important}.c3-chip--adaptive--icon2xl>:not(.c3-chip__icon){display:none}}@media screen and (min-width:1920px){.c3-chip--adaptive--icon3xl{justify-content:flex-start}.c3-chip--adaptive--icon3xl>.c3-chip__icon{--c3-chip-padding:calc((var(--sys-height) - var(--c3-iconWidth)) / 2)!important}.c3-chip--adaptive--icon3xl>:not(.c3-chip__icon){display:none}}@media screen and (max-width:639px){.c3-chip--adaptive--fullSm{justify-content:flex-start}.c3-chip--adaptive--fullSm>.c3-chip__icon{--c3-chip-padding:calc((var(--sys-height) - var(--c3-iconWidth)) / 2)!important}.c3-chip--adaptive--fullSm>:not(.c3-chip__icon){display:none}}@media screen and (max-width:767px){.c3-chip--adaptive--fullMd{justify-content:flex-start}.c3-chip--adaptive--fullMd>.c3-chip__icon{--c3-chip-padding:calc((var(--sys-height) - var(--c3-iconWidth)) / 2)!important}.c3-chip--adaptive--fullMd>:not(.c3-chip__icon){display:none}}@media screen and (max-width:1023px){.c3-chip--adaptive--fullLg{justify-content:flex-start}.c3-chip--adaptive--fullLg>.c3-chip__icon{--c3-chip-padding:calc((var(--sys-height) - var(--c3-iconWidth)) / 2)!important}.c3-chip--adaptive--fullLg>:not(.c3-chip__icon){display:none}}@media screen and (max-width:1279px){.c3-chip--adaptive--fullXl{justify-content:flex-start}.c3-chip--adaptive--fullXl>.c3-chip__icon{--c3-chip-padding:calc((var(--sys-height) - var(--c3-iconWidth)) / 2)!important}.c3-chip--adaptive--fullXl>:not(.c3-chip__icon){display:none}}@media screen and (max-width:1535px){.c3-chip--adaptive--full2xl{justify-content:flex-start}.c3-chip--adaptive--full2xl>.c3-chip__icon{--c3-chip-padding:calc((var(--sys-height) - var(--c3-iconWidth)) / 2)!important}.c3-chip--adaptive--full2xl>:not(.c3-chip__icon){display:none}}@media screen and (max-width:1919px){.c3-chip--adaptive--full3xl{justify-content:flex-start}.c3-chip--adaptive--full3xl>.c3-chip__icon{--c3-chip-padding:calc((var(--sys-height) - var(--c3-iconWidth)) / 2)!important}.c3-chip--adaptive--full3xl>:not(.c3-chip__icon){display:none}}@container (width>=640px){.c3-chip--container--iconSm{justify-content:flex-start}.c3-chip--container--iconSm>.c3-chip__icon{--c3-chip-padding:calc((var(--sys-height) - var(--c3-iconWidth)) / 2)!important}.c3-chip--container--iconSm>:not(.c3-chip__icon){display:none}}@container (width>=768px){.c3-chip--container--iconMd{justify-content:flex-start}.c3-chip--container--iconMd>.c3-chip__icon{--c3-chip-padding:calc((var(--sys-height) - var(--c3-iconWidth)) / 2)!important}.c3-chip--container--iconMd>:not(.c3-chip__icon){display:none}}@container (width>=1024px){.c3-chip--container--iconLg{justify-content:flex-start}.c3-chip--container--iconLg>.c3-chip__icon{--c3-chip-padding:calc((var(--sys-height) - var(--c3-iconWidth)) / 2)!important}.c3-chip--container--iconLg>:not(.c3-chip__icon){display:none}}@container (width>=1280px){.c3-chip--container--iconXl{justify-content:flex-start}.c3-chip--container--iconXl>.c3-chip__icon{--c3-chip-padding:calc((var(--sys-height) - var(--c3-iconWidth)) / 2)!important}.c3-chip--container--iconXl>:not(.c3-chip__icon){display:none}}@container (width>=1536px){.c3-chip--container--icon2xl{justify-content:flex-start}.c3-chip--container--icon2xl>.c3-chip__icon{--c3-chip-padding:calc((var(--sys-height) - var(--c3-iconWidth)) / 2)!important}.c3-chip--container--icon2xl>:not(.c3-chip__icon){display:none}}@container (width>=1920px){.c3-chip--container--icon3xl{justify-content:flex-start}.c3-chip--container--icon3xl>.c3-chip__icon{--c3-chip-padding:calc((var(--sys-height) - var(--c3-iconWidth)) / 2)!important}.c3-chip--container--icon3xl>:not(.c3-chip__icon){display:none}}@container (width<=639px){.c3-chip--container--fullSm{justify-content:flex-start}.c3-chip--container--fullSm>.c3-chip__icon{--c3-chip-padding:calc((var(--sys-height) - var(--c3-iconWidth)) / 2)!important}.c3-chip--container--fullSm>:not(.c3-chip__icon){display:none}}@container (width<=767px){.c3-chip--container--fullMd{justify-content:flex-start}.c3-chip--container--fullMd>.c3-chip__icon{--c3-chip-padding:calc((var(--sys-height) - var(--c3-iconWidth)) / 2)!important}.c3-chip--container--fullMd>:not(.c3-chip__icon){display:none}}@container (width<=1023px){.c3-chip--container--fullLg{justify-content:flex-start}.c3-chip--container--fullLg>.c3-chip__icon{--c3-chip-padding:calc((var(--sys-height) - var(--c3-iconWidth)) / 2)!important}.c3-chip--container--fullLg>:not(.c3-chip__icon){display:none}}@container (width<=1279px){.c3-chip--container--fullXl{justify-content:flex-start}.c3-chip--container--fullXl>.c3-chip__icon{--c3-chip-padding:calc((var(--sys-height) - var(--c3-iconWidth)) / 2)!important}.c3-chip--container--fullXl>:not(.c3-chip__icon){display:none}}@container (width<=1535px){.c3-chip--container--full2xl{justify-content:flex-start}.c3-chip--container--full2xl>.c3-chip__icon{--c3-chip-padding:calc((var(--sys-height) - var(--c3-iconWidth)) / 2)!important}.c3-chip--container--full2xl>:not(.c3-chip__icon){display:none}}@container (width<=1919px){.c3-chip--container--full3xl{justify-content:flex-start}.c3-chip--container--full3xl>.c3-chip__icon{--c3-chip-padding:calc((var(--sys-height) - var(--c3-iconWidth)) / 2)!important}.c3-chip--container--full3xl>:not(.c3-chip__icon){display:none}}.c3-chip--textAlign--left{text-align:var(--d-dir-text-left,left);justify-content:flex-start}.c3-chip--textAlign--right{text-align:var(--d-dir-text-right,right);justify-content:flex-end}.c3-chip--outlined.c3-chip--selected{--sys-palette-color:var(--c3-palette-dark700,var(--c3-palette-basic700,var(--c3-st-action-foreground-color-primary-normal)));--sys-palette-color-opacity:var(--c3-palette-dark700-opacity,var(--c3-palette-basic700-opacity,var(--c3-st-action-foreground-color-primary-normal-opacity)));--sys-color:var(--sys-palette-color);--sys-color-opacity-custom:var(--sys-palette-color-opacity);color:rgba(var(--sys-color), var(--sys-color-opacity,var(--sys-color-opacity-custom,1)));--sys-border:var(--c3-st-action-foreground-color-negative-normal);--sys-border-opacity-custom:var(--c3-st-action-foreground-color-negative-normal-opacity);border-color:rgba(var(--sys-border), var(--sys-border-opacity,var(--sys-border-opacity-custom,1)))}.c3-chip:not(:disabled,.c3-chip--disabled,.c3-chip--readonly,.c3-chip--loading).c3-chip--outlined.c3-chip--selected:hover{--sys-palette-background:var(--c3-palette-dark400,var(--c3-palette-basic200,var(--c3-st-action-background-color-negative-subtle-hover)));--sys-palette-background-opacity:var(--c3-palette-dark400-opacity,var(--c3-palette-basic200-opacity,var(--c3-st-action-background-color-negative-subtle-hover-opacity)));--sys-background:var(--sys-palette-background);--sys-background-opacity-custom:var(--sys-palette-background-opacity);background-color:rgba(var(--sys-background), var(--sys-background-opacity,var(--sys-background-opacity-custom,1)))}.c3-chip--solid{--sys-palette-background:var(--sys-palette,var(--c3-st-action-background-color-neutral-subtle-normal));--sys-palette-background-opacity:var(--sys-palette-opacity,var(--c3-st-action-background-color-neutral-subtle-normal-opacity));--sys-background:var(--sys-palette-background);--sys-background-opacity-custom:var(--sys-palette-background-opacity);background-color:rgba(var(--sys-background), var(--sys-background-opacity,var(--sys-background-opacity-custom,1)));--sys-border-opacity:0;border-color:rgba(var(--sys-border), var(--sys-border-opacity,var(--sys-border-opacity-custom,1)))}.c3-chip--solid.c3-chip--selected{--sys-color:var(--c3-st-action-foreground-color-onprimary-normal);--sys-color-opacity-custom:var(--c3-st-action-foreground-color-onprimary-normal-opacity);color:rgba(var(--sys-color), var(--sys-color-opacity,var(--sys-color-opacity-custom,1)));--sys-palette-background:var(--c3-palette-dark700,var(--c3-palette-basic700,var(--c3-st-action-background-color-primary-solid-normal)));--sys-palette-background-opacity:var(--c3-palette-dark700-opacity,var(--c3-palette-basic700-opacity,var(--c3-st-action-background-color-primary-solid-normal-opacity)));--sys-background:var(--sys-palette-background);--sys-background-opacity-custom:var(--sys-palette-background-opacity);background-color:rgba(var(--sys-background), var(--sys-background-opacity,var(--sys-background-opacity-custom,1)))}.c3-chip:not(:disabled,.c3-chip--disabled,.c3-chip--readonly,.c3-chip--loading).c3-chip--solid.c3-chip--selected:hover{--sys-palette-background:var(--c3-palette-dark600,var(--c3-palette-basic800,var(--c3-st-action-background-color-primary-solid-hover)));--sys-palette-background-opacity:var(--c3-palette-dark600-opacity,var(--c3-palette-basic800-opacity,var(--c3-st-action-background-color-primary-solid-hover-opacity)));--sys-background:var(--sys-palette-background);--sys-background-opacity-custom:var(--sys-palette-background-opacity);background-color:rgba(var(--sys-background), var(--sys-background-opacity,var(--sys-background-opacity-custom,1)))}.c3-chip--size--xs{--c3-chip-padding:var(--c3-st-global-distance-space-inset-xs);box-sizing:content-box;--sys-height:var(--c3-ot-dimension-125);height:var(--sys-height);font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-enum-13);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-100);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)}.c3-chip--size--sm{--c3-chip-padding:var(--c3-st-global-distance-space-inset-xl);--sys-height:var(--c3-ot-dimension-150);height:var(--sys-height);font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-87);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-100);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)}.c3-chip--size--md{--c3-chip-padding:var(--c3-st-global-distance-space-inset-2xl);--sys-height:var(--c3-ot-dimension-200);height:var(--sys-height);font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-100);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-125);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)}.c3-chip--round{border-radius:var(--c3-st-selectable-borderRadius-size-pill)}
+.c3-chipGroup{gap:var(--c3-st-global-distance-space-inset-md);flex-wrap:wrap;display:flex}
 .c3-breadcrumbs{align-items:center;gap:var(--c3-st-global-distance-space-inset-md);flex-wrap:wrap;min-width:0;max-width:100%;display:flex}
 .c3-breadcrumbItem{min-width:0;max-width:100%;color:inherit;align-items:center;text-decoration:none;display:flex}.c3-breadcrumbItem>*{order:4}.c3-breadcrumbItem__label{overflow-wrap:anywhere;min-width:0}.c3-breadcrumbItem--back .c3-breadcrumbItem__iconArrow{order:2}.c3-breadcrumbItem--back .c3-breadcrumbItem__icon{order:6}.c3-breadcrumbItem:not(:disabled,.c3-breadcrumbItem--disabled,.c3-breadcrumbItem--readonly,.c3-breadcrumbItem--loading){cursor:pointer}.c3-breadcrumbItem{gap:var(--c3-st-global-distance-space-inset-md);font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-100);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-125);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)}.c3-breadcrumbItem__iconArrow{--c3-icon-factor:1;--sys-color:var(--c3-st-action-background-color-neutral-solid-normal);--sys-color-opacity-custom:var(--c3-st-action-background-color-neutral-solid-normal-opacity);color:rgba(var(--sys-color), var(--sys-color-opacity,var(--sys-color-opacity-custom,1)))}.c3-breadcrumbItem:not(:disabled,.c3-breadcrumbItem--disabled,.c3-breadcrumbItem--readonly,.c3-breadcrumbItem--loading):hover{--sys-color:var(--c3-st-content-foreground-color-neutral-secondary);--sys-color-opacity-custom:var(--c3-st-content-foreground-color-neutral-secondary-opacity);color:rgba(var(--sys-color), var(--sys-color-opacity,var(--sys-color-opacity-custom,1)))}.c3-breadcrumbItem:not(:disabled,.c3-breadcrumbItem--disabled,.c3-breadcrumbItem--readonly,.c3-breadcrumbItem--loading):hover .c3-breadcrumbItem__iconArrow{--sys-color:var(--c3-st-action-background-color-neutral-solid-normal);--sys-color-opacity-custom:var(--c3-st-action-background-color-neutral-solid-normal-opacity);color:rgba(var(--sys-color), var(--sys-color-opacity,var(--sys-color-opacity-custom,1)))}.c3-breadcrumbItem--readonly{--sys-color:var(--c3-st-content-foreground-color-neutral-secondary);--sys-color-opacity-custom:var(--c3-st-content-foreground-color-neutral-secondary-opacity);color:rgba(var(--sys-color), var(--sys-color-opacity,var(--sys-color-opacity-custom,1)))}
 .c3-textLabel--size--xs{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-enum-13);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-100);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)}.c3-textLabel--size--sm{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-87);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-100);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)}.c3-textLabel--size--md{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-100);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-125);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)}.c3-textLabel--size--lg{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-112);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-150);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)}
@@ -587,6 +588,10 @@ body{margin:0;background:#eef1f3;font:400 14px/20px "Inter",system-ui,sans-serif
 .block h2{font:600 18px/24px "Inter";margin:0 0 4px;color:#39444c}
 .block p.note{margin:0 0 20px;color:#75828b;font-size:13px}
 .row{display:flex;gap:32px;align-items:flex-start;overflow-x:auto;padding-bottom:4px}
+/* The pinned chip row demo: a scroll box tall enough for the row to travel, so the
+   sticking is visible without scrolling the whole stand page. */
+.chpin{position:relative;max-height:420px;overflow-y:auto;border:1px solid #e1e6ea;border-radius:12px;padding:0 16px 24px}
+.chpin .ch__filter{padding-inline:0}
 .cell{flex:none;display:flex;flex-direction:column;gap:10px}
 .cell__label{font:600 12px/16px "Inter";color:#75828b;display:flex;gap:8px;align-items:baseline}
 .cell__label i{font-style:normal;font-weight:500;color:#a3adb4}
@@ -635,9 +640,9 @@ body{margin:0;background:#eef1f3;font:400 14px/20px "Inter",system-ui,sans-serif
 .pm-count__btn{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;
  border-radius:var(--c3-st-selectable-borderRadius-size-sm);border:0;background:none;cursor:pointer;
  color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
-.pm-count__btn:disabled{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary));cursor:default}
+.pm-count__btn:disabled{color: rgba(var(--c3-st-content-foreground-color-neutral-secondary), var(--c3-st-content-foreground-color-neutral-secondary-opacity, 1));cursor:default}
 .pm-count__input{width:var(--c3-ot-dimension-125);height:48px;text-align:center;border:0;background:none;
- color:rgb(var(--c3-st-content-foreground-color-neutral-primary));font:inherit;-moz-appearance:textfield}
+ color: rgba(var(--c3-st-content-foreground-color-neutral-primary), var(--c3-st-content-foreground-color-neutral-primary-opacity, 1));font:inherit;-moz-appearance:textfield}
 .pm-count__input::-webkit-outer-spin-button,.pm-count__input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 /* --- Product CTA: counter + button, horizontal or vertical.
    Heights from the specification sheet: Horizontal 64 (desktop) and 72 (mobile),
@@ -657,7 +662,7 @@ body{margin:0;background:#eef1f3;font:400 14px/20px "Inter",system-ui,sans-serif
  padding:var(--c3-st-global-distance-space-inset-xl) var(--c3-st-global-distance-space-inset-2xl);
  border-radius:var(--c3-st-selectable-borderRadius-size-md);border:1px solid rgb(var(--c3-st-interaction-border-color-neutral-normal));
  background:rgb(var(--c3-st-content-background-color-default-solid-normal));cursor:pointer;text-align:left}
-.pm-price[aria-checked="true"]{border-width:2px;border-color:rgb(var(--c3-st-content-foreground-color-primary-secondary));
+.pm-price[aria-checked="true"]{border-width:2px;border-color: rgba(var(--c3-st-content-foreground-color-primary-secondary), var(--c3-st-content-foreground-color-primary-secondary-opacity, 1));
  box-shadow:0 8px 16px -2px rgb(4 8 13 / .12),0 2px 4px -2px rgb(4 8 13 / .12)}
 /* heights from the specification sheet: Club 60, Regular 56, mobile 76 */
 .pm-price--club{height:60px}
@@ -669,7 +674,7 @@ body{margin:0;background:#eef1f3;font:400 14px/20px "Inter",system-ui,sans-serif
 .pm-price__right{display:flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-lg)}
 .pm-price__title{color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
 .pm-price__save{color:rgb(var(--c3-st-content-foreground-color-primary-secondary))}
-.pm-price__amount{color:rgb(var(--c3-st-content-foreground-color-neutral-primary));white-space:nowrap}
+.pm-price__amount{color: rgba(var(--c3-st-content-foreground-color-neutral-primary), var(--c3-st-content-foreground-color-neutral-primary-opacity, 1));white-space:nowrap}
 /* the indicator is not colour-only: a filled dot inside the ring marks the choice */
 .pm-price__radio{flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;
  border-radius:50%;border:2px solid rgb(var(--c3-st-interaction-border-color-neutral-normal))}
@@ -860,7 +865,7 @@ body{margin:0;background:#eef1f3;font:400 14px/20px "Inter",system-ui,sans-serif
 .pi__steps{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-2xl);
  padding:var(--c3-st-global-distance-space-inset-xl) 0}
 .pi__step{display:flex;align-items:flex-start;gap:var(--c3-st-global-distance-space-inline-2xl)}
-.pi__step-text{color:rgb(var(--c3-st-content-foreground-color-neutral-primary));flex:1;min-width:0}
+.pi__step-text{color: rgba(var(--c3-st-content-foreground-color-neutral-primary), var(--c3-st-content-foreground-color-neutral-primary-opacity, 1));flex:1;min-width:0}
 /* video poster with the duration pill, the mute glyph and the progress bar */
 .pi__video{position:relative;width:100%;border-radius:var(--c3-st-selectable-borderRadius-size-xs);overflow:hidden;background:rgb(var(--c3-ot-light-semantic-color-slate-200))}
 .pi__video img{display:block;width:100%;height:241px;object-fit:cover}
@@ -878,12 +883,12 @@ body{margin:0;background:#eef1f3;font:400 14px/20px "Inter",system-ui,sans-serif
 .pi__pdf{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;
  border-radius:var(--c3-st-selectable-borderRadius-size-xs);border:1px solid rgb(var(--c3-ot-light-semantic-color-carmine-100));
  color:rgb(var(--c3-ot-light-semantic-color-carmine-400))}
-.pi__file-name{color:rgb(var(--c3-st-content-foreground-color-neutral-primary));text-decoration:underline}
+.pi__file-name{color: rgba(var(--c3-st-content-foreground-color-neutral-primary), var(--c3-st-content-foreground-color-neutral-primary-opacity, 1));text-decoration:underline}
 .pi__file-name:hover{color:rgb(var(--c3-st-content-foreground-color-primary-secondary))}
 .pi__group{margin-top:var(--c3-st-global-distance-space-stack-4xl)}
-.pi__group-title{color:rgb(var(--c3-st-content-foreground-color-neutral-primary));
+.pi__group-title{color: rgba(var(--c3-st-content-foreground-color-neutral-primary), var(--c3-st-content-foreground-color-neutral-primary-opacity, 1));
  padding-bottom:var(--c3-st-global-distance-space-inset-md)}
-.pi__sub{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+.pi__sub{color: rgba(var(--c3-st-content-foreground-color-neutral-secondary), var(--c3-st-content-foreground-color-neutral-secondary-opacity, 1));
  padding-bottom:var(--c3-st-global-distance-space-inset-md)}
 /* the ingredient table inside Manufactoring details */
 .pi__tbl{display:flex;flex-direction:column;width:100%}
@@ -894,8 +899,8 @@ body{margin:0;background:#eef1f3;font:400 14px/20px "Inter",system-ui,sans-serif
  color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
 /* the serving label spans the ingredient and amount columns */
 .pi__tbl-cell--span{grid-column:span 2}
-.pi__tbl-head .pi__tbl-cell{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary));font-weight:600}
-.pi__note{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary));padding-top:var(--c3-st-global-distance-space-inset-md)}
+.pi__tbl-head .pi__tbl-cell{color: rgba(var(--c3-st-content-foreground-color-neutral-secondary), var(--c3-st-content-foreground-color-neutral-secondary-opacity, 1));font-weight:600}
+.pi__note{color: rgba(var(--c3-st-content-foreground-color-neutral-secondary), var(--c3-st-content-foreground-color-neutral-secondary-opacity, 1));padding-top:var(--c3-st-global-distance-space-inset-md)}
 /* ---------- Product Description (Figma “Product Description”, node 12941:177821) ----------
    A long copy column with a sticky media card beside it. The column is a run of
    Paragraph blocks (title + text, or title + list) separated by 32 px spacers;
@@ -925,7 +930,7 @@ body{margin:0;background:#eef1f3;font:400 14px/20px "Inter",system-ui,sans-serif
 .pd__dot{flex:none;display:inline-flex;justify-content:center;width:6px;padding-top:var(--c3-st-global-distance-space-inset-md)}
 .pd__dot::before{content:"";width:6px;height:6px;border-radius:50%;
  background:rgb(var(--c3-ot-light-semantic-color-carmine-300))}
-.pd__item-text{color:rgb(var(--c3-st-content-foreground-color-neutral-primary));flex:1;min-width:0}
+.pd__item-text{color: rgba(var(--c3-st-content-foreground-color-neutral-primary), var(--c3-st-content-foreground-color-neutral-primary-opacity, 1));flex:1;min-width:0}
 /* icon rows: a 40 px ring around a 24 px glyph, 24 px to the label */
 .pd__item--icon{gap:var(--c3-st-global-distance-space-inline-2xl);align-items:center}
 .pd__ring{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;
@@ -1254,6 +1259,1365 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
 }
 @media (max-width:1023px){
 }
+
+/* ============================================================
+   CATEGORY HEAD — styles
+   Figma "Category Head" (RFD — Catalog — E-shop 2.0, 10169:43222).
+   Every colour, radius, distance and type step is a @coralclub/c3 token:
+   nothing here is a raw value, and no second gutter is introduced — the block
+   sits inside the page's own .mp-sec, which already supplies --page-pad.
+
+   The three platforms differ only in the spacer rungs, so the spacer is a
+   custom property (--ch-sp, set inline per block by category-head.js) and this
+   sheet only chooses the value at each breakpoint. Container queries, not
+   viewport media queries: a section must render correctly on its own, at any
+   width it is given.
+   ============================================================ */
+
+.ch {
+  display: flex;
+  flex-direction: column;
+  /* the block is a column of blocks; the gaps come from the spacers, so the
+     flex gap stays 0 and the rungs are readable straight off the mockup */
+  gap: 0;
+  min-width: 0;
+}
+
+/* ============================================================
+   CATEGORY HEAD — styles
+   Figma "Category Head" (RFD — Catalog — E-shop 2.0, 10169:43222).
+   Every colour, radius, distance and type step is a @coralclub/c3 token:
+   nothing here is a raw value, and no second gutter is introduced — the block
+   sits inside the page's own .mp-sec, which already supplies --page-pad.
+
+   The three platforms differ only in the spacer rungs, so the spacer is a
+   custom property (--ch-sp, set inline per block by category-head.js) and this
+   sheet only chooses the value at each breakpoint. Container queries, not
+   viewport media queries: a section must render correctly on its own, at any
+   width it is given.
+   ============================================================ */
+
+.ch {
+  display: flex;
+  flex-direction: column;
+  /* the block is a column of blocks; the gaps come from the spacers, so the
+     flex gap stays 0 and the rungs are readable straight off the mockup */
+  gap: 0;
+  min-width: 0;
+}
+
+/* ============================================================
+   CATEGORY HEAD — styles
+   Figma "Category Head" (RFD — Catalog — E-shop 2.0, 10169:43222).
+   Every colour, radius, distance and type step is a @coralclub/c3 token:
+   nothing here is a raw value, and no second gutter is introduced — the block
+   sits inside the page's own .mp-sec, which already supplies --page-pad.
+
+   The three platforms differ only in the spacer rungs, so the spacer is a
+   custom property (--ch-sp, set inline per block by category-head.js) and this
+   sheet only chooses the value at each breakpoint. Container queries, not
+   viewport media queries: a section must render correctly on its own, at any
+   width it is given.
+   ============================================================ */
+
+.ch {
+  display: flex;
+  flex-direction: column;
+  /* the block is a column of blocks; the gaps come from the spacers, so the
+     flex gap stays 0 and the rungs are readable straight off the mockup */
+  gap: 0;
+  min-width: 0;
+}
+
+/* ============================================================
+   CATEGORY HEAD — styles
+   Figma "Category Head" (RFD — Catalog — E-shop 2.0, 10169:43222).
+   Every colour, radius, distance and type step is a @coralclub/c3 token:
+   nothing here is a raw value, and no second gutter is introduced — the block
+   sits inside the page's own .mp-sec, which already supplies --page-pad.
+
+   The three platforms differ only in the spacer rungs, so the spacer is a
+   custom property (--ch-sp, set inline per block by category-head.js) and this
+   sheet only chooses the value at each breakpoint. Container queries, not
+   viewport media queries: a section must render correctly on its own, at any
+   width it is given.
+   ============================================================ */
+
+.ch {
+  display: flex;
+  flex-direction: column;
+  /* the block is a column of blocks; the gaps come from the spacers, so the
+     flex gap stays 0 and the rungs are readable straight off the mockup */
+  gap: 0;
+  min-width: 0;
+}
+
+/* ============================================================
+   CATEGORY HEAD — styles
+   Figma "Category Head" (RFD — Catalog — E-shop 2.0, 10169:43222).
+   Every colour, radius, distance and type step is a @coralclub/c3 token:
+   nothing here is a raw value, and no second gutter is introduced — the block
+   sits inside the page's own .mp-sec, which already supplies --page-pad.
+
+   The three platforms differ only in the spacer rungs, so the spacer is a
+   custom property (--ch-sp, set inline per block by category-head.js) and this
+   sheet only chooses the value at each breakpoint. Container queries, not
+   viewport media queries: a section must render correctly on its own, at any
+   width it is given.
+   ============================================================ */
+
+.ch {
+  display: flex;
+  flex-direction: column;
+  /* the block is a column of blocks; the gaps come from the spacers, so the
+     flex gap stays 0 and the rungs are readable straight off the mockup */
+  gap: 0;
+  min-width: 0;
+}
+
+/* ============================================================
+   CATEGORY HEAD — styles
+   Figma "Category Head" (RFD — Catalog — E-shop 2.0, 10169:43222).
+   Every colour, radius, distance and type step is a @coralclub/c3 token:
+   nothing here is a raw value, and no second gutter is introduced — the block
+   sits inside the page's own .mp-sec, which already supplies --page-pad.
+
+   The three platforms differ only in the spacer rungs, so the spacer is a
+   custom property (--ch-sp, set inline per block by category-head.js) and this
+   sheet only chooses the value at each breakpoint. Container queries, not
+   viewport media queries: a section must render correctly on its own, at any
+   width it is given.
+   ============================================================ */
+
+.ch {
+  display: flex;
+  flex-direction: column;
+  /* the block is a column of blocks; the gaps come from the spacers, so the
+     flex gap stays 0 and the rungs are readable straight off the mockup */
+  gap: 0;
+  min-width: 0;
+}
+
+/* ============================================================
+   CATEGORY HEAD — styles
+   Figma "Category Head" (RFD — Catalog — E-shop 2.0, 10169:43222).
+   Every colour, radius, distance and type step is a @coralclub/c3 token:
+   nothing here is a raw value, and no second gutter is introduced — the block
+   sits inside the page's own .mp-sec, which already supplies --page-pad.
+
+   The three platforms differ only in the spacer rungs, so the spacer is a
+   custom property (--ch-sp, set inline per block by category-head.js) and this
+   sheet only chooses the value at each breakpoint. Container queries, not
+   viewport media queries: a section must render correctly on its own, at any
+   width it is given.
+   ============================================================ */
+
+.ch {
+  display: flex;
+  flex-direction: column;
+  /* the block is a column of blocks; the gaps come from the spacers, so the
+     flex gap stays 0 and the rungs are readable straight off the mockup */
+  gap: 0;
+  min-width: 0;
+}
+
+/* ============================================================
+   CATEGORY HEAD — styles
+   Figma "Category Head" (RFD — Catalog — E-shop 2.0, 10169:43222).
+   Every colour, radius, distance and type step is a @coralclub/c3 token:
+   nothing here is a raw value, and no second gutter is introduced — the block
+   sits inside the page's own .mp-sec, which already supplies --page-pad.
+
+   The three platforms differ only in the spacer rungs, so the spacer is a
+   custom property (--ch-sp, set inline per block by category-head.js) and this
+   sheet only chooses the value at each breakpoint. Container queries, not
+   viewport media queries: a section must render correctly on its own, at any
+   width it is given.
+   ============================================================ */
+
+.ch {
+  display: flex;
+  flex-direction: column;
+  /* the block is a column of blocks; the gaps come from the spacers, so the
+     flex gap stays 0 and the rungs are readable straight off the mockup */
+  gap: 0;
+  min-width: 0;
+}
+
+/* ============================================================
+   CATEGORY HEAD — styles
+   Figma "Category Head" (RFD — Catalog — E-shop 2.0, 10169:43222).
+   Every colour, radius, distance and type step is a @coralclub/c3 token:
+   nothing here is a raw value, and no second gutter is introduced — the block
+   sits inside the page's own .mp-sec, which already supplies --page-pad.
+
+   The three platforms differ only in the spacer rungs, so the spacer is a
+   custom property (--ch-sp, set inline per block by category-head.js) and this
+   sheet only chooses the value at each breakpoint. Container queries, not
+   viewport media queries: a section must render correctly on its own, at any
+   width it is given.
+   ============================================================ */
+
+.ch {
+  display: flex;
+  flex-direction: column;
+  /* the block is a column of blocks; the gaps come from the spacers, so the
+     flex gap stays 0 and the rungs are readable straight off the mockup */
+  gap: 0;
+  min-width: 0;
+}
+
+/* ============================================================
+   CATEGORY HEAD — styles
+   Figma "Category Head" (RFD — Catalog — E-shop 2.0, 10169:43222).
+   Every colour, radius, distance and type step is a @coralclub/c3 token:
+   nothing here is a raw value, and no second gutter is introduced — the block
+   sits inside the page's own .mp-sec, which already supplies --page-pad.
+
+   The three platforms differ only in the spacer rungs, so the spacer is a
+   custom property (--ch-sp, set inline per block by category-head.js) and this
+   sheet only chooses the value at each breakpoint. Container queries, not
+   viewport media queries: a section must render correctly on its own, at any
+   width it is given.
+   ============================================================ */
+
+.ch {
+  display: flex;
+  flex-direction: column;
+  /* the block is a column of blocks; the gaps come from the spacers, so the
+     flex gap stays 0 and the rungs are readable straight off the mockup */
+  gap: 0;
+  min-width: 0;
+}
+
+/* ============================================================
+   CATEGORY HEAD — styles
+   Figma "Category Head" (RFD — Catalog — E-shop 2.0, 10169:43222).
+   Every colour, radius, distance and type step is a @coralclub/c3 token:
+   nothing here is a raw value, and no second gutter is introduced — the block
+   sits inside the page's own .mp-sec, which already supplies --page-pad.
+
+   The three platforms differ only in the spacer rungs, so the spacer is a
+   custom property (--ch-sp, set inline per block by category-head.js) and this
+   sheet only chooses the value at each breakpoint. Container queries, not
+   viewport media queries: a section must render correctly on its own, at any
+   width it is given.
+   ============================================================ */
+
+.ch {
+  display: flex;
+  flex-direction: column;
+  /* the block is a column of blocks; the gaps come from the spacers, so the
+     flex gap stays 0 and the rungs are readable straight off the mockup */
+  gap: 0;
+  min-width: 0;
+}
+
+/* ============================================================
+   CATEGORY HEAD — styles
+   Figma "Category Head" (RFD — Catalog — E-shop 2.0, 10169:43222).
+   Every colour, radius, distance and type step is a @coralclub/c3 token:
+   nothing here is a raw value, and no second gutter is introduced — the block
+   sits inside the page's own .mp-sec, which already supplies --page-pad.
+
+   The three platforms differ only in the spacer rungs, so the spacer is a
+   custom property (--ch-sp, set inline per block by category-head.js) and this
+   sheet only chooses the value at each breakpoint. Container queries, not
+   viewport media queries: a section must render correctly on its own, at any
+   width it is given.
+   ============================================================ */
+
+.ch {
+  display: flex;
+  flex-direction: column;
+  /* the block is a column of blocks; the gaps come from the spacers, so the
+     flex gap stays 0 and the rungs are readable straight off the mockup */
+  gap: 0;
+  min-width: 0;
+}
+
+/* ============================================================
+   CATEGORY HEAD — styles
+   Figma "Category Head" (RFD — Catalog — E-shop 2.0, 10169:43222).
+   Every colour, radius, distance and type step is a @coralclub/c3 token:
+   nothing here is a raw value, and no second gutter is introduced — the block
+   sits inside the page's own .mp-sec, which already supplies --page-pad.
+
+   The three platforms differ only in the spacer rungs, so the spacer is a
+   custom property (--ch-sp, set inline per block by category-head.js) and this
+   sheet only chooses the value at each breakpoint. Container queries, not
+   viewport media queries: a section must render correctly on its own, at any
+   width it is given.
+   ============================================================ */
+
+.ch {
+  display: flex;
+  flex-direction: column;
+  /* the block is a column of blocks; the gaps come from the spacers, so the
+     flex gap stays 0 and the rungs are readable straight off the mockup */
+  gap: 0;
+  min-width: 0;
+}
+
+/* ============================================================
+   CATEGORY HEAD — styles
+   Figma "Category Head" (RFD — Catalog — E-shop 2.0, 10169:43222).
+   Every colour, radius, distance and type step is a @coralclub/c3 token:
+   nothing here is a raw value, and no second gutter is introduced — the block
+   sits inside the page's own .mp-sec, which already supplies --page-pad.
+
+   The three platforms differ only in the spacer rungs, so the spacer is a
+   custom property (--ch-sp, set inline per block by category-head.js) and this
+   sheet only chooses the value at each breakpoint. Container queries, not
+   viewport media queries: a section must render correctly on its own, at any
+   width it is given.
+   ============================================================ */
+
+.ch {
+  display: flex;
+  flex-direction: column;
+  /* the block is a column of blocks; the gaps come from the spacers, so the
+     flex gap stays 0 and the rungs are readable straight off the mockup */
+  gap: 0;
+  min-width: 0;
+}
+
+/* ============================================================
+   CATEGORY HEAD — styles
+   Figma "Category Head" (RFD — Catalog — E-shop 2.0, 10169:43222).
+   Every colour, radius, distance and type step is a @coralclub/c3 token:
+   nothing here is a raw value, and no second gutter is introduced — the block
+   sits inside the page's own .mp-sec, which already supplies --page-pad.
+
+   The three platforms differ only in the spacer rungs, so the spacer is a
+   custom property (--ch-sp, set inline per block by category-head.js) and this
+   sheet only chooses the value at each breakpoint. Container queries, not
+   viewport media queries: a section must render correctly on its own, at any
+   width it is given.
+   ============================================================ */
+
+.ch {
+  display: flex;
+  flex-direction: column;
+  /* the block is a column of blocks; the gaps come from the spacers, so the
+     flex gap stays 0 and the rungs are readable straight off the mockup */
+  gap: 0;
+  min-width: 0;
+}
+
+/* ============================================================
+   CATEGORY HEAD — styles
+   Figma "Category Head" (RFD — Catalog — E-shop 2.0, 10169:43222).
+   Every colour, radius, distance and type step is a @coralclub/c3 token:
+   nothing here is a raw value, and no second gutter is introduced — the block
+   sits inside the page's own .mp-sec, which already supplies --page-pad.
+
+   The three platforms differ only in the spacer rungs, so the spacer is a
+   custom property (--ch-sp, set inline per block by category-head.js) and this
+   sheet only chooses the value at each breakpoint. Container queries, not
+   viewport media queries: a section must render correctly on its own, at any
+   width it is given.
+   ============================================================ */
+
+.ch {
+  display: flex;
+  flex-direction: column;
+  /* the block is a column of blocks; the gaps come from the spacers, so the
+     flex gap stays 0 and the rungs are readable straight off the mockup */
+  gap: 0;
+  min-width: 0;
+}
+
+/* ============================================================
+   CATEGORY HEAD — styles
+   Figma "Category Head" (RFD — Catalog — E-shop 2.0, 10169:43222).
+   Every colour, radius, distance and type step is a @coralclub/c3 token:
+   nothing here is a raw value, and no second gutter is introduced — the block
+   sits inside the page's own .mp-sec, which already supplies --page-pad.
+
+   The three platforms differ only in the spacer rungs, so the spacer is a
+   custom property (--ch-sp, set inline per block by category-head.js) and this
+   sheet only chooses the value at each breakpoint. Container queries, not
+   viewport media queries: a section must render correctly on its own, at any
+   width it is given.
+   ============================================================ */
+
+.ch {
+  display: flex;
+  flex-direction: column;
+  /* the block is a column of blocks; the gaps come from the spacers, so the
+     flex gap stays 0 and the rungs are readable straight off the mockup */
+  gap: 0;
+  min-width: 0;
+}
+
+/* ============================================================
+   CATEGORY HEAD — styles
+   Figma "Category Head" (RFD — Catalog — E-shop 2.0, 10169:43222).
+   Every colour, radius, distance and type step is a @coralclub/c3 token:
+   nothing here is a raw value, and no second gutter is introduced — the block
+   sits inside the page's own .mp-sec, which already supplies --page-pad.
+
+   The three platforms differ only in the spacer rungs, so the spacer is a
+   custom property (--ch-sp, set inline per block by category-head.js) and this
+   sheet only chooses the value at each breakpoint. Container queries, not
+   viewport media queries: a section must render correctly on its own, at any
+   width it is given.
+   ============================================================ */
+
+.ch {
+  display: flex;
+  flex-direction: column;
+  /* the block is a column of blocks; the gaps come from the spacers, so the
+     flex gap stays 0 and the rungs are readable straight off the mockup */
+  gap: 0;
+  min-width: 0;
+}
+
+/* ============================================================
+   CATEGORY HEAD — styles
+   Figma "Category Head" (RFD — Catalog — E-shop 2.0, 10169:43222).
+   Every colour, radius, distance and type step is a @coralclub/c3 token:
+   nothing here is a raw value, and no second gutter is introduced — the block
+   sits inside the page's own .mp-sec, which already supplies --page-pad.
+
+   The three platforms differ only in the spacer rungs, so the spacer is a
+   custom property (--ch-sp, set inline per block by category-head.js) and this
+   sheet only chooses the value at each breakpoint. Container queries, not
+   viewport media queries: a section must render correctly on its own, at any
+   width it is given.
+   ============================================================ */
+
+.ch {
+  display: flex;
+  flex-direction: column;
+  /* the block is a column of blocks; the gaps come from the spacers, so the
+     flex gap stays 0 and the rungs are readable straight off the mockup */
+  gap: 0;
+  min-width: 0;
+}
+
+/* ============================================================
+   CATEGORY HEAD — styles
+   Figma "Category Head" (RFD — Catalog — E-shop 2.0, 10169:43222).
+   Every colour, radius, distance and type step is a @coralclub/c3 token:
+   nothing here is a raw value, and no second gutter is introduced — the block
+   sits inside the page's own .mp-sec, which already supplies --page-pad.
+
+   The three platforms differ only in the spacer rungs, so the spacer is a
+   custom property (--ch-sp, set inline per block by category-head.js) and this
+   sheet only chooses the value at each breakpoint. Container queries, not
+   viewport media queries: a section must render correctly on its own, at any
+   width it is given.
+   ============================================================ */
+
+.ch {
+  display: flex;
+  flex-direction: column;
+  /* the block is a column of blocks; the gaps come from the spacers, so the
+     flex gap stays 0 and the rungs are readable straight off the mockup */
+  gap: 0;
+  min-width: 0;
+}
+
+/* ============================================================
+   CATEGORY HEAD — styles
+   Figma "Category Head" (RFD — Catalog — E-shop 2.0, 10169:43222).
+   Every colour, radius, distance and type step is a @coralclub/c3 token:
+   nothing here is a raw value, and no second gutter is introduced — the block
+   sits inside the page's own .mp-sec, which already supplies --page-pad.
+
+   The three platforms differ only in the spacer rungs, so the spacer is a
+   custom property (--ch-sp, set inline per block by category-head.js) and this
+   sheet only chooses the value at each breakpoint. Container queries, not
+   viewport media queries: a section must render correctly on its own, at any
+   width it is given.
+   ============================================================ */
+
+.ch {
+  display: flex;
+  flex-direction: column;
+  /* the block is a column of blocks; the gaps come from the spacers, so the
+     flex gap stays 0 and the rungs are readable straight off the mockup */
+  gap: 0;
+  min-width: 0;
+}
+
+/* ============================================================
+   CATEGORY HEAD — styles
+   Figma "Category Head" (RFD — Catalog — E-shop 2.0, 10169:43222).
+   Every colour, radius, distance and type step is a @coralclub/c3 token:
+   nothing here is a raw value, and no second gutter is introduced — the block
+   sits inside the page's own .mp-sec, which already supplies --page-pad.
+
+   The three platforms differ only in the spacer rungs, so the spacer is a
+   custom property (--ch-sp, set inline per block by category-head.js) and this
+   sheet only chooses the value at each breakpoint. Container queries, not
+   viewport media queries: a section must render correctly on its own, at any
+   width it is given.
+   ============================================================ */
+
+.ch {
+  display: flex;
+  flex-direction: column;
+  /* the block is a column of blocks; the gaps come from the spacers, so the
+     flex gap stays 0 and the rungs are readable straight off the mockup */
+  gap: 0;
+  min-width: 0;
+}
+
+/* The measurable box. Same split the Section uses (`.sec-host > .sec`): a block
+   cannot query its own container, so the wrapper is the container and `.ch` the
+   element whose spacers the queries below switch. */
+.ch-host { container-type: inline-size; container-name: ch; width: 100% }
+
+/* The wrapper the pinned row is moved into. It has to satisfy two rules that pull against
+   each other:
+
+     · it must be the `@container ch` the row's own rules query — its per-device padding
+       and the pill size are container queries, and a query only reaches the container's
+       descendants, so the row cannot be moved out bare;
+     · it must not shorten the row's travel. A sticky element moves only inside its
+       nearest ancestor box, so a wrapper the row's own height pins it for that height
+       and no further.
+
+   It is taken OUT of the flow and stretched over the rest of the catalog, from the point
+   where the head ends downwards. `top` is that point, which the script writes as
+   `--ch-row-top` — the row's own offset inside the head, measured after layout. The flow
+   position is preserved exactly (the row starts where the head left it, after the
+   synopsis) while the box it lives in reaches the bottom of the page, which is what the
+   sticky travel needs. */
+.ch-host--row {
+  position: absolute;
+  inset-inline: 0;
+  inset-block: var(--ch-row-top, 0px) 0;
+  pointer-events: none;
+}
+.ch-host--row > * { pointer-events: auto }
+
+/* the spacer between two blocks: one rung of the mockup's own scale */
+.ch__sp { flex: none; height: var(--ch-sp, 16px) }
+
+/* Preset rungs per platform, matching the three variants of the mockup:
+     Mobile    0 /  8 /  8 /  8 / 16
+     Tablet    8 /  4 /  8 /  8 /  8
+     Desctop  16 / 16 / 16 / 20 / 40
+
+   Each spacer names its own slot (`--top`, `--crumbs`, `--title`, `--slider`,
+   `--syn`), so the rung binds to the spacer's place in the flow rather than to a
+   positional selector — the blocks between them are divs too, and any nth-based
+   rule would have to count those as well. */
+.ch > .ch__sp--top    { --ch-sp: var(--ch-sp-top, 16px) }
+.ch > .ch__sp--crumbs { --ch-sp: var(--ch-sp-crumbs, 16px) }
+.ch > .ch__sp--title  { --ch-sp: var(--ch-sp-title, 16px) }
+.ch > .ch__sp--slider { --ch-sp: var(--ch-sp-slider, 20px) }
+.ch > .ch__sp--syn    { --ch-sp: var(--ch-sp-syn, 40px) }
+@container ch (max-width:767px) {
+  .ch { --ch-sp-top: 0px;  --ch-sp-crumbs: 8px;  --ch-sp-title: 8px;  --ch-sp-slider: 8px;  --ch-sp-syn: 16px }
+}
+@container ch (min-width:768px) {
+  .ch { --ch-sp-top: 8px;  --ch-sp-crumbs: 4px;  --ch-sp-title: 8px;  --ch-sp-slider: 8px;  --ch-sp-syn: 8px }
+}
+/* The mockup draws Platform=Tablet and Platform=Desctop at the SAME width (1024),
+   so width alone cannot tell them apart: the desktop step is the third variant of
+   one component, not a wider tablet. The caller names it with `platform: 'desktop'`.
+
+   It is scoped to `min-width:768px` on purpose: a page asks for the desktop step
+   once, but the block still has to become the MOBILE variant when that same page is
+   viewed on a phone. Without this the modifier outranked the width queries at every
+   size, and the phone got desktop rungs (16/16/16/20/40) and a desktop title. */
+@container ch (min-width:768px) {
+  .ch-host--desktop .ch { --ch-sp-top: 16px; --ch-sp-crumbs: 16px; --ch-sp-title: 16px; --ch-sp-slider: 20px; --ch-sp-syn: 40px }
+}
+/* A rung the caller passed explicitly wins over every preset above. */
+.ch > .ch__sp[style*="--ch-sp"] { height: var(--ch-sp) }
+
+/* ---------- 1 · Breadcrumbs ----------
+   C3Breadcrumbs / C3BreadcrumbItem. The trail is label--md (16/20) on the secondary
+   foreground, and it wraps rather than overflowing on a narrow page.
+
+   The mockup's block is 64 tall and its own frame explains why: pad [16,20,16,20]
+   around a row of 32 px item boxes (Figma 10169:42787 — each item is a Content frame
+   with pad [6,0,6,0] around a 16/20 label and a 16 px chevron). Both paddings belong
+   to the block; the spacers that separate it from its neighbours are siblings of it,
+   not part of it. */
+.ch .c3-breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--c3-st-global-distance-space-inset-md);
+  min-width: 0;
+  max-width: 100%;
+  padding-block: var(--c3-st-global-distance-space-inset-2xl);
+}
+/* Each item is a flex row itself, so the label and the chevron sit on one baseline.
+   Without this the item keeps `display:block`, the chevron's inline SVG drops to the
+   text baseline and grows the line box to 21 px, and the current page — the one item
+   with no chevron — is 20 px: the trail then drifts by a pixel from item to item.
+   The 6 px of block padding is the mockup's own (its Breadcrumb Item is a Content
+   frame with pad [6,0,6,0] around a 16/20 label and a 16 px chevron = 32 tall), and
+   it doubles as the link's touch target. */
+.ch .c3-breadcrumbItem {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  padding-block: var(--c3-st-global-distance-space-inset-sm);
+}
+.ch .c3-breadcrumbItem__label { overflow-wrap: anywhere; min-width: 0 }
+/* States. Only the CURRENT step is grey — it is not a link, it is where you already
+   are. Every step before it is a link and reads as normal content, turning secondary
+   on hover. The mockup's Breadcrumb Item has exactly two states for this reason
+   (`State=Default` for the trail, `State=Current` for the last one), and C3 marks the
+   last one with `--readonly`, which is what both rules below key off. */
+.ch .c3-breadcrumbItem__label { color: rgb(var(--c3-st-content-foreground-color-neutral-primary)) }
+.ch .c3-breadcrumbItem--readonly .c3-breadcrumbItem__label,
+.ch .c3-breadcrumbItem[aria-current] .c3-breadcrumbItem__label {
+  color: rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+}
+.ch .c3-breadcrumbItem:not(.c3-breadcrumbItem--readonly):hover .c3-breadcrumbItem__label {
+  color: rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+}
+.ch .c3-breadcrumbItem:focus-visible {
+  outline: 2px solid rgb(var(--c3-st-content-foreground-color-primary-primary));
+  outline-offset: 2px;
+  border-radius: var(--c3-st-selectable-borderRadius-size-xs);
+}
+.ch .c3-breadcrumbItem__iconArrow { --sys-color: var(--c3-st-content-foreground-color-neutral-secondary) }
+
+/* ---------- 2 · Page Title ----------
+   Title left, the list/filter toggle right (mobile only, as in the mockup),
+   and the item count under the title.
+   The mockup's Page Title carries 16 px of vertical padding in its content frame
+   (Figma 10169:43209, pad [16,20,16,20] around title 44 + 8 + count 20 = 104), so
+   the block is a box, not bare text. */
+.ch__title-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--c3-st-global-distance-space-stack-md);
+  padding-block: var(--c3-st-global-distance-space-inset-2xl);
+}
+.ch__title-row { display: flex; align-items: center; gap: var(--c3-st-global-distance-space-inline-xl) }
+.ch__title {
+  margin: 0;
+  min-width: 0;
+  flex: 1 1 auto;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+}
+/* The title steps down with the block, the way Page Title does in the mockup, where
+   the three device variants are 92 / 96 / 104 tall and the difference is entirely the
+   title's own line box (32 / 36 / 44 after the 16+16 padding, the 8 gap and the 20
+   count line). Those three map onto the C3 heading scale exactly:
+     Mobile  heading--md  32/32   → block 92
+     Tablet  heading--sm  28/36   → block 96
+     Desctop heading--lg  36/44   → block 104
+   The markup carries `heading--xl` as a sensible standalone default; these three
+   rules are what make it a phone, a tablet or a desktop. The mobile one has to be
+   explicit — the class on the element already sets a size, and a bare `font-size`
+   in a rule of equal weight would lose to it. */
+.ch .ch__title { font-size: var(--c3-ot-typography-fontSize-size-scale-200); line-height: var(--c3-ot-typography-lineHeight-200) }
+@container ch (min-width:768px) { .ch .ch__title { font-size: var(--c3-ot-typography-fontSize-size-scale-175); line-height: var(--c3-ot-typography-lineHeight-225) } }
+@container ch (min-width:1024px) { .ch .ch__title { font-size: var(--c3-ot-typography-fontSize-size-scale-225); line-height: var(--c3-ot-typography-lineHeight-275) } }
+/* The mockup draws Platform=Tablet and Platform=Desctop at the same 1024 width, so
+   the width query above hands them the same title. The stand shows the two side by
+   side and needs them to differ, so a caller that knows it is showing the tablet
+   variant says so — `1` in the media-ish sense of outranking the query above. */
+.ch-host--tablet .ch .ch__title { font-size: var(--c3-ot-typography-fontSize-size-scale-175); line-height: var(--c3-ot-typography-lineHeight-225) }
+.ch__count {
+  margin: 0;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+}
+/* The trailing toggle is the mobile affordance: on tablet and desktop the chip
+   row is always visible, so the control would have nothing to do. */
+.ch__toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: var(--c3-st-selectable-borderRadius-size-sm);
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+  --sys-color: var(--c3-st-content-foreground-color-neutral-primary);
+}
+.ch__toggle:hover { background: rgba(var(--c3-st-content-background-color-neutral-surface), 1) }
+.ch__toggle:focus-visible {
+  outline: 2px solid rgb(var(--c3-st-content-foreground-color-primary-primary));
+  outline-offset: 2px;
+}
+@container ch (min-width:768px) { .ch__toggle { display: none } }
+
+/* ---------- 3 · Category Slider ----------
+   Figma "Category Slider" (10169:43156): a strip of Announce Item (square
+   preview, title only) with the section arrows. The Section component already
+   renders exactly that — the items, the scroll strip and the arrows — so the
+   block is that component, stripped back to a bare strip: no section header
+   (the Page Title above is the heading) and no surface of its own. */
+.ch__slider { min-width: 0 }
+.ch__slider .sec { --pad-x: 0px; --pad-y: 0px; background: none }
+.ch__slider .c3-section__header { display: none }
+/* The mockup shows no section header here, so the strip is the first thing in
+   the block and needs no top margin of its own. */
+.ch__slider .sec-items { margin-block: 0 }
+
+/* ---------- 4 · Synopsis ----------
+   The lead paragraph, clamped to three lines on the narrow platforms as the
+   mockup does, with the "Read more" control under it.
+   The mockup's synopsis is a box too (Figma 10169:43240, pad [8,20,16,20] around
+   the text and its link, gap 6 = 102 tall), so it carries its own vertical
+   padding rather than leaning on the spacers alone. */
+.ch__syn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--c3-st-global-distance-space-stack-sm);
+  padding-block: var(--c3-st-global-distance-space-inset-md) var(--c3-st-global-distance-space-inset-2xl);
+}
+.ch__syn-text {
+  margin: 0;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+}
+.ch__syn-text.is-clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ch__syn-more {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--c3-st-global-distance-space-inline-xs);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ch__syn-more:hover { text-decoration: none }
+.ch__syn-more:focus-visible {
+  outline: 2px solid rgb(var(--c3-st-content-foreground-color-primary-primary));
+  outline-offset: 2px;
+  border-radius: var(--c3-st-selectable-borderRadius-size-xs);
+}
+
+/* ---------- 5 · Filter Category ----------
+   Figma "Filter Category" (10169:43242): a Chip Group of outlined pills that
+   scrolls sideways, led by the icon-only sort chip and a divider. It is the row that
+   pins under the header while the catalog scrolls.
+
+   The mockup gives the block its own padding per device (Figma 10169:43502, the
+   "Category Header" component set), and the side padding is part of the block — the
+   pills do not run to the block's edge:
+
+     Mobile   pad [ 4,16, 8,16]  → 44 tall
+     Tablet   pad [10, 0,10, 0]  → 52      (the page gutter already indents it)
+     Desctop  pad [16,16,16,16]  → 64
+
+   Rounded to the C3 scale below; the side values are spelled out rather than taken
+   from one shorthand, because the three devices disagree about them. */
+/* The block's side padding is what puts the first chip ON the gutter line, not inside it.
+   Measured off the catalog frame (10169:42785): the page edge is at 0, the block starts at
+   80, and the first chip lands at 100 — the same line as the "Supplements" title — because
+   the block carries 20 of padding. So the box starts 20 BEFORE the gutter and its padding
+   brings the pills back onto it; the strip can then bleed to the edge while scrolling
+   without the pills ever appearing misaligned on first paint.
+
+     Mobile   pad [ 4,16, 8,16]  → 44 tall
+     Tablet   pad [10, 0,10, 0]  → 52
+     Desctop  pad [16,20,16,20]  → the catalog frame's own numbers
+
+   `--page-pad` is the gutter; the pinned copy is outside the page's padding box, so it
+   subtracts the same amount itself. */
+.ch__filter {
+  position: relative;
+  min-width: 0;
+}
+/* `--ch-row-pad` is how much the block insets its content horizontally. The strip reads
+   it to cancel the inset and re-apply it as its own padding, so the pills stay on the
+   gutter while the strip bleeds to the page edges — see `.ch__chips`. */
+/* Mobile: 10 above and below. The chips are 32 tall, so the row is 52.
+   (The Category Header component set carries 4/8 here, but the catalog's own mobile
+   frames — "Catalog - All Products - 360+", "Catalog - Sorting - 360+" — set the row to
+   48 with [8,16,8,16], and the design calls for 10; 10 is what this follows.) */
+.ch__filter {
+  --ch-row-pad: var(--c3-st-global-distance-space-inset-2xl);
+  padding-block: var(--c3-st-global-distance-space-inset-lg);
+  padding-inline: var(--ch-row-pad);
+}
+/* Tablet: 10 / 0 — the pills already sit on the gutter, so the block adds none */
+@container ch (min-width:768px) {
+  .ch__filter {
+    --ch-row-pad: 0px;
+    padding-block: var(--c3-st-global-distance-space-inset-lg);
+    padding-inline: var(--ch-row-pad);
+  }
+  .ch__filter--pinned {
+    --ch-row-pad: var(--page-pad, 0px);
+    padding-inline: var(--ch-row-pad);
+  }
+}
+/* The pinned row is taken out of the flow, so it is no longer inside the page's own
+   padding box: it starts at the very edge of the wrapper and carries the gutter itself. */
+@container ch (min-width:1024px) {
+  .ch__filter {
+    --ch-row-pad: var(--c3-st-global-distance-space-inset-3xl);
+    padding-block: var(--c3-st-global-distance-space-inset-2xl);
+    padding-inline: var(--ch-row-pad);
+  }
+  .ch__filter--pinned {
+    --ch-row-pad: var(--page-pad, 0px);
+    padding-inline: var(--ch-row-pad);
+  }
+}
+/* The row pins under the header: it is the control you reach for while scrolling the
+   grid, and the mockup draws it as the last band of the head for exactly that reason.
+
+   A `position: sticky` element only travels inside its own containing block, and the
+   block's `.ch` is about 334 px tall — pinning the row there let it come unstuck as
+   soon as the head had scrolled past. So the row is pinned against the PAGE instead:
+   `pin` moves it out of the head and into a wrapper that spans the catalog, and this
+   rule is what does the pinning. `--ch-sticky-top` is the header's height, which the
+   page writes because the header is a separate component.
+
+   The layers are a deliberate ladder, not a guessed number. A card's badge sits at
+   `z-index: 4` in the C3 stylesheet, so the row has to clear that or the badges punch
+   through its lower edge as they pass under it. It must also stay BELOW the header and
+   everything the header opens: the search row and the menu are overlays, and a chip row
+   that outranked them cut straight across an open menu. The header sits at 40 on the
+   page, so the row is 20 — above the cards, under the bar and its panels. */
+.cat-layer-header { --cat-z-header: 40 }
+.cat-layer-row    { --cat-z-row: 20 }
+.ch__filter--pinned {
+  position: sticky;
+  top: var(--ch-sticky-top, 0px);
+  z-index: var(--cat-z-row, 20);
+  background: rgb(var(--c3-st-content-background-color-default-solid-normal));
+}
+/* While pinned, the row keeps its own hairline so the cards slide under a clear edge
+   instead of touching the chips. */
+/* The row carries its own hairline along the bottom, so the cards sliding under it meet
+   a clear edge. It is on from the start: the row sits directly under the header, and
+   without it the two surfaces meet with no line at all — the mockup draws a divider
+   there whether the row has stuck or not. */
+.ch__filter--pinned::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  height: 1px;
+  background: rgb(var(--c3-st-interaction-border-color-neutral-normal));
+  opacity: 1;
+}
+/* While actually stuck the line reads as the band's lower edge, so it is kept a touch
+   stronger than when the row is simply sitting under the header. */
+.ch__filter--pinned.is-pinned::after { opacity: 1 }
+.ch__chips {
+  display: flex;
+  align-items: center;
+  gap: var(--c3-st-global-distance-space-inline-md);
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  /* A sideways strip must run to the EDGES of the page, not stop at the gutter: the
+     pills scroll under the edge and the next one is half-visible, which is what tells a
+     reader the row continues. The block's own padding is cancelled here and re-applied
+     as the strip's padding, so the first chip still starts ON the gutter line while the
+     strip itself bleeds past it — the same technique the stand's Section uses for its
+     card strips (`.sec-items`).
+     `scroll-padding-inline` keeps the snapped position on the gutter too. */
+  margin-inline: calc(-1 * var(--ch-row-pad, 0px));
+  padding-inline: var(--ch-row-pad, 0px);
+  scroll-padding-inline: var(--ch-row-pad, 0px);
+  /* the pills must not be clipped by the container's radius while scrolling */
+  padding-block: var(--c3-st-global-distance-space-inset-xs);
+  margin-block: calc(-1 * var(--c3-st-global-distance-space-inset-xs));
+}
+.ch__chips::-webkit-scrollbar { display: none }
+.ch__chips > .c3-chip { flex: none }
+/* The group is the component's own markup and class, but its package rule wraps
+   (`flex-wrap: wrap`), which is right for a group that sits in a column and wrong here:
+   in the mockup this row is a single line that scrolls sideways, and at 390 px the wrap
+   broke it into five rows and pushed the sort control out of place. Inside this row the
+   group therefore does not wrap — it stays one line and lets the strip scroll. */
+.ch__chips > .c3-chipGroup {
+  flex: none;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+/* The chip's inline padding. The mockup's chip looks like "8 px of padding", but its
+   anatomy has two nested frames and both carry 8, so the text sits 16 px from the edge
+   (Figma 10169:43502, a Chip on the catalog frame):
+
+     chip 77
+      ├─ Content   pad [6, 8, 6, 8]
+      │   ├─ leading-icon 20   (visible: false, still occupies its slot)
+      │   ├─ Chip Label 61, pad [0, 8, 0, 8]
+      │   │     └─ Label TEXT 45
+      │   └─ trailing-icon 20  (visible: false)
+      └─
+
+   chip = 8 + 61 + 8, and 61 = 8 + 45 + 8. Measured against the mockup's own widths
+   (Detox 77, Hydration 106, Immunity 102) that is 16 per side — which is what C3's
+   `--size--md` already sets (`--c3-chip-padding` = inset-2xl). Re-pointing it at
+   inset-md made every pill 16 px narrower than the mockup, so it is left alone.
+
+   The sort control is the exception and is handled on its own below: it is icon-only,
+   and C3 derives its padding from the height instead. */
+.ch__chips .c3-chip { --c3-chip-padding: var(--c3-st-global-distance-space-inset-2xl) }
+/* The sort control is the icon-only chip and it is the tightest thing in the row. C3
+   works an icon-only chip's padding out from its height (`--sys-height / 2` = 16), which
+   gives a 54 px disc here; the mockup's is 36 — a 20 px glyph plus 8 and 8. The chip does
+   not carry `c3-chip--icon` in its own markup (C3 derives the icon-only form in CSS), so
+   the class cannot be used as a hook: `.ch__sort` is the marker, and it is scoped to the
+   row so it cannot leak into another chip group. */
+.ch__chips .ch__sort { --c3-chip-padding: var(--c3-st-global-distance-space-inset-md) }
+.ch__sort .c3-chip__label { display: inline-flex; align-items: center }
+/* The separator between the sort control and the filter chips. It is NOT a dark rule:
+   in the mockup it is a hairline of the same weight as a chip's own outline
+   (`--c3-st-action-border-color-neutral-subtle-normal`, which is what C3Chip paints its
+   border with — sampled off the mockup at rgb(233,233,233)). Using the chip's token
+   rather than an ink colour is also what keeps the two in step if the palette moves.
+   It is shorter than the pills, so it reads as a divider and not as a third chip. */
+.ch__divider {
+  flex: none;
+  width: 1px;
+  block-size: var(--c3-st-global-distance-space-inset-4xl);
+  background: rgba(var(--c3-st-action-border-color-neutral-subtle-normal), var(--c3-st-action-border-color-neutral-subtle-normal-opacity, 1));
+}
+.ch__chips .c3-chip:focus-visible {
+  outline: 2px solid rgb(var(--c3-st-content-foreground-color-primary-primary));
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   STORIES — the circles row and the viewer behind it
+   Taken from coralclub.online (the RU storefront) class by class:
+   .im3-stories → .stories, .im3-stories-card-small → .stories-card,
+   .im3-stories-modal → .stories-modal, .im3-stories-slider-* → .stories-slider-*.
+   The declarations are the site's own, with the site's private --sys-* aliases
+   resolved to the C3 tokens they point at, and the viewport media queries turned
+   into @container stories so the block also renders correctly on its own.
+   The full sheet, with the reasoning, is mirrored in assets/stories-component.css.
+   ============================================================ */
+.stories {
+  /* How far the row bleeds past its own box, and therefore how much the scroller has
+     to hand back as inline padding for the circles to land on the page gutter. Named,
+     because the same number is used in two places and they must agree. */
+  --stories-bleed: var(--c3-st-global-distance-space-inline-2xl);
+  margin-inline: calc(-1 * var(--stories-bleed));
+  margin-block: var(--c3-st-global-distance-space-stack-none);
+  container-type: inline-size;
+  container-name: stories;
+}
+/* The row bleeds 16px out on each side, and the scroller has to be allowed to
+   reach into that bleed. `overflow:hidden` here (as the site has it) clips the
+   track at the container's padding box, so the last 16px of the last circle can
+   never be scrolled to — at 390px that left the final card ~118px short. The
+   clipping is the scroller's own job: it already hides its scrollbar, and the
+   neighbouring content is what the bleed is for. */
+.stories__preview { position: relative; }
+.stories__track { display: flex; padding-top: var(--c3-st-global-distance-space-stack-md); }
+/* The arrows, from the mockup's own `Section Arrow` (Rich components 2364:9547,
+   State=Hover): `Button Outline`, Size=xs, Intent=Neutral, Icon=Only — a 36x36
+   outlined round button carrying a 20px `chevron-left` / `chevron-right`.
+   They sit 44px in from each edge of the row and vertically centred on the circle
+   band (the mockup's `Section Arrows` is a 48px band starting at y=16 of the 104px
+   row), not on the whole card. */
+.stories__nav {
+  z-index: 1;
+  position: absolute;
+  display: none;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: var(--c3-st-global-distance-space-inset-7xl);
+  height: var(--c3-st-global-distance-space-inset-7xl);
+  padding: 0;
+  border-width: 1px;
+  border-style: solid;
+  border-color: rgba(var(--c3-st-action-foreground-color-neutral-normal), var(--c3-st-action-foreground-color-neutral-normal-opacity, 1));
+  background-color: rgba(var(--c3-st-content-background-color-default-subtle-normal), var(--c3-st-content-background-color-default-subtle-normal-opacity, 1));
+  border-radius: 50%;
+  cursor: pointer;
+  /* Centred on the circle, not on the card. Inside the scroller the circle's middle
+     is 4px of ring padding plus half of the 80px circle = 44px down; the control is
+     36px tall, so its top works out at 26px. The C3 scale has no 26px step (20, then
+     24, then 28), so the nearest step is used and the arrow is centred on the circle
+     to within those 2px, with no off-scale value. */
+  top: var(--c3-st-global-distance-space-inset-4xl);
+}
+/* The mockup insets the pair 44px from the row's edges. That is not a step on the
+   C3 scale (which runs 40 then 48), so the nearest step is used rather than an
+   off-scale value. */
+.stories__nav--prev { inset-inline-start: var(--c3-st-global-distance-space-inset-8xl); }
+.stories__nav--next { inset-inline-end: var(--c3-st-global-distance-space-inset-8xl); }
+@container stories (min-width: 768px) { .stories__nav { display: flex; } }
+.stories__nav[hidden] { display: none; }
+.stories__scroller {
+  display: flex;
+  /* 16px between circles on the narrow platforms — the mockup's Platform=Mobil
+     Stories Carousel steps 16 → 124 → 232 with 92px items, i.e. exactly 16. */
+  gap: var(--c3-st-global-distance-space-inline-2xl);
+  overflow-x: auto;
+  /* The scroller clips on both axes (it has to, to scroll), so the hover ring — drawn
+     on the circle's ::before, 4px outside it — needs that much room or it is cut at
+     the top and on the right, where the row is flush with its own box. Vertical only
+     for the ring; the inline padding goes back to the page gutter, because the row
+     bleeds by the gutter below and has to bring the circles back to it (the mockup's
+     mobile row is `padding: 0 16px` with its first item on x=16). */
+  padding-block: var(--c3-st-global-distance-space-inset-xs);
+  padding-inline: calc(var(--stories-bleed) + var(--c3-st-global-distance-space-inset-xs));
+  /* the row is inset by the ring's own 4px, so the bleed below is widened to match */
+  margin-inline: calc(-1 * var(--c3-st-global-distance-space-inset-xs));
+  /* The snap line has to follow the padding, or `x mandatory` snaps the first slide to
+     the box edge and silently scrolls the padding away: the row then sat 20px left of
+     the gutter with scrollLeft already at 20 on load. The C3 library's own
+     HorizontalScroll carries the same pairing. */
+  scroll-padding-inline: calc(var(--stories-bleed) + var(--c3-st-global-distance-space-inset-xs));
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+}
+.stories__scroller::-webkit-scrollbar { display: none; }
+.stories__slide { flex: 0 0 auto; scroll-snap-align: start; width: 92px; }
+.stories__scroller--grid { flex-wrap: wrap; overflow: visible; scroll-snap-type: none; }
+
+.stories-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--c3-st-global-distance-space-stack-md);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
+.stories-card__wrapper, .stories-card__image { display: flex; position: relative; justify-content: center; align-items: center; }
+.stories-card__image::before {
+  content: "";
+  display: none;
+  position: absolute;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  border-width: 1px;
+  border-style: solid;
+  border-color: rgba(var(--c3-st-content-border-color-neutral-explicit), var(--c3-st-content-border-color-neutral-explicit-opacity, 1));
+  border-radius: 50%;
+}
+.stories-card:hover .stories-card__image::before { display: block; }
+.stories-card:focus-visible { outline: none; }
+.stories-card:focus-visible .stories-card__image::before { display: block; }
+.stories-card:hover .stories-card__name { text-decoration: underline; }
+.stories-card__icon {
+  border-width: 1px;
+  border-style: solid;
+  border-color: rgba(var(--c3-st-content-border-color-default-normal), var(--c3-st-content-border-color-default-normal-opacity, 1));
+}
+.stories-card__name { white-space: nowrap; text-overflow: ellipsis; text-align: center; overflow: hidden; max-width: 92px; }
+.stories-card--is-card {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--c3-st-global-distance-space-inline-md);
+  color: rgba(var(--c3-st-content-foreground-color-neutral-invert-primary), var(--c3-st-content-foreground-color-neutral-invert-primary-opacity, 1));
+}
+.stories-card--is-card .stories-card__name { overflow: unset; max-width: none; }
+
+.stories-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100vw;
+  height: 100dvh;
+  background-color: rgba(var(--c3-st-content-background-color-default-subtle-invert), var(--c3-st-content-background-color-default-subtle-invert-opacity, 1));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.stories-modal[hidden] { display: none; }
+.stories-modal__stage { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.stories-slider { position: relative; width: 100%; height: 100%; }
+.stories-slider__wrapper {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  /* Swiper centres the active slide by translating the whole track; this component
+     does the same, and transform is the property it writes. */
+  transition: transform 0.3s;
+  will-change: transform;
+}
+.stories-slider__slide {
+  flex-shrink: 0;
+  display: flex;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition-property: width, height, margin-inline;
+  transition-duration: 0.3s;
+  /* On a phone a story is full-screen: the card fills the viewport and there is no
+     neighbour peeking at the sides, which is what the mockup's Platform=Mobile
+     variant shows. The site instead keeps the desktop card (333 x 592) on mobile
+     too, so it floats in the middle of the screen with the page visible around it. */
+  width: 100%;
+  height: 100%;
+  margin-inline: 0;
+}
+.stories-slider__slide--active { cursor: auto; }
+/* From the tablet step the site's geometry is kept: the active card is 416 x 740,
+   its neighbours 333 x 592 and dimmed, so the row reads as a carousel. The viewer
+   is a fixed overlay, outside the row's container, so the breakpoint here is the
+   viewport's own — which is what the site reads too. */
+@media (min-width: 768px) {
+  .stories-slider__slide {
+    margin-inline: var(--c3-st-global-distance-space-inline-3xl);
+    width: 333px;
+    height: 592px;
+  }
+  .stories-slider__slide--active { width: 416px; height: 740px; }
+}
+
+.stories-item {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: transparent;
+  /* full-screen on a phone: no rounding and no dimmed neighbour beside it */
+  border-radius: 0;
+}
+@media (min-width: 768px) {
+  .stories-item { border-radius: var(--c3-st-selectable-borderRadius-size-md); }
+}
+.stories-item__overlay {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(var(--c3-st-content-background-color-neutral-mute), var(--c3-st-content-background-color-neutral-mute-opacity, 1));
+  box-shadow: var(--c3-st-elevation-onLight-down-md);
+  transition: 0.3s;
+}
+.stories-item:hover .stories-item__overlay { background-color: rgba(var(--c3-st-content-background-color-neutral-subtle), var(--c3-st-content-background-color-neutral-subtle-opacity, 1)); }
+.stories-slider__slide--active .stories-item__overlay { opacity: 0; visibility: hidden; }
+.stories-item__card { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.stories-item-story {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 0.5625 / 1;
+  opacity: 0;
+  transition-property: opacity;
+  transition-duration: 0.5s;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+}
+.stories-item-story--active { opacity: 1; }
+.stories-item-story__image, .stories-item-story__image img {
+  position: absolute; top: 0; inset-inline-start: 0; width: 100%; height: 100%;
+}
+.stories-item-story__image img { object-fit: cover; }
+.stories-item__video { position: absolute; top: 0; inset-inline-start: 0; width: 100%; height: 100%; object-fit: cover; display: flex; }
+.stories-item-story__content { width: 100%; height: 100%; }
+
+.stories-item-content { width: 100%; height: 100%; }
+.stories-item-content__overlay { position: absolute; inset-inline-start: 0; width: 100%; height: 280px; visibility: visible; transition: 0.3s; }
+.stories-item-content__overlay--top { top: 0; height: 130px; background: linear-gradient(rgb(7 18 27 / 0.255) 15.38%, rgb(7 18 27 / 0) 80%); }
+.stories-item-content__overlay--bottom { bottom: 0; background: linear-gradient(179.73deg, rgb(7 18 27 / 0) 8.05%, rgb(7 18 27 / 0.408) 59.33%); }
+/* The mockup's Content is a Header and a Footer, not one padded box:
+     Header  pad 24 all round, gap 8
+     Footer  pad 24 sides, 48 at the BOTTOM  (Platform=Mobil, node 2500:7615)
+   so the bottom block carries the extra 48px, and the title, the text and the
+   button are 24px apart inside it. */
+.stories-item-content__wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: var(--c3-st-global-distance-space-inset-4xl);
+  color: rgba(var(--c3-st-content-background-color-default-solid-normal), var(--c3-st-content-background-color-default-solid-normal-opacity, 1));
+  display: flex;
+  flex-direction: column;
+}
+.stories-item-content__spacer { flex: 1 1 auto; }
+.stories-item-content__title { margin-bottom: var(--c3-st-global-distance-space-stack-4xl); }
+.stories-item-content__description { margin-top: 0; }
+.stories-item-content__button { margin-top: var(--c3-st-global-distance-space-stack-4xl); }
+@media (max-width: 767px) {
+  .stories-item-content__wrapper { padding-bottom: var(--c3-st-global-distance-space-inset-9xl); }
+}
+.stories-item-interaction { position: absolute; top: 0; inset-inline-start: 0; width: 100%; height: 100%; }
+.stories-item-interaction__prev, .stories-item-interaction__next {
+  position: absolute; top: 0; width: 50%; height: 100%; background: none; border: 0; padding: 0;
+}
+.stories-item-interaction__prev { inset-inline-start: 0; }
+.stories-item-interaction__next { inset-inline-end: 0; }
+.stories-item__info {
+  position: absolute;
+  top: var(--c3-st-global-distance-space-stack-4xl);
+  z-index: 1;
+  width: 100%;
+  padding-block: var(--c3-st-global-distance-space-stack-none);
+  padding-inline: var(--c3-st-global-distance-space-inline-4xl);
+}
+.stories-item__pagination { margin-bottom: var(--c3-st-global-distance-space-stack-md); }
+/* The header row: the circle + name on the left, the close control on the right,
+   8px apart — the mockup's Title row with its Button Secondary beside it. */
+.stories-item__titlerow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--c3-st-global-distance-space-inline-md);
+}
+/* The close control, in both placements the mockup gives it.
+   DSGN — E-shop 2.0 (2830:98129, the 1440+ viewer) and Rich components
+   (2500:7615, Platform=Mobil) specify the same thing:
+     Button Secondary · Size=x · Intent=Neutral · Icon=Only — 32x32,
+     a subtle white-tinted disc (fill: white at 5%) carrying a white `x-md`.
+   No border ring. The glyph is an icon mask, so it is painted by inheriting the
+   control's colour; the `--sys-color` chain the C3 button uses would paint it with
+   the light-surface ink instead — a dark cross on a dark viewer. */
+.stories-item__close,
+.stories-modal__closeBtn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--c3-st-global-distance-space-inset-6xl);
+  height: var(--c3-st-global-distance-space-inset-6xl);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgb(255 255 255 / 0.05);
+  color: rgb(255 255 255);
+  cursor: pointer;
+}
+/* the mask takes the control's own colour */
+.stories-item__close .c3-icon__icon,
+.stories-modal__closeBtn .c3-icon__icon { background-color: currentColor; }
+.stories-item__close:hover,
+.stories-modal__closeBtn:hover { background-color: rgb(255 255 255 / 0.12); }
+.stories-item__close:focus-visible,
+.stories-modal__closeBtn:focus-visible {
+  outline: 2px solid rgb(255 255 255 / 0.9);
+  outline-offset: 2px;
+}
+/* Mobile: the close lives in the card's header row (the mockup's Platform=Mobil).
+   Desktop: it moves to the top-right of the screen (the mockup's 1440+ viewer). */
+.stories-modal__close { display: none; }
+@media (min-width: 768px) {
+  .stories-modal__close {
+    display: block;
+    position: absolute;
+    top: var(--c3-st-global-distance-space-stack-4xl);
+    inset-inline-end: var(--c3-st-global-distance-space-inline-4xl);
+    z-index: 2;
+  }
+  .stories-item__close { display: none; }
+}
+.stories-item-pagination { display: flex; gap: var(--c3-st-global-distance-space-inline-xs); width: 100%; }
+.stories-item-pagination__item { position: relative; height: 3px; width: 100%; }
+.stories-item-pagination__overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--c3-st-selectable-borderRadius-size-x);
+  background-color: rgba(var(--c3-st-content-background-color-neutral-mute), var(--c3-st-content-background-color-neutral-mute-opacity, 1));
+}
+.stories-item-pagination__overlay--white { background-color: rgba(var(--c3-st-content-background-color-default-solid-normal), var(--c3-st-content-background-color-default-solid-normal-opacity, 1)); }
+.stories-item-pagination__item--current .stories-item-pagination__overlay { transition: 0.1s linear; }
+.stories-item-pagination__item--video .stories-item-pagination__overlay { transition: 0.3s linear; }
+
+/* the stand's own frame around the block — the host is separate from the
+   container on purpose, or the block's @container queries would never match */
+/* the stand's own device frame around the block. `.st-host` is a separate element
+   from the container inside it on purpose: a container must not match its own
+   query, or every breakpoint inside the block would silently die. */
+
+/* the stand's own frame around the block — the host is separate from the
+   container on purpose, or the block's @container queries would never match */
+/* the stand's own device frame around the block. `.st-host` is a separate element
+   from the container inside it on purpose: a container must not match its own
+   query, or every breakpoint inside the block would silently die. */
+
+/* the stand's own frame around the block — the host is separate from the
+   container on purpose, or the block's @container queries would never match */
+/* the stand's own device frame around the block. `.st-host` is a separate element
+   from the container inside it on purpose: a container must not match its own
+   query, or every breakpoint inside the block would silently die. */
+
+/* the stand's own frame around the block — the host is separate from the
+   container on purpose, or the block's @container queries would never match */
+/* the stand's own device frame around the block. `.st-host` is a separate element
+   from the container inside it on purpose: a container must not match its own
+   query, or every breakpoint inside the block would silently die. */
+
+/* the stand's own frame around the block — the host is separate from the
+   container on purpose, or the block's @container queries would never match */
+/* the stand's own device frame around the block. `.st-host` is a separate element
+   from the container inside it on purpose: a container must not match its own
+   query, or every breakpoint inside the block would silently die. */
+
+/* the stand's own frame around the block — the host is separate from the
+   container on purpose, or the block's @container queries would never match */
+/* the stand's own device frame around the block. `.st-host` is a separate element
+   from the container inside it on purpose: a container must not match its own
+   query, or every breakpoint inside the block would silently die. */
+
+/* the stand's own frame around the block — the host is separate from the
+   container on purpose, or the block's @container queries would never match */
+/* the stand's own device frame around the block. `.st-host` is a separate element
+   from the container inside it on purpose: a container must not match its own
+   query, or every breakpoint inside the block would silently die. */
+
+/* the stand's own frame around the block — the host is separate from the
+   container on purpose, or the block's @container queries would never match */
+/* the stand's own device frame around the block. `.st-host` is a separate element
+   from the container inside it on purpose: a container must not match its own
+   query, or every breakpoint inside the block would silently die. */
+
+/* the stand's own frame around the block — the host is separate from the
+   container on purpose, or the block's @container queries would never match */
+/* the stand's own device frame around the block. `.st-host` is a separate element
+   from the container inside it on purpose: a container must not match its own
+   query, or every breakpoint inside the block would silently die. */
+
+/* the stand's own frame around the block — the host is separate from the
+   container on purpose, or the block's @container queries would never match */
+/* the stand's own device frame around the block. `.st-host` is a separate element
+   from the container inside it on purpose: a container must not match its own
+   query, or every breakpoint inside the block would silently die. */
+
+/* the stand's own frame around the block — the host is separate from the
+   container on purpose, or the block's @container queries would never match */
+/* the stand's own device frame around the block. `.st-host` is a separate element
+   from the container inside it on purpose: a container must not match its own
+   query, or every breakpoint inside the block would silently die. */
+
+/* the stand's own frame around the block — the host is separate from the
+   container on purpose, or the block's @container queries would never match */
+/* the stand's own device frame around the block. `.st-host` is a separate element
+   from the container inside it on purpose: a container must not match its own
+   query, or every breakpoint inside the block would silently die. */
+.st-frame { width: 100%; overflow: hidden; }
+.st-host { width: 100%; }
+.st-frame--1440 .st-host { width: 1440px; }
+.st-frame--1024 .st-host { width: 1024px; }
+.st-frame--375 .st-host { width: 375px; }
+
 </style>
 </head>
 <body class="c3-main">
@@ -1277,6 +2641,7 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
       <div class="tabs__menu" role="menu">
         <a href="pages/main-page.html" role="menuitem">Main page<small>Hero banner · Categories · Navigation</small></a>
         <a href="pages/product-page.html" role="menuitem">Product page<small>Gallery · Product Top · Purchase · Details</small></a>
+        <a href="pages/catalog-page.html" role="menuitem">Catalog page<small>Category Head · Two product sections · Footer</small></a>
       </div>
     </details>
 
@@ -1295,6 +2660,19 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
       <summary>Pages</summary>
       <div class="tabs__menu" role="menu">
         <a href="pages/backoffice-dashboard.html" role="menuitem">Dashboard<small>Menu bar · Header · Business Pulse</small></a>
+        <a href="pages/backoffice-personal-account.html" role="menuitem">Personal account<small>Menu bar · Header · Мои данные</small></a>
+      </div>
+    </details>
+
+    <!-- The AFFILIATE programme. Not a fourth storefront: it is the partners' own
+         cabinet and the operators' panel over it, so it is its own project with its
+         own Pages menu — you can review the two screens without leaving the tab. -->
+    <a href="#affiliate" data-area="affiliate">Affiliate</a>
+    <details class="tabs__pages" id="pagesAffiliate" data-pages="affiliate" hidden>
+      <summary>Pages</summary>
+      <div class="tabs__menu" role="menu">
+        <a href="pages/affiliate-portal.html" role="menuitem">Affiliate portal<small>Home · Orders · Money · Links and codes · Library · Documents · Gift</small></a>
+        <a href="pages/affiliate-admin.html" role="menuitem">Affiliate admin<small>Applications · Waiting for RAO · Affiliates · Reports · Rates</small></a>
       </div>
     </details>
   </div>
@@ -1310,6 +2688,8 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
   <a href="#section">Section</a>
   <a href="#card">Listing Item</a>
   <a href="#announce">Announce Item</a>
+  <a href="#category-head">Category Head</a>
+  <a href="#stories">Stories</a>
   <a href="#gallery">Product Gallery</a>
   <span class="tabs__sep" aria-hidden="true"></span>
   <!-- The two composite groups — their MEMBERS live one level down, in the child row
@@ -1334,6 +2714,12 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
   <a href="#menubar">Menu Bar</a>
   <a href="#boheader">Header</a>
   <a href="#bolayout">Layout</a>
+</div>
+<!-- The affiliate project has no components of its own yet: its two screens are
+     assembled pages built on the stand's tokens. The row says that instead of
+     showing an empty bar, so the absence reads as a fact and not as a bug. -->
+<div class="tabs__in" id="affTabs" hidden>
+  <a href="#affiliate">Affiliate area</a>
 </div>
 
 <!-- ============================================================
@@ -1484,6 +2870,69 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
   });
   addEventListener('resize', fit);
   window.hdReload = () => { frame.src = 'about:blank'; setTimeout(() => { frame.src = 'header.html#view=footer'; }, 30); };
+})();
+</script>
+
+</div>
+<div class="view" id="view-affiliate" hidden>
+<div class="co-bar">
+  <div class="seg" id="affDev" aria-label="Viewport">
+    <button data-w="auto" aria-pressed="true">Auto</button>
+    <button data-w="1440" aria-pressed="false">Desktop 1440</button>
+    <button data-w="1024" aria-pressed="false">Desktop 1024</button>
+    <button data-w="768" aria-pressed="false">Tablet 768</button>
+    <button data-w="390" aria-pressed="false">Mobile 390</button>
+  </div>
+  <div class="seg" id="affWhich" aria-label="Screen">
+    <button type="button" data-src="pages/affiliate-portal.html" aria-pressed="true">Affiliate portal</button>
+    <button type="button" data-src="pages/affiliate-admin.html" aria-pressed="false">Admin panel</button>
+  </div>
+  <span class="co-bar__meta" id="affMeta"></span>
+  <span class="co-bar__sp"></span>
+  <button class="btn-ghost" type="button" onclick="var f=document.getElementById('affFrame');f.src=f.getAttribute('src')">Restart</button>
+  <a class="btn-ghost co-bar__open" id="affOpen" href="pages/affiliate-portal.html" target="_blank" rel="noopener">Open full screen ↗</a>
+</div>
+<div class="co-stage" id="affStage"><iframe id="affFrame" src="pages/affiliate-portal.html" title="Affiliate — portal and admin panel"></iframe></div>
+<details class="co-notes">
+  <summary>Notes — the affiliate programme and where these two screens come from</summary>
+  <div class="co-notes__in">
+    <p><b>Source:</b> the prototype project «Coral Club Affiliate — Portal &amp; Admin» (<code>Main.dc.html</code> · <code>Admin.dc.html</code>), built from the Release 1 deep dive on the build mindmap. Both artboards are reproduced in full: the affiliate's cabinet with its seven screens, and the operators' panel with its five.</p>
+    <p><b>What changed in the rebuild.</b> The prototypes were standalone <code>.dc.html</code> files with their own palette (<code>#C8473F</code>), their own type and no components. Here the structure, the copy and the flows are kept, but the skin is <b>@coralclub/c3</b>: colours, spacing, radii and type come from the stand's tokens, and the state colours (hold, waiting, active, paused) come from the semantic palette rather than from chosen hexes. Sidebar, cards, tables, pills and the responsive shell are shared by both screens through <code>assets/affiliate-components.css</code>, so the two halves cannot drift apart.</p>
+    <p><b>Flows kept working:</b> in the portal — signing the agreement (which clears the hold banner and unlocks the balance), the code-change field with its validation, and the gift picker's choose → summary → done; in the admin — approving an application (which moves it into «Waiting for RAO»), marking RAO done (which creates the affiliate and updates the report), and pausing an offer. Everything is sample data held in the page; reloading resets it.</p>
+    <p><b>Open questions carried over:</b> the two undecided rules in «Code and credit rules» and the placeholder product claims stay marked <code>[TO DECIDE]</code> / <code>[PRODUCTS TO CONFIRM]</code> in the warning colour. They are open in the source and were not filled in with a guess.</p>
+  </div>
+</details>
+<script>
+(() => {
+  const stage = document.getElementById('affStage'), frame = document.getElementById('affFrame'), meta = document.getElementById('affMeta');
+  let w = 'auto';
+  function fit(){
+    if (stage.offsetParent === null) return;
+    const avail = stage.clientWidth;
+    const target = w === 'auto' ? avail : +w;
+    const k = Math.min(1, avail / target);
+    frame.style.width = target + 'px';
+    frame.style.transform = k < 1 ? `scale(${k})` : ''; frame.style.marginLeft = k < 1 ? '0' : 'auto';
+    const h = Math.max(600, window.innerHeight - stage.getBoundingClientRect().top - 16);
+    frame.style.height = (h / k) + 'px';
+    stage.style.height = h + 'px';
+    meta.textContent = `${target}px · ${target >= 1024 ? 'Desktop' : target >= 768 ? 'Tablet' : 'Mobile'}${k < 1 ? ` · scaled to ${Math.round(k * 100)}%` : ''}`;
+  }
+  document.getElementById('affDev').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    w = b.dataset.w;
+    b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    fit();
+  });
+  /* The two screens of the affiliate area are one project, so the bar switches
+     between them instead of sending the reader back to the stand's Pages menu. */
+  document.getElementById('affWhich').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    frame.src = b.dataset.src;
+    document.getElementById('affOpen').href = b.dataset.src;
+    b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  });
+  addEventListener('resize', fit); new ResizeObserver(fit).observe(stage); fit();
 })();
 </script>
 
@@ -2072,6 +3521,116 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
 </div>
 
 </div>
+<div class="view" id="view-category-head" hidden>
+<div class="stand">
+ <h1>Category Head</h1>
+ <p class="lead">The head of a catalog page from Figma (<b>Category Head</b>, set 10169:43222). It stacks five blocks, and each of them is its own component set: <b>Breadcrumbs</b> (10169:43224), <b>Page Title</b> (10169:43199), <b>Category Slider</b> (10169:43156) — a strip of <b>Announce Item</b> with a square preview — then the <b>synopsis</b> (10169:43240) and <b>Filter Category</b> (10169:43242), a Chip Group that scrolls sideways. Only the composition lives here: the trail is C3Breadcrumbs / C3BreadcrumbItem, the slider is the stand's own Section with its <code>categories</code> content, the chips are C3Chip and the sort glyph is <code>arrow-sorting-v</code>, read off the icon instance in Figma rather than guessed.</p>
+
+ <div class="panel">
+  <div class="grp"><b>Platform</b>
+   <div class="seg" data-chctl="platform">
+    <button data-v="mobile">Mobile</button><button data-v="tablet">Tablet</button><button data-v="desktop">Desktop</button>
+   </div></div>
+  <div class="grp"><b>Properties</b>
+   <div class="chk">
+    <label><input type="checkbox" id="chCrumbs" data-chp="crumbs" checked><span>Breadcrumbs</span></label>
+    <label><input type="checkbox" id="chSlider" data-chp="slider" checked><span>Category slider</span></label>
+    <label><input type="checkbox" id="chSyn" data-chp="syn" checked><span>Synopsis</span></label>
+    <label><input type="checkbox" id="chFilter" data-chp="filter" checked><span>Filter chips</span></label>
+   </div></div>
+ </div>
+
+ <section class="block">
+  <h2>Whole block</h2>
+  <p class="note">The three platforms, one under another. The width is fixed to the mockup's own frame — 375, 1024, 1024 — so the spacers between the blocks land exactly where Figma puts them: Mobile 8/8/8/16, Tablet 8/4/8/8/8, Desktop 16/16/16/20/20. The mobile variant shows the list toggle at the right of the title, as in the mockup.</p>
+  <div class="row" id="chWhole"></div>
+ </section>
+
+ <section class="block">
+  <h2>Pinned chip row</h2>
+  <p class="note">The mockup's Category Header is a sticky band: its Filter Category stays under the header while the grid scrolls (Figma 10169:43502). A sticky element only travels inside its own containing block, and this block's <code>.ch</code> is ~334 px tall — so <code>CategoryHead.pin()</code> moves the row into a wrapper that spans the whole demo and pins it there. Scroll inside the frame below: the row sticks to the top and grows a hairline, and the cards pass underneath it. The row is the element the block rendered — nothing is re-drawn.</p>
+  <div class="chpin" id="chPin"></div>
+ </section>
+
+ <section class="block">
+  <h2>Breadcrumbs</h2>
+  <p class="note">C3Breadcrumbs — the last item is the current page and carries no chevron.</p>
+  <div class="row" id="chCrumbsRow"></div>
+ </section>
+
+ <section class="block">
+  <h2>Page Title</h2>
+  <p class="note">Title (<code>heading--xl</code>) with the item count under it. The trailing toggle is mobile-only: on wider platforms the chip row is always visible, so it would have nothing to do.</p>
+  <div class="row" id="chTitleRow"></div>
+ </section>
+
+ <section class="block">
+  <h2>Category Slider</h2>
+  <p class="note">The stand's own Section with <code>content: categories</code> — Announce Item, Preview Ratio Square, title only. Draggable; the arrows appear on hover at the desktop step.</p>
+  <div class="row" id="chSliderRow"></div>
+ </section>
+
+ <section class="block">
+  <h2>Synopsis</h2>
+  <p class="note">“Read more” expands the clamped paragraph; when the text already fits, the control hides itself instead of showing a dead link.</p>
+  <div class="row" id="chSynRow"></div>
+ </section>
+
+ <section class="block">
+  <h2>Filter Category</h2>
+  <p class="note">C3Chip group, single choice, scrolled sideways. The first chip is the sort control (<code>arrow-sorting-v</code>), then a 1 px divider, as in the mockup.</p>
+  <div class="row" id="chFilterRow"></div>
+ </section>
+</div>
+
+</div>
+<div class="view" id="view-stories" hidden>
+<div class="stand">
+ <h1>Stories</h1>
+ <p class="lead">The circles row from the RU storefront (<code>coralclub.online</code>) and the viewer that opens on click. Both halves are the site's own: the row is <code>.im3-stories</code> with its <code>im3-stories-card-small</code> circles, and the viewer is <code>.im3-stories-modal</code> — a full-screen inverted surface holding the card carousel. The circle is a <b>C3 icon</b> at size <code>5xl</code> (64 px), round, with the preview as its mask and a 1 px default border; the unread dot is a <b>C3 badge</b> <code>dot</code> in the <code>jade</code> palette at the circle's top-right. Nothing here is redrawn — the markup, the states and the sizes are taken from the live page.</p>
+
+ <div class="panel">
+  <div class="grp"><b>Device</b>
+   <div class="seg" data-stctl="device">
+    <button data-v="auto">Auto</button>
+    <button data-v="1440">Desktop 1440</button>
+    <button data-v="1024">Tablet 1024</button>
+    <button data-v="375">Mobile 360+</button>
+   </div>
+  </div>
+  <div class="grp"><b>Properties</b>
+   <div class="chk">
+    <label><input type="checkbox" data-stprop="names" checked> Names</label>
+    <label><input type="checkbox" data-stprop="dots" checked> Unread dot</label>
+    <label><input type="checkbox" data-stprop="arrows" checked> Arrows</label>
+    <label><input type="checkbox" data-stprop="overflow" checked> Overflow (bleed)</label>
+   </div></div>
+  <div class="grp"><b>Viewer</b>
+   <div class="chk">
+    <label><button type="button" class="c3-button c3-button--size--sm c3-button--secondary" id="stOpen">Open viewer</button></label>
+   </div></div>
+ </div>
+
+ <section class="block">
+  <h2>Row</h2>
+  <p class="note">The site's own row, 11 circles at 92 px with a 24 px gap. On the site it is a Swiper strip; here it is the same geometry as a native scroller, so it swipes on touch and drags on desktop. The arrows sit 28 px in from each edge and appear from the tablet step up — on the narrow steps the row is a swipe and an arrow would have nothing to do. Hover draws the ring 4 px outside the circle and underlines the name.</p>
+  <div class="row" id="stRow"></div>
+ </section>
+
+ <section class="block">
+  <h2>Circle card</h2>
+  <p class="note">The four states the site's CSS defines: the plain circle, one with the unread dot, one with a long name (the site ellipsises it to the slide width, 92 px), and the viewer's header variant <code>--is-card</code> — a row, inverted, with the circle at size <code>lg</code>.</p>
+  <div class="row" id="stCards"></div>
+ </section>
+
+ <section class="block">
+  <h2>Viewer</h2>
+  <p class="note">The modal that opens on a circle. The active card is 416 × 740 and its neighbours 333 × 592, dimmed by the overlay and hoverable; the bars above the header are 3 px, one per frame, and fill as the frame plays (5 s for an image, 15 s for a video). The header carries the circle and the name; the bottom holds the title, the description and the CTA. The left and right halves of the card step a frame back and forward, Escape closes, the arrows on the keyboard move between cards. The site's second frame of every card is a video pointing at <code>coralclub.ru</code>; offline the stand shows its poster and keeps the same markup.</p>
+  <div class="row" id="stFrames"></div>
+ </section>
+</div>
+
+</div>
 <div class="view" id="view-gallery" hidden>
 <div class="stand">
  <h1>Product Gallery</h1>
@@ -2517,7 +4076,7 @@ const C3 = (() => {
 "safe": "data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='safe'%3e%3cpath%20id='icon'%20d='M17%209V12.5M6%2021H9M16%2021H19M12%2010.5C12%2011.8807%2010.8807%2013%209.5%2013C8.11929%2013%207%2011.8807%207%2010.5C7%209.11929%208.11929%208%209.5%208C10.8807%208%2012%209.11929%2012%2010.5ZM5%2018H19C20.1046%2018%2021%2017.1046%2021%2016V5C21%203.89543%2020.1046%203%2019%203H5C3.89543%203%203%203.89543%203%205V16C3%2017.1046%203.89543%2018%205%2018Z'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'/%3e%3c/g%3e%3c/svg%3e",
 "location-globe": "data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='location-globe'%3e%3cpath%20id='icon'%20d='M11.8394%202.59292C12.1396%202.12934%2012.0071%201.51018%2011.5435%201.20999C11.08%200.909803%2010.4608%201.04225%2010.1606%201.50583L11.8394%202.59292ZM10.1606%2022.4942C10.4608%2022.9577%2011.08%2023.0902%2011.5435%2022.79C12.0071%2022.4898%2012.1396%2021.8707%2011.8394%2021.4071L10.1606%2022.4942ZM13.8394%201.50583C13.5392%201.04225%2012.92%200.909803%2012.4565%201.20999C11.9929%201.51018%2011.8604%202.12934%2012.1606%202.59292L13.8394%201.50583ZM12.1606%2021.4071C11.8604%2021.8707%2011.9929%2022.4898%2012.4565%2022.79C12.92%2023.0902%2013.5392%2022.9577%2013.8394%2022.4942L12.1606%2021.4071ZM21%2012C21%2016.9706%2016.9706%2021%2012%2021V23C18.0751%2023%2023%2018.0751%2023%2012H21ZM12%2021C7.02944%2021%203%2016.9706%203%2012H1C1%2018.0751%205.92487%2023%2012%2023V21ZM3%2012C3%207.02944%207.02944%203%2012%203V1C5.92487%201%201%205.92487%201%2012H3ZM12%203C16.9706%203%2021%207.02944%2021%2012H23C23%205.92487%2018.0751%201%2012%201V3ZM10.1606%201.50583C8.155%204.60306%207%208.1541%207%2012H9C9%208.56925%2010.0269%205.39193%2011.8394%202.59292L10.1606%201.50583ZM7%2012C7%2015.8459%208.155%2019.3969%2010.1606%2022.4942L11.8394%2021.4071C10.0269%2018.6081%209%2015.4307%209%2012H7ZM12.1606%202.59292C13.9731%205.39193%2015%208.56925%2015%2012H17C17%208.1541%2015.845%204.60306%2013.8394%201.50583L12.1606%202.59292ZM15%2012C15%2015.4308%2013.9731%2018.6081%2012.1606%2021.4071L13.8394%2022.4942C15.845%2019.3969%2017%2015.8459%2017%2012H15ZM2%2013H22V11H2V13Z'%20fill='black'/%3e%3c/g%3e%3c/svg%3e",
 "browser": "data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='browser'%3e%3cpath%20id='icon'%20d='M3%2010L21%2010M18%207H18.01M6%2021H18C19.6569%2021%2021%2019.6569%2021%2018V7C21%205.34315%2019.6569%204%2018%204H6C4.34315%204%203%205.34315%203%207V18C3%2019.6569%204.34315%2021%206%2021Z'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'/%3e%3c/g%3e%3c/svg%3e",
-"maximize": "data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='maximize'%3e%3cpath%20id='icon'%20d='M9%203H5C3.89543%203%203%203.89543%203%205V9M15%203H19C20.1046%203%2021%203.89543%2021%205V9M15%2021H19C20.1046%2021%2021%2020.1046%2021%2019V15M3%2015V19C3%2020.1046%203.89543%2021%205%2021H9'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/g%3e%3c/svg%3e"
+"maximize": "data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='maximize'%3e%3cpath%20id='icon'%20d='M9%203H5C3.89543%203%203%203.89543%203%205V9M15%203H19C20.1046%203%2021%203.89543%2021%205V9M15%2021H19C20.1046%2021%2021%2020.1046%2021%2019V15M3%2015V19C3%2020.1046%203.89543%2021%205%2021H9'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/g%3e%3c/svg%3e", "arrow-sorting-v": "data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='arrow-sorting-v'%3e%3cpath%20id='icon'%20d='M7%204L7%2020M7%2020L11%2016M7%2020L3%2016M17%2020V4M17%204L13%208M17%204L21%208'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/g%3e%3c/svg%3e", "layout-list": "data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='layout-list'%3e%3cg%20id='icon'%3e%3cpath%20d='M3%205C3%203.89543%203.89543%203%205%203H19C20.1046%203%2021%203.89543%2021%205V8C21%209.10457%2020.1046%2010%2019%2010H5C3.89543%2010%203%209.10457%203%208V5Z'%20stroke='black'%20stroke-width='2'%20stroke-linejoin='round'/%3e%3cpath%20d='M3%2016C3%2014.8954%203.89543%2014%205%2014H19C20.1046%2014%2021%2014.8954%2021%2016V19C21%2020.1046%2020.1046%2021%2019%2021H5C3.89543%2021%203%2020.1046%203%2019V16Z'%20stroke='black'%20stroke-width='2'%20stroke-linejoin='round'/%3e%3c/g%3e%3c/g%3e%3c/svg%3e"
  };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   /* C3Icon: size 2xs 12 · xs 16 · sm 20 · md 24 · lg 32 */
@@ -2551,6 +4110,11 @@ const C3 = (() => {
   }
   return { ICONS, icon, button, badge, esc };
 })();
+/* The renderers above are scoped to this <script>, but the stand's own component
+   files (assets/stories-component.js and friends) load as separate files and need
+   the same registry. Publishing it is what lets them build their icons and buttons
+   through C3 instead of falling back to bare markup. */
+window.CoralSection = Object.assign(window.CoralSection || {}, { C3 });
 
 </script>
 <script>
@@ -4745,15 +6309,16 @@ all();
    TABS / ROUTING BY #hash
    ============================================================ */
 (() => {
-  const ROUTES = { section:'view-section', card:'view-card', announce:'view-announce', gallery:'view-gallery', 'product-top':'view-product-top', 'product-info':'view-product-info', 'product-desc':'view-product-desc', purchase:'view-purchase', price:'view-price', cta:'view-cta', 'cta-button':'view-cta-button', notify:'view-notify', float:'view-float', banner:'view-banner', hero:'view-hero', page:'view-page', checkout:'view-checkout', dashboard:'view-dashboard', menubar:'view-menubar', boheader:'view-boheader', bolayout:'view-bolayout', header:'view-header', suggest:'view-suggest', footer:'view-footer' };
-  const NAMES = { section:'Section', card:'Listing Item', announce:'Announce Item', gallery:'Product Gallery', 'product-top':'Product Top', 'product-info':'Product Info', 'product-desc':'Product Description', purchase:'Purchase block', price:'Price Item', cta:'Product CTA', 'cta-button':'Product CTA Button', notify:'Notifications', float:'CTA Floating', banner:'Banner', hero:'Hero banner', page:'Page builder', checkout:'Checkout', dashboard:'Dashboard', menubar:'Menu Bar', boheader:'Header', bolayout:'Backoffice layout', header:'Header', suggest:'Search suggest', footer:'Footer' };
+  const ROUTES = { section:'view-section', card:'view-card', announce:'view-announce', 'category-head':'view-category-head', stories:'view-stories', gallery:'view-gallery', 'product-top':'view-product-top', 'product-info':'view-product-info', 'product-desc':'view-product-desc', purchase:'view-purchase', price:'view-price', cta:'view-cta', 'cta-button':'view-cta-button', notify:'view-notify', float:'view-float', banner:'view-banner', hero:'view-hero', page:'view-page', checkout:'view-checkout', dashboard:'view-dashboard', menubar:'view-menubar', boheader:'view-boheader', bolayout:'view-bolayout', header:'view-header', suggest:'view-suggest', footer:'view-footer', affiliate:'view-affiliate' };
+  const NAMES = { section:'Section', card:'Listing Item', announce:'Announce Item', 'category-head':'Category Head', stories:'Stories', gallery:'Product Gallery', 'product-top':'Product Top', 'product-info':'Product Info', 'product-desc':'Product Description', purchase:'Purchase block', price:'Price Item', cta:'Product CTA', 'cta-button':'Product CTA Button', notify:'Notifications', float:'CTA Floating', banner:'Banner', hero:'Hero banner', page:'Page builder', checkout:'Checkout', dashboard:'Dashboard', menubar:'Menu Bar', boheader:'Header', bolayout:'Backoffice layout', header:'Header', suggest:'Search suggest', footer:'Footer', affiliate:'Affiliate area' };
 
   /* Every route belongs to exactly one of the three projects, and (optionally) to
      one child group inside it. That mapping is what drives all three tab levels, so
      the rows can never disagree with the open view. */
   const AREA = {
     checkout:'checkout',
-    dashboard:'backoffice', menubar:'backoffice', boheader:'backoffice', bolayout:'backoffice'
+    dashboard:'backoffice', menubar:'backoffice', boheader:'backoffice', bolayout:'backoffice',
+    affiliate:'affiliate'
   };
   const CHILD = {
     'product-top':'subProductPage', 'product-info':'subProductPage', 'product-desc':'subProductPage',
@@ -4761,7 +6326,7 @@ all();
     'cta-button':'subPurchase', notify:'subPurchase', float:'subPurchase'
   };
   /* which row of level 2 belongs to which project */
-  const ROW = { shop:'shopTabs', checkout:'coTabs', backoffice:'boTabs' };
+  const ROW = { shop:'shopTabs', checkout:'coTabs', backoffice:'boTabs', affiliate:'affTabs' };
 
   function go(){
     const r = ROUTES[location.hash.slice(1)] ? location.hash.slice(1) : 'section';
@@ -4791,7 +6356,10 @@ all();
     });
 
     document.body.dataset.area = area;
-    document.title = `${NAMES[r]} — ${area === 'backoffice' ? 'Backoffice' : 'E-shop 2.0'}`;
+    /* The suffix names the project, and it is not always «E-shop 2.0»: the back
+       office and the affiliate programme have their own names. */
+    const SUFFIX = { backoffice:'Backoffice', affiliate:'Affiliate' };
+    document.title = `${NAMES[r]} — ${SUFFIX[area] || 'E-shop 2.0'}`;
     window.dispatchEvent(new Event('resize'));        // recompute preview scale in the opened tab
     if (r === 'page') window.BuilderView?.show();
     window.scrollTo(0, 0);
@@ -4814,6 +6382,233 @@ all();
   })();
   /* the checkout prototype (iframe) asks to go back to the shop: “Continue shopping” / “Add products” */
   addEventListener('message', e => { if (e.data && e.data.type === 'checkout:shop') location.hash = '#section'; });
+})();
+</script>
+
+<script src="assets/category-head.js"></script>
+<script>
+/* ============================================================
+   CATEGORY HEAD — stand
+   The composition and the copy are the mockup's (set 10169:43222);
+   the blocks themselves are the components — CategoryHead supplies the
+   breadcrumbs, the page title, the synopsis and the chips, and the slider is
+   the stand's own Section with the `categories` content.
+   ============================================================ */
+(() => {
+  const V = document.getElementById('view-category-head');
+  if (!V) return;
+  const cell = (label, sub, html, w) => `<div class="cell" style="width:${w}px"><div class="cell__label">${label}<i>${sub}</i></div>${html}</div>`;
+
+  /* the copy from the mockup (Platform=Desctop) */
+  const DATA = {
+    crumbs: ['Products', 'All products'],
+    title: 'All products',
+    count: '205 items',
+    synopsis: {
+      text: 'Getting enough vitamins and minerals through the foods and beverages you consume is not always easy. Our catalog brings together supplements, functional foods and personal-care products, grouped by the goal you are after — from daily immunity support to recovery after training.',
+      clamp: true,
+      moreLabel: 'Read more'
+    },
+    chips: ['Detox', 'Hydration', 'Immunity', 'Heart & Circulation', 'Brain & Focus', 'Coral-Mine -50%', 'Healthy Gut', 'Fitness'],
+    chipSelected: ['Immunity'],
+    sort: true,
+    sortLabel: 'Sort'
+  };
+
+  /* The three platforms differ only in the spacer rungs, which the mockup records
+     as separate gaps between the same five blocks. The desktop rung after the
+     synopsis is 40, not 20 — that is the value in the mockup's own Category Head
+     (Figma 10169:42787: 16 / 16 / 16 / 20 / 40), and the gap before the chip row is
+     visibly wider there than the one above it. */
+  const PLATFORM = {
+    mobile:  { w: 375,  padTop: 0,  gapAfterCrumbs: 8,  gapAfterTitle: 8,  gapAfterSlider: 8,  gapAfterSyn: 16, toggle: true },
+    tablet:  { w: 1024, padTop: 8,  gapAfterCrumbs: 4,  gapAfterTitle: 8,  gapAfterSlider: 8,  gapAfterSyn: 8,  toggle: false },
+    desktop: { w: 1024, padTop: 16, gapAfterCrumbs: 16, gapAfterTitle: 16, gapAfterSlider: 20, gapAfterSyn: 40, toggle: false }
+  };
+
+  /* ---------- the slider ----------
+     The Category Slider is the Section component with the `categories` content:
+     its own preset (six items, Announce Item, square preview) rendered on the
+     stand's own strip — so the items, the snap scrolling and the hover arrows
+     are the component's, not a copy of it. */
+  function slider(host, opts = {}){
+    if (!host) return;
+    const preset = PRESETS.categories;
+    createSection(host, {
+      title: preset.title, link: preset.link, content: preset.content,
+      groups: preset.groups, stretch: preset.stretch,
+      extra: preset.extra || [],
+      /* no section header: the Page Title above the strip is the heading */
+      showTitle: false,
+      slider: true,
+      arrows: opts.arrows !== false,
+      cols: 0,
+      groupOn: [true, true],
+      colOn: [[true, true, true, true], [true, true]]
+    });
+  }
+
+  const SLIDER_ID = 'chSliderOnly';
+  function block(o = {}){
+    const p = PLATFORM[o.platform || 'desktop'];
+    /* render() emits its own .ch-host, so this only pins the width — the same
+       375 / 1024 / 1024 the mockup's three variants are drawn at. */
+    const html = CategoryHead.render({
+      data: Object.assign({}, DATA, o.data || {}),
+      level: o.level || 'h2',
+      platform: o.platform || 'desktop',
+      sliderId: o.sliderId || '',
+      toggle: p.toggle,
+      padTop: p.padTop, gapAfterCrumbs: p.gapAfterCrumbs, gapAfterTitle: p.gapAfterTitle,
+      gapAfterSlider: p.gapAfterSlider, gapAfterSyn: p.gapAfterSyn
+    });
+    return html.replace('<div class="ch-host"', `<div class="ch-host" style="width:${p.w}px;max-width:100%"`);
+  }
+
+  /* ---------- Whole block, three platforms ---------- */
+  const whole = document.getElementById('chWhole');
+  whole.innerHTML = ['mobile','tablet','desktop'].map(pl =>
+    cell(`Platform=${pl}`, `${PLATFORM[pl].w} px`, block({ platform: pl }), PLATFORM[pl].w)).join('');
+  /* every platform renders its own slider, so an id would be ambiguous: the
+     sections are created after the markup by querying the host that asked for one */
+  whole.querySelectorAll('.ch__slider').forEach((host, i) => {
+    slider(host, { arrows: i !== 0 });
+  });
+  CategoryHead.bind(whole);
+
+  /* ---------- the pinned chip row ----------
+     The same block, pinned inside a scroll box so the sticking can be watched. The row
+     is moved into the box by CategoryHead.pin() — the block's own element, not a copy —
+     and the filler below gives it something to travel over. */
+  (() => {
+    const box = document.getElementById('chPin');
+    if (!box) return;
+    box.innerHTML = `<div class="ch-host"><div id="chPinHead"></div></div>`
+      + `<div id="chPinFiller">${new Array(3).fill(0).map(() =>
+          `<div class="chpin__gap" style="height:150px"></div>`).join('')}</div>`;
+    const head = document.getElementById('chPinHead');
+    head.innerHTML = CategoryHead.render({ data: DATA, level: 'h3', platform: 'desktop', slider: false, toggle: true });
+    CategoryHead.bind(head);
+    /* pinned against the scroll box, so `top` is the box's own top edge */
+    CategoryHead.pin(head, box, 0);
+  })();
+
+  /* ---------- the blocks on their own ---------- */
+  document.getElementById('chCrumbsRow').innerHTML = [
+    cell('2 items', 'the last one is current', CategoryHead.breadcrumbs(DATA.crumbs), 400),
+    cell('4 items', 'long trail', CategoryHead.breadcrumbs(['Main','Catalog','Phytonutrients','Oh! Mega-3 TG']), 480)
+  ].join('');
+
+  document.getElementById('chTitleRow').innerHTML = [
+    cell('Desktop', 'heading xl · 36/44', CategoryHead.pageTitle({ data:{ title:'All products', count:'205 items' }, level:'h3' }), 480),
+    cell('Mobile', 'with the list toggle', CategoryHead.pageTitle({ data:{ title:'All products', count:'205 items' }, level:'h3', toggle:true }), 375)
+  ].join('');
+
+  const sliderRow = document.getElementById('chSliderRow');
+  sliderRow.innerHTML = cell('Category Slider', '6 categories · Announce Item, square', `<div class="ch-host" style="width:1024px;max-width:100%"><div class="ch"><div class="ch__slider"></div></div></div>`, 1024);
+  slider(sliderRow.querySelector('.ch__slider'), { arrows: false });
+
+  document.getElementById('chSynRow').innerHTML = [
+    cell('Clamped', 'Read more expands', CategoryHead.synopsis({ data: DATA.synopsis }), 592),
+    cell('Short text', 'the control hides itself', CategoryHead.synopsis({ data:{ text:'Everything for your daily routine.', clamp:true, moreLabel:'Read more' } }), 400)
+  ].join('');
+  CategoryHead.bind(document.getElementById('chSynRow'));
+
+  document.getElementById('chFilterRow').innerHTML = [
+    cell('With the sort chip', 'multi-select, scrolls sideways', CategoryHead.filterChips({ chips:DATA.chips, selected:DATA.chipSelected, sort:true, sortLabel:DATA.sortLabel }), 900),
+    cell('Chips only', 'no sort control', CategoryHead.filterChips({ chips:DATA.chips.slice(0,4) }), 600)
+  ].join('');
+  CategoryHead.bind(document.getElementById('chFilterRow'));
+
+  /* ---------- panel ---------- */
+  const P = { crumbs:true, slider:true, syn:true, filter:true };
+  function applyProps(){
+    whole.querySelectorAll('.ch').forEach(ch => {
+      const kids = [...ch.children];
+      /* the markup order is: spacer, crumbs, spacer, title, spacer, slider,
+         spacer, synopsis, spacer, filter — so the switches hide blocks by index */
+      const map = { crumbs:1, slider:5, syn:7, filter:9 };
+      Object.entries(map).forEach(([k, i]) => { if (kids[i]) kids[i].hidden = !P[k]; });
+    });
+  }
+  V.querySelectorAll('[data-chp]').forEach(el => el.addEventListener('change', () => {
+    P[el.dataset.chp] = el.checked; applyProps();
+  }));
+  applyProps();
+})();
+</script>
+
+<script src="assets/stories-component.js"></script>
+<script>
+/* ============================================================
+   STORIES — stand
+   The block itself lives in assets/stories-component.js and is the site's own
+   markup (see the note at the top of that file). This script only lays it out on
+   the stand: the device frames, the property switches and the viewer demo.
+   ============================================================ */
+(() => {
+  const V = document.getElementById('view-stories');
+  if (!V) return;
+  const cards = Stories.cardsOf();
+  const cell = (label, sub, html) => `<div class="cell"><div class="cell__label">${label}<i>${sub}</i></div>${html}</div>`;
+
+  /* ---------- panel ---------- */
+  const P = { names:true, dots:true, arrows:true, overflow:true };
+  const FRAME = { auto:0, 1440:1440, 1024:1024, 375:375 };
+
+  const rowHtml = `<div class="st-frame"><div class="st-host" id="stRowHost"></div></div>`;
+
+  V.querySelector('#stRow').innerHTML = rowHtml;
+  const rowHost = V.querySelector('#stRowHost');
+  Stories.row(rowHost, { cards });
+
+  /* the four card states, drawn with the component's own renderer */
+  const preview = (i, isNew) => Stories.cardPreview({ ...cards[i], isNew: isNew === undefined ? cards[i].isNew : isNew });
+  const cardStates = [
+    ['Default', 'circle + name', preview(0, false)],
+    ['Unread', 'dot in the jade palette', preview(0, true)],
+    ['Long name', 'ellipsised to 92px', preview(1)],
+    ['Header (is-card)', 'in the viewer', `<div style="padding:16px;background:rgb(var(--c3-st-content-background-color-default-subtle-invert));width:260px">${Stories.headerCard(cards[0])}</div>`]
+  ];
+
+  V.querySelector('#stCards').innerHTML = cardStates.map(([l, s, h]) => cell(l, s, h)).join('');
+
+  /* the viewer's chrome, shown in place so it can be inspected without opening it */
+  V.querySelector('#stFrames').innerHTML = [
+    cell('Viewer', 'opened over the stand', `<div style="font:inherit"><button type="button" class="c3-button c3-button--size--md c3-button--primary" id="stOpen2">Open viewer</button></div>`)
+  ].join('');
+
+  /* ---------- device frames ---------- */
+  function applyDevice(w){
+    V.querySelectorAll('.st-frame').forEach(f => {
+      f.classList.remove('st-frame--1440', 'st-frame--1024', 'st-frame--375');
+      if (w) f.classList.add('st-frame--' + w);
+    });
+  }
+  V.querySelectorAll('[data-stctl="device"] button').forEach(b => b.addEventListener('click', () => {
+    V.querySelectorAll('[data-stctl="device"] button').forEach(x => x.classList.toggle('is-on', x === b));
+    applyDevice(FRAME[b.dataset.v]);
+  }));
+  V.querySelector('[data-stctl="device"] button')?.classList.add('is-on');
+
+  /* ---------- property switches ---------- */
+  function applyProps(){
+    const rowEl = rowHost.querySelector('.stories');
+    if (!rowEl) return;
+    rowEl.querySelectorAll('.stories-card__name').forEach(n => { n.hidden = !P.names; });
+    rowEl.querySelectorAll('.c3-badge').forEach(d => { d.hidden = !P.dots; });
+    rowEl.querySelectorAll('.stories__nav').forEach(a => { a.hidden = !P.arrows; });
+    rowEl.classList.toggle('stories--no-overflow', !P.overflow);
+    rowEl.style.marginInline = P.overflow ? '' : '0';
+  }
+  V.querySelectorAll('[data-stprop]').forEach(el => el.addEventListener('change', () => {
+    P[el.dataset.stprop] = el.checked; applyProps();
+  }));
+  applyProps();
+
+  /* ---------- viewer ---------- */
+  V.querySelector('#stOpen')?.addEventListener('click', () => Stories.open(cards, 0));
+  V.addEventListener('click', e => { if (e.target && e.target.id === 'stOpen2') Stories.open(cards, 0); });
 })();
 </script>
 

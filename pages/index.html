@@ -23,7 +23,7 @@
 @media (width<=1279px){:root{--page-pad:32px}}
 @media (width<=767px){:root{--page-pad:16px}}
 *{box-sizing:border-box}
-body{margin:0;background:#eef1f3;color:#1b1f22;font:400 14px/20px Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:#fff;color:#1b1f22;font:400 14px/20px Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:2px solid #004c50;outline-offset:2px;border-radius:4px}
 .pg-top{display:flex;align-items:center;gap:12px;padding:16px var(--page-pad);background:#fff;border-bottom:1px solid #e1e6ea}
@@ -38,8 +38,8 @@ a:focus-visible{outline:2px solid #004c50;outline-offset:2px;border-radius:4px}
 .pg-none{margin:0;max-width:70ch;color:#5b6872}
 .pg-none code{font:500 12px/16px ui-monospace,Menlo,monospace;background:#eef1f3;border-radius:4px;padding:1px 5px}
 .pg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.pg-card{display:flex;flex-direction:column;gap:8px;padding:20px;background:#fff;border:1px solid #e1e6ea;border-radius:12px;transition:box-shadow .16s ease}
-.pg-card:hover{box-shadow:0 8px 24px #00000014}
+.pg-card{display:flex;flex-direction:column;gap:8px;padding:20px;background:#fff;border:1px solid #d9e0e5;border-radius:12px;transition:box-shadow .16s ease,border-color .16s ease}
+.pg-card:hover{box-shadow:0 8px 24px #00000014;border-color:#c3ced6}
 .pg-card__t{font:600 16px/22px Inter,system-ui,sans-serif;color:#004c50}
 .pg-card__d{color:#5b6872}
 .pg-card__tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
@@ -53,7 +53,7 @@ a:focus-visible{outline:2px solid #004c50;outline-offset:2px;border-radius:4px}
   <a href="../index.html#section">← Component stand</a>
 </div>
 <div class="pg-wrap">
-  <p class="pg-lead">Assembled pages live in their own files, outside the component stand — the stand stays a catalogue of components and never carries a page bundle. Like the stand's tabs, they are grouped by project: the storefront, the checkout and the back office.</p>
+  <p class="pg-lead">Assembled pages live in their own files, outside the component stand — the stand stays a catalogue of components and never carries a page bundle. Like the stand's tabs, they are grouped by project: the storefront, the checkout, the back office and the affiliate programme.</p>
 
   <h2 class="pg-h">Shop</h2>
   <div class="pg-grid">
@@ -67,6 +67,11 @@ a:focus-visible{outline:2px solid #004c50;outline-offset:2px;border-radius:4px}
       <span class="pg-card__d">A product: gallery, the Product Top block, the purchase block, product details and Product Info, on the stand's own components.</span>
       <span class="pg-card__tags"><span class="pg-tag">Gallery</span><span class="pg-tag">Product Top</span><span class="pg-tag">Purchase</span><span class="pg-tag">Details</span></span>
     </a>
+    <a class="pg-card" href="catalog-page.html">
+      <span class="pg-card__t">Catalog page</span>
+      <span class="pg-card__d">A category of the catalog: the Category Head — breadcrumbs, page title, the category slider on Announce Item, the synopsis and the filter chips — then two product sections in a four-column card grid.</span>
+      <span class="pg-card__tags"><span class="pg-tag">Category Head</span><span class="pg-tag">Breadcrumbs</span><span class="pg-tag">Category slider</span><span class="pg-tag">Product grid</span></span>
+    </a>
   </div>
 
   <h2 class="pg-h">Backoffice</h2>
@@ -76,10 +81,29 @@ a:focus-visible{outline:2px solid #004c50;outline-offset:2px;border-radius:4px}
       <span class="pg-card__d">The back office as a page: the menu bar, the header and Business Pulse composed into the Figma layout, each block embedded as it is.</span>
       <span class="pg-card__tags"><span class="pg-tag">Menu bar</span><span class="pg-tag">Header</span><span class="pg-tag">Dashboard</span></span>
     </a>
+    <a class="pg-card" href="backoffice-personal-account.html">
+      <span class="pg-card__t">Backoffice personal account</span>
+      <span class="pg-card__d">The personal account — «Личный аккаунт» — as a page: the menu bar, the header and the «Мои данные» screen with the messengers and basic-information tabs. Built as a Vue + C3 component, embedded the same way the dashboard is.</span>
+      <span class="pg-card__tags"><span class="pg-tag">Menu bar</span><span class="pg-tag">Header</span><span class="pg-tag">Мои данные</span><span class="pg-tag">ИИН</span></span>
+    </a>
   </div>
 
   <h2 class="pg-h">Checkout</h2>
   <p class="pg-none">No assembled page yet — the checkout is still a prototype, embedded whole from <code>checkout.html</code>.</p>
+
+  <h2 class="pg-h">Affiliate</h2>
+  <div class="pg-grid">
+    <a class="pg-card" href="affiliate-portal.html">
+      <span class="pg-card__t">Affiliate portal</span>
+      <span class="pg-card__d">The affiliate's own cabinet — Home with the setup checklist, Orders, Money, Links and codes, Product library, Documents and the welcome gift. The hold on earnings, the code change and the gift order all really work.</span>
+      <span class="pg-card__tags"><span class="pg-tag">Home</span><span class="pg-tag">Orders</span><span class="pg-tag">Money</span><span class="pg-tag">Links and codes</span><span class="pg-tag">Welcome gift</span></span>
+    </a>
+    <a class="pg-card" href="affiliate-admin.html">
+      <span class="pg-card__t">Affiliate admin</span>
+      <span class="pg-card__d">The operators' panel — applications with the approve / ask / reject decision, the hand-off to RAO, the affiliate roster with its activation checklist, the combined report with a real CSV export, and the programme's rates, offers and gifts.</span>
+      <span class="pg-card__tags"><span class="pg-tag">Applications</span><span class="pg-tag">Waiting for RAO</span><span class="pg-tag">Affiliates</span><span class="pg-tag">Reports</span></span>
+    </a>
+  </div>
 </div>
 </body>
 </html>

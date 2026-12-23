@@ -13,9 +13,14 @@
      share one copy instead of each carrying its own. Without it every --c3-st-* / --c3-ot-*
      reference below resolves to nothing and the sections collapse. -->
 <link rel="stylesheet" href="../assets/c3-tokens.css">
+<!-- The C3 components c3-tokens.css does not carry: Chip and Breadcrumbs. Without
+     this the chips render unstyled — square corners, 22 px tall, display:block. -->
+<link rel="stylesheet" href="../assets/c3-addon.css">
 <!-- The Section component's own styles, taken from the stand as-is: this is the
      stand's stylesheet, not a re-typed copy, so spacing and hover are identical. -->
 <link rel="stylesheet" href="../assets/section-component.css">
+<!-- Stories, the stand's own component stylesheet, likewise taken as-is. -->
+<link rel="stylesheet" href="../assets/stories-component.css">
 <style>
 /* ============================================================
    MAIN PAGE — an ASSEMBLED page, kept out of the component stand.
@@ -54,9 +59,21 @@ img{max-width:100%;display:block}
    inside it and grows over the page whenever a menu or the search opens — the
    component reports its height through postMessage({type:'header:size'}).
    Transparent, not white: the header paints its own surface. */
+/* Taken from the stand's own Page builder (`.b-head`, index.html): the slot is STICKY,
+   so the bar parks at the top of the viewport instead of scrolling away with the page —
+   that is what keeps the header on screen. A fixed `height: 105px` is right there because
+   the frame is absolute inside it and the component draws the bar at its own height; the
+   slot only has to reserve the room. The script writes the reported height onto the frame,
+   so a taller mobile bar (156px at 390 wide) is covered too. */
 .mp-head{position:sticky;top:0;z-index:20;height:105px}
 .mp-head iframe{position:absolute;inset:0;width:100%;height:105px;border:0;display:block;background:transparent;color-scheme:normal}
-.mp-head.is-scrolled{box-shadow:0 2px 8px #04080d14,0 2px 2px #04080d14}
+/* The scrolled shadow belongs to the BAR's lower edge, so it is drawn on the frame, not on
+   the slot. The slot reserves the closed bar height (117) while the frame follows the bar as
+   it collapses (down to 73) — a shadow on the slot therefore hangs 44px below the visible bar
+   and reads as detached, sitting on the content instead of under the header. The frame is
+   exactly as tall as the bar, so its bottom edge is the right place. It is absolutely
+   positioned, so the shadow is not clipped by the slot. */
+.mp-head.is-scrolled iframe{box-shadow:0 2px 8px #04080d14,0 2px 2px #04080d14}
 
 /* ---------- Section shell ----------
    Every block on the page sits in one of these, so gutters and vertical rhythm
@@ -68,6 +85,21 @@ img{max-width:100%;display:block}
 @media (width<=767px){.mp-sec + .mp-sec{margin-top:24px}}
 /* Space between the hero banner and the first section below it: 64px. */
 .mp-hero + .mp-sec{margin-top:64px}
+/* Stories opens the page under the hero, and the two gaps around it are their own
+   sizes — 40px from the hero above, 64px to the categories below. Both are stated
+   here rather than left to the rules above: the hero rule would give Stories 64 and
+   the section rule would give the categories 40, and neither is what the layout
+   calls for. Written as adjacent-sibling pairs so nothing else shifts. */
+.mp-hero + .mp-sec:has(.mp-stories){margin-top:40px}
+.mp-sec:has(.mp-stories) + .mp-sec{margin-top:64px}
+/* On a phone the mockup tightens both rungs, and to its own values — not a scaled
+   copy of the desktop pair. Main - 360+ (1376:40542) stacks them as
+   Promo Carousel → Spacer 32 → Stories → Spacer 24 → categories, where the desktop
+   frame (1376:40460) has 40 then 64. */
+@media (width<=767px){
+  .mp-hero + .mp-sec:has(.mp-stories){margin-top:32px}
+  .mp-sec:has(.mp-stories) + .mp-sec{margin-top:24px}
+}
 
 /* The Section component brings its own surface and its own gutters, because on the
    stand it is a block on a page of its own. Here every section already sits inside
@@ -75,13 +107,43 @@ img{max-width:100%;display:block}
    the indent and its white surface would paint a card the page does not want. Zero
    its box and let the page own both — the component's internals (grid, gaps, hover)
    stay untouched. `--pad-x` is what .sec computes its side padding from; `--pad-y`
-   its vertical. */
-.mp-section .sec{--pad-x:0px;--pad-y:0px;background:none}
+   its vertical.
+
+   `--col-px` and `--items-px` have to go with them. They are not gutters the page
+   supplies; together they are the 8px the strip adds *inside* the section on the
+   narrow platforms (col 6 + items 2), which the component pairs with its own
+   `--pad-x` — the Figma mobile section is `pad 8` and its strip `pad 8`, so the two
+   land the first tile exactly on the gutter. Zeroing only `--pad-x` left that 8px
+   behind and pushed every card to 24px from the edge while the section title stayed
+   on the 16px line: the section's own content no longer started where its heading
+   did. Desktop never showed it because the 1280+ step already sets both to 0. */
+.mp-section .sec{--pad-x:0px;--pad-y:0px;--col-px:0px;--items-px:0px;background:none}
 
 .mp-sec__head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 16px}
 .mp-sec__title{margin:0;font:600 24px/32px Inter,system-ui,sans-serif}
 @media (width<=767px){.mp-sec__title{font:600 20px/28px Inter,system-ui,sans-serif}}
 .mp-sec__more{font:500 14px/20px Inter,system-ui,sans-serif;color:#004c50;white-space:nowrap}
+
+/* Stories: the circles are centred on the page.
+   The row keeps the component's own 16px bleed on each side — that bleed is what
+   makes the centring possible at all. The row is 1252px wide (11 x 92 + 10 x 24),
+   and the content column at 1440 is 1240px, so without the bleed the row would
+   overflow by 12px and an overflowing scroller cannot centre its content.
+
+   The centring turns on only where the row actually fits, and the row stays a
+   plain left-anchored swipe below that. `justify-content: safe center` is not a
+   substitute: `safe` does fall back to `start`, but it still reserves the centring
+   space at the end of the track, so the tail of the row stops being reachable.
+
+   1400px is where the row actually starts to fit, measured rather than assumed:
+   the scroller is the content column plus the 16px bleed on each side, so it
+   reaches the row's 1252px from 1400 up. Below that the row is a swipe. */
+@media (min-width:1400px){
+  .mp-stories .stories__scroller{justify-content:center}
+  /* the snap line has to follow the centring, or a snapped slide jumps back to
+     the left edge on every scroll */
+  .mp-stories .stories__slide{scroll-snap-align:center}
+}
 
 /* ---------- Hero slot ----------
    The hero is the real coral-hero-vue component. It derives its own height (on
@@ -134,6 +196,12 @@ img{max-width:100%;display:block}
     <iframe id="mpHeroFrame" src="../hero-vue/index.html" title="Hero banner"></iframe>
   </div>
 
+  <!-- Stories — the circles row from the storefront, the stand's own component.
+       It sits directly under the hero, as it does on the site. -->
+  <section class="mp-sec">
+    <div class="mp-stories" id="mpStories"></div>
+  </section>
+
   <!-- Popular categories — the Section component from the stand, rendered as-is -->
   <section class="mp-sec">
     <div class="sec-host mp-section" id="mpCats"></div>
@@ -183,41 +251,110 @@ img{max-width:100%;display:block}
 </div>
 
 <!-- The Section component itself, loaded from the stand's own source -->
+<!-- The header's own wiring — its height, its full-screen menu overlay and the mobile
+     hide-on-scroll — is shared by every Shop page, so it lives in one file rather than
+     being re-declared per page. The stand's Page builder is the reference for it. -->
+<script src="../assets/page-header.js"></script>
 <script src="../assets/section-component.js"></script>
+<!-- Stories is its own stand component, so the page loads it the same way: the
+     component renders the row and the viewer, the page only gives it a host. -->
+<script src="../assets/stories-component.js"></script>
 <script>
 (() => {
-  /* ---------- Header height ----------
-     header.html reports its own height (the bar, or more while a menu is open) and
-     the slot follows it, so an open mega-menu overlays the page instead of being
-     clipped by a frame that is only as tall as the bar. */
-  const head = document.getElementById('mpHead');
-  const headFrame = document.getElementById('mpHeadFrame');
-  addEventListener('message', e => {
-    const d = e.data;
-    if (d && d.type === 'header:size' && e.source === headFrame.contentWindow) {
-      headFrame.style.height = Math.max(105, d.h || 0) + 'px';
-    }
-  });
-  addEventListener('scroll', () => {
-    head.classList.toggle('is-scrolled', scrollY > 8);
-  }, { passive: true });
+  /* The header (its height, its full-screen menu overlay and the mobile hide-on-scroll)
+     is wired by ../assets/page-header.js, which every Shop page loads — the same code
+     the stand's Page builder uses. It is not repeated here. */
 
   /* ---------- Hero height ----------
      The banner computes its own height — on mobile it derives it from the viewport
      and container queries change it with the width — so the slot is measured
      instead of being given a constant. The hero is a Vue app that mounts AFTER the
      frame's `load` event, so a one-shot measurement races it; a ResizeObserver on
-     the frame's body keeps the slot correct through mount, image decode and resize. */
+     the frame's body keeps the slot correct through mount, image decode and resize.
+
+     One thing the frame cannot work out for itself: from 1024 up the banner is sized
+     so 70% of the Stories row stays visible whatever the browser height. Inside the
+     frame `100svh` is the IFRAME's height, which the page sets from the frame's own
+     content — so the two would chase each other and the banner would never grow. The
+     slot is therefore driven from here, where the real viewport is known, and the
+     frame simply fills it.
+
+     Everything above the Stories row, measured on the page rather than assumed: the
+     stand's own bar 33 + header 117 + the 40 rung = 190, and 70% of the 112px Stories
+     row is 78.4, so the banner is `100svh - 268.4`. */
   const hero = document.getElementById('mpHero');
   const heroFrame = document.getElementById('mpHeroFrame');
   const heroSk = document.getElementById('mpHeroSk');
+  /* Both steps anchor the banner to how much of the Stories row stays in view, but
+     they differ in how much, and the numbers are measured on the page rather than
+     copied from the spec frames — its browser chrome and rows are not the page's:
+       desktop: stack 190 (bar 33 + header 117 + the 40 rung) + 70% of Stories 112 = 78.4
+                -> 268.4
+       mobile : stack 221 (bar 33 + header 156 + the 32 rung) + 50% of Stories 112 = 56
+                -> 277
+     The desktop band used to be a slice of the Categories block (128px in the spec,
+     then 40 here); it is now a share of the Stories row, which is what the mobile step
+     always used, so the two steps read the same way. */
+  const HERO_RESERVED_DESKTOP = 268.4;
+  const HERO_RESERVED_MOBILE = 277;
+  function viewportHeroHeight() {
+    if (innerWidth < 768) {
+      /* mobile keeps its own 480 floor — the banner is sized from the viewport above
+         that, so it starts following the browser once there is room to do so */
+      return Math.round(Math.max(480, innerHeight - HERO_RESERVED_MOBILE));
+    }
+    /* 768–1279 keeps the frame's own per-step sizes (380 at both steps). The formula
+       belongs to the WIDE steps only: the master is 476 high at 1440+ / 1280+ but 380
+       at 1024+ / 768+, so driving a 1024-wide tablet from the wide-step formula made
+       the banner 632px at a 900px browser — 252px taller than its own variant, and
+       the empty band under the picture is what that looked like. */
+    if (innerWidth < 1280) return 0;
+    /* No ceiling any more: the banner follows the browser at every height, held only
+       by the 380 floor. A cap would freeze it from the height where the formula first
+       crossed it, and every taller browser would then show more than the 70% asked
+       for instead of the same 70%. */
+    return Math.round(Math.max(380, innerHeight - HERO_RESERVED_DESKTOP));
+  }
+  /* Writing `--hero-h` into the frame resizes the frame's body, which is exactly what
+     the ResizeObserver below watches — so the observer would call this again, change
+     the height again, and the banner would oscillate between the two numbers instead
+     of settling. Two guards stop that: remember the last value written (a repeat is a
+     no-op), and ignore the observer's own echoes while a write is in flight. */
+  let heroWritten = null;
+  let heroWriting = false;
   function adoptHeroHeight() {
+    const fromViewport = viewportHeroHeight();
+    if (fromViewport) {
+      if (heroWritten === fromViewport) return;   // already applied — nothing to resize
+      heroWriting = true;
+      heroWritten = fromViewport;
+      hero.style.height = fromViewport + 'px';
+      hero.classList.add('is-fitted');
+      heroSk.hidden = true;
+      /* hand the number to the component as well: inside the frame `100svh` is the
+         iframe, so the component cannot derive the real viewport itself */
+      try {
+        const doc = heroFrame.contentDocument;
+        if (doc && doc.documentElement) doc.documentElement.style.setProperty('--hero-h', fromViewport + 'px');
+      } catch (_) { /* cross-origin (file://) — the slot height alone still applies */ }
+      requestAnimationFrame(() => { heroWriting = false; });
+      return;
+    }
+    /* below 1024 the frame owns its height, so the slot follows the frame again */
     try {
       const doc = heroFrame.contentDocument;
       if (!doc || !doc.body) return;
+      doc.documentElement.style.removeProperty('--hero-h');
+      heroWritten = null;
       const h = Math.ceil(Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight));
       if (h > 0) { hero.style.height = h + 'px'; hero.classList.add('is-fitted'); heroSk.hidden = true; }
     } catch (_) { /* cross-origin (file://) — keep the fallback height */ }
+  }
+  /* The observer's only job in the viewport-driven range is to be ignored: the slot is
+     set from the viewport there, so a frame resize must not feed back into it. */
+  function adoptHeroHeightFromFrame() {
+    if (heroWriting || viewportHeroHeight()) return;
+    adoptHeroHeight();
   }
   function watchHero() {
     adoptHeroHeight();
@@ -225,7 +362,7 @@ img{max-width:100%;display:block}
       const doc = heroFrame.contentDocument;
       if (!doc || !doc.body || !window.ResizeObserver) return;
       if (watchHero._ro) watchHero._ro.disconnect();
-      watchHero._ro = new ResizeObserver(adoptHeroHeight);
+      watchHero._ro = new ResizeObserver(adoptHeroHeightFromFrame);
       watchHero._ro.observe(doc.body);
       watchHero._ro.observe(doc.documentElement);
     } catch (_) { /* fall back to the load + resize handlers below */ }
@@ -318,6 +455,29 @@ img{max-width:100%;display:block}
       if (item.bg && /^assets\//.test(item.bg)) item.bg = rebase(item.bg);
     });
   });
+
+  /* ---------- Stories ----------
+     The circles row and its viewer are the stand's own component, called the same
+     way the stand's Stories tab calls them. The page holds no markup, spacing or
+     hover of its own for this block.
+
+     The component's image paths are root-relative to the stand (`assets/stories/…`)
+     because that is where the component lives; this page is one level down, so they
+     are rebased here — the same reason the section presets are rebased above. The
+     data is not edited, only the copy the page hands in. */
+  const storiesHost = document.getElementById('mpStories');
+  if (storiesHost && window.CoralStories) {
+    const cards = window.CoralStories.cardsOf().map(c => ({
+      ...c,
+      img: rebase(c.img),
+      frames: c.frames.map(f => ({
+        ...f,
+        src: /^https?:/.test(f.src) ? f.src : rebase(f.src),
+        poster: f.poster ? rebase(f.poster) : f.poster
+      }))
+    }));
+    window.CoralStories.row(storiesHost, { cards });
+  }
 
   place('mpCats', 'categories');                              // Popular categories
   place('mpBestsellers', 'mixed');                            // Bestsellers
