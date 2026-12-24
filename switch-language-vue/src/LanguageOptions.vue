@@ -6,12 +6,10 @@ export const languageOptions = ({ regions, country, value, language }) => {
 }
 </script>
 <script setup>
-import { computed } from 'vue'
 // Отдельный выбор языка внутри строки Coral Club. Чекбокс нативный: C3ListItem
 // поглощает нативный click, а его события не должны менять выбранную страну.
+defineProps({ options: { type: Array, required: true }, label: { type: Function, required: true }, name: { type: String, required: true } })
 const emit = defineEmits(['pick'])
-const props = defineProps({ options: { type: Array, required: true }, label: { type: Function, required: true }, name: { type: String, required: true }, inline: Boolean })
-const activeValue = computed(() => props.options.find(option => option.active)?.value)
 </script>
 <template>
   <span class="lang-options">
@@ -21,13 +19,9 @@ const activeValue = computed(() => props.options.find(option => option.active)?.
         :data-lang-code="option.value"
         :class="{ 'lang-options__choice--active': option.active }"
         :lang="option.value">
-        <input v-if="options.length > 1 && option.value !== activeValue" class="lang-options__control" type="checkbox"
+        <input class="lang-options__control" type="checkbox"
           :name="name" :value="option.value" :checked="option.active"
-          :aria-label="label(option)" @input="emit('pick', option.value)">
-        <input v-else-if="option.value === activeValue" class="lang-options__control"
-          :type="inline ? 'radio' : 'checkbox'" :name="inline ? 'mobile-language' : name" :value="option.value" checked
-          @change="emit('pick', option.value)"
-          :aria-label="label(option)">
+          :aria-label="label(option)" @change="emit('pick', option.value)">
         <span>{{ option.short }}</span>
       </label>
     </template>
@@ -67,12 +61,6 @@ const activeValue = computed(() => props.options.find(option => option.active)?.
 }
 .lang-options__choice--active {
   color: rgb(var(--c3-st-content-foreground-color-negative-primary));
-}
-.lang-options__choice:has(.lang-options__control:not(:disabled)) {
-  cursor: pointer;
-}
-.lang-options__choice:has(.lang-options__control:disabled) {
-  cursor: default;
 }
 .lang-options__choice:has(.lang-options__control:focus-visible) {
   outline: 2px solid rgb(var(--c3-st-action-border-color-primary-solid-active));
