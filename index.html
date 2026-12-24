@@ -2918,6 +2918,7 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
   <a href="#header">Header</a>
   <a href="#suggest">Search suggest</a>
   <a href="#footer">Footer</a>
+  <a href="#region-language">Region &amp; Language</a>
 </div>
 <div class="tabs__in" id="coTabs" hidden>
   <a href="#checkout">Checkout</a>
@@ -3589,6 +3590,9 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
 })();
 </script>
 
+</div>
+<div class="view" id="view-region-language" hidden>
+<iframe src="../switch-language-vue/stand-slot/region-language.html" title="Region & Language — component" style="display:block;width:100%;height:calc(100vh - 100px);min-height:650px;border:0;background:#fff"></iframe>
 </div>
 <div class="view" id="view-section">
 <div class="stand">
@@ -6914,8 +6918,8 @@ all();
    TABS / ROUTING BY #hash
    ============================================================ */
 (() => {
-  const ROUTES = { section:'view-section', card:'view-card', announce:'view-announce', 'category-head':'view-category-head', 'action-sheet':'view-action-sheet', stories:'view-stories', gallery:'view-gallery', 'product-top':'view-product-top', 'product-info':'view-product-info', 'product-desc':'view-product-desc', purchase:'view-purchase', price:'view-price', cta:'view-cta', 'cta-button':'view-cta-button', notify:'view-notify', float:'view-float', banner:'view-banner', hero:'view-hero', page:'view-page', checkout:'view-checkout', dashboard:'view-dashboard', menubar:'view-menubar', boheader:'view-boheader', bolayout:'view-bolayout', header:'view-header', suggest:'view-suggest', footer:'view-footer', affiliate:'view-affiliate' };
-  const NAMES = { section:'Section', card:'Listing Item', announce:'Announce Item', 'category-head':'Category Head', 'action-sheet':'Action Sheet', stories:'Stories', gallery:'Product Gallery', 'product-top':'Product Top', 'product-info':'Product Info', 'product-desc':'Product Description', purchase:'Purchase block', price:'Price Item', cta:'Product CTA', 'cta-button':'Product CTA Button', notify:'Notifications', float:'CTA Floating', banner:'Banner', hero:'Hero banner', page:'Page builder', checkout:'Checkout', dashboard:'Dashboard', menubar:'Menu Bar', boheader:'Header', bolayout:'Backoffice layout', header:'Header', suggest:'Search suggest', footer:'Footer', affiliate:'Affiliate area' };
+  const ROUTES = { 'region-language':'view-region-language', section:'view-section', card:'view-card', announce:'view-announce', 'category-head':'view-category-head', 'action-sheet':'view-action-sheet', stories:'view-stories', gallery:'view-gallery', 'product-top':'view-product-top', 'product-info':'view-product-info', 'product-desc':'view-product-desc', purchase:'view-purchase', price:'view-price', cta:'view-cta', 'cta-button':'view-cta-button', notify:'view-notify', float:'view-float', banner:'view-banner', hero:'view-hero', page:'view-page', checkout:'view-checkout', dashboard:'view-dashboard', menubar:'view-menubar', boheader:'view-boheader', bolayout:'view-bolayout', header:'view-header', suggest:'view-suggest', footer:'view-footer', affiliate:'view-affiliate' };
+  const NAMES = { 'region-language':'Region & Language', section:'Section', card:'Listing Item', announce:'Announce Item', 'category-head':'Category Head', 'action-sheet':'Action Sheet', stories:'Stories', gallery:'Product Gallery', 'product-top':'Product Top', 'product-info':'Product Info', 'product-desc':'Product Description', purchase:'Purchase block', price:'Price Item', cta:'Product CTA', 'cta-button':'Product CTA Button', notify:'Notifications', float:'CTA Floating', banner:'Banner', hero:'Hero banner', page:'Page builder', checkout:'Checkout', dashboard:'Dashboard', menubar:'Menu Bar', boheader:'Header', bolayout:'Backoffice layout', header:'Header', suggest:'Search suggest', footer:'Footer', affiliate:'Affiliate area' };
 
   /* Every route belongs to exactly one of the three projects, and (optionally) to
      one child group inside it. That mapping is what drives all three tab levels, so

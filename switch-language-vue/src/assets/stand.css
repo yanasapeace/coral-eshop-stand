@@ -1,0 +1,25 @@
+/* Stand-only chrome. The component's own layout and tokens live in SwitchLanguage.vue. */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;min-block-size:100%;background:rgb(var(--c3-st-content-background-color-default-solid-normal))}
+.stand-region{min-block-size:100vh;background:rgb(var(--c3-st-content-background-color-default-solid-normal));color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.stand-head{display:flex;align-items:center;justify-content:space-between;gap:var(--c3-st-global-distance-space-inline-4xl);block-size:64px;padding-inline:var(--c3-st-global-distance-space-inset-2xl);background:rgb(var(--c3-st-content-background-color-default-solid-normal));border-block-end:var(--c3-ot-dimension-6) solid rgb(var(--c3-st-content-border-color-neutral-onsubtle));color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.stand-brand{font:600 16px/24px Inter,sans-serif;color:rgb(var(--c3-st-content-foreground-color-primary-primary))}
+.stand-topnav a{display:inline-block;padding:var(--c3-st-global-distance-space-inset-md);color:rgb(var(--c3-st-content-foreground-color-primary-primary));text-decoration:none;font:500 14px/20px Inter,sans-serif}
+.stand-topnav a:hover{text-decoration:underline}
+.stand-topnav a:focus-visible,.stand-device__options button:focus-visible,.stand-practice__reset:focus-visible,.stand-open:focus-visible{outline:2px solid rgb(var(--c3-st-action-border-color-primary-solid-active));outline-offset:2px}
+.stand-region__layout{display:grid;grid-template-columns:minmax(0,1fr);max-width:1600px;margin:0 auto}
+.stand-region__canvas{min-inline-size:0}
+.stand-region__toolbar{display:flex;align-items:center;justify-content:flex-end;gap:var(--c3-st-global-distance-space-inline-2xl);padding:var(--c3-st-global-distance-space-inset-2xl) var(--c3-st-global-distance-space-inset-2xl) var(--c3-st-global-distance-space-inset-2xl)}
+.stand-region__toolbar[hidden]{display:none}
+.stand-device{display:flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-2xl)}
+.stand-device__title{font:500 13px/20px Inter,sans-serif;color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+.stand-device__options{display:inline-flex;flex-wrap:wrap;gap:var(--c3-ot-dimension-25)}
+.stand-device__options button{border:0;border-radius:var(--c3-st-selectable-borderRadius-size-pill);padding:10px 14px;background:transparent;color:rgb(var(--c3-st-content-foreground-color-neutral-secondary));font:500 13px/20px Inter,sans-serif;cursor:pointer}
+.stand-device__options button[aria-pressed="true"]{background:rgb(var(--c3-st-content-background-color-default-solid-normal));color:rgb(var(--c3-st-content-foreground-color-primary-primary))}
+.stand-open{display:block;margin:var(--c3-st-global-distance-space-inset-4xl) auto;border:var(--c3-ot-dimension-6) solid rgb(var(--c3-st-content-border-color-neutral-onsubtle));border-radius:var(--c3-st-selectable-borderRadius-size-pill);padding:var(--c3-st-global-distance-space-inset-xl) var(--c3-st-global-distance-space-inset-4xl);background:rgb(var(--c3-st-content-background-color-default-solid-normal));color:rgb(var(--c3-st-content-foreground-color-primary-primary));font:500 16px/24px Inter,sans-serif;cursor:pointer}
+.stand-practice{padding:var(--c3-st-global-distance-space-inset-4xl);font:400 14px/24px Inter,sans-serif;color:rgb(var(--c3-st-content-foreground-color-neutral-secondary));display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-md);min-inline-size:0}
+.stand-practice p{margin:0}
+.stand-practice strong{color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.stand-practice__reset{align-self:flex-start;padding:0;border:0;background:none;color:rgb(var(--c3-st-content-foreground-color-primary-primary));text-decoration:underline dotted;text-underline-offset:4px;cursor:pointer;font:inherit}
+@media (min-width:1280px){.stand-region__layout{grid-template-columns:minmax(0,1fr) 230px}.stand-practice{padding:32px 24px;border-inline-start:1px solid rgb(var(--c3-st-content-border-color-neutral-onsubtle))}}
+.sr-only{position:absolute;inline-size:1px;block-size:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
