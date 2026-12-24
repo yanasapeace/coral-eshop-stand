@@ -213,11 +213,50 @@
    block is that component, stripped back to a bare strip: no section header
    (the Page Title above is the heading) and no surface of its own. */
 .ch__slider { min-width: 0 }
-.ch__slider .sec { --pad-x: 0px; --pad-y: 0px; background: none }
+/* The category strip's own gaps: the slider puts 2 px on the strip and 6 px on each
+   column, which is the component's padding — on this strip it pushed the first card to
+   18 instead of the page gutter's 16, and made the cards 140 wide inside a 152 track.
+   Zeroed here, where the strip lives, so it matches the gutter the head and the cards
+   below sit on. */
+/* The strip runs to the edge of the screen — `overflow: hidden` on the section clipped
+   it at the gutter, so the half-visible next card that tells the reader "there is more
+   this way" never showed. The scroller may overflow; the page itself is clipped by the
+   viewport, not by a box. */
+/* ---------- THE CATEGORY STRIP ----------
+   The strip is the stand's own Section in slider mode. Two things about its box matter:
+
+   · it runs off the edge of the screen. The cards are wider than a phone, and the strip
+     is a scroller, so the next card is supposed to be cut by the EDGE OF THE VIEWPORT —
+     that is what tells the reader the row goes on. The section's own `overflow: hidden`
+     clipped it at the gutter instead, 16 px short of the edge, and the cut looked like a
+     mask. Here the section shows its overflow; the row (already `overflow-x: auto`) stays
+     the scroller, and the page itself is kept from scrolling sideways by
+     `overflow-x: clip` on the body, not by clipping the strip.
+   · the cards fill their column. A `.sec-col` carries 6 px of inline padding on each
+     side, which shrinks the card inside it (128 in a 140 track) while the product
+     sections below have no such padding and their cards fill the track. The padding is
+     taken off the column, and the same 12 px is stated as the gap between columns. */
+.ch__slider .sec {
+  --pad-x: 0px;
+  --pad-y: 0px;
+  background: none;
+  overflow: visible;
+}
 .ch__slider .c3-section__header { display: none }
-/* The mockup shows no section header here, so the strip is the first thing in
-   the block and needs no top margin of its own. */
-.ch__slider .sec-items { margin-block: 0 }
+.ch__slider .sec .sec-items {
+  gap: max(var(--col-gap, 0px), calc(2 * var(--col-px, 0px)));
+  margin-block: 0;
+  /* The row bleeds its container by one gutter on each side — the same arithmetic the
+     product sections below use — and pads itself back so the first card sits on the
+     gutter: negative margin is what lets the NEXT card be cut by the screen edge rather
+     than by the box. The box then runs from 0 to the full width. */
+  margin-inline: calc(-1 * var(--page-pad));
+  padding-inline: var(--page-pad);
+  scroll-padding-inline: var(--page-pad);
+}
+.ch__slider .sec .sec-col {
+  padding-inline: 0;
+}
 
 /* ---------- 4 · Synopsis ----------
    The lead paragraph, clamped to three lines on the narrow platforms as the
@@ -447,4 +486,163 @@
 .ch__chips .c3-chip:focus-visible {
   outline: 2px solid rgb(var(--c3-st-content-foreground-color-primary-primary));
   outline-offset: 2px;
+}
+
+/* ---------- The sort dropdown ----------
+   The panel the SORT chip opens. It is a LIGHT-DOM list rather than the package's
+   C3ListMenu: the stand is plain JavaScript and does not load the Vue library, so the
+   component itself is not available. What is taken from the system is everything that
+   makes it look like the system — the surface, the radius, the elevation and the row
+   spacing are its own tokens, not values chosen here.
+
+   The surface is the same white the header uses, the corners are the system's large
+   radius, and the shadow is `elevation-onLight-down-xl` — the "raised, pointing down"
+   step, which is what a menu hanging under its trigger is. */
+.ch__sortMenu {
+  position: absolute;
+  z-index: 30;                    /* above the row (20) and the cards, below the header (40) */
+  min-width: 220px;
+  padding-block: var(--c3-st-global-distance-space-inset-md);
+  border-radius: var(--c3-st-selectable-borderRadius-size-2xl);
+  background: rgb(var(--c3-st-content-background-color-default-solid-normal));
+  box-shadow: var(--c3-st-elevation-onLight-down-xl);
+  display: flex;
+  flex-direction: column;
+}
+.ch__sortMenu[hidden] { display: none }
+
+/* A row: the label, and a tick on the chosen one. The row is a full-width button so the
+   whole strip is clickable, not just the words. */
+.ch__sortItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--c3-st-global-distance-space-inline-sm);
+  inline-size: 100%;
+  block-size: 44px;               /* the mockup's row height (Figma 10169:42932) */
+  padding-inline: var(--c3-st-global-distance-space-inset-xl);
+  border: 0;
+  background: none;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+  text-align: start;
+  cursor: pointer;
+}
+.ch__sortItem:hover { background: rgb(var(--c3-st-content-background-color-neutral-solid-normal)) }
+.ch__sortItem:focus-visible {
+  outline: 2px solid rgb(var(--c3-st-content-foreground-color-primary-primary));
+  outline-offset: -2px;
+}
+/* The chosen row reads as chosen by its tick, so the label is given the accent weight. */
+.ch__sortItem--on .c3-text {
+  color: rgb(var(--c3-st-content-foreground-color-primary-primary));
+  font-weight: var(--c3-ot-typography-fontWeight-600);
+}
+
+/* ============================================================
+   THE SYNOPSIS DRAWER — "Read more" opens the full text over the page.
+
+   The mockup does not expand the paragraph in place: it opens the whole synopsis in a
+   panel (Figma 10169:42796, "_⚙️ drawer base"). On a desktop that panel is 400 wide and
+   the full height, with 24 of padding, coming in from the right; on a phone it is the
+   bottom sheet (10169:42990). Both are drawn here from one set of rules — the panel, its
+   header, its close button and its body — and only the side changes.
+
+   The panel is the component's own: it is not a C3Window, because the window's modes bring
+   their own chrome (a bars row, a footer) that the mockup does not draw here.
+   ============================================================ */
+.ch__drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+.ch__drawer-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(53, 81, 107, .18);
+  opacity: 0;
+  transition: opacity .22s ease;
+}
+.ch__drawer-panel {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: 400px;
+  max-inline-size: 100%;
+  background: rgb(var(--c3-st-content-background-color-default-solid-normal));
+  padding: var(--c3-st-global-distance-space-inset-4xl);
+  box-shadow: var(--c3-st-elevation-onLight-down-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--c3-st-global-distance-space-inset-4xl);
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform .22s ease;
+}
+.ch__drawer.is-open { pointer-events: auto }
+.ch__drawer.is-open .ch__drawer-scrim { opacity: 1 }
+.ch__drawer.is-open .ch__drawer-panel { transform: none }
+
+/* The header: the title, and the close button held away from it — the mockup reserves 40
+   at the end of the title line for the glyph. */
+.ch__drawer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--c3-st-global-distance-space-inline-2xl);
+  padding-inline-end: var(--c3-st-global-distance-space-inset-3xl);
+}
+.ch__drawer-close {
+  flex: none;
+  inline-size: 24px;
+  block-size: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+}
+.ch__drawer-close:focus-visible {
+  outline: 2px solid rgb(var(--c3-st-content-foreground-color-primary-primary));
+  outline-offset: 2px;
+}
+/* The close glyph is the package's own `x-md`; the page's icon registry is a short list and
+   does not carry it, so the path is taken from the package (`dist/media/icons/x-md.svg.js`)
+   rather than drawn by hand. */
+.ch__drawer-x {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  background: currentColor;
+  -webkit-mask-image: url("data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='x-md'%3e%3cpath%20id='icon'%20d='M18%206L6%2018M6%206L18%2018'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/g%3e%3c/svg%3e");
+  mask-image: url("data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='x-md'%3e%3cpath%20id='icon'%20d='M18%206L6%2018M6%206L18%2018'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/g%3e%3c/svg%3e");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+.ch__drawer-body {
+  color: rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+  white-space: pre-line;
+}
+
+/* On a phone the same panel comes from the bottom edge, as the mockup's frame shows
+   (10169:42990): full width, rounded at the top, and only as tall as its text. */
+/* A media query, not the block's own container query: the drawer is appended to the page
+   body so it can cover the whole page, which puts it OUTSIDE the `.ch-host` container — a
+   container query there would never match, and the panel stayed a desktop panel on a
+   phone. The viewport is the right thing to ask here. */
+@media (max-width:767px) {
+  .ch__drawer-panel {
+    inset-block: auto 0;
+    inset-inline: 0;
+    inline-size: auto;
+    max-block-size: 90vh;
+    border-start-start-radius: var(--c3-st-selectable-borderRadius-size-2xl);
+    border-start-end-radius: var(--c3-st-selectable-borderRadius-size-2xl);
+    transform: translateY(100%);
+  }
+  .ch__drawer.is-open .ch__drawer-panel { transform: none }
 }

@@ -134,20 +134,44 @@ CategoryHead = (() => {
      The group is the component's own markup (`<div class="c3-chipGroup">` with the chips
      inside) and its own class, so it is laid out by the design system: the package ships
      `.c3-chipGroup{gap:…;flex-wrap:wrap;display:flex}` and that rule is in c3-addon.css. */
+  /* The sort orders behind the SORT chip.
+     The list opens from the chip and closes on a choice, on Escape, or on a click
+     outside. It carries `role="listbox"` and its rows `role="option"`, so the chip's
+     `aria-haspopup="listbox"` is answered honestly — a screen reader announces the rows
+     as a set of choices and marks the current one.
+
+     A LIGHT-DOM list, not a C3 window component: the stand is plain JavaScript and does
+     not load the Vue library, and the package's `C3ListMenu` is a Vue component. The
+     markup follows the design system's own names and tokens, the same way the chip row
+     does, so the look is the system's and not an invention. */
+  /* The SORT control and its dropdown.
+     Both come from the design system as real components — `C3Chip` for the trigger and
+     `C3ListMenu` + `C3ListItem` for the list — because a hand-built list is a copy that
+     drifts: the system owns the anchoring, the Esc handling, the focus return and the
+     selected mark, and none of that should be re-implemented here.
+
+     Those are Vue components and this file is plain JavaScript, so the control is
+     mounted by a separate build (../sort-vue, `assets/sort-vue.js`). This markup is the
+     mount point: the options travel as data, the choice comes back as a
+     `catalog:sort` event on the document. If that bundle is not on the page the slot
+     stays empty and the rest of the row is unaffected. */
+  function sortControl(o = {}){
+    const opts = o.sortOptions || [];
+    if (!opts.length) return '';
+    const start = o.sortValue || (opts[0] && opts[0].id) || '';
+    return `<span class="ch__sortMount" data-ch-sort-mount`
+      + ` data-sort-label="${esc(o.sortLabel || 'Sort')}"`
+      + ` data-sort-value="${esc(start)}"`
+      + ` data-sort-options="${esc(JSON.stringify(opts))}"></span>`
+      + `<span class="ch__divider" aria-hidden="true"></span>`;
+  }
+
   function filterChips(o = {}){
     const chips = o.chips || [];
     if (!chips.length && !o.sort) return '';
     const chosen = o.selected == null ? []
       : (Array.isArray(o.selected) ? o.selected : [o.selected]);
-    const sort = o.sort
-      ? chip({
-          icon: c3().icon('arrow-sorting-v', { size:'sm' }),
-          cls: 'ch__sort',
-          attrs: ` aria-label="${esc(o.sortLabel || 'Sort')}" aria-haspopup="listbox"`
-            + ` aria-expanded="false" data-ch-sort`
-        })
-        + `<span class="ch__divider" aria-hidden="true"></span>`
-      : '';
+    const sort = o.sort ? sortControl(o) : '';
     /* `data-ch-chip` carries the label, not an index: the selection is a set of labels,
        and an index would go stale the moment the list order changed. `aria-pressed`
        states each chip on its own — with multiple choice there is no single value a
@@ -159,7 +183,8 @@ CategoryHead = (() => {
     return `<div class="ch__filter" aria-label="${esc(o.filterLabel || 'Filter by category')}">`
       + `<div class="ch__chips" data-ch-chips>${sort}`
       + `<div class="c3-chipGroup" role="group" data-ch-group aria-multiselectable="true">${group}</div>`
-      + `</div></div>`;
+      + `</div>`
+      + `</div>`;
   }
 
   /* ---------- The whole block ----------
@@ -191,7 +216,8 @@ CategoryHead = (() => {
           + spacers('slider', o.gapAfterSlider))
       + synopsis({ data: d.synopsis || {} })
       + spacers('syn', o.gapAfterSyn)
-      + filterChips({ chips: d.chips, selected: d.chipSelected, sort: d.sort, sortLabel: d.sortLabel, filterLabel: d.filterLabel })
+      + filterChips({ chips: d.chips, selected: d.chipSelected, sort: d.sort, sortLabel: d.sortLabel, filterLabel: d.filterLabel,
+                      sortOptions: d.sortOptions, sortValue: d.sortValue, sortId: d.sortId })
       + `</div></div>`;
   }
 
@@ -349,26 +375,49 @@ CategoryHead = (() => {
       c.classList.toggle('c3-chip--selected', on);
       c.setAttribute('aria-pressed', String(on));
     }));
-    /* "Read more" — expands or collapses the clamped synopsis */
+    /* The sort control is a mounted component (see `sortControl`), so it brings its own
+       behaviour: the trigger, the anchoring, Escape, outside-click and the selected mark
+       all belong to C3ListMenu and C3ListItem. Nothing to wire here — the choice comes
+       back as a `catalog:sort` event on the document. */
+    /* ---------- "Read more" — opens the info sheet ----------
+       Not an inline expand, and NOT a panel of our own: the mockup shows the full synopsis
+       in the SAME component the sort list uses — `Action Sheet` (Figma 10169:42990), with
+       the grabber, the 52-high header whose title is 18, the close button in the header and
+       a 1 px rule under it. On a desktop the same component is the drawer from the right
+       (10169:42796, `_⚙️ drawer base`, 400 wide).
+
+       It is built by the Vue bundle in ../sort-vue, which owns the sheet for the sort
+       control as well: one component, two placements. What the page does is hand it the
+       text and say which side to open from. */
     const more = root.querySelector('[data-ch-syn-more]');
     const text = root.querySelector('[data-ch-syn-text]');
     if (more && text) {
-      /* the clamp lives in CSS, so the label follows the measured height rather
-         than a second copy of the same rule */
+      const full = text.textContent.trim();
       const sync = () => {
-        const open = !text.classList.contains('is-clamped');
-        more.textContent = open ? (more.dataset.less || 'Read less') : (more.dataset.more || 'Read more');
-        more.setAttribute('aria-expanded', String(open));
-        text.hidden = false;
-        const over = text.scrollHeight - text.clientHeight > 1;
-        more.hidden = !open && !over;
+        const over = text.scrollHeight - text.clientHeight > 1 || text.classList.contains('is-clamped');
+        more.hidden = !over;
       };
-      more.dataset.more = more.textContent;
-      more.dataset.less = 'Read less';
+
       more.addEventListener('click', () => {
-        text.classList.toggle('is-clamped');
-        sync();
+        const title = (root.querySelector('.ch__title') || {}).textContent || '';
+        const host = document.createElement('span');
+        host.className = 'ch__infoSheet';
+        host.setAttribute('data-ch-info-sheet', '');
+        host.setAttribute('data-info-title', String(title).trim());
+        host.setAttribute('data-info-text', full);
+        document.body.appendChild(host);
+        document.dispatchEvent(new CustomEvent('catalog:info-open'));
+        more.setAttribute('aria-expanded', 'true');
       });
+
+      /* The sheet reports its own closing, so the trigger's state follows it. */
+      document.addEventListener('catalog:info-closed', () => {
+        more.setAttribute('aria-expanded', 'false');
+        const h = document.querySelector('.ch__infoSheet');
+        if (h) h.remove();
+        more.focus();
+      });
+
       sync();
       addEventListener('resize', sync);
     }
