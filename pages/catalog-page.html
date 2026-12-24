@@ -15,7 +15,18 @@
 <link rel="stylesheet" href="../assets/c3-tokens.css">
 <!-- The C3 components c3-tokens.css does not carry: Chip and Breadcrumbs. Without
      this the chips render unstyled — square corners, 22 px tall, display:block. -->
+<!-- The C3 components c3-tokens.css does not carry: Chip and Breadcrumbs. Without
+     this the chips render unstyled — square corners, 22 px tall, display:block. -->
 <link rel="stylesheet" href="../assets/c3-addon.css">
+<!-- The real C3 sort control: a Vue build of C3MenuButton + C3Menu (source in
+     ../sort-vue). It brings the whole design system with it, and that is why it is
+     linked FIRST: its sheet is a full copy of the package CSS, and later it silently
+     overrode the stand's own rules — `.c3-button{position:relative}` beat the product
+     card's `.li__cart{position:absolute}`, so the cart button dropped out of its corner
+     and landed on the badges. Loading it before the stand's sheets puts the page's rules
+     back on top, which is where they belong: the page composes the system, it does not
+     compete with it. -->
+<link rel="stylesheet" href="../assets/sort-vue.css">
 <!-- The Section component's own styles, taken from the stand as-is: this is the
      stand's stylesheet, not a re-typed copy, so spacing and hover are identical. -->
 <link rel="stylesheet" href="../assets/section-component.css">
@@ -90,7 +101,13 @@ img{max-width:100%;display:block}
    the slot's lower part then covered the content scrolling under it. The frame is
    absolutely positioned inside, so the slot has no in-flow child to hold it open; the
    script is what gives it its height. */
-.cp-head{position:sticky;top:0;z-index:40}
+.cp-head{position:sticky;top:0;z-index:40;pointer-events:none}
+/* The slot is a LAYER, not a surface. It spans the bar's reserved height while the chip
+   row is stuck inside that band (the row sits at 56, the slot ends at 132), so every tap
+   in that strip landed on the slot instead of the chip under it — the chips stopped
+   responding exactly while the row was pinned. The slot itself takes no pointer events;
+   its frame, which is the part the reader actually touches, takes them back. */
+.cp-head > * { pointer-events:auto }
 /* The mockup's header ends with a 1 px divider (Figma 10169:42933, the Header instance's
    last child is a "Spacer" of height 1 holding a line-container), and the Category Head
    sits directly against it with no gap. Without it the bar and the page below meet with
@@ -215,6 +232,12 @@ img{max-width:100%;display:block}
    those container queries and win, because it is later and more specific. */
 /* Sections inside one group run edge to edge: the 64 px spacer is the separator. */
 .cp-sec + .cp-sec{margin-top:0}
+/* On a desktop the card sections stand 48 px apart — the mockup's own gap between two
+   rows of cards. Same rule as on the "All products" page: the component does not own the
+   distance between two Sections, so it is stated here. */
+@media (min-width:1024px){
+  .cp-scroll > .cp-sec + .cp-sec{margin-top:48px}
+}
 /* The mockup's spacers after the last group: 64 px between the two groups, 56 px
    before the footer. The footer is a sibling of <main>, not of the section, so the
    selector reaches it through main rather than with a plain `+`. */
@@ -268,6 +291,43 @@ main:has(> .cp-sec--last) + .cp-foot{margin-top:56px}
   padding-inline: calc(var(--page-pad) - var(--col-px, 0px));
   scroll-padding-inline: calc(var(--page-pad) - var(--col-px, 0px));
 }
+/* The strips are GRIDS, not sliders (`slider: false` keeps the cards still — no sideways
+   scroll and no arrows). The component lays that grid out with
+   `minmax(var(--grid-min, 148px), 1fr)`, so the cards were sized by whatever fitted: 157 px
+   across the 1240 content width instead of the 292 the mockup draws. The minimum is raised
+   to the column width the rest of the page uses, so the row keeps four cards of 292.
+
+   `--col-w` is what the slider mode computes for the same row, and it is read here rather
+   than written as a number, so the two modes agree by construction. */
+.cp-section .sec[data-slider="false"] .sec-items {
+  --grid-min: var(--col-w);
+  /* The columns are the width the slider would give them (`--col-w`: 292 on a desktop, 160
+     on a phone), NOT an equal share of the row. Four equal shares made a phone card 81 px
+     wide, half the size the design draws. `auto-fill` lets the row hold as many cards as
+     fit at that width, and the last row simply has fewer. */
+  /* Four to a row at most: five would fit at 1240 but the mockup's row is four, so the
+     minimum is the larger of the designed card and a quarter of the row. */
+  grid-template-columns: repeat(auto-fill, minmax(max(var(--col-w), calc((100% - 3 * var(--col-gap)) / 4)), 1fr));
+  /* A slider needs its own padding — the strip bleeds past the gutter and the padding
+     brings the first card back to it — and a grid does not, because the grid sits inside
+     the gutter already. Left in place, the two paddings pushed the first card to 18 and
+     the last to 372 instead of 16 and 374, so the row no longer lined up with the title
+     above it. Both are zeroed here; the column's own inset goes with them, since a grid
+     cell has no gutter to protect. */
+  padding-inline: 0;
+  scroll-padding-inline: 0;
+  /* The spacing between cards used to come from the column's own boxes — its inline padding
+     on the narrow platforms (6 a side, so 12 between cards) and the strip's `--col-gap` on
+     the wide ones (24). Zeroing the padding to fix the row's edges took the phone's spacing
+     with it and the cards ended up touching, so the spacing is stated once, where a grid
+     wants it: the larger of the two the slider would have used. A grid cell has no gutter
+     of its own to protect, so one gap is enough. */
+  gap: max(var(--col-gap, 0px), calc(2 * var(--col-px, 0px)));
+}
+.cp-section .sec[data-slider="false"] .sec-col {
+  padding-inline: 0;
+}
+
 /* The section's own title carries 8 px of inline start padding, which pushes its TEXT off
    the line the cards, the chips and the head all sit on: the box is on the gutter, the
    words are 8 px inside it. The stand's sheet sets `padding-inline-start: 0` for this, but
@@ -324,9 +384,20 @@ main:has(> .cp-sec--last) + .cp-foot{margin-top:56px}
       <div class="sec-host cp-section" id="cpSecEnergy"></div>
     </section>
 
+    <!-- A second row under "Energy & Longevity": the same cards, no title, no arrows and
+         no slider — a plain follow-on row. -->
+    <section class="cp-sec">
+      <div class="sec-host cp-section" id="cpSecEnergyMore"></div>
+    </section>
+
     <!-- "Digestion & Detox" — the same component and preset with its own copy. -->
-    <section class="cp-sec cp-sec--last">
+    <section class="cp-sec">
       <div class="sec-host cp-section" id="cpSecDetox"></div>
+    </section>
+
+    <!-- …and its follow-on row, on the same terms as the first. -->
+    <section class="cp-sec cp-sec--last">
+      <div class="sec-host cp-section" id="cpSecDetoxMore"></div>
     </section>
   </div>
 </main>
@@ -359,8 +430,20 @@ main:has(> .cp-sec--last) + .cp-foot{margin-top:56px}
   };
 </script>
 <script src="../assets/page-header.js"></script>
+<script src="../assets/catalog-real.js"></script>
 <script src="../assets/section-component.js"></script>
 <script src="../assets/category-head.js"></script>
+<!-- Mounts the C3 sort control into the slot the chip row renders. It finds the slot
+     itself and stays quiet when there is none, so the other pages that load this
+     bundle are unaffected. -->
+<!-- The synopsis sheet: the SAME component the sort control uses (see the SortMenu build),
+     placed here in its text mode. "Read more" fills this host and fires the open event, so
+     the sheet is the component's and not a panel drawn by the page. -->
+<!-- The synopsis sheet: the SAME component the sort control uses, in its text mode.
+     The host below is filled from the trigger when the reader asks for the full text, and
+     the build mounts the sheet into it. -->
+<span id="cpInfoSheet" data-info-mount></span>
+<script type="module" src="../assets/sort-vue.js"></script>
 <script>
 (() => {
   /* The header (its height, its full-screen menu overlay and the mobile hide-on-scroll)
@@ -440,7 +523,26 @@ main:has(> .cp-sec--last) + .cp-foot{margin-top:56px}
     /* A LIST: the row is a multi-select, so more than one category can be on. */
     chipSelected: ['Energy & Longevity'],
     sort: true,
-    sortLabel: 'Sort'
+    sortLabel: 'Sort',
+    /* The mockup's sort orders (Figma 10169:43045, the phone frame's Action Sheet — the
+       desktop dropdown 10169:42932 carries the same six). `id` is what travels; `label`
+       is what the reader sees, so wording can change without touching the state. */
+    /* The mockup's own five orders and their wording, read off the phone frame
+       (Figma 10169:43045, the Action Sheet's list): New · Highly rated · Popular ·
+       Lowest price · Highest price. The names are not invented — an invented set
+       ("Most popular", "Price: low to high") told the reader a different catalogue. */
+    sortOptions: [
+      { id: 'new', label: 'New' },
+      { id: 'rating', label: 'Highly rated' },
+      { id: 'popular', label: 'Popular' },
+      { id: 'price-asc', label: 'Lowest price' },
+      { id: 'price-desc', label: 'Highest price' }
+    ],
+    sortValue: 'popular',
+    /* The sheet's own button (Figma 10169:43045, "Action Sheet / Buttons"): a full-width
+       primary "Apply". The choice is confirmed, not applied on tap — that is what the
+       mockup draws, and it is why the sheet keeps a pending selection of its own. */
+    sortApplyLabel: 'Apply'
   };
 
   /* The mockup's Platform=Desctop step: the page frame is 1440 wide, and the mockup
@@ -526,20 +628,36 @@ main:has(> .cp-sec--last) + .cp-foot{margin-top:56px}
      four columns, the first two of each visible — the mockup's 4-card row), with the
      page's own title and "Show all (12)" link. Building them from one call keeps the
      two sections identical by construction instead of by a copy-paste. */
-  function placeProducts(hostId, title, link){
+  function realGroups(list){
+    if (!list || !list.length) return null;
+    const toItem = r => ({ type:'product', ...r });
+    const groups = [];
+    for (let i = 0; i < list.length && groups.length < 2; i += 4) {
+      groups.push(list.slice(i, i + 4).map(toItem));
+    }
+    return { groups, groupOn: groups.map(() => true) };
+  }
+
+  function placeProducts(hostId, title, link, over){
     const host = document.getElementById(hostId);
     if (!host || !PRESETS.products) return;
     const p = PRESETS.products;
+    const real = over && over.real ? realGroups(over.real) : null;
     createSection(host, {
       title, link,
       content: p.content,
-      groups: withoutCategory(p.groups),
+      groups: real ? real.groups : withoutCategory(p.groups),
+      groupOn: real ? real.groupOn : [true, true],
       /* `extra` is the builder's "load more" switch: it appends the preset's remaining
          items to the strip. The mockup shows one row of four, so the switch is OFF —
          an empty list, not the preset's extra items. */
       extra: [],
       stretch: p.stretch,
-      showTitle: true, slider: true, arrows: true, cols: 0,
+      showTitle: title ? true : false, slider: false, arrows: false, cols: 0,
+      /* Without a title the block is a plain row of cards: `showTitle` off keeps the
+         header (and its "Show all" link) out of the markup, which is what a follow-on row
+         under a titled one is. */
+      ...(over || {}),
       groupOn: [true, true],
       /* Two Col Groups of four columns, the first two of each visible — the mockup's
          4-card row. The hidden pair are the component's placeholder Cols. */
@@ -551,8 +669,11 @@ main:has(> .cp-sec--last) + .cp-foot{margin-top:56px}
     rebaseImages(host);
   }
 
-  placeProducts('cpSecEnergy', 'Energy & Longevity', 'Show all (12)');
-  placeProducts('cpSecDetox', 'Digestion & Detox', 'Show all (12)');
+  const REAL = (window.CoralReal || {}) || {};
+  placeProducts('cpSecEnergy', 'Energy & Longevity', 'Show all (12)', { real: REAL.energy });
+  placeProducts('cpSecEnergyMore', null, null, { real: REAL.digestion });
+  placeProducts('cpSecDetox', 'Digestion & Detox', 'Show all (12)', { real: REAL.digestion });
+  placeProducts('cpSecDetoxMore', null, null, { real: REAL.energy });
 })();
 </script>
 </body>

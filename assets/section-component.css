@@ -200,6 +200,18 @@
   background:var(--li-bg, rgba(var(--c3-st-content-background-color-neutral-surface), var(--c3-st-content-background-color-neutral-surface-opacity,1)))}
 .li__img{position:absolute;left:50%;bottom:var(--li-ib);width:var(--li-iw);height:var(--li-ih);
   transform:translateX(-50%);transform-origin:50% 100%;object-fit:contain}  /* no hover zoom in product cards */
+/* The picture spans the card's own width, its height following its proportions — the
+   bottle stays whole (object-fit: contain), it is just as wide as the box. The box is
+   painted the photo's own background colour (--li-bg, read off the picture), so the
+   picture's edges meet the box's edges with no seam. This is the card's rule, not a
+   page override: every Listing Item benefits. */
+.li__preview .li__img{width:100%;height:auto;left:0;transform:none;object-fit:contain;top:auto;bottom:var(--li-ib)}
+/* On a phone the picture sits 16 px higher in its box — the box keeps its height and
+   only the picture moves up. Written as a media query so it does not depend on a section
+   container being present: the card can be used anywhere. */
+@media (max-width:1023px){
+  .li__preview .li__img{bottom:calc(var(--li-ib) + 16px)}
+}
 .li__badges{position:absolute;left:var(--li-bi);top:var(--li-bi);right:calc(var(--li-fi) + var(--li-fic) + var(--li-bgap));display:flex;flex-wrap:wrap;
   gap:var(--c3-st-global-distance-space-stack-xs) var(--li-bgap)}
 /* C3Button ghost / icon — favourites (Figma 4100:94317). Like the mockup, the button box is larger

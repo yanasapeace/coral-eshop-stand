@@ -1,0 +1,91 @@
+/* ============================================================
+   ACTION SHEET — the phone's bottom sheet, as the stand's own component.
+
+   Why this file exists: Storybook has no Action Sheet of its own (searched the catalog —
+   "Dropdown", "CellGroup" and an Action Sheet component are all absent; the only match
+   for "ActionSheet" in the package is `C3ActionSheet`, which is the bare window and
+   brings none of the parts the mockup draws). Following the design system's rule for that
+   case, the component is built here, to the mockup, and lives on the stand.
+
+   What it draws (Figma 10169:43045, "Catalog - Sorting - 360+", instance
+   "Action Sheet" with Padding=sm, Rounded=true):
+     · a scrim over the page,
+     · the sheet sliding up from the bottom,
+     · a grabber,
+     · a header with a title and a close button,
+     · a list of rows, 56 tall, hairlines between them and none after the last,
+     · a full-width confirm button.
+
+   What is the design system's here and not ours: the sheet surface, the scrim, the
+   grabber, the header, the close button, the window's own open/close animation, the rows
+   (`C3Cell`) and the button (`C3Button`) — every one of them is a component, and the rules
+   below only set the measurements the mockup asks for: the sheet's inset, the row's
+   height, the single hairline per row, and the button's width.
+
+   Requires ../assets/c3-tokens.css and the components' own stylesheets.
+   ============================================================ */
+/* --- the sheet's own measurements, from the mockup --- */
+.sortSheet .c3-actionSheet__body {
+  padding-inline: var(--c3-st-global-distance-space-inset-2xl);
+}
+.sortSheet .c3-cell {
+  border-block: 0;
+}
+/* One hairline per row: `dividerLabel` paints on the text block while the cell carries
+   its own top border, and together they showed as a pair of lines 16 apart. The mockup
+   has a single rule at the row's edge, so the text block's is switched off. */
+.sortSheet .c3-cell__context {
+  border-bottom-width: 0;
+}
+/* The rows run the sheet's width; their own gutter padding would double the inset above. */
+.sortSheet .c3-cell {
+  padding-inline: 0;
+}
+.sortSheet__apply {
+  inline-size: 100%;
+  margin-block-start: var(--c3-st-global-distance-space-inset-xl);
+}
+
+/* ============================================================
+   The stand's own chrome for the component page (not part of the sheet).
+   The sheet lives in a frame, because it is anchored to the viewport's bottom edge: a
+   sheet rendered inline would slide up inside the page box instead of over it.
+   ============================================================ */
+.as-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #e3e8ec;
+}
+/* A phone-sized box, so the sheet is watched at the width the mockup draws it. */
+.as-frame--phone {
+  inline-size: 375px;
+  block-size: 620px;
+  max-inline-size: 100%;
+}
+.as-frame__page {
+  position: absolute;
+  inset: 0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #f7f9fa;
+}
+.as-frame__bar {
+  block-size: 44px;
+  border-radius: 8px;
+  background: #e7edf1;
+}
+.as-frame__card {
+  flex: 1 1 auto;
+  border-radius: 8px;
+  background: #eef2f5;
+}
+.as-frame__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+}
