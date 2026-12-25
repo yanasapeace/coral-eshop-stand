@@ -75,8 +75,7 @@
   scroll-snap-align:start;display:flex;flex-direction:column;
 }
 .sec-col > *{flex:1 1 auto}
-.sec-col[hidden],
-.sec[data-slider="false"] .sec-col[hidden]{display:none}
+.sec-col[hidden]{display:none}
 
 /* Slider=false — no scrolling, columns share the width */
 .sec[data-slider="false"] .sec-items{
