@@ -887,7 +887,7 @@ const PRESETS = {
     [A(0),A(1),A(2),A(3)], [A(4),A(5),A(6),A(7)]
   ], extra:[A(3),A(0),A(1),A(2)]},
   categories:{ title:'Popular categories', link:'Show all', content:'categories', groups:[
-    [C('Supplements',0), C('Energy & Longevity',1), C('Digestion & Detox',2), C('Beauty',3)], [C('Sport & Performance',4), C('Body Defense',5)]
+    [C('Supplements',0), C('Energy & Longevity',1), C('Digestion & Detox',2), C('Beauty',3)], [C('Sport & Performance',4), C('Body Defense',5), C('Beauty & Care',6)]
   ]},
   tiles:{ title:'Categories', link:'Full catalog', content:'tiles', groups:[
     [T('Vitamins',0),T('Joints',1),T('Immunity',0),T('Beauty',1)], [T('Sport',0),T('Kids',1),T('Omega-3',0),T('Minerals',1)]

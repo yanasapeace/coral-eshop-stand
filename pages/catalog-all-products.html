@@ -548,6 +548,9 @@ main:has(> .cp-sec--last) + .cp-foot{margin-top:56px}
      The title size and the list toggle are NOT named here — the stylesheet steps the
      title down and shows the toggle below 768 px on its own, so the same page still
      becomes the phone variant on a phone. */
+  const categoryHeader = CategoryHead.render({
+    data: HEAD, level: 'h1', platform: 'desktop', slider: true, toggle: true
+  });
   function buildCategorySlider(){
     const host = document.querySelector('.ch__slider');
     if (!host || !PRESETS.categories) return;
@@ -556,8 +559,8 @@ main:has(> .cp-sec--last) + .cp-foot{margin-top:56px}
       title: preset.title, link: preset.link, content: preset.content,
       groups: preset.groups, stretch: preset.stretch, extra: preset.extra || [],
       showTitle: false, slider: true, arrows: true, cols: 0,
-      groupOn: [true, true],
-      colOn: [[true, true, true, true], [true, true]]
+      groupOn: [true, true, true],
+      colOn: [[true, true, true, true], [true, true, true, true], [true, false, false, false]]
     });
   }
 
@@ -589,6 +592,22 @@ main:has(> .cp-sec--last) + .cp-foot{margin-top:56px}
      head, and an empty slider reports zero height, so the row was pinned at a line the
      strip would later push further down — and the chips then covered its lower edge. */
   buildCategorySlider();
+  /* Eight categories share one row on desktop. Below it, keep the native 140px
+     tiles and the horizontally scrollable strip. */
+  const categorySlider = document.querySelector('.ch__slider');
+  const categories = categorySlider.querySelector('.sec');
+  const categoriesTrack = categories.querySelector('.sec-items');
+  const compactCategories = matchMedia('(max-width: 1023px)');
+  function fitCategorySlider() {
+    const mobile = compactCategories.matches;
+    categories.dataset.cols = '8';
+    categories.querySelector('.sec-body').toggleAttribute('data-ellipsis', !mobile);
+    categories.dataset.arrows = String(mobile);
+    categoriesTrack.scrollLeft = 0;
+    categoriesTrack.dispatchEvent(new Event('scroll'));
+  }
+  fitCategorySlider();
+  compactCategories.addEventListener('change', fitCategorySlider);
   pinned = CategoryHead.pin(headHost, document.querySelector('.cp-scroll'), headHeight());
   /* Keep the pinned row's offset in step with the header — but by the part of the header
      that is ON SCREEN, not by the slot's height. The bar hides itself as the page

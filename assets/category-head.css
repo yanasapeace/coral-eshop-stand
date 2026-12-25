@@ -257,6 +257,35 @@
 .ch__slider .sec .sec-col {
   padding-inline: 0;
 }
+/* On desktop the eight columns shrink to their grid tracks; nothing is clipped.
+   Below the Section's own 1024 threshold it remains a fixed-width scroll strip. */
+@container sec (min-width: 1024px) {
+  .ch__slider .sec[data-content="categories"][data-slider="false"] .sec-items {
+    display: flex;
+    gap: 24px;
+    overflow: visible;
+    scroll-snap-type: none;
+    padding: 8px 0;
+  }
+  .ch__slider .sec[data-content="categories"][data-slider="false"] .sec-col {
+    --col-w: calc((100cqw - 7 * 24px) / 8);
+    flex: 0 0 var(--col-w);
+    width: var(--col-w);
+    padding-block: 0;
+  }
+  .ch__slider .sec[data-content="categories"][data-slider="false"] .sec-col .ai--auto {
+    flex: none;
+  }
+  .ch__slider .sec[data-content="categories"][data-slider="false"] .ai--auto .ai__title {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .ch__slider .sec[data-content="categories"] .sec-body[data-ellipsis] .ai--auto .ai__title {
+    --sys-font-size: var(--c3-ot-typography-fontSize-size-scale-87);
+    font-size: var(--sys-font-size);
+  }
+}
 
 /* ---------- 4 · Synopsis ----------
    The lead paragraph, clamped to three lines on the narrow platforms as the
