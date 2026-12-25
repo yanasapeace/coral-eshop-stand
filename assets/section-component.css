@@ -61,6 +61,8 @@
   --sys-color-opacity:var(--c3-st-content-foreground-color-neutral-tetriary-opacity,1)}
 .sec-title__info:hover{--sys-color:var(--c3-st-content-foreground-color-primary-primary);
   --sys-color-opacity:var(--c3-st-content-foreground-color-primary-primary-opacity,1)}
+.sec-title__count{display:none;flex:none}
+@container sec (max-width:767px){.sec-title__count{display:inline-flex}}
 
 /* ---------- Section Items (scroller) ---------- */
 .sec-items{

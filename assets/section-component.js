@@ -726,6 +726,7 @@ function createSection(host, p){
       <h2 class="c3-header__label">${esc(p.title)}</h2>
       ${p.info ? `<button type="button" class="sec-title__info" aria-label="More information about ${esc(p.title)}" aria-expanded="false" data-sec-info="${esc(p.infoText || '')}">${C3.icon('info-circle', { size:'md' })}</button>` : ''}
       ${p.link ? `<span class="c3-header__space"></span>
+      ${p.count != null ? C3.badge({ label:String(p.count), size:'sm', look:'primary', palette:'neutral', cls:'sec-title__count' }) : ''}
       ${C3.button({ tag:'a', label:p.link, look:'link', size:'md', cls:'sec-title__link', attrs:' href="#" onclick="return false"' })}
       ${C3.button({ icon:'chevron-right', look:'ghost', size:'sm', palette:'neutral', aria:p.link, cls:'sec-title__chevron' })}` : ''}
     </div></div>`);
