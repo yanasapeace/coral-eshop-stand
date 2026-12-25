@@ -721,9 +721,10 @@ function createSection(host, p){
   sec.setAttribute('aria-label', p.title);
 
   if (p.showTitle){
-    // C3Section → header slot with C3Header (tag h2); trailing: C3Button link (≥1024) / C3Button ghost chevron (mobile)
+    // C3Section → header slot with C3Header (tag h2); optional info icon after the title
     sec.insertAdjacentHTML('beforeend', `<div class="c3-section__header"><div class="c3-header c3-header--tag--h2">
       <h2 class="c3-header__label">${esc(p.title)}</h2>
+      ${p.info ? C3.icon('info-circle', { size:'md', cls:'sec-title__info' }) : ''}
       ${p.link ? `<span class="c3-header__space"></span>
       ${C3.button({ tag:'a', label:p.link, look:'link', size:'md', cls:'sec-title__link', attrs:' href="#" onclick="return false"' })}
       ${C3.button({ icon:'chevron-right', look:'ghost', size:'sm', palette:'neutral', aria:p.link, cls:'sec-title__chevron' })}` : ''}
