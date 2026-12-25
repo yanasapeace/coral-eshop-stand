@@ -55,7 +55,9 @@
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-125);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-600);--sys-line-height:var(--c3-ot-typography-lineHeight-175);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-62)}
 .sec-title__link{display:none}                 /* C3Button link md — “See all …” (tablet 1024 / desktop) */
 .sec-title__chevron{flex:none}                 /* C3Button ghost icon chevron-right (mobile / tablet 768) */
-.sec-title__info{display:inline-flex;flex:none;align-items:center;margin-inline-start:var(--c3-st-global-distance-space-inline-xs)}
+.sec-title__info{display:inline-flex;flex:none;align-items:center;margin-inline-start:var(--c3-st-global-distance-space-inline-xs);
+  --sys-color:var(--c3-st-content-foreground-color-neutral-tetriary);
+  --sys-color-opacity:var(--c3-st-content-foreground-color-neutral-tetriary-opacity,1)}
 
 /* ---------- Section Items (scroller) ---------- */
 .sec-items{
