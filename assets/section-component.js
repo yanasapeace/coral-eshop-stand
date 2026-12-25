@@ -724,7 +724,7 @@ function createSection(host, p){
     // C3Section → header slot with C3Header (tag h2); optional info icon after the title
     sec.insertAdjacentHTML('beforeend', `<div class="c3-section__header"><div class="c3-header c3-header--tag--h2">
       <h2 class="c3-header__label">${esc(p.title)}</h2>
-      ${p.info ? C3.icon('info-circle', { size:'md', cls:'sec-title__info' }) : ''}
+      ${p.info ? `<button type="button" class="sec-title__info" aria-label="More information about ${esc(p.title)}" aria-expanded="false" data-sec-info="${esc(p.infoText || '')}">${C3.icon('info-circle', { size:'md' })}</button>` : ''}
       ${p.link ? `<span class="c3-header__space"></span>
       ${C3.button({ tag:'a', label:p.link, look:'link', size:'md', cls:'sec-title__link', attrs:' href="#" onclick="return false"' })}
       ${C3.button({ icon:'chevron-right', look:'ghost', size:'sm', palette:'neutral', aria:p.link, cls:'sec-title__chevron' })}` : ''}
