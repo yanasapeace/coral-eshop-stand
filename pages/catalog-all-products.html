@@ -688,7 +688,7 @@ main:has(> .cp-sec--last) + .cp-foot{margin-top:56px}
          an empty list, not the preset's extra items. */
       extra: [],
       stretch: p.stretch,
-      showTitle: title ? true : false, info: true, slider: false, arrows: false, cols: 0,
+      showTitle: title ? true : false, info: true, infoText: SECTION_INFO_TEXT, slider: false, arrows: false, cols: 0,
       /* Without a title the block is a plain row of cards: `showTitle` off keeps the
          header (and its "Show all" link) out of the markup, which is what a follow-on row
          under a titled one is. */
@@ -713,12 +713,38 @@ main:has(> .cp-sec--last) + .cp-foot{margin-top:56px}
      CategoryHead's docs name for it. Built here, once the markup exists. */
 
   const REAL = (window.CoralReal || {}) || {};
+  /* Full copy for the section info sheet (Figma 10169:42947, Action Sheet). */
+  const SECTION_INFO_TEXT = 'Energy and longevity are closely linked, with healthy energy metabolism being crucial for a long, healthy life. To support both, focus on a balanced diet with whole foods, regular physical activity, sufficient sleep, and stress management, which all work to improve the function of your cells, particularly mitochondria, the energy producers within them. Strategies like calorie restriction and maintaining a lower body temperature can also extend lifespan, though the relationship between energy expenditure and longevity is complex';
   placeProducts('cpSec1', 'Energy & Hydration', 'Show all (12)', { real: REAL.energy });
   placeProducts('cpSec2', 'Bestsellers', 'Show all (12)', { real: REAL.energy });
   placeProducts('cpSec3', 'Digestion & Detox', 'Show all (12)', { real: REAL.digestion });
   placeProducts('cpSec4', 'Vitamins', 'Show all (12)', { real: REAL.energy });
   placeProducts('cpSec5', 'Vitamins', 'Show all (12)', { real: REAL.digestion });
   placeProducts('cpSec6', 'Health', 'Show all (12)', { real: REAL.energy });
+
+  /* The section info icon uses the same Action Sheet as the synopsis Read more:
+     hand its copy to the existing info-sheet host and open it via its own event. */
+  let infoTrigger = null;
+  document.addEventListener('click', e => {
+    const trigger = e.target.closest('.sec-title__info');
+    if (!trigger) return;
+    const host = document.createElement('span');
+    host.className = 'ch__infoSheet';
+    host.setAttribute('data-ch-info-sheet', '');
+    host.setAttribute('data-info-title', trigger.closest('.c3-section__header').querySelector('.c3-header__label').textContent.trim());
+    host.setAttribute('data-info-text', trigger.dataset.secInfo || '');
+    document.body.appendChild(host);
+    trigger.setAttribute('aria-expanded', 'true');
+    infoTrigger = trigger;
+    document.dispatchEvent(new CustomEvent('catalog:info-open'));
+  });
+  document.addEventListener('catalog:info-closed', () => {
+    document.querySelectorAll('.ch__infoSheet').forEach(h => h.remove());
+    if (!infoTrigger) return;
+    infoTrigger.setAttribute('aria-expanded', 'false');
+    infoTrigger.focus();
+    infoTrigger = null;
+  });
 })();
 </script>
 </body>
