@@ -62,7 +62,11 @@
 .sec-title__info:hover{--sys-color:var(--c3-st-content-foreground-color-primary-primary);
   --sys-color-opacity:var(--c3-st-content-foreground-color-primary-primary-opacity,1)}
 .sec-title__count{display:none;flex:none}
-@container sec (max-width:767px){.sec-title__count{display:inline-flex}}
+@container sec (max-width:767px){
+  .sec-title__count{display:inline-flex}
+  .sec-title__chevron{min-width:25px;width:25px;padding:0;justify-content:flex-end}
+  .sec-title__chevron .c3-icon{margin-inline:0}
+}
 
 /* ---------- Section Items (scroller) ---------- */
 .sec-items{
