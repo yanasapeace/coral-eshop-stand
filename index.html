@@ -2983,7 +2983,7 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
   <a href="#page">Page builder</a>
   <a href="#header">Header</a>
   <a href="#suggest">Search suggest</a>
-  <a href="#footer" data-embed="header.html?view=footer">Footer</a>
+  <a href="#footer">Footer</a>
   <a href="#region-language">Region &amp; Language</a>
 </div>
 <div class="tabs__in" id="coTabs" hidden>
@@ -3124,7 +3124,7 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
   <button class="btn-ghost" type="button" onclick="hdReload()">Restart</button>
   <a class="btn-ghost co-bar__open" href="header.html" target="_blank" rel="noopener">Open full screen ↗</a>
 </div>
-<div class="co-stage" id="ftStage"><iframe id="ftFrame" src="header.html?view=footer" title="Footer — adaptive"></iframe></div>
+<div class="co-stage" id="ftStage"><iframe id="ftFrame" src="header.html#view=footer" title="Footer — adaptive"></iframe></div>
 <details class="co-notes">
   <summary>Notes — the Footer component</summary>
   <div class="co-notes__in">
@@ -3152,110 +3152,11 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
     w = b.dataset.w; document.querySelectorAll('#ftDev button').forEach(x => x.setAttribute('aria-pressed', x === b)); fit();
   });
   addEventListener('resize', fit);
-  window.hdReload = () => { frame.src = 'about:blank'; setTimeout(() => { frame.src = 'header.html?view=footer'; }, 30); };
+  window.hdReload = () => { frame.src = 'about:blank'; setTimeout(() => { frame.src = 'header.html#view=footer'; }, 30); };
 })();
 </script>
 
 </div>
-<script>
-/* ---------- Region & Language from the Footer tab ----------
-   The footer is its own frame (header.html?view=footer); its "Other countries" link
-   cannot mount an overlay there, because that frame is only as tall as the footer. So
-   the frame posts `footer:region-language:open` to this window and the stand mounts
-   the overlay: the same component the Region & Language tab shows,
-   ./region-language.html.
-
-   Two things about that page. It is a STAND page, not a dialog: it carries its own
-   chrome (the `.stand-head` bar with the brand and "← E-shop 2.0") and, once its sheet
-   is dismissed, it draws the "Open Region & Language" button in its canvas. In an
-   overlay neither belongs: the chrome is hidden, the closed sheet is a close, and what
-   is shown is the component's own `.lang-window` — its sheet.
-
-   Because of that last point the overlay does not keep one frame open: the panel is
-   opened in the frame, and when the sheet is gone the frame is removed too. So ✕, the
-   scrim, Escape and the component's own "← E-shop 2.0" all end the same way — the
-   overlay disappears and the stand stays where it was. */
-(() => {
-  let scrim = null, frame = null, closing = false;
-
-  function onKey(e) { if (e.key === 'Escape') close(); }
-
-  function close() {
-    if (!scrim || closing) return;
-    closing = true;
-    scrim.remove();
-    scrim = frame = null;
-    closing = false;
-    removeEventListener('keydown', onKey);
-  }
-
-  function open() {
-    if (scrim) return;
-    scrim = document.createElement('div');
-    scrim.id = 'rlScrim';
-    /* The scrim only: neutral-mute with its paired opacity token, the same pairing
-       the stories viewer uses. The sheet's surface belongs to the component. */
-    Object.assign(scrim.style, {
-      position: 'fixed', inset: '0', zIndex: '2147483000', overflow: 'auto',
-      background: 'rgba(var(--c3-st-content-background-color-neutral-mute), var(--c3-st-content-background-color-neutral-mute-opacity, .4))'
-    });
-    frame = document.createElement('iframe');
-    frame.src = 'region-language.html';
-    frame.title = 'Region & Language';
-    Object.assign(frame.style, {
-      display: 'block', width: '100%', height: '100vh', border: '0',
-      background: 'transparent', colorScheme: 'light'
-    });
-    frame.addEventListener('load', () => {
-      let win, doc;
-      try {
-        win = frame.contentWindow;
-        doc = frame.contentDocument;
-      } catch (_) { return; }              // not same-origin: the sheet stays as loaded
-
-      /* The stand's own chrome inside the page, and the page's background: the sheet
-         draws its own scrim, so the page behind it must be transparent or the stand's
-         white would paint over the overlay. */
-      const css = doc.createElement('style');
-      css.textContent = `
-        .stand-head { display: none !important; }
-        html, body { background: transparent !important; }
-        .stand-region__canvas { padding-block: 0 !important; }`;
-      doc.head.appendChild(css);
-
-      /* "← E-shop 2.0" is a link to the Region & Language tab. In an overlay that is a
-         close, never a navigation. */
-      doc.addEventListener('click', ev => {
-        const a = ev.target && ev.target.closest && ev.target.closest('a[href*="#region-language"]');
-        if (a) { ev.preventDefault(); ev.stopPropagation(); close(); }
-      }, true);
-
-      /* The sheet is the only content: when the component has dismissed it, the frame
-         goes with it. That is what makes ✕ (and every other close path inside the
-         component) end the overlay instead of leaving the stand page behind it. */
-      const sheet = doc.querySelector('.lang-window');
-      if (sheet) {
-        const gone = () => {
-          const nowSheet = doc.querySelector('.lang-window');
-          if (!nowSheet || nowSheet.hidden || nowSheet.getClientRects().length === 0) close();
-        };
-        const mo = new MutationObserver(gone);
-        mo.observe(doc.body, { attributes: true, subtree: true, attributeFilter: ['style', 'hidden', 'class'] });
-        win.setTimeout(gone, 0);
-      }
-    });
-    scrim.addEventListener('click', ev => { if (ev.target === scrim) close(); });
-    scrim.appendChild(frame);
-    document.body.appendChild(scrim);
-    addEventListener('keydown', onKey);
-  }
-
-  addEventListener('message', e => {
-    if (!e.data || e.data.type !== 'footer:region-language:open') return;
-    open();
-  });
-})();
-</script>
 <div class="view" id="view-affiliate" hidden>
 <div class="co-bar">
   <div class="seg" id="affDev" aria-label="Viewport">
@@ -7127,16 +7028,7 @@ all();
   const ROW = { shop:'shopTabs', checkout:'coTabs', backoffice:'boTabs', affiliate:'affTabs' };
 
   function go(){
-    /* The hash is the route, but the hash is also used for in-page anchors
-       (index.html#footer is the Footer tab; header.html#view=footer is the
-       component's own view switch). Accept either spelling of a route name — with
-       an optional `view=` prefix — before falling back to Section, which is why
-       #footer used to open Section. */
-    const h = location.hash.slice(1);
-    const route = ROUTES[h] ? h
-      : ROUTES[h.replace(/^view=/, '')] ? h.replace(/^view=/, '')
-      : 'section';
-    const r = route;
+    const r = ROUTES[location.hash.slice(1)] ? location.hash.slice(1) : 'section';
     Object.entries(ROUTES).forEach(([k, id]) => { document.getElementById(id).hidden = k !== r; });
 
     const area = AREA[r] || 'shop';
@@ -7171,34 +7063,7 @@ all();
     if (r === 'page') window.BuilderView?.show();
     window.scrollTo(0, 0);
   }
-  addEventListener('hashchange', go);
-
-  /* A tab whose component takes a QUERY switch (header.html?view=footer) cannot pass
-     it through the hash: the router owns the hash and the component reads only
-     `location.search`. Tab links therefore carry the real file as `data-embed`, and
-     the router points that tab's frame at it once. Without this the Footer tab kept
-     the frame at its original src, and any reload dropped the `view` again. */
-  const EMBEDS = {};
-  document.querySelectorAll('#shopTabs a[data-embed]').forEach(a => { EMBEDS[a.hash.slice(1)] = a.dataset.embed; });
-  let embedRoute = null;
-  const pointEmbed = r => {
-    const src = EMBEDS[r];
-    if (!src) { embedRoute = null; return; }
-    if (embedRoute === r) return;
-    const host = document.getElementById(ROUTES[r]);
-    const f = host && host.querySelector('iframe');
-    if (!f) return;
-    const before = f.getAttribute('src');
-    if (before !== src) f.setAttribute('src', src);
-    embedRoute = r;
-  };
-  const goWithEmbeds = () => {
-    go();
-    const h = location.hash.slice(1);
-    const r = ROUTES[h] ? h : ROUTES[h.replace(/^view=/, '')] ? h.replace(/^view=/, '') : 'section';
-    pointEmbed(r);
-  };
-  addEventListener('hashchange', goWithEmbeds); goWithEmbeds();
+  addEventListener('hashchange', go); go();
   /* Pages dropdowns: one per project, and <details> has no close-on-outside-click,
      so the stand adds it. Escape closes whichever menu is open and returns focus to
      its summary. Menus are independent: opening one does not close another, because

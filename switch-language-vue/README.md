@@ -10,80 +10,20 @@ Vue 3 + `@coralclub/c3@0.100.5`, один адаптивный компонен�
 
 В спецификации показаны примеры масштаба: desktop, Germany с английским выбором и русский интерфейс для Deutschland. В демо-каталоге страны и остальные подписи — примеры, их нужно заменить на реальные данные приложения. Компонент не содержит жёстко заданных переводов страны, названий регионов или названий языков.
 
-## Подключение
+## Локальный стенд
 
-Зависимости: Vue 3.5+ и `@coralclub/c3@0.100.5`. Надёжный способ установки именно 0.100.5 — исходники `src/SwitchLanguage.vue`, `src/LanguageOptions.vue`, `src/regions.js`: `uiC3VitePlugin({ component: true, style: true })` в конфиге приложения подключается **до** Vue и разрешает глобальные `C3Button`, `C3TabsNavigation` и `C3ListItem` из публичных подпутей пакета. Перед монтированием: `import '@coralclub/c3/style.css'; import { c3MakeIcons } from '@coralclub/c3/media'; c3MakeIcons()` (синхронный вызов). Затем подключите собранные стили оболочки из `dist/assets/switch-language-style.css` вашей раздачей ресурсов. В `dist/assets/switch-language.js` витрина самодостаточна для браузера.
+Вкладка находится в `Shop → Region & Language`: адрес `http://localhost:4220/#region-language` (или `http://127.0.0.1:4220/#region-language`) рядом с файлом `index.html` в этом репозитории. Автономная сборка лежит рядом с ним как `region-language.html`; это iframe внутри стенда. Витрина не зависит от внешнего подпроекта или отдельного dev-сервера.
 
-```js
-import '@coralclub/c3/style.css'
-import { c3MakeIcons } from '@coralclub/c3/media'
-import '/assets/switch-language-style.css'
-```
+Юнит компонента: `src/SwitchLanguage.vue` (вместе с `LanguageOptions.vue`) и пример данных `src/regions.js`. Его контракт: `open` / `update:open` (открытие контролирует родитель), `modelValue` / `update:modelValue` с `{ country, language, region, direction }`, `change` (выбор), `regions`, `title`, `closeLabel`, `initialRegion`, `presentation` (`auto` — 768 px, `desktop`, `mobile`), `brand` и `formatLanguage`. При изменении `country` первоначальный язык берётся из первой опции страны; отдельный выбор языка в выбранной строке не меняет страну. Закрытие окна не сбрасывает выбор. На телефоне C3 Tabs — горизонтальный скролл. Компонент не переводит страницы приложения сам, каталог стран в `regions.js` — пример.
 
-`SwitchLanguage.vue` использует глобальные `C3TabsNavigation` и `C3ListItem`; отдельные импорты C3-компонентов в SFC не нужны. Вспомогательный `LanguageOptions.vue` — это часть переключателя.
-
-Компонент собран внутри проекта как ESM-библиотека: `import SwitchLanguage from './component/SwitchLanguage.js'; import './component/SwitchLanguage.css'` (или `@coralclub/c3-lang-switch` после установки пакета в приложение). Оба варианта требуют зарегистрированных глобальных C3-компонентов, которые подключает штатный плагин C3. В установленном `@coralclub/c3@0.100.5` JS корневого экспорта является declaration-only; если контракт другого релиза отличается, проверьте импорт или собирайте переключатель из исходников SFC.
-
-```vue
-<script setup>
-import { ref } from 'vue'
-import SwitchLanguage from './src/SwitchLanguage.vue'
-
-const regions = ref([
-  {
-    id: 'europe',
-    label: 'Europe',
-    countries: [
-      {
-        code: 'de',
-        label: 'Deutschland',
-        translations: [
-          { value: 'de', short: 'Deu', label: 'Deutsch' },
-          { value: 'en', short: 'Eng', label: 'English' },
-        ],
-      },
-    ],
-  },
-])
-
-const locale = ref({ country: 'de', language: 'de' })
-const open = ref(false)
-
-function onLocaleChange(next) {
-  // Отправьте событие приложению/сохраните выбор. В компоненте перевода страницы нет.
-  // next = { country, region, language, direction }
-}
-</script>
-
-<SwitchLanguage
-  v-model:open="open"
-  v-model="locale"
-  :regions="regions"
-  initial-region="europe"
-  title="Region & Language"
-  close-label="Close"
-  :format-language="(item, lang) => item.label"
-  @change="onLocaleChange"
-/>
-```
-
-- `open` контролируется родителем; крестик только эмитит `update:open` с `false`. Состояние выбранного региона и раскрытая геометрия окна — внутреннее. Закрытие окна не сбрасывает выбранную страну/язык.
-- `modelValue` — `{ country, language }`; в `update:modelValue` и `change` приходит новый объект, не изменённый на месте. Для языков с направлением RTL в `direction` приходит `rtl` по таблице `TEXT_DIRECTIONS`; `lang` по умолчанию используется для подсказок интерфейса, а у названий стран/опций свои языковые атрибуты. В приложении можно расширять её, направление в модели задаётся хостом.
-- Клик по стране из другой страны выбирает её язык по умолчанию. Клик по языку **внутри уже выбранной строки** меняет только язык. Языковые опции в выбранной строке — отдельные нативные чекбоксы (визуально как подписанные варианты), клики не выбирают строку заново. На телефоне это нативные radio с тем же визуальным результатом.
-- Название исходного региона `initialRegion` действует только при первом показе/повторном монтировании; для устойчивого показа вкладки надо сохранить в состоянии хоста. После выбора страны эмитится `region`. Закрытие/повторное открытие не меняет вкладку, если компонент остаётся смонтированным.
-- `presentation`: `auto` (по умолчанию) переключает 3-колоночный desktop и 1-колоночную ленту на ширине 768 px; `desktop` / `mobile` — принудительные варианты для превью и документации.
-- `presentation="mobile"` показывает две вкладки последних регионов (по макету «Европа», «Америка» при четырёх регионах) в горизонтальном скролле C3. В `auto` у существующей страницы с четырьмя направлениями это происходит при переходе на телефон. Если направлений ≤ 3 — они остаются все; скрытые общим условием категории намеренно не предлагаются для выбора. При переключении вкладки горизонтальная лента сбрасывается к началу.
-- `title`, `close-label`, подписи стран/регионов/языков — снаружи, чтобы не менять вёрстку при локализации.
-- `brand` — необязательный SVG-логотип в шапке desktop (например `import logo from './assets/coralclub.svg?raw'`). Марка в примере экспортирована из Figma и перекрашивается в цвет DS. Это бренд, а не заголовок; недоверенную строку очистите в хосте. У названий стран включается направление текста по выбранному языку. Ссылки/заголовок остаются в вашей локали.
+Стенд использует C3 0.100.5. В этой версии внутренний Vite-плагин регистрирует глобальные C3-компоненты, а собранный UI-слой C3 содержит отдельные правила Window, ListItem, Tabs и иконок. Поэтому для локального стенда готовая сборка `region-language.html` содержит их пакетные стили и Vue runtime и изолирована в iframe; для production-приложения подключайте Source SFC через его собственный C3 plugin и полные стили пакета. Старый слой `c3-tokens.css` в общей витрине не переписывался.
 
 ## Витрина
 
 ```sh
-cd switch-language-vue
-npm install
-npm run dev        # интерактивная витрина
-npm run build      # dist/index.html + assets/switch-language*.css/.js
-npm run preview
+cd coral-eshop-stand
+python3 -m http.server 4220 # уже запущенный сервер можно не перезапускать
+# → http://localhost:4220/#region-language
 ```
 
 Параметры витрины: `?presentation=mobile` / `desktop`, `?open=0` — закрытое состояние с кнопкой открытия, `?country=de` — Germany/German для просмотра. Витрина показывает выбранные страну и язык; реальные переводы контента сайта — ответственность вашего приложения, не виджета.

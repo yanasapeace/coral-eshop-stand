@@ -30,11 +30,27 @@ opening a page never loads its bundle into the stand.
 |---|---|---|
 | `pages/index.html` | — | The list of assembled pages, grouped by project. |
 | `pages/main-page.html` | Shop | Main page: header, hero banner, stories, categories, navigation, footer. The default layout every new page starts from. |
-| `pages/product-page.html` | Shop | Product page: gallery, Product Top, the purchase block, product details and Product Info. |
+| `pages/product-page.html` | Shop | Product page: responsive Product Top (gallery + product header + details), Product Description and Bestsellers. |
 | `pages/backoffice-dashboard.html` | Backoffice | The back office as a page: menu bar, header and Business Pulse in the Figma layout. |
 | `pages/backoffice-personal-account.html` | Backoffice | The personal account («Личный аккаунт» → «Мои данные») as a page: menu bar, header and the `mydata.html` screen. |
 | `pages/affiliate-portal.html` | Affiliate | The affiliate's own cabinet: Home, Orders, Money, Links and codes, Product library, Documents, Welcome gift. |
 | `pages/affiliate-admin.html` | Affiliate | The operators' panel: Applications, Waiting for RAO, Affiliates, Reports, Rates/offers/gifts. |
+
+### Product Top — the responsive block
+
+`assets/product-top-v2.js` and `assets/product-top-v2.css` compose the stand's
+Product Top pieces with the adaptive Product Gallery. The wrapper is a container,
+so the same render is shown at 1440 / 1024 / 768 / 375 in the stand.
+
+- **1024 and wider:** two columns. The gallery is flush with the left edge (desktop:
+  hero + 3 tiles; 1024: hero + 2 × 2 tiles) and the product header sits in the right
+  half with the page gutter. The gallery sticks below the site header and scrolls in
+  its own box when it is taller than the viewport.
+- **Below 1024:** the gallery is a full-width 360 px swipe slider with the same photos
+  and pagination dots; the product header follows underneath.
+- The whole pre-description product content is one `ProductTop.render()` call
+  (breadcrumbs, title, synopsis, buy box, delivery, attributes, details and
+  composition), not the old separate Product Info / Purchase sections.
 
 ### Affiliate — where the two screens come from
 
@@ -117,9 +133,8 @@ child**; the rows are derived, not hand-maintained.
 A page owns nothing but the composition — it reuses the real components:
 
 - header and footer are **`../header.html?embed=1`** (footer: `&view=footer`), the same
-  components the stand shows. The header reports its height via
-  `postMessage({type:'header:size'})`, so an open mega-menu overlays the page instead of
-  being clipped by a frame that is only as tall as the bar;
+  components the stand shows. The separately packaged `footer-region.html` unit
+  composes the C3 footer with Region & Language in a normal Vue host.
 - the hero is the real **`../hero-vue/`** build;
 - the product blocks are the stand's own **`assets/product-components.js`** +
   `assets/product-components.css`, copied verbatim out of `index.html` (see
