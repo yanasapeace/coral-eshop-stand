@@ -9,7 +9,7 @@ if (document.getElementById('ppTop')) {
   const shadow = host.attachShadow({ mode: 'open' });
   shadow.innerHTML = `<style>
     :host { font-family: Inter, sans-serif; color: #39444c; }
-    .row { position:fixed; left:var(--page-pad,32px); right:var(--page-pad,32px); top:0; width:auto; display:flex; align-items:center; justify-content:space-between; gap:16px; box-sizing:border-box; height:72px; padding:0; background:#fff; border-top:1px solid #e1e6ea; }
+    .row { position:fixed; left:var(--page-pad,32px); right:var(--page-pad,32px); top:0; width:auto; display:flex; align-items:center; justify-content:space-between; gap:16px; box-sizing:border-box; height:72px; padding:0; background:rgb(var(--c3-st-content-background-color-info-surface)); border-top:1px solid #e1e6ea; }
     .name { min-width:0; flex:1; margin:0; overflow-wrap:anywhere; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-family:Inter, sans-serif; font-size:20px; font-weight:600; line-height:28px; color:#39444c; }
     .buy { display:inline-flex; flex:none; align-items:center; justify-content:center; gap:4px; height:40px; min-width:130px; padding:0 18px; box-sizing:border-box; border:0; border-radius:100px; background:#6fa928; color:#fff; font:500 14px/16px Inter, sans-serif; cursor:pointer; white-space:nowrap; }
     .buy:focus-visible { outline:2px solid #004c50; outline-offset:2px; }
