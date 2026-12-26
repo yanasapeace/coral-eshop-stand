@@ -49,21 +49,13 @@
   }
 }
 
-.product-cta__button.c3-button {
+.product-cta__action.c3-button {
   flex: 0 0 auto;
-  border-radius: var(--c3-st-selectable-borderRadius-size-pill);
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-inline: var(--c3-st-global-distance-space-inset-4xl);
+  width: auto;
+  margin: 0;
 
   @include ui.containerMaxWidth('md') {
     width: 100%;
     margin: 0 0 var(--c3-st-global-distance-space-inset-2xl);
   }
-}
-
-.product-cta__label {
-  color: inherit;
 }
