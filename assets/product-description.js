@@ -16,7 +16,7 @@
   /* Official @coralclub/c3 vector assets. The product-page sprite is a fallback
    * for browsers which do not support SVG foreignObjects in CSS masks. */
   const vectors = {
-    browser: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 10L21 10M18 7H18.01M6 21H18C19.6569 21 21 19.6569 21 18V7C21 5.34315 19.6569 4 18 4H6C4.34315 4 3 5.34315 3 7V18C3 19.6569 4.34315 21 6 21Z" stroke="black" stroke-width="2" stroke-linecap="round"/></svg>',
+    browser: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 3H5C3.89543 3 3 3.89543 3 5V9M15 3H19C20.1046 3 21 3.89543 21 5V9M15 21H19C20.1046 21 21 20.1046 21 19V15M3 15V19C3 20.1046 3.89543 21 5 21H9" stroke="black" stroke-width="2" stroke-linecap="round"/></svg>',
     maximize: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 3H5C3.89543 3 3 3.89543 3 5V9M15 3H19C20.1046 3 21 3.89543 21 5V9M15 21H19C20.1046 21 21 20.1046 21 19V15M3 15V19C3 20.1046 3.89543 21 5 21H9" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     'status-dot': '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z" fill="black"/></svg>'
   };

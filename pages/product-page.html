@@ -459,6 +459,9 @@ img{max-width:100%;display:block}
 <!-- The header's own wiring — its height, its full-screen menu overlay and the mobile
      hide-on-scroll — is shared by every Shop page, so it lives in one file rather than
      being re-declared per page. The stand's Page builder is the reference for it. -->
+<!-- Published storefront cards: titles, photos, ordinary prices and the badge text the
+     storefront shows — the same snapshot the catalog page paints its cards from. -->
+<script src="../assets/product-real.js"></script>
 <script src="../assets/page-header.js"></script>
 <script src="../assets/section-component.js"></script>
 <!-- The product-page components — Product Gallery, Product Top, Product Info and the
@@ -466,7 +469,7 @@ img{max-width:100%;display:block}
      these instead of re-declaring their markup, so a block here and the same block
      on the stand are the same code. -->
 <script src="../assets/product-components.js"></script>
-<script src="../assets/product-description.js?v=live-8"></script>
+<script src="../assets/product-description.js?v=icons"></script>
 <script src="../assets/product-top-v2.js?v=plus"></script>
 <script>
 </script>
@@ -678,8 +681,34 @@ img{max-width:100%;display:block}
   // Use the shared section copy, including the links on the product sections.
   const allProductsLabel = 'Show all (15)';
   PRESETS.products.link = allProductsLabel;
-  placeStandProducts('ppRelated', 'They work great together', { source: 'energy' });
-  placeStandProducts('ppRelatedMore', null, { source: 'digestion' });
+  /* The sections' cards are the storefront's own rows of four, exactly as the catalog
+     page builds them: `realGroups()` cuts the published list into rows, and every field
+     the storefront shows (title, photo, price, badges) comes from that list. */
+  function realGroups(list){
+    if (!list || !list.length) return null;
+    const toItem = r => ({ type:'product', ...r });
+    const groups = [];
+    for (let i = 0; i < list.length && groups.length < 2; i += 4) {
+      groups.push(list.slice(i, i + 4).map(toItem));
+    }
+    return groups;
+  }
+  /* The pictures are the storefront's own files, copied into assets/catalog-cards so the
+     cards do not depend on the internal media host (it is CORS-blocked on a public
+     origin). The bytes are the original .webp — no re-encode, no re-crop. */
+  const localPhoto = src => String(src || '').replace(
+    /^https:\/\/us-storefront\.dev\.neo\.coralclub\.online\/media\/([0-9a-f]{64})\.webp$/,
+    '../assets/catalog-cards/$1.webp'
+  );
+  const realer = over => {
+    const list = ((window.CoralProductCards || {})[over && over.source] || [])
+      .map(item => ({ ...item, img: localPhoto(item.img) }));
+    const groups = realGroups(list);
+    return groups ? { groups, groupOn: groups.map(() => true), content: 'products',
+      colOn: groups.map(g => g.map(() => true)), extra: [] } : {};
+  };
+  placeStandProducts('ppRelated', 'They work great together', { source: 'energy', ...realer({ source: 'energy' }) });
+  placeStandProducts('ppRelatedMore', null, { source: 'digestion', ...realer({ source: 'digestion' }) });
   const button = window.CoralSection.C3.button({
     tag: 'a', label: allProductsLabel, look: 'secondary', size: 'md', roundedFull: true,
     palette: 'neutral', cls: 'pp-products-action__button', attrs: ` href="#" aria-label="${allProductsLabel}"`
@@ -691,9 +720,9 @@ img{max-width:100%;display:block}
     groupOn: [true, true], colOn: [[true, true, true, true], [true, true, true, true]]
   });
   /* Standard products Section carousel placed directly after the CTA button. */
-  place('ppAfterAction', 'products', { title: 'Similar products', showTitle: true, slider: true, arrows: true, link: allProductsLabel });
-  place('ppAfterBestsellers', 'products', { title: 'Hot this summer', showTitle: true, slider: false, arrows: false, cols: 4, link: allProductsLabel });
-  place('ppAfterBestsellersMore', 'products', { showTitle: false, slider: false, arrows: false, cols: 4 });
+  place('ppAfterAction', 'products', { title: 'Similar products', showTitle: true, slider: true, arrows: true, link: allProductsLabel, ...realer({ source: 'digestion' }) });
+  place('ppAfterBestsellers', 'products', { title: 'Hot this summer', showTitle: true, slider: false, arrows: false, cols: 4, link: allProductsLabel, ...realer({ source: 'energy' }) });
+  place('ppAfterBestsellersMore', 'products', { showTitle: false, slider: false, arrows: false, cols: 4, ...realer({ source: 'digestion' }) });
   /* Keep the Section's controls and order, but replace its demo offers with real ones. */
   function useSiteCards(sec, offers) {
     const strip = sec?.querySelector('.sec-items');
