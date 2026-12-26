@@ -23,6 +23,6 @@ if (host) {
   const css=document.createElement('style')
   css.dataset.cta='native'
   css.textContent=globalThis.__ctaFloatingCSS
-  host.append(css)
+  host.getRootNode().append(css)
   delete globalThis.__ctaFloatingCSS
 }

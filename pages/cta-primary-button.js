@@ -9,13 +9,14 @@ if (host) {
   const app=Nc({render:()=>gt(ef,{name:host.getAttribute('name')||'Promarine Collagen Tripeptides'})})
   app.component('C3Button',ma)
   host.textContent=''
+  // The native C3 sheet has to be attached after Vue fills its ShadowRoot; adding
+  // a style before mount makes Vue treat it as a vnode and clear it.
+  const shell=host.getRootNode()
+  const widgetCss=shell.querySelector('style')?.textContent
   app.mount(host)
-  globalThis.__ctaFloatingCSS+='\n'+root.querySelector('style')?.textContent
-  // This host is the product CTA's inner shadow root. The stylesheet belongs here,
-  // not on the product-cta node that Vue owns.
   const css=document.createElement('style')
   css.dataset.cta='native'
-  css.textContent=globalThis.__ctaFloatingCSS
-  host.closest('.cta-on-product-page').shadowRoot.append(css)
+  css.textContent=`:where(.c3-main,.c3-main *){display:revert;box-sizing:border-box}\n`+(widgetCss||'')+'\n'+globalThis.__ctaFloatingCSS
+  shell.append(css)
   delete globalThis.__ctaFloatingCSS
 }
