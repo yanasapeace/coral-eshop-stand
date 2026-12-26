@@ -17,7 +17,7 @@ const emit = defineEmits(['action'])
   <aside class="product-cta c3-main" :hidden="props.hidden" aria-label="Product actions">
     <div class="product-cta__row">
       <p class="product-cta__title c3-font--heading--md">{{ props.name }}</p>
-      <button type="button" class="product-cta__button c3-button c3-button--size--sm c3-button--primary c3-button--roundedFull c3-palette c3-palette--positive" @click="emit('action', $event)">
+      <button type="button" class="product-cta__button c3-button c3-button--size--sm c3-button--primary c3-button--roundedFull" @click="emit('action', $event)">
         <C3Icon :icon="props.action === 'cart' ? 'cart-01' : 'edit-01'" size="sm" />
         <span class="product-cta__label c3-font--label--md"><slot name="action" :action="props.action">{{ props.action === 'cart' ? 'Add to cart' : 'Register' }}</slot></span>
       </button>
