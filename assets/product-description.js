@@ -108,8 +108,6 @@ if(typeof document!=='undefined'){
   function render(o = {}) {
     const data = o.data || o;
     const kind = o.device || data.device;
-    // Normalize optional specimen captions only; preserve paragraph copy and original styles.
-    // Preserve optional payload fields while omitting empty rows and captions.
     const paragraphs = data.paragraphs || [];
     const rendered = [];
     for(const p of paragraphs){
@@ -118,7 +116,6 @@ if(typeof document!=='undefined'){
       const html=paragraph(typeof p==='string'?{text:p}:p);
       if(html)rendered.push(html);
     }
-    const content=rendered.join('');
  
     return `<div class="pd-host" data-pd-device="${escape(kind || 'auto')}"${o.artboard ? ' data-pd-artboard="true"' : ''}><div class="pd${data.features ? '' : ' pd--text'}">`
       + `<div class="pd__col">${rendered.join('')}</div>`
