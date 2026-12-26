@@ -328,7 +328,9 @@
       trigger.setAttribute('aria-expanded', 'true');
       host.dataset.infoTitle = trigger.dataset.ptopDrawerTitle || '';
       host.dataset.infoText = '';
-      host.dataset.infoHtml = tpl.innerHTML;
+      // The shared info sheet renders plain text; native Vue renders templates as Body.
+      host.dataset.infoHtml = '';
+      host.dataset.infoText = tpl.innerHTML.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(?:p|li|h[1-6]|div)>/gi, '\n').replace(/<[^>]+>/g, '').replace(/\n{3,}/g, '\n\n').trim();
       document.dispatchEvent(new CustomEvent('catalog:info-open', { detail: { host } }));
     });
   }
