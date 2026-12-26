@@ -1,6 +1,22 @@
 <style>
-.product-cta-dock { inset-block-start: var(--product-cta-bar, 0px); }
-.product-cta-dock > product-cta { box-shadow: 0 4px 8px rgb(4 8 13 / .08); }
+.product-cta-dock {
+  --product-cta-bar: 0px;
+  position: fixed;
+  inset-block-start: var(--product-cta-bar);
+  inset-inline: 0;
+  z-index: 19;
+  padding-inline: var(--page-pad);
+  pointer-events: none;
+  display: none;
+}
+.product-cta-dock.is-visible[data-cta-state="shown"] { display: block; }
+.product-cta-dock > product-cta {
+  pointer-events: auto;
+  box-shadow: 0 4px 8px rgb(4 8 13 / .08);
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-cta-dock { transition: none; }
+}
 </style>
 <script>
 /* The product hero button is the trigger. The bar is only a consumer of the real
@@ -8,13 +24,12 @@
 (() => {
   const hero = document.getElementById('ppTop');
   if (!hero) return;
-  // The floating CTA is an element directly after the page header. Its document flow
-  // placement stays in the HTML; positioning is supplied in product-page.html.
-  const dock = document.querySelector('.product-cta-dock');
-  if (!dock) return;
-  const bar = dock.querySelector('product-cta');
-  if (!bar) return;
-  bar.inert = true;
+  const dock = document.createElement('div');
+  dock.className = 'product-cta-dock';
+  dock.setAttribute('aria-label', 'Product bar');
+  const bar = document.createElement('product-cta');
+  dock.append(bar);
+  document.body.append(dock);
 
   const productName = () => hero.querySelector('.ptop__title')?.textContent.trim() || 'Current product';
   const syncName = () => bar.setAttribute('name', productName());
