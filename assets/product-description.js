@@ -100,12 +100,15 @@
    * reference: the Figma component alone does not change variant automatically. */
   function render(o = {}) {
     const data = o.data || o;
-    const kind = o.device || data.device;
-    const paragraphs = (data.paragraphs || []).map(p => typeof p === 'string' ? {text:p} : p).filter(p => p && (typeof p.title==='string' || typeof p.text==='string' || p.list)).map(p => paragraph(p)).join('');
-    const wrapped = `<div class="pd-host" data-pd-device="${escape(kind || 'auto')}"><div class="pd pd--text">` + `<div class="pd__col">${paragraphs}</div>` + features(data.features||{}) + `</div></div>`;
-    return wrapped;
+    const kind = 'auto';
+    const keep = p => typeof p === 'string' && p.trim() || p && (typeof p.title === 'string' && p.title.trim() || Array.isArray(p.list) && p.list.some(i=>typeof i==='string' && i.trim() || i && i.text));
+    const paragraphs = (data.paragraphs || []).filter(keep).map(p=>paragraph(typeof p==='string' ? {text:p} : {...p, title:typeof p.title==='string'&&p.title.trim()?p.title:undefined,text:typeof p.text==='string'&&p.text.trim()?p.text:undefined})).join('');
+    return `<div class="pd-host" data-pd-device="auto"><div class="pd pd--text">`
+      + `<div class="pd__col">${paragraphs}</div>`
+      + (data.features ? features(data.features) : '') + '</div></div>';
   }
 
   const ProductDescription = Object.freeze({ render, paragraph, statusList, list, item, title, text, features });
   root.ProductDescription = ProductDescription;
 })(typeof window === 'undefined' ? globalThis : window);
+
