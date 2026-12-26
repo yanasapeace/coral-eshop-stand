@@ -25,12 +25,17 @@ if (customElements.get(TAG) === undefined) {
           onAction: event => this.dispatchEvent(new CustomEvent('product-cta-action', { detail: { action: state.action, originalEvent: event }, bubbles: true, composed: true })),
         }),
       })
+      const root = this.attachShadow({ mode: 'open' })
       const style = document.createElement('style')
       style.textContent = ':host{display:block;min-width:0;max-width:100%}:host([hidden]){display:none}'
-      this.attachShadow({ mode: 'open' }).append(style)
-      app.mount(this.shadowRoot.appendChild(document.createElement('div')))
+      const mount = root.appendChild(document.createElement('div'))
+      root.append(style)
+      app.mount(mount)
       this.__app = app
-      this.__observer = new MutationObserver(async () => { Object.assign(state, read()); await nextTick() })
+      this.__observer = new MutationObserver(() => {
+        Object.assign(state, read())
+        nextTick().then(() => { if (state.hidden && document.activeElement === this) this.shadowRoot.querySelector('button')?.focus() })
+      })
       this.__observer.observe(this, { attributes: true, attributeFilter: ['name', 'action', 'hidden'] })
     }
     disconnectedCallback() { this.__observer?.disconnect(); this.__observer = null; this.__app?.unmount(); this.__app = null }
