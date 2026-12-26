@@ -23,5 +23,8 @@
     return `<li class="pp-certificates__file"><div class="pi__file">${tile}<span class="pi__file-name c3-text c3-font--heading--xxs">${esc(file.name)}</span></div></li>`;
   };
   certificates.render=()=>`<div class="pp-certificates">${certificates.data.groups.map(group=>`<section class="pp-certificates__group" aria-label="${esc(group.title)}"><p class="pp-certificates__lead c3-text c3-font--body--md">${esc(group.title)}</p><ul class="pp-certificates__list">${group.files.map(row).join('')}</ul></section>`).join('')}</div>`;
-  if (window.ProductInfo) window.ProductInfo.certificates=certificates;
+  if (!window.ProductInfo) return;
+  const base=window.ProductInfo.render;
+  window.ProductInfo.certificates=certificates;
+  window.ProductInfo.render=function(type, options={}){return type==='certificates'?certificates.render(options.data||certificates.data):base?.(type,options)};
 })();
