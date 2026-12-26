@@ -61,7 +61,7 @@
   const title = (o = {}) => {
     const size = sizes[o.size] ? o.size : 'lg';
     const heading = sizes[size].heading;
-    return `<h2 class="pd__title c3-font--${heading}" data-pd-title data-pd-leading="${leading[size]}"${o.size ? ` data-pd-size="${escape(size)}"` : ''}>${escape(o.title)}</h2>`;
+    return o.title ? `<h2 class="pd__title c3-font--${heading}" data-pd-title data-pd-leading="${leading[size]}"${o.size ? ` data-pd-size="${escape(size)}"` : ''}>${escape(o.title)}</h2>` : '';
   };
   const text = (o = {}) => {
     const state = o.state === 'secondary' ? 'secondary' : 'primary';
@@ -107,7 +107,6 @@
       if (p.list) return (p.list.some(row => typeof row === 'string' || row.text) ? paragraph({ list: p.list, kind: p.kind }) : '');
       return '';
     }).join('').replace(/<h2 class="pd__title[^>]*>undefined<\/h2>/g, '');
-    // Render the original two-column structure without the old renderer's fallback caption.
     return `<div class="pd-host" data-pd-device="${escape(kind || 'auto')}"><div class="pd pd--text">`
       + `<div class="pd__col">${paragraphs}</div>`
       + features(data.features || {}) + '</div></div>';

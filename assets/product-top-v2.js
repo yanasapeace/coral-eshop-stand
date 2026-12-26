@@ -361,7 +361,12 @@
     if (originalBind) originalBind(root);
     const mount = document.querySelector('#ppDescription');
     const inner = mount?.querySelector(':scope > .pd');
-    if (inner && !inner.parentElement.classList.contains('pd-host')) { const wrapper = document.createElement('div'); wrapper.className = 'pd-host'; mount.replaceChildren(wrapper); wrapper.append(inner); }
+    if (inner && !inner.parentElement.classList.contains('pd-host')) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'pd-host';
+      mount.replaceChildren(wrapper);
+      wrapper.append(inner);
+    }
     if (!root || !root.querySelectorAll) return;
     root.querySelectorAll('[data-pgf]').forEach(bindGallery);
     root.querySelectorAll('[data-ptop-drawer]').forEach(bindDrawer);
