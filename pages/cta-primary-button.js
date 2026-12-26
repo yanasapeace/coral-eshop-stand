@@ -16,7 +16,9 @@ if (!customElements.get(TAG)) {
         .title{min-width:0;flex:1;margin:0;font:600 20px/28px Inter,sans-serif;color:#39444c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
         .button{flex:0 0 auto;min-width:0;height:100%;display:flex;align-items:center}
         .button .c3-button{width:auto!important;height:40px!important;min-height:40px!important;box-sizing:border-box;padding:0 16px!important;border:0;border-radius:100px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;color:white!important;background-color:rgb(var(--c3-st-action-background-color-primary-solid-normal))!important;font-family:Inter,sans-serif;font-size:14px;line-height:16px;font-weight:500}
-        .button .c3-button__label{color:inherit;font:inherit}
+        .button .c3-button__label{color:inherit;font:inherit;white-space:nowrap;overflow-wrap:normal;word-break:normal}
+        /* 24px is a page gutter beyond the CTA button, not another button inset. */
+        @media (width>=768px){.row{box-sizing:border-box;width:calc(100% - 24px)}.button{width:130px;justify-content:flex-end}}
         .button .c3-button>.c3-icon{display:inline-flex!important;width:24px!important;height:24px!important;flex:0 0 24px!important;align-items:center!important;justify-content:center!important;color:white!important;visibility:visible!important;opacity:1!important;overflow:visible!important}
         .button .c3-button>.c3-button__icon{order:0!important;margin:0!important;--c3-icon-width:24px;--c3-icon-height:24px}
         .button .c3-button>.c3-icon .c3-icon__icon{display:block!important;position:static!important;inset:auto!important;width:20px!important;height:20px!important;visibility:visible!important;opacity:1!important;overflow:visible!important;background-color:white!important;-webkit-mask-size:20px 20px!important;mask-size:20px 20px!important;background-size:20px 20px!important;background-position:center!important;background-repeat:no-repeat!important}
@@ -32,7 +34,7 @@ if (!customElements.get(TAG)) {
         .button .c3-button:focus-visible{outline:2px solid rgb(var(--c3-st-action-background-color-primary-solid-normal));outline-offset:2px}
         @media (width<1024px){.row{padding:0 32px}}
         @media (width<768px){.row{padding:0 16px}.title{font:600 16px/24px Inter,sans-serif}}
-        @media (width<=420px){.row{align-items:flex-start;gap:8px;padding:8px 16px}.title{font-size:15px;line-height:20px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.button{width:120px;height:auto}.button .c3-button{width:120px!important;padding-inline:10px!important;gap:2px;font-size:13px;line-height:16px}}
+        @media (width<=420px){.row{align-items:flex-start;gap:8px;padding:8px 16px}.title{font-size:15px;line-height:20px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.button{width:auto;height:auto}.button .c3-button{width:auto!important;white-space:nowrap;padding-inline:12px!important;gap:2px;font-size:13px;line-height:16px}}
       </style><div class="row"><p class="title">Promarine Collagen Tripeptides</p></div>`
       const mount=root.querySelector('.button')||document.createElement('div')
       mount.className='button'
