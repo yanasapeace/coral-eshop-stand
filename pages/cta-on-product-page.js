@@ -11,18 +11,13 @@ if (document.getElementById('ppTop')) {
   host.style.cssText = 'display:none;top:105px;height:72px;padding:0 var(--page-pad);pointer-events:none';
   host.style.borderTopColor = 'transparent';
   host.style.borderBottomColor = 'transparent';
-  const shadow = host.attachShadow({ mode: 'open' });
+  // One ShadowRoot belongs to the custom element; the section is plain host layout.
+  // Vue and native C3Button mount into that element (never into an arbitrary host).
   const bar = document.createElement('product-cta');
+  bar.style.cssText = 'display:block;min-width:0;width:100%;height:100%';
   bar.setAttribute('name', 'Collagen Promarine Tripeptides Glow from Within');
-  const currentButton = () => shadow.querySelector('button.c3-button, button.product-cta__action');
-  shadow.innerHTML = `<style>
-    product-cta { display:block; min-width:0; flex:1; }
-    @media (max-width:1023px) { :host { padding-inline:32px; } }
-    @media (max-width:767px) { :host { height:64px; padding-inline:16px; } }
-    @media (max-width:420px) { :host { height:88px; padding-inline:16px; } }
-  </style>`;
-  shadow.append(bar);
-  globalThis.__ctaFloatingMount = bar;
+  const currentButton = () => bar.shadowRoot?.querySelector('button.c3-button, button.product-cta__action');
+  host.append(bar);
   const header = document.querySelector('.mp-head');
   header.after(host);
   bar.addEventListener('product-cta-action', event => {
