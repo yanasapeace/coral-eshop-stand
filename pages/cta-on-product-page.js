@@ -30,20 +30,22 @@ if (document.getElementById('ppTop')) {
     if (!shadow.querySelector('.buy').contains(event.target)) return;
     host.dispatchEvent(new CustomEvent('product-cta-action', { detail: { action: 'cart' }, bubbles: true }));
   });
-  const setShadow = (frame, hidden) => {
+  const setShadow = (frame, independent) => {
     if (!frame) return;
-    // The two adjacent bars form one flat subheader once it appears. At the top
-    // of the product page the header's original shadow stays unchanged.
+    // Keep the header's original shadow only while scrolling before the subheader.
+    // Once the dock appears, both adjacent bars are flat; at the top neither has one.
     frame.style.setProperty('position', 'relative', 'important');
-    frame.style.setProperty('box-shadow', hidden ? 'none' : '0 2px 8px rgba(4, 8, 13, .08), 0 2px 2px rgba(4, 8, 13, .08)', 'important');
+    frame.style.setProperty('box-shadow', independent ? '0 2px 8px rgba(4, 8, 13, .08), 0 2px 2px rgba(4, 8, 13, .08)' : 'none', 'important');
   };
   const update = () => {
     const frame = header.querySelector('iframe');
-    const hd = header.querySelector('iframe')?.contentDocument?.querySelector('.hd');
+    const hd = frame?.contentDocument?.querySelector('.hd');
     // At the top of the page the subheader hides. When the bar is pinned, the
     // subheader is the bar's visible lower edge and already includes its own last row.
     const barBottom = hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 105;
     const depth = Math.max(0, Math.round(barBottom - (window.visualViewport?.offsetTop || 0)));
+    const headerHeight = header.getBoundingClientRect().height;
+    const scrolled = window.scrollY > 1 && headerHeight > 0;
     host.style.borderTopColor = depth > 16 ? 'rgb(209, 216, 221)' : 'transparent';
     host.style.borderBottomColor = host.style.borderTopColor;
     const hero = document.getElementById('ppTop');
@@ -56,7 +58,7 @@ if (document.getElementById('ppTop')) {
     host.style.height = window.innerWidth <= 420 ? '88px' : window.innerWidth <= 767 ? '64px' : '72px';
     const visible = trigger.getBoundingClientRect().top <= barBottom + host.offsetHeight;
     host.style.display = visible ? 'block' : 'none';
-    setShadow(frame, visible);
+    setShadow(frame, scrolled && !visible && headerHeight > 0);
     const gutter = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--page-pad')) || 0;
     host.style.setProperty('--page-pad', gutter + 'px');
     host.style.pointerEvents = visible ? 'auto' : 'none';
@@ -67,5 +69,6 @@ if (document.getElementById('ppTop')) {
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', queue, { passive: true });
   setInterval(update, 300);
+  [0, 120, 350].forEach(delay => setTimeout(update, delay));
   update();
 }
