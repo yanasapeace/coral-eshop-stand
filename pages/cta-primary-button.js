@@ -17,9 +17,9 @@ if (!customElements.get(TAG)) {
         .button{flex:0 0 auto;min-width:0;height:100%;display:flex;align-items:center}
         .button .c3-button{width:auto!important;height:40px!important;min-height:40px!important;box-sizing:border-box;padding:0 24px!important;border:0;border-radius:100px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;color:white!important;background-color:rgb(var(--c3-st-action-background-color-primary-solid-normal))!important;font-family:Inter,sans-serif;font-size:14px;line-height:16px;font-weight:500}
         .button .c3-button__label{color:inherit;font:inherit}
-        .button .c3-button>.c3-icon{display:inline-flex!important;width:20px!important;height:20px!important;flex:0 0 20px!important;color:white!important;visibility:visible!important;opacity:1!important}
-        .button .c3-button>.c3-icon .c3-icon__icon{display:block!important;width:20px!important;height:20px!important;visibility:visible!important;opacity:1!important}
-        .button .c3-button>.c3-icon .c3-image__background{background-color:white!important;width:20px!important;height:20px!important;background-size:20px 20px!important;background-position:center!important}
+        .button .c3-button>.c3-icon{display:inline-flex!important;width:20px!important;height:20px!important;flex:0 0 20px!important;color:white!important;visibility:visible!important;opacity:1!important;overflow:visible!important}
+        .button .c3-button>.c3-icon .c3-icon__icon{display:block!important;width:20px!important;height:20px!important;visibility:visible!important;opacity:1!important;overflow:visible!important}
+        .button .c3-button>.c3-icon .c3-image__background,.button .c3-button>.c3-icon img{display:block!important;width:20px!important;height:20px!important;max-width:none!important;visibility:visible!important;opacity:1!important;background-color:white!important;background-size:20px 20px!important;background-position:center!important;background-repeat:no-repeat!important;filter:none!important}
         .button .c3-button:hover{background-color:rgb(var(--c3-st-action-background-color-primary-solid-hover))!important}
         .button .c3-button:active{background-color:rgb(var(--c3-st-action-background-color-primary-solid-active))!important}
         .button .c3-button:focus-visible{outline:2px solid rgb(var(--c3-st-action-background-color-primary-solid-normal));outline-offset:2px}
@@ -35,6 +35,14 @@ if (!customElements.get(TAG)) {
       app.mount(mount)
       root.querySelector('.title').textContent=mount.querySelector('.product-cta__title')?.textContent||this.getAttribute('name')
       mount.querySelector('.product-cta__title')?.remove()
+      // C3 Media registers the cartridge separately from the component's data URI.
+      // Render the package's original cart glyph once the Vue button is in the DOM.
+      const button=mount.querySelector('button.c3-button')
+      const icon=button?.querySelector('.c3-icon .c3-image__background')
+      if (icon && typeof sf==='string') {
+        icon.style.setProperty('background-image','url("'+sf.replace(/"/g,'%22')+'")','important')
+        icon.setAttribute('aria-hidden','true')
+      }
       // Keep the actual C3Button (native label/icon/click/focus) and its primary states.
       this._app=app
     }
