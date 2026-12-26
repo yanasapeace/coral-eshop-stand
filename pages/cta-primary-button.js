@@ -51,7 +51,10 @@ if (!customElements.get(TAG)) {
         const image=slot?.querySelector('.c3-icon__icon')
         if (slot) for(const extra of [...slot.querySelectorAll('*')]) if(extra!==image) extra.remove()
         if (image) {
-          image.style.setProperty('background-image','url("'+sf.replace(/"/g,'%22')+'")','important')
+          // C3Media combines a mask-image and background. We only set background,
+          // so its built-in mask stayed on top and distorted the visible cart.
+          for (const prop of ['mask-image','-webkit-mask-image','mask'] ) image.style.setProperty(prop,'none','important')
+          image.style.setProperty('background-image','url('+JSON.stringify(sf)+')','important')
           image.style.setProperty('background-color','white','important')
           image.style.setProperty('background-position','center','important')
           image.style.setProperty('background-repeat','no-repeat','important')
