@@ -328,9 +328,9 @@
       trigger.setAttribute('aria-expanded', 'true');
       host.dataset.infoTitle = trigger.dataset.ptopDrawerTitle || '';
       host.dataset.infoText = '';
-      // The shared info sheet renders plain text; native Vue renders templates as Body.
+      // Feed the template's original PI children to the existing Vue Info Sheet.
       host.dataset.infoHtml = '';
-      host.dataset.infoText = tpl.innerHTML.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(?:p|li|h[1-6]|div)>/gi, '\n').replace(/<[^>]+>/g, '').replace(/\n{3,}/g, '\n\n').trim();
+      host.dataset.infoText = tpl.innerHTML;;
       document.dispatchEvent(new CustomEvent('catalog:info-open', { detail: { host } }));
     });
   }
@@ -359,6 +359,9 @@
   const originalBind = PT.bind;
   PT.bind = function (root) {
     if (originalBind) originalBind(root);
+    const mount = document.querySelector('#ppDescription');
+    const inner = mount?.querySelector(':scope > .pd');
+    if (inner && !inner.parentElement.classList.contains('pd-host')) { const wrapper = document.createElement('div'); wrapper.className = 'pd-host'; mount.replaceChildren(wrapper); wrapper.append(inner); }
     if (!root || !root.querySelectorAll) return;
     root.querySelectorAll('[data-pgf]').forEach(bindGallery);
     root.querySelectorAll('[data-ptop-drawer]').forEach(bindDrawer);

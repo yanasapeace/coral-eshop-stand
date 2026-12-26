@@ -32,7 +32,7 @@
     const label = escape(o.text);
     const content = o.detail
       ? `<p class="pd__status-text"><span class="pd__status-lead">${label}</span>${o.detail ? `<span class="pd__status-detail">${escape(o.detail)}</span>` : ''}</p>`
-      : `<span class="pd__item-text c3-font--${sizes[o.size] ? sizes[o.size].body : 'body--md'}">${label}</span>`;
+      : `<span class="pd__item-text c3-font--${sizes[o.size] ? sizes[o.size].body : 'body--md'}">${escape(o.text ?? '')}</span>`;
     const iconName = o.type === 'icon' || o.type === 'drawn-icon' ? (o.icon || 'browser') : o.icon;
     const framed = iconName && o.ring !== false;
     const drawn = o.type === 'drawn-icon';
@@ -80,7 +80,7 @@
     const gray = o.state === 'secondary';
     const listKind = o.kind || 'bullet';
     return `<section class="pd__p" data-pd-paragraph data-pd-device="${escape(o.device || 'desctop')}"${gray ? ' data-pd-state="secondary"' : ''}${o.header === false ? ' data-pd-header="false"' : ''}${o.number ? ` data-pd-number="${escape(o.number)}"` : ''}>`
-      + (o.title && o.header !== false ? title({ title: o.title, size: o.size }) : '')
+      + (typeof o.title === 'string' && o.title.trim() && o.header !== false ? title({ title: o.title, size: o.size }) : '')
       + (o.text ? text({ text: o.text, size: o.body === 'lg' ? 'lg' : o.size, state: gray ? 'secondary' : 'primary' }) : '')
       + (o.afterText ? statusList(o.afterText) : '')
       + (o.list ? list(o.list, listKind) : '')
@@ -101,12 +101,20 @@
   function render(o = {}) {
     const data = o.data || o;
     const kind = o.device || data.device;
-    const paragraphs = (data.paragraphs || []).map(p => paragraph(typeof p === 'string' ? { text: p } : p));
-    return `<div class="pd-host" data-pd-device="${escape(kind || 'auto')}"${o.artboard ? ' data-pd-artboard="true"' : ''}><div class="pd${data.features ? '' : ' pd--text'}">`
-      + `<div class="pd__col">${paragraphs.join('')}</div>`
-      + (data.features ? features(data.features) : '') + '</div></div>';
+    const paragraphs = (data.paragraphs || []).map(p => {
+      if (typeof p === 'string') return paragraph({ text: p });
+      if (p.title) return paragraph({ title: p.title, text: typeof p.text === 'string' ? p.text : '', size: p.size });
+      if (p.list) return (p.list.some(row => typeof row === 'string' || row.text) ? paragraph({ list: p.list, kind: p.kind }) : '');
+      return '';
+    }).join('').replace(/<h2 class="pd__title[^>]*>undefined<\/h2>/g, '');
+    // Render the original two-column structure without the old renderer's fallback caption.
+    return `<div class="pd-host" data-pd-device="${escape(kind || 'auto')}"><div class="pd pd--text">`
+      + `<div class="pd__col">${paragraphs}</div>`
+      + features(data.features || {}) + '</div></div>';
   }
 
   const ProductDescription = Object.freeze({ render, paragraph, statusList, list, item, title, text, features });
+  // Keep body paragraphs with the type stylesheet's original `.pd .pd--text` scope.
+  ProductDescription.render.__page = true;
   root.ProductDescription = ProductDescription;
 })(typeof window === 'undefined' ? globalThis : window);

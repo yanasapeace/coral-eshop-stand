@@ -25,7 +25,7 @@
      Product Top and Product Info — copied verbatim out of the stand's index.html.
      Without it the components render as unstyled markup: the star SVG below grows
      to the width of its container, and the blocks lose every token they bind to. -->
-<link rel="stylesheet" href="../assets/product-description.css">
+<link rel="stylesheet" href="../assets/product-description.css?v=restored-4">
 <link rel="stylesheet" href="../assets/product-components.css">
 <link rel="stylesheet" href="../assets/product-top-v2.css">
 <link rel="stylesheet" href="../assets/faq-items.css">
@@ -456,9 +456,11 @@ img{max-width:100%;display:block}
      Purchase module — copied verbatim out of the stand's index.html. A page loads
      these instead of re-declaring their markup, so a block here and the same block
      on the stand are the same code. -->
-<script src="../assets/product-description.js"></script>
+<script src="../assets/product-description.js?v=restored-3"></script>
 <script src="../assets/product-components.js"></script>
 <script src="../assets/product-top-v2.js"></script>
+<script>
+</script>
 <script>
 /* Certificates: the component HTML is rendered as the single Col of the
    one-column Section below. The component module only exposes its markup. */
@@ -806,8 +808,7 @@ img{max-width:100%;display:block}
      insets are the shared page gutter set by .mp-sec; the block adapts its inner
      layout to the platform: card first full width on mobile / tablet, two
      columns from 1024. */
-  document.getElementById('ppDescription').innerHTML = ProductDescription.render({
-    data: { paragraphs: [
+  document.getElementById('ppDescription').innerHTML = ProductDescription.render({data: { paragraphs: [
       {"title":"Why you will love Collagen Promarine Tripeptides","size":"xl","body":"lg","text":"Powered by MaxiCollagen™ Tripeptides – one of the most advanced forms of collagen, combined with hyaluronic acid, hibiscus, white currant extract, and essential vitamins. Scientifically developed for maximum absorption and effectiveness."},
       {"title":"What it gives you","size":"xl","kind":"bullet","list":["You want radiant, well-hydrated skin that feels plump and youthful","You’re looking for stronger nails and shinier hair without extra effort","You value quick absorption and visible results with advanced tripeptides","You prefer a clean formula: natural flavors, lactose-free, non-GMO, pescatarian-friendly","Your beauty routine on the go"]},
       {"header":false,"size":"xl","list":[
