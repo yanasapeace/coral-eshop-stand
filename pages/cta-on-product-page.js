@@ -10,7 +10,7 @@ if (hero && header) {
   host.className='cta-on-product-page'
   host.setAttribute('aria-label','Product actions')
   host.dataset.ctaState='hidden'
-  host.style.cssText='position:fixed;left:0;right:0;top:105px;z-index:19;box-sizing:border-box;width:100%;height:72px;display:none;pointer-events:none;padding:0 var(--page-pad);background:rgb(var(--c3-st-content-background-color-info-surface))'
+  host.style.cssText='position:fixed;left:0;right:0;top:105px;z-index:19;box-sizing:border-box;width:100%;height:72px;display:none;pointer-events:none;padding:0;background:rgb(var(--c3-st-content-background-color-info-surface));border-top:1px solid transparent;border-bottom:1px solid transparent'
   host.append(bar)
   header.after(host)
   bar.addEventListener('product-cta-action',event=>host.dispatchEvent(new CustomEvent('product-cta-action',{detail:event.detail,bubbles:true})))
@@ -19,12 +19,15 @@ if (hero && header) {
     const barBottom=hd?Math.max(0,hd.getBoundingClientRect().bottom):105
     const button=hero.querySelector('[data-pm-act="cart"],[data-ptop-add]')
     if(!button)return
-    const height=bar.firstElementChild?.getBoundingClientRect().height||72
+    const height=window.innerWidth<=420?88:window.innerWidth<1024?64:72
     const visible=button.getBoundingClientRect().top<=barBottom+height
+    const gutter=window.innerWidth<768?16:window.innerWidth<1280?32:window.innerWidth<1536?80:100
+    host.style.setProperty('--page-pad',gutter+'px')
     host.style.top=(barBottom+(window.visualViewport?.offsetTop||0))+'px'
+    host.style.height=height+'px'
     host.style.display=visible?'block':'none'
     host.style.pointerEvents=visible?'auto':'none'
-    host.style.borderTopColor=barBottom>16?'rgb(209, 216, 221)':'transparent'
+    host.style.borderTopColor=barBottom>16&&visible?'rgb(209, 216, 221)':'transparent'
     host.style.borderBottomColor=host.style.borderTopColor
     host.dataset.ctaState=visible?'shown':'hidden'
     const frame=header.querySelector('iframe')
