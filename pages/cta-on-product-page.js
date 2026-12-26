@@ -14,7 +14,7 @@ if (document.getElementById('ppTop')) {
   const shadow = host.attachShadow({ mode: 'open' });
   const bar = document.createElement('product-cta');
   bar.setAttribute('name', 'Collagen Promarine Tripeptides Glow from Within');
-  const currentButton = () => bar.shadowRoot?.querySelector('button.c3-button');
+  const currentButton = () => shadow.querySelector('button.c3-button, button.product-cta__action');
   shadow.innerHTML = `<style>
     product-cta { display:block; min-width:0; flex:1; }
     @media (max-width:1023px) { :host { padding-inline:32px; } }
@@ -56,6 +56,7 @@ if (document.getElementById('ppTop')) {
     host.style.height = window.innerWidth <= 420 ? '88px' : window.innerWidth <= 767 ? '64px' : '72px';
     // Use the CTA button's rendered height, not the 120px empty pre-mount host.
     const height = currentButton()?.getBoundingClientRect().height || 72;
+    bar.style.height = height + 'px';
     const visible = trigger.getBoundingClientRect().top <= barBottom + height;
     host.style.display = visible ? 'block' : 'none';
     setShadow(frame, scrolled && !visible && headerHeight > 0);
