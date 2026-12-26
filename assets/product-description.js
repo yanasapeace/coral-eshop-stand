@@ -86,7 +86,7 @@ if(typeof document!=='undefined'){
     const gray = o.state === 'secondary';
     const listKind = o.kind || 'bullet';
     return `<section class="pd__p" data-pd-paragraph data-pd-device="${escape(o.device || 'desctop')}"${gray ? ' data-pd-state="secondary"' : ''}${o.header === false ? ' data-pd-header="false"' : ''}${o.number ? ` data-pd-number="${escape(o.number)}"` : ''}>`
-      + (typeof o.title === 'string' && o.title.trim() && o.header !== false ? title({ title: o.title, size: o.size }) : '')
+      + (o.title && typeof o.title==='string' && o.title.trim() && o.header !== false ? title({ title: o.title, size: o.size }) : '')
       + ''
       + (o.text ? text({ text: o.text, size: o.body === 'lg' ? 'lg' : o.size, state: gray ? 'secondary' : 'primary' }) : '')
       + (o.afterText ? statusList(o.afterText) : '')
