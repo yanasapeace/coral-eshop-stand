@@ -16,7 +16,7 @@ if (document.getElementById('ppTop')) {
     :host { position:fixed; z-index:19; inset-inline:0; box-sizing:border-box; width:100%; height:72px; font-family: Inter, sans-serif; color: #39444c; background-color:rgb(var(--c3-st-content-background-color-info-surface)); border-top:1px solid var(--cta-edge-line, transparent); border-bottom:1px solid var(--cta-edge-line, transparent); box-shadow:none; }
     .row { display:flex; align-items:center; justify-content:space-between; gap:16px; box-sizing:border-box; width:100%; height:100%; padding:0; }
     .name { min-width:0; flex:1; margin:0; overflow-wrap:anywhere; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-family:Inter, sans-serif; font-size:20px; font-weight:600; line-height:28px; color:#39444c; }
-    .buy { display:inline-flex; flex:none; align-items:center; justify-content:center; gap:4px; height:40px; min-width:130px; padding:0 18px; box-sizing:border-box; border:0; border-radius:100px; background:#6fa928; color:#fff; font:500 14px/16px Inter, sans-serif; cursor:pointer; white-space:nowrap; }
+    .buy { display:inline-flex; flex:none; align-items:center; justify-content:center; gap:4px; height:40px; min-width:130px; padding:0 18px; box-sizing:border-box; border:0; border-radius:100px; background:rgb(var(--c3-st-action-background-color-primary-solid-normal, 16, 79, 13)); color:#fff; font:500 14px/16px Inter, sans-serif; cursor:pointer; white-space:nowrap; }
     .buy:focus-visible { outline:2px solid #004c50; outline-offset:2px; }
     .buy svg { width:20px; height:20px; flex:none; }
     @media (max-width:1023px) { :host { padding-inline:32px; } }
