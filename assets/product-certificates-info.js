@@ -24,15 +24,21 @@
   };
   const open=host=>{
     if(!host||!host.__infoApp)return;
-    const source=host._vnode?.component;const menu=source?.subTree?.component;
-    if(!menu?.props)return;
-    const instance=source?.subTree?.component?.subTree?.component||menu;
-    const data=instance.props;
-    const nextOptions=Object.assign({},data,{infoHtml:host.dataset.infoHtml||cert.render(cert.data),infoText:'',sheetTitle:cert.title});
-    // Updating the actual SortMenu props opens that same mounted C3 ActionSheet.
-    for(const [key,value] of Object.entries(nextOptions))if(key in data)menu.props[key]=value;
-    menu.props.onUpdate?.('modelOpen',true);
-    requestAnimationFrame(()=>{const textArea=host.querySelector('.sortSheet__info');if(textArea)textArea.innerHTML=host.dataset.infoHtml});
+    const source=host._vnode?.component;const sheet=source?.subTree?.component?.subTree?.component;
+    if(!sheet?.props)return;
+    const html=host.dataset.infoHtml||cert.render(cert.data);
+    // `open` belongs to the actual C3 ActionSheet instance. Setting it opens the
+    // same mounted window. The sheet's child info body is an immutable Vue string.
+    // C3ActionSheet reads `open` as a model input resolved on its own getOpenProp.
+    // Its modelValue is synced with the outer SortMenu. Opening the outer sheet
+    // through a real event keeps C3's portal, scrim and close lifecycle intact.
+    const menu=source.subTree.component;
+    menu?.props.onUpdate?.('modelOpen',true);
+    if(typeof sheet.expose?.open==='function')sheet.expose.open();
+    requestAnimationFrame(()=>{
+      const body=host.querySelector('.sortSheet__info');
+      if(body){body.dataset.infoType='certificates';body.innerHTML=html}
+    });
   };
   // Preserve the exact button click path into the product info's shared sheet.
   // Capture first so type/content is set before the original bubble event mounts it.
