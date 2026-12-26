@@ -23,14 +23,19 @@
   /* Product Top has no icon helper of its own: the gallery's registry is the one that
      carries the C3 vectors, so a trail chevron is drawn with the same masked span the
      gallery uses. Without it the trail silently lost its chevrons. */
-  const CHEVRON = "data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M9%206L15%2012L9%2018'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e";
+  const VECTORS = {
+    'chevron-right': "data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M9%206L15%2012L9%2018'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e",
+    /* The drawer triggers carry a plus in the product mockup, not a chevron. */
+    'plus-md': "data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M12%205V19M5%2012H19'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'/%3e%3c/svg%3e"
+  };
   const ic = (name, size) => {
     if (PG && typeof PG.icon === 'function') {
       try { return PG.icon(name, { size: size || 'sm' }); } catch (_) {}
     }
-    const px = name === 'chevron-right' ? 16 : 16;
+    const vector = VECTORS[name] || VECTORS['chevron-right'];
+    const px = size === 'md' ? 24 : 16;
     return '<span class="c3-icon c3-icon--noPointerEvents" style="--c3-icon-width:' + px + 'px" aria-hidden="true">'
-      + '<span class="c3-image c3-image--type--public c3-image--background c3-icon__icon" style="-webkit-mask-image:url(&quot;' + CHEVRON + '&quot;);mask-image:url(&quot;' + CHEVRON + '&quot;);"></span></span>';
+      + '<span class="c3-image c3-image--type--public c3-image--background c3-icon__icon" style="-webkit-mask-image:url(&quot;' + vector + '&quot;);mask-image:url(&quot;' + vector + '&quot;);"></span></span>';
   };
 
   function badge(o, size) {
