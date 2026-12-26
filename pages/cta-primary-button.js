@@ -1,21 +1,23 @@
-// Self-contained native C3Button in Vue's component ShadowRoot. No page-level CSS.
+// Real Vue ProductCta and C3Button, mounted into the component's own ShadowRoot.
+// The C3 stylesheet is rendered into this same root. No document-wide CSS is added.
 import {Nc,gt,ef,ma,sf,rf,Icons} from './cta-primary.js'
-const host=globalThis.__ctaFloatingMount
-if (host) {
+
+while(!globalThis.__ctaNativeCSS) await new Promise(resolve=>setTimeout(resolve,10))
+const bar=document.querySelector('product-cta')
+if (bar) {
   Icons.add('cart-01',async()=>sf)
   Icons.add('edit-01',async()=>rf)
-  const name=host.getAttribute('name')||'Promarine Collagen Tripeptides'
-  const app=Nc({render:()=>gt(ef,{name})})
+  const app=Nc({render:()=>gt(ef,{name:bar.getAttribute('name')||'Promarine Collagen Tripeptides'})})
   app.component('C3Button',ma)
-  host.textContent=''
-  app.mount(host)
-  // Vue sets render root = host. Add its real component rules to that same root,
-  // not document.head and not the parent CTA section. getComputedStyle earlier used
-  // a destroyed WebComponent shadow boundary, not this live Vue root.
+  const root=bar.shadowRoot || bar.attachShadow({mode:'open'})
+  // C3 classes rely on the component container, not on document defaults/resets.
+  // Render native Button and styles together in the product CTA's own shadow tree.
   const css=document.createElement('style')
   css.dataset.cta='native'
-  css.textContent=':where(.c3-main,.c3-main *){display:revert;box-sizing:border-box}\n'+globalThis.__ctaNativeCSS
-  const bar=host.shadowRoot
-  bar.append(css)
+  css.textContent=globalThis.__ctaNativeCSS
+  const mount=document.createElement('div')
+  root.append(mount,css)
+  app.mount(mount)
   delete globalThis.__ctaNativeCSS
+  window.dispatchEvent(new Event('product-cta-ready'))
 }
