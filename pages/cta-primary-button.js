@@ -1,8 +1,7 @@
-// Real Vue ProductCta and C3Button, mounted into the component's own ShadowRoot.
-// The C3 stylesheet is rendered into this same root. No document-wide CSS is added.
+// Floating product CTA built only in its own custom-element shadow root.
+// This does not load or change any page-wide component CSS.
 import {Nc,gt,ef,ma,sf,rf,Icons} from './cta-primary.js'
 
-while(!globalThis.__ctaNativeCSS) await new Promise(resolve=>setTimeout(resolve,10))
 const TAG='product-cta'
 if (!customElements.get(TAG)) {
   Icons.add('cart-01',async()=>sf)
@@ -11,16 +10,31 @@ if (!customElements.get(TAG)) {
     connectedCallback() {
       if (this._app) return
       const root=this.attachShadow({mode:'open'})
-      const mount=document.createElement('div')
-      root.append(mount)
-      // Styles and C3 component live and inherit together in the custom element's tree.
-      const css=document.createElement('style')
-      css.dataset.cta='native'
-      css.textContent=globalThis.__ctaNativeCSS || ''
+      root.innerHTML=`<style>
+        :host{display:block;box-sizing:border-box;width:100%;height:100%;font-family:Inter,sans-serif;color:#39444c}
+        .row{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:16px;width:100%;height:100%;padding:0 var(--page-pad);box-sizing:border-box}
+        .title{min-width:0;flex:1;margin:0;font:600 20px/28px Inter,sans-serif;color:#39444c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .button{flex:0 0 auto;min-width:0;height:100%;display:flex;align-items:center}
+        .button .c3-button{width:auto!important;height:40px!important;min-height:40px!important;box-sizing:border-box;padding:0 24px!important;border:0;border-radius:100px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;color:white!important;background-color:rgb(var(--c3-st-action-background-color-primary-solid-normal))!important;font-family:Inter,sans-serif;font-size:14px;line-height:16px;font-weight:500}
+        .button .c3-button__label{color:inherit;font:inherit}
+        .button .c3-button .c3-icon{width:20px;height:20px;flex:0 0 20px;color:white}
+        .button .c3-button .c3-icon .c3-icon__icon,.button .c3-button .c3-icon .c3-image__icon{width:20px;height:20px}
+        .button .c3-button:hover{background-color:rgb(var(--c3-st-action-background-color-primary-solid-hover))!important}
+        .button .c3-button:active{background-color:rgb(var(--c3-st-action-background-color-primary-solid-active))!important}
+        .button .c3-button:focus-visible{outline:2px solid rgb(var(--c3-st-action-background-color-primary-solid-normal));outline-offset:2px}
+        @media (width<1024px){.row{padding:0 32px}}
+        @media (width<768px){.row{padding:0 16px}.title{font:600 16px/24px Inter,sans-serif}}
+        @media (width<=420px){.row{align-items:flex-start;gap:8px;padding:8px 16px}.title{font-size:15px;line-height:20px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.button{width:120px;height:auto}.button .c3-button{width:120px!important;padding-inline:10px!important;gap:2px;font-size:13px;line-height:16px}}
+      </style><div class="row"><p class="title">Promarine Collagen Tripeptides</p></div>`
+      const mount=root.querySelector('.button')||document.createElement('div')
+      mount.className='button'
+      root.querySelector('.row').append(mount)
       const app=Nc({render:()=>gt(ef,{name:this.getAttribute('name')||'Promarine Collagen Tripeptides'})})
       app.component('C3Button',ma)
       app.mount(mount)
-      root.append(css)
+      root.querySelector('.title').textContent=mount.querySelector('.product-cta__title')?.textContent||this.getAttribute('name')
+      mount.querySelector('.product-cta__title')?.remove()
+      // Keep the actual C3Button (native label/icon/click/focus) and its primary states.
       this._app=app
     }
     disconnectedCallback(){this._app?.unmount();this._app=null}
