@@ -23,6 +23,7 @@ if (host) {
   const css=document.createElement('style')
   css.dataset.cta='native'
   css.textContent=globalThis.__ctaFloatingCSS
-  host.getRootNode().append(css)
+  // The actual Vue component renders into this node's own shadow root.
+  host.shadowRoot.append(css)
   delete globalThis.__ctaFloatingCSS
 }
