@@ -18,11 +18,11 @@ const scriptLogic = pageIntegration.match(/<script>([\s\S]+?)<\/script>/)?.[1]
 if (!cssLogic || !scriptLogic) throw Error('Missing scroll styles or behavior')
 // JavaScript modules cannot contain a root <style> tag. Install that CSS before mounting
 // the already loaded web component; CSS is scoped to product-page selectors only.
-await writeFile(out.replace('product-cta.html', 'product-page-cta.js'), `import '../product-cta.js';
+await writeFile(out.replace('product-cta.html', 'product-page-cta.js'), `import './product-cta.js';
 const css = document.createElement('style');
 css.dataset.component = 'product-cta-floating';
 css.textContent = ${JSON.stringify(cssLogic)};
 document.head.append(css);
-${scriptLogic}
-`)
+${scriptLogic.trim()}
+`.trimEnd() + '\n')
 console.log('product-cta.html', html.length, 'bytes')
