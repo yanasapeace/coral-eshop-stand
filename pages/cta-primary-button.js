@@ -20,7 +20,6 @@ if (!customElements.get(TAG)) {
         .button .c3-button>.c3-icon{display:inline-flex!important;width:20px!important;height:20px!important;flex:0 0 20px!important;color:white!important;visibility:visible!important;opacity:1!important;overflow:visible!important}
         .button .c3-button>.c3-icon{order:0!important;margin-right:4px;margin-left:0!important}
         .button .c3-button>.c3-icon .c3-icon__icon{display:block!important;position:static!important;inset:auto!important;width:20px!important;height:20px!important;visibility:visible!important;opacity:1!important;overflow:visible!important;background-color:white!important;background-size:20px 20px!important;background-position:center!important;background-repeat:no-repeat!important}
-        .button .c3-button>.c3-icon:last-child{display:none!important}
         .button .c3-button>.c3-button__label{order:1!important}
         .button .c3-button>*{pointer-events:none}
         .button .c3-button{cursor:pointer;pointer-events:auto}
@@ -45,9 +44,7 @@ if (!customElements.get(TAG)) {
       // One native C3 icon slot, consistently on the left. The icon wrapper and
       // media background are separate C3 layers; hide any duplicate generated icon.
       if (button && typeof sf==='string') {
-        const iconSlots=[...button.children].filter(child=>child.classList.contains('c3-icon'))
-        const slot=iconSlots[0]
-        for (const duplicate of iconSlots.slice(1)) duplicate.setAttribute('style','display:none!important')
+        const slot=button.querySelector('.c3-icon')
         const image=slot?.querySelector('.c3-icon__icon')
         if (image) {
           image.style.setProperty('background-image','url("'+sf.replace(/"/g,'%22')+'")','important')
