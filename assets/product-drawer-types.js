@@ -12,9 +12,9 @@
     node.__infoContext=null;
     const type=data?.infoType||node.dataset.infoType||'';
     node.dataset.infoType=type;
-    if(type!=='certificates')return;
-    const cert=window.ProductInfo?.certificates;
-    if(!cert)return;
+    const cert=window.ProductInfo?.certificates;if(!cert)return;
+    node.dataset.infoHtml=cert.render(data.info||cert.data);
+
     node.dataset.infoTitle=data.infoTitle||cert.data.title;
     node.__infoTitle=data.infoTitle||cert.data.title;
     node.__infoData=data.info||cert.data;
