@@ -1,70 +1,39 @@
-// CTA Floating after the real header. The original component's children stay isolated
-// from the stand's legacy reset; no preview controls, iframes or per-scroll rewrites.
-if (document.getElementById('ppTop')) {
-  const host = document.createElement('section');
-  const edges = document.createElement('style');
-  edges.textContent = '.cta-on-product-page { border-top:1px solid transparent; border-bottom:1px solid transparent; } .cta-on-product-page[data-cta-state="shown"] { border-color:rgb(209, 216, 221); }';
-  document.head.append(edges);
-  host.className = 'cta-on-product-page';
-  host.setAttribute('aria-label', 'Product actions');
-  host.dataset.ctaState = 'hidden';
-  host.style.cssText = 'display:none;top:105px;height:72px;padding:0 var(--page-pad);pointer-events:none';
-  host.style.borderTopColor = 'transparent';
-  host.style.borderBottomColor = 'transparent';
-  // One ShadowRoot belongs to the custom element; the section is plain host layout.
-  // Vue and native C3Button mount into that element (never into an arbitrary host).
-  const bar = document.createElement('product-cta');
-  bar.style.cssText = 'display:block;min-width:0;width:100%;height:100%';
-  bar.setAttribute('name', 'Collagen Promarine Tripeptides Glow from Within');
-  const currentButton = () => bar.shadowRoot?.querySelector('button.c3-button, button.product-cta__action');
-  host.append(bar);
-  const header = document.querySelector('.mp-head');
-  header.after(host);
-  bar.addEventListener('product-cta-action', event => {
-    host.dispatchEvent(new CustomEvent('product-cta-action', { detail: event.detail, bubbles: true }));
-  });
-  const setShadow = (frame, independent) => {
-    if (!frame) return;
-    // Keep the header's original shadow only while scrolling before the subheader.
-    // Once the dock appears, both adjacent bars are flat; at the top neither has one.
-    frame.style.setProperty('position', 'relative', 'important');
-    frame.style.setProperty('box-shadow', independent ? '0 2px 8px rgba(4, 8, 13, .08), 0 2px 2px rgba(4, 8, 13, .08)' : 'none', 'important');
-  };
-  const update = () => {
-    const frame = header.querySelector('iframe');
-    const hd = frame?.contentDocument?.querySelector('.hd');
-    // At the top of the page the subheader hides. When the bar is pinned, the
-    // subheader is the bar's visible lower edge and already includes its own last row.
-    const barBottom = hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 105;
-    const depth = Math.max(0, Math.round(barBottom - (window.visualViewport?.offsetTop || 0)));
-    const headerHeight = header.getBoundingClientRect().height;
-    const scrolled = window.scrollY > 1 && headerHeight > 0;
-    host.style.borderTopColor = depth > 16 ? 'rgb(209, 216, 221)' : 'transparent';
-    host.style.borderBottomColor = host.style.borderTopColor;
-    const hero = document.getElementById('ppTop');
-    const trigger = hero?.querySelector('[data-pm-act="cart"],[data-ptop-add]');
-    if (!trigger) return;
-    const text = hero.querySelector('.ptop__title')?.textContent.trim();
-    if (text && text !== bar.getAttribute('name')) bar.setAttribute('name', text);
-    const top = Math.round(barBottom + (window.visualViewport?.offsetTop || 0));
-    host.style.top = top + 'px';
-    host.style.height = window.innerWidth <= 420 ? '88px' : window.innerWidth <= 767 ? '64px' : '72px';
-    // Use the CTA button's rendered height, not the 120px empty pre-mount host.
-    const height = currentButton()?.getBoundingClientRect().height || 72;
-    bar.style.height = height + 'px';
-    const visible = trigger.getBoundingClientRect().top <= barBottom + height;
-    host.style.display = visible ? 'block' : 'none';
-    setShadow(frame, scrolled && !visible && headerHeight > 0);
-    const gutter = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--page-pad')) || 0;
-    host.style.setProperty('--page-pad', gutter + 'px');
-    host.style.pointerEvents = visible ? 'auto' : 'none';
-    host.dataset.ctaState = visible ? 'shown' : 'hidden';
-  };
-  let queued = false;
-  const queue = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; update(); }); };
-  addEventListener('scroll', queue, { passive: true });
-  addEventListener('resize', queue, { passive: true });
-  setInterval(update, 300);
-  [0, 120, 350].forEach(delay => setTimeout(update, delay));
-  update();
+// Real Vue/C3Button lives in the isolated <product-cta> custom-element shadow tree.
+// This scroll controller only exposes that bar; it does not replace or draw the button.
+const hero=document.getElementById('ppTop')
+const header=document.getElementById('mpHead')
+if (hero && header) {
+  const bar=document.createElement('product-cta')
+  bar.style.cssText='display:block;width:100%;height:100%;min-width:0'
+  bar.setAttribute('name',hero.querySelector('.ptop__title')?.textContent.trim()||'Promarine Collagen Tripeptides')
+  const host=document.createElement('section')
+  host.className='cta-on-product-page'
+  host.setAttribute('aria-label','Product actions')
+  host.dataset.ctaState='hidden'
+  host.style.cssText='position:fixed;left:0;right:0;top:105px;z-index:19;box-sizing:border-box;width:100%;height:72px;display:none;pointer-events:none;padding:0 var(--page-pad);background:rgb(var(--c3-st-content-background-color-info-surface))'
+  host.append(bar)
+  header.after(host)
+  bar.addEventListener('product-cta-action',event=>host.dispatchEvent(new CustomEvent('product-cta-action',{detail:event.detail,bubbles:true})))
+  const update=()=>{
+    const hd=header.querySelector('iframe')?.contentDocument?.querySelector('.hd')
+    const barBottom=hd?Math.max(0,hd.getBoundingClientRect().bottom):105
+    const button=hero.querySelector('[data-pm-act="cart"],[data-ptop-add]')
+    if(!button)return
+    const height=bar.firstElementChild?.getBoundingClientRect().height||72
+    const visible=button.getBoundingClientRect().top<=barBottom+height
+    host.style.top=(barBottom+(window.visualViewport?.offsetTop||0))+'px'
+    host.style.display=visible?'block':'none'
+    host.style.pointerEvents=visible?'auto':'none'
+    host.style.borderTopColor=barBottom>16?'rgb(209, 216, 221)':'transparent'
+    host.style.borderBottomColor=host.style.borderTopColor
+    host.dataset.ctaState=visible?'shown':'hidden'
+    const frame=header.querySelector('iframe')
+    frame.style.setProperty('position','relative','important')
+    frame.style.setProperty('box-shadow',visible?'none':'0 2px 8px rgba(4,8,13,.08), 0 2px 2px rgba(4,8,13,.08)','important')
+    host.style.boxShadow='none'
+  }
+  addEventListener('scroll',update,{passive:true})
+  addEventListener('resize',update,{passive:true})
+  setInterval(update,350)
+  update()
 }
