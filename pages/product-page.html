@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="stylesheet" href="../assets/footer-region.css">
+<script src="../assets/footer-region.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Product page</title>
@@ -25,7 +27,7 @@
      Product Top and Product Info — copied verbatim out of the stand's index.html.
      Without it the components render as unstyled markup: the star SVG below grows
      to the width of its container, and the blocks lose every token they bind to. -->
-<link rel="stylesheet" href="../assets/product-description.css?v=orig-clean2">
+<link rel="stylesheet" href="../assets/product-description.css?v=shared-gutters">
 <link rel="stylesheet" href="../assets/product-components.css">
 <link rel="stylesheet" href="../assets/product-top-v2.css">
 <link rel="stylesheet" href="../assets/faq-items.css">
@@ -376,7 +378,7 @@ img{max-width:100%;display:block}
        the same as the Section below and the right column of Product Top; the block
        itself only carries its two inner columns.
        ============================================================ -->
-  <section class="mp-sec pp pp--desc">
+  <section class="mp-sec pp pp--desc" style="padding-inline:0">
     <div id="ppDescription"></div>
     <!-- Maskible C3 source icon size registration for the Paragraph children. -->
     <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><symbol id="pd-c3-browser" viewBox="0 0 24 24"><path d="M3 10L21 10M18 7H18.01M6 21H18C19.6569 21 21 19.6569 21 18V7C21 5.34315 19.6569 4 18 4H6C4.34315 4 3 5.34315 3 7V18C3 19.6569 4.34315 21 6 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol><symbol id="pd-c3-maximize" viewBox="0 0 24 24"><path d="M9 3H5C3.89543 3 3 3.89543 3 5V9M15 3H19C20.1046 3 21 3.89543 21 5V9M15 21H19C20.1046 21 21 20.1046 21 19V15M3 15V19C3 20.1046 3.89543 21 5 21H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol><symbol id="pd-c3-status-dot" viewBox="0 0 24 24"><path d="M16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12Z" fill="currentColor"/></symbol></svg>
@@ -441,7 +443,7 @@ img{max-width:100%;display:block}
 
 <!-- Footer: the real component, embedded -->
 <div class="mp-foot" id="mpFoot">
-  <iframe id="mpFootFrame" src="../header.html?embed=1&amp;view=footer" title="Site footer"></iframe>
+  <iframe id="mpFootFrame" class="ft-region-embed" src="../footer-region.html" title="Site footer"></iframe>
 </div>
 
 <!-- The Section component (the shelf below the product), loaded from the stand's own source -->
@@ -492,6 +494,23 @@ img{max-width:100%;display:block}
   /* The header (its height, its full-screen menu overlay and the mobile hide-on-scroll)
      is wired by ../assets/page-header.js, which every Shop page loads — the same code
      the stand's Page builder uses. It is not repeated here. */
+
+  /* Space between the description media card and the viewport edges is a gap,
+     not extra height: subtract it together with the measured sticky header. */
+  if (headSlot) {
+    const syncDescriptionViewport = () => {
+      const height = getComputedStyle(headSlot).getPropertyValue('--cp-bar-h').trim();
+      for (const id of ['ppDescription']) {
+        const section = document.getElementById(id)?.closest('.pp--desc');
+        if (section) section.style.setProperty('--ptop-head-h', height || '105px');
+      }
+      const computed = parseFloat(height);
+      document.getElementById('ppDescription')?.style.setProperty('--ptop-head-h', (Number.isFinite(computed) ? computed : 105) + 'px');
+    };
+    new MutationObserver(syncDescriptionViewport).observe(headSlot, { attributes: true, attributeFilter: ['style'] });
+    addEventListener('resize', syncDescriptionViewport, { passive: true });
+    syncDescriptionViewport();
+  }
 
   /* ---------- Sticky Product Top gallery offset ----------
      page-header.js publishes the height of the visible bar in --cp-bar-h on the
