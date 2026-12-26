@@ -1,0 +1,42 @@
+diag {"scripts":["http://127.0.0.1:4220/assets/faq-items.js"],"imports":["./faq-items-c3.css"],"prerender":6}
+errors-before-col []
+column <div class="faq-items-mount"><faq-items class="faq-items--mobile" data-items="[{&quot;id&quot;:&quot;returns&quot;,&quot;question&quot;:&quot;How do I return an item?&quot;,&quot;answer&quot;:&quot;Strengthens cartilage and ligaments, protecting against degeneration and enhancing flexibility. Strengthens cartilage and ligaments, protecting against degeneration and enhancing flexibility. Strengthens cartilage and liga
+failure []
+icon 3
+resolution [[24,24,"contain","url(\"data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'","flex","0px","1"],[24,24,"contain","url(\"data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'","flex","0px","1"]]
+ready complete http://127.0.0.1:4220/pages/product-page.html?faq=proof-1798224665992 14253 
+initial {"viewport":1440,"root":[100,6457,1240,262],"box":[100,6457,1240,262],"title":"Frequently Asked Questions","headerFont":["28px","36px","rgb(57, 68, 76)"],"content":[100,6549,1240,170],"items":[{"label":"How do I return an item?","expanded":"false","role":"button","box":[100,6549,1240,56],"cell":[100,6549,1240,56],"body":0,"bodyHeight":0,"trail":"c3-icon c3-icon--end c3-icon--high c3-icon--animationType--type1 c3-cell__trailing c3-cell__trailing","answer":"Strengthens cartilage and ligaments, protecting against degeneration and enhancing flexibility. Strengthens cartilage and ligaments, protecting against degeneration and enhancing flexibility. Strengthens cartilage and ligaments, protecting against degeneration and enhancing flexibility"},{"label":"How do I return an item?","expanded":"false","role":"button","box":[100,6549,1240,56],"cell":[100,6549,1240,56],"body":0,"bodyHeight":0,"trail":"c3-icon c3-icon--end c3-icon--high c3-icon--animationType--type1 c3-cell__trailing c3-cell__trailing","answer":"Strengthens cartilage and ligaments, protecting against degeneration and enhancing flexibility. Strengthens cartilage and ligaments, protecting against degeneration and enhancing flexibility. Strengthens cartilage and ligaments, protecting against degeneration and enhancing flexibility"},{"label":"How do I choose a delivery country?","expanded":"false","role":"button","box":[100,6605,1240,57],"cell":[100,6606,1240,56],"body":0,"bodyHeight":0,"trail":"c3-icon c3-icon--end c3-icon--high c3-icon--animationType--type1 c3-cell__trailing c3-cell__trailing","answer":"Contact support to find out which delivery options and countries are available for your order."},{"label":"How do I choose a delivery country?","expanded":"false","role":"button","box":[100,6606,1240,56],"cell":[100,6606,1240,56],"body":0,"bodyHeight":0,"trail":"c3-icon c3-icon--end c3-icon--high c3-icon--animationType--type1 c3-cell__trailing c3-cell__trailing","answer":"Contact support to find out which delivery options and countries are available for your order."},{"label":"How do I create a group order?","expanded":"false","role":"button","box":[100,6662,1240,57],"cell":[100,6663,1240,56],"body":0,"bodyHeight":0,"trail":"c3-icon c3-icon--end c3-icon--high c3-icon--animationType--type1 c3-cell__trailing c3-cell__trailing","answer":"Choose the products you want to order together and add them to your cart. The order summary will show the available options for a group order."},{"label":"How do I create a group order?","expanded":"false","role":"button","box":[100,6663,1240,56],"cell":[100,6663,1240,56],"body":0,"bodyHeight":0,"trail":"c3-icon c3-icon--end c3-icon--high c3-icon--animationType--type1 c3-cell__trailing c3-cell__trailing","answer":"Choose the products you want to order together and add them to your cart. The order summary will show the available options for a group order."}],"documentOverflow":false,"sectionTag":"SECTION","afterFaq":4}
+ready complete http://127.0.0.1:4220/pages/product-page.html?faq=proof-1798224665992 14289 
+after open [["How do I return an item?",null,"true",72,"button"],["How do I return an item?",null,"true",72,"button"],["How do I choose a delivery country?",null,"false",0,"button"],["How do I choose a delivery country?",null,"false",0,"button"],["How do I create a group order?",null,"false",0,"button"],["How do I create a group order?",null,"false",0,"button"]]
+ready complete http://127.0.0.1:4220/pages/product-page.html?faq=proof-1798224665992 14262 
+after keyboard [["How do I return an item?",null,"false"],["How do I return an item?",null,"false"],["How do I choose a delivery country?",null,"false"],["How do I choose a delivery country?",null,"false"],["How do I create a group order?",null,"false"],["How do I create a group order?",null,"false"]]
+screenpositions [[120,null,null,null],[176,null,null,null],[233,null,null,null]]
+widths [["DIV","c3-section__header",100,1240,"1240px","100%","flex","none"],["DIV","sec-body",100,1240,"1240px","none","block","none"],["DIV","sec-body",100,1240,"1240px","none","block","none"],["DIV","sec-items",100,1240,"1240px","none","grid","1240px"],["DIV","sec-col",100,1240,"1240px","100%","flex","none"],["DIV","faq-items-mount",100,1240,"1240px","none","block","none"],["DIV","faq-items",100,1240,"1240px","none","block","none"],["DIV","c3-motionTransform__context c3-accordion c3-accordion--divider c3-accordion--ghost c3-accordion--paddingByIndent c3-accordion__motionTransform",100,1240,"1240px","none","block","none"],["DIV","c3-motionTransform c3-motionTransform--section c3-motionTransform--animationHeadPosition--top c3-motionTransform--adaptive--planeAlways c3-accordion c3-accordion--divider c3-accordion--ghost c3-accordion--paddingByIndent c3-accordion__motionTransform",100,1240,"1240px","none","block","none"]]
+ready complete http://127.0.0.1:4220/pages/product-page.html?faq=proof-1798224665992 14277 
+1024 Frequently Asked Questions [ 32, 433, 960, 238 ] [ 34, 493, 956, 170 ] [
+  [ [ 34, 493, 956, 56 ], undefined, 'false' ],
+  [ [ 34, 493, 956, 56 ], undefined, 'false' ],
+  [ [ 34, 549, 956, 57 ], undefined, 'false' ],
+  [ [ 34, 550, 956, 56 ], undefined, 'false' ],
+  [ [ 34, 606, 956, 57 ], undefined, 'false' ],
+  [ [ 34, 607, 956, 56 ], undefined, 'false' ]
+] overflow false
+ready complete http://127.0.0.1:4220/pages/product-page.html?faq=proof-1798224665992 14277 
+768 Frequently Asked Questions [ 32, 100, 704, 238 ] [ 34, 160, 700, 170 ] [
+  [ [ 34, 160, 700, 56 ], undefined, 'false' ],
+  [ [ 34, 160, 700, 56 ], undefined, 'false' ],
+  [ [ 34, 216, 700, 57 ], undefined, 'false' ],
+  [ [ 34, 217, 700, 56 ], undefined, 'false' ],
+  [ [ 34, 273, 700, 57 ], undefined, 'false' ],
+  [ [ 34, 274, 700, 56 ], undefined, 'false' ]
+] overflow false
+ready complete http://127.0.0.1:4220/pages/product-page.html?faq=proof-1798224665992 14277 
+390 Frequently Asked Questions [ 16, 74, 358, 238 ] [ 18, 134, 354, 170 ] [
+  [ [ 18, 134, 354, 56 ], undefined, 'false' ],
+  [ [ 18, 134, 354, 56 ], undefined, 'false' ],
+  [ [ 18, 190, 354, 57 ], undefined, 'false' ],
+  [ [ 18, 191, 354, 56 ], undefined, 'false' ],
+  [ [ 18, 247, 354, 57 ], undefined, 'false' ],
+  [ [ 18, 248, 354, 56 ], undefined, 'false' ]
+] overflow false
+errors []

@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affiliate portal</title>
+<meta name="color-scheme" content="light">
+<meta name="claude:search" content="Affiliate portal — the affiliate's own cabinet: Home, Orders, Money, Links and codes, Product library, Documents, Welcome gift.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/700.css">
+<!-- The stand's own copy of the @coralclub/c3 tokens. Without it every --c3-st-* /
+     --c3-ot-* reference below resolves to nothing and the page renders unstyled. -->
+<link rel="stylesheet" href="../assets/c3-tokens.css">
+<!-- The affiliate screens' styles, shared with affiliate-admin.html: one shell, one
+     card, one table, one set of pills for both halves of the affiliate area. -->
+<link rel="stylesheet" href="../assets/affiliate-components.css">
+<style>
+/* ============================================================
+   AFFILIATE PORTAL — the affiliate's own cabinet.
+
+   Source: the prototype «Coral Club Affiliate — Portal & Admin»,
+   Main.dc.html (artboard «Affiliate portal»), built from the Release 1 deep dive.
+   The prototype is a standalone React-ish .dc.html with its own palette and no
+   components; this page keeps its STRUCTURE, its copy and its six screens, and
+   re-skins them onto @coralclub/c3 — the tokens, the type scale and the state
+   colours now come from the design system, not from #C8473F.
+
+   It is a page, not a component stand: every screen changes in place, the way the
+   prototype's own tab state did. No screen is a separate file, because the shell
+   (sidebar + signed-in block) is the same across all of them.
+
+   What is interactive, and why:
+     · navigation moves between the six screens;
+     · «Sign agreement» really signs — it clears the hold banner, flips the
+       contract pill to Signed and unlocks «Withdraw»;
+     · the code field validates: 4+ letters, and not the code you already have;
+     · asking for a new code leaves a «Waiting for approval» state behind;
+     · the gift picker walks choose → order summary → done.
+   These are the prototype's own behaviours, kept so the page demonstrates the
+   same flows rather than showing six dead mockups.
+   ============================================================ */
+.afp__banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--c3-st-global-distance-space-inline-2xl);
+}
+.afp__rate {
+  align-self: flex-start;
+}
+/* The two Money cards sit side by side and shrink together; the buttons inside
+   stay on one line. */
+.afp__split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--c3-st-global-distance-space-inline-2xl);
+  align-items: start;
+}
+/* Sort control: a label above a select, as in the prototype's Orders head. */
+.afp__sort {
+  display: flex;
+  flex-direction: column;
+  gap: var(--c3-st-global-distance-space-stack-sm);
+  min-width: 180px;
+}
+</style>
+</head>
+<body class="c3-main">
+<div class="afs afs--portal">
+  <aside class="afs__aside">
+    <div class="afs__brand">
+      <span class="afs__logo">coralclub</span>
+      <span class="afs__role c3-font--body--sm">Affiliate portal</span>
+    </div>
+
+    <nav class="afs__nav" id="afpNav" aria-label="Affiliate portal sections">
+      <button type="button" class="afs__item" data-go="home" aria-current="true"><span class="afs__label">Home</span></button>
+      <button type="button" class="afs__item" data-go="orders"><span class="afs__label">Orders</span></button>
+      <button type="button" class="afs__item" data-go="money"><span class="afs__label">Money</span></button>
+      <button type="button" class="afs__item" data-go="links"><span class="afs__label">Links and codes</span></button>
+      <button type="button" class="afs__item" data-go="library"><span class="afs__label">Product library</span></button>
+      <button type="button" class="afs__item" data-go="docs"><span class="afs__label">Documents</span></button>
+      <button type="button" class="afs__item" data-go="gift"><span class="afs__label">Welcome gift</span></button>
+    </nav>
+
+    <div class="afs__user">
+      <strong>Anna Rivera</strong>
+      <span class="c3-font--body--xs">@annawellness · Coral ID 8850629</span>
+    </div>
+  </aside>
+
+  <main class="afs__main">
+
+    <!-- ============================================================
+         SCREEN 1 — HOME
+         The setup checklist, then the five numbers, then the one line about how
+         earning works. The numbers are facts about the sample data, so they are
+         static; the checklist is a set of links into the screens that finish each
+         step, which is what the prototype does with its task buttons.
+         ============================================================ -->
+    <section class="afs__panel" id="afp-home">
+      <div class="afc afc--warning afp__banner" id="afpHeld">
+        <div>
+          <strong class="c3-font--label--md">Your earnings are on hold</strong>
+          <div class="afnote c3-font--body--sm">Sign your affiliate agreement to withdraw. Until then you can spend your balance on products.</div>
+        </div>
+        <button type="button" class="afb afb--primary" id="afpSignTop">Sign agreement</button>
+      </div>
+
+      <div class="afh">
+        <div>
+          <h1 class="afh__t c3-font--heading--xl">Welcome back, Anna</h1>
+          <p class="afh__d c3-font--body--md">Sample data · last 30 days</p>
+        </div>
+        <span class="afpill afpill--negative afp__rate" id="afpRate">Your rate: 20% until 28 Feb 2027, then 10%</span>
+      </div>
+
+      <div class="afc">
+        <div class="afc__row">
+          <h2 class="afc__t c3-font--heading--sm">Finish setting up</h2>
+          <span class="afnote c3-font--body--sm"><span id="afpDoneCount">1</span> of 6 done · your link and code unlock when all are done</span>
+        </div>
+        <div class="afp" role="progressbar" aria-labelledby="afpDoneCount" aria-valuemin="0" aria-valuemax="6" aria-valuenow="1" id="afpProgress">
+          <div class="afp__bar" id="afpProgressBar" style="width:17%"></div>
+        </div>
+        <div class="afck" id="afpTasks">
+          <button type="button" class="afck__i" data-done="true" data-go="home"><span class="afck__mark" aria-hidden="true">✓</span>Profile and handle</button>
+          <button type="button" class="afck__i" data-done="false" data-go="docs" data-step="contract"><span class="afck__mark" aria-hidden="true">○</span>Sign your agreement</button>
+          <button type="button" class="afck__i" data-done="false" data-go="docs" data-step="tax"><span class="afck__mark" aria-hidden="true">○</span>Tax form (W-9 / W-8BEN)</button>
+          <button type="button" class="afck__i" data-done="false" data-go="money"><span class="afck__mark" aria-hidden="true">○</span>Payout method</button>
+          <button type="button" class="afck__i" data-done="false" data-go="library"><span class="afck__mark" aria-hidden="true">○</span>Training: claims and disclosure</button>
+          <button type="button" class="afck__i" data-done="false" data-go="gift" data-step="gift"><span class="afck__mark" aria-hidden="true">○</span>Claim your welcome gift</button>
+        </div>
+      </div>
+
+      <div class="afm">
+        <div class="afm__card"><span class="afm__k c3-font--body--sm">Link clicks</span><span class="afm__v c3-font--heading--xl">1,284</span></div>
+        <div class="afm__card"><span class="afm__k c3-font--body--sm">Orders</span><span class="afm__v c3-font--heading--xl">37</span></div>
+        <div class="afm__card"><span class="afm__k c3-font--body--sm">Conversion</span><span class="afm__v c3-font--heading--xl">2.9%</span></div>
+        <div class="afm__card"><span class="afm__k c3-font--body--sm">Sales</span><span class="afm__v c3-font--heading--xl">$2,060</span></div>
+        <div class="afm__card"><span class="afm__k c3-font--body--sm">Earned this month</span><span class="afm__v afm__v--accent c3-font--heading--xl">$412.00</span></div>
+      </div>
+
+      <div class="afc afc__row">
+        <div>
+          <h2 class="afc__t c3-font--heading--sm">How you earn</h2>
+          <p class="afc__d c3-font--body--sm">You earn on every order placed through your link or code, including your own. Orders show here as soon as they're placed, even before they're paid.</p>
+        </div>
+        <button type="button" class="afb afb--secondary" data-go="orders">See all orders</button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 2 — ORDERS
+         Every order through the link or the code, grouped by month, newest first.
+         The groups are real <details>: open/closed is the reader's business, and
+         the prototype's own +/− state is the same thing with JavaScript doing the
+         work the element already does.
+         ============================================================ -->
+    <section class="afs__panel" id="afp-orders" hidden>
+      <div class="afh">
+        <div>
+          <h1 class="afh__t c3-font--heading--xl">Orders</h1>
+          <p class="afh__d c3-font--body--md">Every order through your link or code, all time. Customer details stay private.</p>
+        </div>
+        <div class="afp__sort">
+          <label class="aff__l" for="afpSort">Sort</label>
+          <select class="aff__in" id="afpSort">
+            <option value="new">Newest first</option>
+            <option value="old">Oldest first</option>
+            <option value="amt">Largest amount</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="afg" id="afpMonths"></div>
+
+      <p class="afnote c3-font--body--sm">Cancelled and returned orders earn nothing. If one is cancelled after you were paid, it's deducted from your next statement.</p>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 3 — MONEY
+         Two cards: what was earned this month, and what is actually available.
+         The balance card carries the hold: the button says «Sign to withdraw»
+         until the agreement is signed, and only then becomes «Withdraw».
+         ============================================================ -->
+    <section class="afs__panel" id="afp-money" hidden>
+      <h1 class="afh__t c3-font--heading--xl">Money</h1>
+
+      <div class="afp__split">
+        <div class="afc">
+          <div>
+            <span class="afm__k c3-font--body--sm">Earned this month</span>
+            <div class="afm__v c3-font--heading--xl">$412.00</div>
+          </div>
+          <p class="afc__d c3-font--body--sm">Commission on this month's orders. Calculated after the month ends, by the 10th, then moved to your balance.</p>
+        </div>
+        <div class="afc">
+          <div>
+            <span class="afm__k c3-font--body--sm">Your balance</span>
+            <div class="afm__v c3-font--heading--xl">$386.00</div>
+          </div>
+          <p class="afc__d c3-font--body--sm" id="afpBalanceNote">Last month's calculated commission. On hold until your agreement is signed.</p>
+          <div class="afc__actions">
+            <button type="button" class="afb afb--primary" id="afpWithdraw">Sign to withdraw</button>
+            <button type="button" class="afb afb--secondary">Spend on products</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="afc">
+        <div>
+          <h2 class="afc__t c3-font--heading--sm">Monthly statements</h2>
+          <p class="afc__d c3-font--body--sm">10% on each qualifying order; 20% from 1 Nov 2026 to 28 Feb 2027. Sample data.</p>
+        </div>
+        <div class="aft__scroll">
+          <table class="aft">
+            <thead>
+              <tr><th>Period</th><th>Orders</th><th>Sales</th><th>Rate</th><th>Commission</th><th>Status</th></tr>
+            </thead>
+            <tbody id="afpStatements"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 4 — LINKS AND CODES
+         The link, the code, and the one field on the page that can fail: asking
+         for a new code. The rules the prototype enforces are kept — letters only,
+         at least four of them, and not the code you already have.
+         ============================================================ -->
+    <section class="afs__panel" id="afp-links" hidden>
+      <h1 class="afh__t c3-font--heading--xl">Links and codes</h1>
+
+      <div class="afc">
+        <h2 class="afc__t c3-font--heading--sm">Your link</h2>
+        <div class="aff">
+          <div class="aff__box">
+            <input class="aff__in aff__in--read" id="afpLink" value="coral.club/a/anna" readonly aria-label="Your affiliate link">
+          </div>
+          <button type="button" class="afb afb--primary" id="afpCopyLink">Copy link</button>
+        </div>
+        <p class="afc__d c3-font--body--sm">Customers buy at the member price without registering. The order is credited to you.</p>
+      </div>
+
+      <div class="afc">
+        <h2 class="afc__t c3-font--heading--sm">Your personal code</h2>
+        <div class="aff">
+          <div class="aff__box">
+            <div class="aff__code" id="afpCode">ANNARIVERA</div>
+          </div>
+          <button type="button" class="afb afb--primary" id="afpCopyCode">Copy code</button>
+        </div>
+        <p class="afc__d c3-font--body--sm">Customers type it at checkout on coralclub.us, on any device. Say it in videos, put it in your bio, captions or comments. New customers are linked to you; existing members keep their sponsor.</p>
+        <div class="aff__quote c3-font--body--sm">Ready to post: “Use my code <span id="afpQuoteCode">ANNARIVERA</span> at checkout on coralclub.us”</div>
+
+        <div class="aff__box">
+          <label class="aff__l" for="afpNewCode">Want a different code? Letters only</label>
+          <div class="aff">
+            <input class="aff__in" id="afpNewCode" placeholder="e.g. ANNAGLOW" autocomplete="off">
+            <button type="button" class="afb afb--secondary" id="afpRequestCode">Request a change</button>
+          </div>
+        </div>
+        <p class="aff__err" id="afpCodeError" hidden></p>
+        <p class="afc__d c3-font--body--sm" id="afpCodeWaiting" hidden><span class="afpill afpill--warning">Waiting for approval</span> You asked to change your code to <strong id="afpRequested"></strong>.</p>
+        <p class="afnote c3-font--body--sm">Last 30 days: 21 orders with your code, 16 through your link. Sample data.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 5 — PRODUCT LIBRARY
+         Approved assets per product. The thumbnails are placeholders — the stand
+         has no affiliate asset set — and say so instead of showing a broken image.
+         ============================================================ -->
+    <section class="afs__panel" id="afp-library" hidden>
+      <div class="afh">
+        <div>
+          <h1 class="afh__t c3-font--heading--xl">Product library</h1>
+          <p class="afh__d c3-font--body--md">Approved photos, videos and short notes you can use in your posts.</p>
+        </div>
+      </div>
+
+      <div class="afgrid" id="afpLibrary"></div>
+
+      <div class="afc afc__row">
+        <div>
+          <h2 class="afc__t c3-font--heading--sm">How to post</h2>
+          <p class="afc__d c3-font--body--sm">Disclose every partnership post, and use only approved product claims.</p>
+        </div>
+        <button type="button" class="afb afb--secondary">Open the guide</button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 6 — DOCUMENTS
+         The agreement (the one document that gates money), the tax form, and the
+         monthly acts. Signing here is the same action as the banner's button:
+         one state, two ways in.
+         ============================================================ -->
+    <section class="afs__panel" id="afp-docs" hidden>
+      <h1 class="afh__t c3-font--heading--xl">Documents</h1>
+
+      <div class="afc afc__row">
+        <div>
+          <h2 class="afc__t c3-font--heading--sm">Affiliate agreement</h2>
+          <p class="afc__d c3-font--body--sm">Needed before any payout. <a href="#afp-docs">Read the template</a></p>
+        </div>
+        <div class="afc__actions">
+          <span class="afpill" id="afpContractPill">Not signed</span>
+          <button type="button" class="afb afb--primary" id="afpSignDocs" hidden>Sign with DocuSign</button>
+          <button type="button" class="afb afb--secondary" id="afpUploadSigned">Upload signed copy</button>
+        </div>
+      </div>
+
+      <div class="afc afc__row">
+        <div>
+          <h2 class="afc__t c3-font--heading--sm">Tax form</h2>
+          <p class="afc__d c3-font--body--sm">W-9 (US) or W-8BEN</p>
+        </div>
+        <div class="afc__actions">
+          <span class="afpill afpill--warning">Missing</span>
+          <button type="button" class="afb afb--secondary">Upload</button>
+        </div>
+      </div>
+
+      <div class="afc">
+        <div>
+          <h2 class="afc__t c3-font--heading--sm">Monthly acts</h2>
+          <p class="afc__d c3-font--body--sm">An act confirms each month's commission. Payouts are made on signed acts.</p>
+        </div>
+        <div class="aft__scroll">
+          <table class="aft">
+            <thead>
+              <tr><th>Period</th><th>Amount</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Oct 2026</td><td>$386.00</td>
+                <td><span class="afpill afpill--warning">To sign</span></td>
+                <td class="aft__cell"><button type="button" class="afb afb--secondary">Review and sign</button></td>
+              </tr>
+              <tr>
+                <td>Sep 2026</td><td>$294.00</td>
+                <td><span class="afpill afpill--positive">Signed</span></td>
+                <td class="aft__cell"><button type="button" class="afb afb--secondary">Download</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 7 — WELCOME GIFT
+         Three steps in one screen: pick, confirm the order, done. The confirmation
+         lists what is being shipped and from where — the prototype's own summary.
+         ============================================================ -->
+    <section class="afs__panel" id="afp-gift" hidden>
+      <div id="afpGiftChoose">
+        <div class="afh">
+          <div>
+            <h1 class="afh__t c3-font--heading--xl">Welcome gift</h1>
+            <p class="afh__d c3-font--body--md">Pick one gift to try the products you'll share. Products and shipping are on us. One gift per affiliate.</p>
+          </div>
+        </div>
+        <div class="afgrid" id="afpGifts" style="margin-top:var(--c3-st-global-distance-space-stack-4xl)"></div>
+      </div>
+
+      <div class="afp__split" id="afpGiftCheckout" hidden>
+        <div class="afc">
+          <h2 class="afc__t c3-font--heading--sm">Order summary</h2>
+          <div class="afkv">
+            <div class="afkv__r"><span>Gift</span><strong id="afpGiftName"></strong></div>
+            <div class="afkv__r"><span>Items</span><strong id="afpGiftItems"></strong></div>
+            <div class="afkv__r"><span>Products</span><strong>$0.00</strong></div>
+            <div class="afkv__r"><span>Shipping</span><strong>$0.00</strong></div>
+            <div class="afkv__r"><span>Payment</span><strong>On Coral Club</strong></div>
+          </div>
+        </div>
+        <div class="afc">
+          <h2 class="afc__t c3-font--heading--sm">Where it ships</h2>
+          <div class="afkv">
+            <div class="afkv__r"><span>Name</span><strong>Anna Rivera</strong></div>
+            <div class="afkv__r"><span>Address</span><strong>On file in your Coral Club account</strong></div>
+            <div class="afkv__r"><span>Delivery</span><strong>5–10 business days</strong></div>
+          </div>
+          <div class="afc__actions">
+            <button type="button" class="afb afb--primary" id="afpGiftPlace">Place the order</button>
+            <button type="button" class="afb afb--secondary" id="afpGiftBack">Back to gifts</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="afc" id="afpGiftDone" hidden>
+        <h2 class="afc__t c3-font--heading--sm">Your <span id="afpGiftDoneName"></span> is on its way</h2>
+        <p class="afc__d c3-font--body--sm">Delivery takes 5–10 business days. You'll get a tracking email when it leaves the warehouse.</p>
+        <div class="afc__actions">
+          <button type="button" class="afb afb--secondary" data-go="library">See what to post</button>
+          <button type="button" class="afb afb--secondary" data-go="home">Back to home</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+/*
+ * The page is a set of screens, not a router: each panel is in the document and
+ * `data-go` reveals one. That is enough for a prototype of this size and keeps the
+ * back button out of the picture — the prototype had no URLs per screen either.
+ */
+(function () {
+  'use strict'
+
+  /* ---------- sample data ---------- */
+  /* One place for the numbers, so the screens cannot disagree with each other. */
+  var STATE = {
+    signed: false,
+    gift: '',
+    giftStep: 'choose',
+    code: 'ANNARIVERA',
+    requested: ''
+  }
+
+  /* Orders, exactly the prototype's rows: month, date, id, source, amount, status. */
+  var RAW = [
+    ['Dec 2026', 'Dec 1', 'US-10511', 'Link', 72, 'In delivery'],
+    ['Nov 2026', 'Nov 28', 'US-10482', 'Link', 86, 'Paid'],
+    ['Nov 2026', 'Nov 26', 'US-10455', 'Code ANNARIVERA', 54, 'In delivery'],
+    ['Nov 2026', 'Nov 21', 'US-10391', 'Link', 120, 'Returned'],
+    ['Nov 2026', 'Nov 19', 'US-10370', 'Link', 48, 'Cancelled'],
+    ['Nov 2026', 'Nov 18', 'US-10350', 'Code ANNARIVERA', 64, 'Paid'],
+    ['Oct 2026', 'Oct 22', 'US-10211', 'Link', 95, 'Paid'],
+    ['Oct 2026', 'Oct 9', 'US-10102', 'Own order', 58, 'Paid']
+  ]
+  /* The promo rate ran at 20% until the end of Nov; October's orders earned 10%. */
+  var rateFor = function (month) { return month === 'Oct 2026' ? 0.1 : 0.2 }
+  /* An order earns once it is paid or on its way; cancelled and returned do not. */
+  var EARNS = { Paid: true, 'In delivery': true }
+
+  /* Status pill → its modifier. A status is a state of the record, so the colour
+     comes from the state palette, never from a chosen hex. */
+  var PILL = {
+    Paid: 'afpill--positive', 'In delivery': 'afpill--info', Cancelled: '', Returned: '',
+    Calculating: 'afpill--warning', Held: 'afpill--warning', 'Paid out': 'afpill--positive',
+    'Not signed': 'afpill--warning', Signed: 'afpill--positive',
+    Active: 'afpill--positive', Paused: '', New: 'afpill--warning', Rejected: '',
+    'Info requested': 'afpill--info', 'Waiting for RAO': 'afpill--info'
+  }
+  var pill = function (text) {
+    return '<span class="afpill ' + (PILL[text] || '') + '">' + text + '</span>'
+  }
+  /* Sample data contains bracketed placeholders («[LEGAL NAME]»). They are shown
+     in the warning colour so an unfinished field never reads as real data. */
+  var isTodo = function (v) { return /^\[.*\]$/.test(String(v)) }
+  var esc = function (v) {
+    return String(v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+    })
+  }
+
+  var $ = function (id) { return document.getElementById(id) }
+
+  /* ---------- routing between the screens ---------- */
+  var SCREENS = ['home', 'orders', 'money', 'links', 'library', 'docs', 'gift']
+  var TITLES = {
+    home: 'Home', orders: 'Orders', money: 'Money', links: 'Links and codes',
+    library: 'Product library', docs: 'Documents', gift: 'Welcome gift'
+  }
+  var current = 'home'
+
+  function go (name) {
+    if (SCREENS.indexOf(name) < 0) name = 'home'
+    current = name
+    SCREENS.forEach(function (s) { $('afp-' + s).hidden = s !== name })
+    Array.prototype.forEach.call(document.querySelectorAll('#afpNav .afs__item'), function (b) {
+      b.setAttribute('aria-current', b.dataset.go === name ? 'true' : 'false')
+    })
+    document.title = TITLES[name] + ' — Affiliate portal'
+    window.scrollTo(0, 0)
+  }
+
+  /* Any element with data-go navigates — nav items, task buttons, card actions. */
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-go]')
+    if (!el) return
+    go(el.dataset.go)
+    /* A task button may also name the step it lands on. */
+    if (el.dataset.step === 'contract') $('afpSignDocs') && $('afpSignDocs').focus()
+    if (el.dataset.step === 'gift') setGiftStep('choose')
+  })
+
+  /* ---------- the hold, and what signing releases ---------- */
+  function renderSigned () {
+    var signed = STATE.signed
+    $('afpHeld').hidden = signed
+    $('afpSignTop').hidden = signed
+    $('afpSignDocs').hidden = signed
+    $('afpUploadSigned').hidden = signed
+
+    var pillEl = $('afpContractPill')
+    pillEl.textContent = signed ? 'Signed' : 'Not signed'
+    pillEl.className = 'afpill ' + (signed ? 'afpill--positive' : 'afpill--warning')
+
+    $('afpBalanceNote').textContent = signed
+      ? 'Last month\u2019s calculated commission. Available to withdraw.'
+      : 'Last month\u2019s calculated commission. On hold until your agreement is signed.'
+
+    var w = $('afpWithdraw')
+    w.textContent = signed ? 'Withdraw' : 'Sign to withdraw'
+    w.disabled = false
+
+    /* October's statement is the one the signature releases. */
+    renderStatements()
+    renderTasks()
+  }
+
+  $('afpSignTop').addEventListener('click', function () { STATE.signed = true; renderSigned() })
+  $('afpSignDocs').addEventListener('click', function () { STATE.signed = true; renderSigned() })
+  $('afpUploadSigned').addEventListener('click', function () { STATE.signed = true; renderSigned() })
+  /* Before signing the balance button is the way to the document, not a payout. */
+  $('afpWithdraw').addEventListener('click', function () {
+    if (!STATE.signed) go('docs')
+  })
+
+  /* ---------- the setup checklist ---------- */
+  /* Six steps, of which two are wired to real state (the agreement and the gift);
+     the rest are the prototype's own fixed sample facts. */
+  function taskDone (el) {
+    if (el.dataset.step === 'contract') return STATE.signed
+    if (el.dataset.step === 'gift') return STATE.giftStep === 'done'
+    return el.dataset.done === 'true'
+  }
+  function renderTasks () {
+    var items = document.querySelectorAll('#afpTasks .afck__i')
+    var done = 0
+    Array.prototype.forEach.call(items, function (el) {
+      var ok = taskDone(el)
+      if (ok) done++
+      el.dataset.done = String(ok)
+      el.querySelector('.afck__mark').textContent = ok ? '\u2713' : '\u25CB'
+    })
+    $('afpDoneCount').textContent = String(done)
+    var bar = $('afpProgressBar')
+    bar.style.width = Math.round((done / items.length) * 100) + '%'
+    $('afpProgress').setAttribute('aria-valuenow', String(done))
+  }
+
+  /* ---------- orders ---------- */
+  var monthOpen = { 'Dec 2026': true }
+
+  function renderOrders () {
+    var sort = $('afpSort').value
+    var months = ['Dec 2026', 'Nov 2026', 'Oct 2026']
+    $('afpMonths').innerHTML = months.map(function (month) {
+      var rows = RAW.filter(function (r) { return r[0] === month }).map(function (r) {
+        return {
+          date: r[1], id: r[2], src: r[3], amt: r[4],
+          amount: '$' + r[4].toFixed(2),
+          status: r[5],
+          commission: EARNS[r[5]] ? '$' + (r[4] * rateFor(month)).toFixed(2) : '\u2014'
+        }
+      })
+      if (sort === 'old') rows = rows.slice().reverse()
+      if (sort === 'amt') rows = rows.slice().sort(function (a, b) { return b.amt - a.amt })
+
+      return '<details class="afg__i"' + (monthOpen[month] ? ' open' : '') + ' data-month="' + esc(month) + '">' +
+        '<summary class="afg__sum">' +
+          '<span class="afg__sign" aria-hidden="true">' + (monthOpen[month] ? '\u2212' : '+') + '</span>' +
+          '<span class="afg__label c3-font--heading--xs">' + esc(month) + '</span>' +
+          '<span class="afg__count c3-font--body--sm">' + rows.length + ' orders</span>' +
+        '</summary>' +
+        '<div class="afg__body aft__scroll">' +
+          '<table class="aft"><thead><tr>' +
+            '<th>Date</th><th>Order</th><th>Source</th><th>Amount</th><th>Status</th><th>Commission</th>' +
+          '</tr></thead><tbody>' +
+          rows.map(function (r) {
+            return '<tr>' +
+              '<td>' + esc(r.date) + '</td>' +
+              '<td>' + esc(r.id) + '</td>' +
+              '<td>' + esc(r.src) + '</td>' +
+              '<td class="aft__num">' + esc(r.amount) + '</td>' +
+              '<td>' + pill(r.status) + '</td>' +
+              '<td class="aft__num">' + esc(r.commission) + '</td>' +
+            '</tr>'
+          }).join('') +
+          '</tbody></table>' +
+        '</div>' +
+      '</details>'
+    }).join('')
+
+    /* <details> does not report open/close as an event, so the +/− is kept in step
+       by listening for the toggle — otherwise the sign would lie after a reload. */
+    Array.prototype.forEach.call(document.querySelectorAll('#afpMonths details'), function (d) {
+      d.addEventListener('toggle', function () {
+        monthOpen[d.dataset.month] = d.open
+        d.querySelector('.afg__sign').textContent = d.open ? '\u2212' : '+'
+      })
+    })
+  }
+
+  $('afpSort').addEventListener('change', renderOrders)
+
+  /* ---------- statements ---------- */
+  function renderStatements () {
+    var rows = [
+      { period: 'Nov 2026', orders: 37, sales: '$2,060', rate: '20%', com: '$412.00', status: 'Calculating' },
+      { period: 'Oct 2026', orders: 31, sales: '$3,860', rate: '10%', com: '$386.00', status: STATE.signed ? 'Paid out' : 'Held' },
+      { period: 'Sep 2026', orders: 24, sales: '$2,940', rate: '10%', com: '$294.00', status: 'Paid out' }
+    ]
+    $('afpStatements').innerHTML = rows.map(function (r) {
+      return '<tr>' +
+        '<td>' + esc(r.period) + '</td>' +
+        '<td>' + esc(r.orders) + '</td>' +
+        '<td>' + esc(r.sales) + '</td>' +
+        '<td>' + esc(r.rate) + '</td>' +
+        '<td class="aft__num">' + esc(r.com) + '</td>' +
+        '<td>' + pill(r.status) + '</td>' +
+      '</tr>'
+    }).join('')
+  }
+
+  /* ---------- links and codes ---------- */
+  function renderCode () {
+    $('afpCode').textContent = STATE.code
+    $('afpQuoteCode').textContent = STATE.code
+    var waiting = !!STATE.requested
+    $('afpCodeWaiting').hidden = !waiting
+    if (waiting) $('afpRequested').textContent = STATE.requested
+  }
+
+  $('afpNewCode').addEventListener('input', function (e) {
+    /* Letters only, uppercase, as the prototype enforces: the code is spoken aloud
+       and typed by hand, so anything else is a support ticket. */
+    e.target.value = e.target.value.toUpperCase().replace(/[^A-Z]/g, '')
+    $('afpCodeError').hidden = true
+  })
+
+  $('afpRequestCode').addEventListener('click', function () {
+    var input = $('afpNewCode')
+    var value = input.value.trim()
+    var err = $('afpCodeError')
+    if (value.length < 4) {
+      err.textContent = 'Enter at least 4 letters.'
+      err.hidden = false
+      return
+    }
+    if (value === STATE.code) {
+      err.textContent = 'That is already your code.'
+      err.hidden = false
+      return
+    }
+    err.hidden = true
+    STATE.requested = value
+    input.value = ''
+    renderCode()
+  })
+
+  /* Copying is real: the clipboard API where it exists, and a visible change of the
+     button label either way, so the click is never silent. */
+  function copy (text, button, done) {
+    var finish = function () {
+      var was = button.textContent
+      button.textContent = done
+      setTimeout(function () { button.textContent = was }, 1600)
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(finish, finish)
+    } else {
+      finish()
+    }
+  }
+  $('afpCopyLink').addEventListener('click', function () { copy($('afpLink').value, this, 'Copied') })
+  $('afpCopyCode').addEventListener('click', function () { copy(STATE.code, this, 'Copied') })
+
+  /* ---------- product library ---------- */
+  var PRODUCTS = [
+    { name: 'Promarine Collagen Peptides', note: '[SHORT APPROVED DESCRIPTION]', photos: 12, videos: 3 },
+    { name: 'Hydro Boost facial mask', note: '[SHORT APPROVED DESCRIPTION]', photos: 8, videos: 2 },
+    { name: 'Skin Harmony facial mask', note: '[SHORT APPROVED DESCRIPTION]', photos: 8, videos: 1 },
+    { name: 'Advanced Collagen facial mask', note: '[SHORT APPROVED DESCRIPTION]', photos: 6, videos: 1 }
+  ]
+  $('afpLibrary').innerHTML = PRODUCTS.map(function (p) {
+    return '<div class="afcard">' +
+      '<div class="afphoto">Product photo</div>' +
+      '<h3 class="afcard__t c3-font--heading--xs">' + esc(p.name) + '</h3>' +
+      '<p class="afcard__d c3-font--body--sm"' + (isTodo(p.note) ? ' data-todo="true"' : '') + '>' + esc(p.note) + '</p>' +
+      '<div class="afc__actions">' +
+        '<button type="button" class="afb afb--secondary">Photos (' + p.photos + ')</button>' +
+        '<button type="button" class="afb afb--secondary">Videos (' + p.videos + ')</button>' +
+      '</div>' +
+    '</div>'
+  }).join('')
+
+  /* ---------- welcome gift ---------- */
+  var GIFTS = [
+    { name: 'Beauty set', items: 'Hydro Boost and Skin Harmony facial masks' },
+    { name: 'Collagen set', items: 'Promarine Collagen Peptides' },
+    { name: "Leaders' pick", items: '[PRODUCTS TO CONFIRM]' }
+  ]
+  $('afpGifts').innerHTML = GIFTS.map(function (g, i) {
+    return '<div class="afcard">' +
+      '<div class="afphoto">Product photo</div>' +
+      '<h3 class="afcard__t c3-font--heading--xs">' + esc(g.name) + '</h3>' +
+      '<p class="afcard__d c3-font--body--sm afcard__sp"' + (isTodo(g.items) ? ' data-todo="true"' : '') + '>' + esc(g.items) + '</p>' +
+      '<button type="button" class="afb afb--primary" data-gift="' + i + '">Choose this gift</button>' +
+    '</div>'
+  }).join('')
+
+  function setGiftStep (step) {
+    STATE.giftStep = step
+    $('afpGiftChoose').hidden = step !== 'choose'
+    $('afpGiftCheckout').hidden = step !== 'checkout'
+    $('afpGiftDone').hidden = step !== 'done'
+    renderTasks()
+  }
+
+  $('afpGifts').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-gift]')
+    if (!b) return
+    var g = GIFTS[Number(b.dataset.gift)]
+    STATE.gift = g.name
+    $('afpGiftName').textContent = g.name
+    $('afpGiftItems').textContent = g.items
+    $('afpGiftDoneName').textContent = g.name
+    setGiftStep('checkout')
+  })
+  $('afpGiftPlace').addEventListener('click', function () { setGiftStep('done') })
+  $('afpGiftBack').addEventListener('click', function () { setGiftStep('choose') })
+
+  /* ---------- first paint ---------- */
+  renderSigned()
+  renderOrders()
+  renderCode()
+  setGiftStep('choose')
+  go('home')
+})()
+</script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+{
+  "childOrder": [
+    "product-certificates__photo-layer",
+    "product-certificates__photo",
+    "product-certificates__copy"
+  ],
+  "root": {
+    "box": [
+      100,
+      2389,
+      1240,
+      269
+    ],
+    "bg": "rgba(0, 0, 0, 0)",
+    "z": "auto",
+    "position": "static",
+    "display": "block",
+    "opacity": "1",
+    "fit": "fill",
+    "content": "none"
+  },
+  "box": {
+    "box": [
+      100,
+      2389,
+      1240,
+      269
+    ],
+    "bg": "rgb(32, 42, 50)",
+    "z": "auto",
+    "position": "relative",
+    "display": "flex",
+    "opacity": "1",
+    "fit": "fill",
+    "content": "none"
+  },
+  "layer": {
+    "box": [
+      100,
+      2389,
+      1240,
+      269
+    ],
+    "bg": "rgba(57, 68, 76, 0.4)",
+    "z": "1",
+    "position": "absolute",
+    "display": "block",
+    "opacity": "1",
+    "fit": "fill",
+    "content": "none"
+  },
+  "img": {
+    "box": [
+      100,
+      2389,
+      1240,
+      269
+    ],
+    "bg": "rgba(0, 0, 0, 0)",
+    "z": "0",
+    "position": "absolute",
+    "display": "block",
+    "opacity": "1",
+    "fit": "cover",
+    "content": "none",
+    "source": ""
+  },
+  "text": {
+    "box": [
+      108,
+      2484,
+      1224,
+      40
+    ],
+    "bg": "rgba(0, 0, 0, 0)",
+    "z": "auto",
+    "position": "static",
+    "display": "block",
+    "opacity": "1",
+    "fit": "fill",
+    "content": "none"
+  },
+  "style": [
+    [
+      "product-certificates-layout",
+      ".product-certificates",
+      "box-sizing: border-box; width: 100%; display: block; color: white;"
+    ],
+    [
+      "product-certificates-layout",
+      ".product-certificates__photo",
+      "object-position: center center;"
+    ],
+    [
+      "product-certificates-layout",
+      ".product-certificates__surface",
+      "box-sizing: border-box; container: pp-certificates / inline-size; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; min-width: 0px; aspect-ratio: 1920 / 540; min-height: max(240px, min(269px, 28.125vw)); max-height: max(240px, min(269px, 28.125vw)); margin: 0px; padding: 0px; overflow: hidden; border-radius: var(--c3-st-selectable-borderRadius-size-xs); background-color: rgb(var(--c3-ot-light-semantic-color-slate-800));"
+    ],
+    [
+      "product-certificates-layout",
+      ".product-certificates__photo-layer",
+      "box-sizing: border-box; position: absolute; inset: 0px; width: 100%; height: 100%; z-index: 1; overflow: hidden; border-radius: inherit; background-color: rgba(57, 68, 76, 0.4); pointer-events: none;"
+    ],
+    [
+      "product-certificates-layout",
+      ".product-certificates__photo",
+      "position: absolute; inset: 0px; z-index: 0; display: block; width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: center center; border-radius: inherit; pointer-events: none;"
+    ],
+    [
+      "product-certificates-layout",
+      ".product-certificates__copy",
+      "position: relative; z-index: 2; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; width: 100%; min-width: 0px; margin: 0px; padding: 0px 8px; color: white; pointer-events: none;"
+    ],
+    [
+      "product-certificates-layout",
+      ".product-certificates__title",
+      "box-sizing: border-box; display: block; flex-shrink: 0; width: 100%; max-width: 100%; margin: 0px; padding: 0px; font-family: var(--c3-ot-typography-fontFamily-base), sans-serif; font-size: var(--c3-ot-typography-fontSize-size-scale-200); font-style: normal; font-weight: var(--c3-ot-typography-fontWeight-600); line-height: var(--c3-ot-typography-lineHeight-250); letter-spacing: var(--c3-ot-typography-tracking-lg); text-align: center; text-wrap: balance; white-space-collapse: collapse; color: white;"
+    ],
+    [
+      "product-certificates-layout",
+      ".product-certificates__link",
+      "display: inline-flex; align-items: center; justify-content: center; width: auto; min-height: var(--c3-ot-dimension-150); margin: 0px; padding: 0px; border: 0px; font-family: var(--c3-ot-typography-fontFamily-base), sans-serif; font-size: var(--c3-ot-typography-fontSize-size-scale-100); font-style: normal; font-weight: var(--c3-ot-typography-fontWeight-400); line-height: var(--c3-ot-typography-lineHeight-150); color: white; background-color: transparent; appearance: none; text-decoration: none; pointer-events: auto; cursor: pointer;"
+    ],
+    [
+      "product-certificates-layout",
+      ".product-certificates__link:hover",
+      "text-decoration: underline;"
+    ],
+    [
+      "product-certificates-layout",
+      ".product-certificates__link:focus-visible",
+      "outline: 2px solid currentcolor; outline-offset: 2px;"
+    ]
+  ]
+}

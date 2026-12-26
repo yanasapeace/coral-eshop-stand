@@ -1,0 +1,12 @@
+@import url('./related-queries-c3.css');
+
+/* Related queries — chip group for the product page and its stand. */
+.related-queries { display: flex; flex-wrap: wrap; gap: var(--c3-st-global-distance-space-inline-md); align-items: center; min-width: 0; list-style: none; }
+related-queries { display: block; min-width: 0; width: 100%; }
+.related-queries-block { display: flex; flex-direction: column; gap: var(--c3-st-global-distance-space-stack-6xl); min-width: 0; }
+.related-queries-block__title { margin: 0; color: rgb(var(--c3-st-content-foreground-color-neutral-primary)); }
+.related-queries .c3-chip--round { border-radius: var(--c3-st-selectable-borderRadius-size-pill); }
+
+.related-queries-mount { display: block; min-width: 0; max-width: 100%; }
+.related-queries-demo__content { display: flex; flex-direction: column; gap: var(--c3-st-global-distance-space-stack-2xl); }
+.related-queries-demo__result { color: rgb(var(--c3-st-content-foreground-color-neutral-secondary)); }

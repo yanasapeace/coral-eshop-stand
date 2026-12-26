@@ -1,0 +1,3640 @@
+{
+  "results": [
+    {
+      "page": "main-page.html",
+      "viewport": 1440,
+      "measures": [
+        {
+          "title": "Popular categories",
+          "id": "mpCats",
+          "content": "categories",
+          "slider": "true",
+          "orig": true,
+          "width": 1240,
+          "gap": 24,
+          "grid": "none",
+          "first": "1:1",
+          "real": 7,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            186.65625,
+            186.65625,
+            186.65625,
+            186.65625,
+            186.65625,
+            186.65625,
+            186.65625
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Promotions",
+          "id": "mpAnyPromotions",
+          "content": "four-cols",
+          "slider": "true",
+          "orig": false,
+          "width": 1240,
+          "gap": 24,
+          "grid": "none",
+          "first": "1:1",
+          "real": 12,
+          "slide": true,
+          "hidden": -24,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292
+          ],
+          "leftGap": -7584,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            {
+              "w": 292,
+              "h": 140,
+              "bottomGap": 22,
+              "box": 229
+            }
+          ],
+          "scroll": 3792
+        },
+        {
+          "title": "Detox & Cleansing",
+          "id": "mpAnyDetox",
+          "content": "four-cols",
+          "slider": "false",
+          "orig": true,
+          "width": 1240,
+          "gap": 24,
+          "grid": "156.562px 156.578px 156.562px 156.578px 156.562px 156.578px 156.562px",
+          "first": "1:1",
+          "real": 12,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 2,
+          "widths": [
+            156.5625,
+            156.578125,
+            156.5625,
+            156.578125,
+            156.5625,
+            156.578125,
+            156.5625,
+            156.5625,
+            156.578125,
+            156.5625,
+            156.578125,
+            156.5625
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            {
+              "w": 156.5625,
+              "h": 140,
+              "bottomGap": 22,
+              "box": 229
+            }
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Get all the Coral Club benefits",
+          "id": "mpAnyBenefits",
+          "content": "banners",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 1240,
+          "gap": 0,
+          "grid": "155px 155px 155px 155px 155px 155px 155px 155px",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            155
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Heart and Vessels",
+          "id": "mpAnyHeart",
+          "content": "four-cols",
+          "slider": "false",
+          "orig": true,
+          "width": 1240,
+          "gap": 24,
+          "grid": "156.562px 156.578px 156.562px 156.578px 156.562px 156.578px 156.562px",
+          "first": "1:1",
+          "real": 12,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 2,
+          "widths": [
+            156.5625,
+            156.578125,
+            156.5625,
+            156.578125,
+            156.5625,
+            156.578125,
+            156.5625,
+            156.5625,
+            156.578125,
+            156.5625,
+            156.578125,
+            156.5625
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            {
+              "w": 156.5625,
+              "h": 140,
+              "bottomGap": 22,
+              "box": 229
+            }
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Events",
+          "id": "mpAnyEvents",
+          "content": "events",
+          "slider": "true",
+          "orig": false,
+          "width": 1240,
+          "gap": 24,
+          "grid": "292px 292px 292px 292px 292px 292px 292px 292px 292px 292px 292px 292px 292px 292px 292px 292px 292px 292px",
+          "first": "1:1",
+          "real": 6,
+          "slide": true,
+          "hidden": -12,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292
+          ],
+          "leftGap": -3792,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            null
+          ],
+          "scroll": 1896
+        },
+        {
+          "title": "Bestsellers",
+          "id": "mpBestsellers",
+          "content": "mixed",
+          "slider": "true",
+          "orig": false,
+          "width": 1240,
+          "gap": 24,
+          "grid": "none",
+          "first": "1:1",
+          "real": 12,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            608,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Coral Blog",
+          "id": "mpPromos",
+          "content": "promos",
+          "slider": "true",
+          "orig": false,
+          "width": 1240,
+          "gap": 24,
+          "grid": "none",
+          "first": "1:1",
+          "real": 12,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            252,
+            252,
+            252,
+            252,
+            252,
+            252,
+            252,
+            252,
+            252,
+            252,
+            252,
+            252
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Categories",
+          "id": "mpTiles",
+          "content": "tiles",
+          "slider": "true",
+          "orig": false,
+          "width": 1240,
+          "gap": 24,
+          "grid": "none",
+          "first": "1:1",
+          "real": 8,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Get all the Coral Club benefits",
+          "id": "mpBenefits",
+          "content": "banners",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 1240,
+          "gap": 0,
+          "grid": "155px 155px 155px 155px 155px 155px 155px 155px",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            155
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        }
+      ],
+      "invalid": [
+        [
+          "mpAnyPromotions",
+          "gap",
+          24,
+          12
+        ],
+        [
+          "mpAnyPromotions",
+          "overflow/edges",
+          -7584,
+          null,
+          true
+        ],
+        [
+          "mpAnyPromotions",
+          "slider edges",
+          -7584,
+          null,
+          true
+        ],
+        [
+          "mpBestsellers",
+          "slider edges",
+          0,
+          null,
+          true
+        ]
+      ]
+    },
+    {
+      "page": "main-page.html",
+      "viewport": 1280,
+      "measures": [
+        {
+          "title": "Popular categories",
+          "id": "mpCats",
+          "content": "categories",
+          "slider": "true",
+          "orig": true,
+          "width": 1120,
+          "gap": 24,
+          "grid": "none",
+          "first": "1:1",
+          "real": 7,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            166.65625,
+            166.65625,
+            166.65625,
+            166.65625,
+            166.65625,
+            166.65625,
+            166.65625
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Promotions",
+          "id": "mpAnyPromotions",
+          "content": "four-cols",
+          "slider": "true",
+          "orig": false,
+          "width": 1120,
+          "gap": 24,
+          "grid": "none",
+          "first": "1:1",
+          "real": 12,
+          "slide": true,
+          "hidden": -24,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262
+          ],
+          "leftGap": -6864,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            {
+              "w": 262,
+              "h": 140,
+              "bottomGap": 22,
+              "box": 229
+            }
+          ],
+          "scroll": 3432
+        },
+        {
+          "title": "Detox & Cleansing",
+          "id": "mpAnyDetox",
+          "content": "four-cols",
+          "slider": "false",
+          "orig": true,
+          "width": 1120,
+          "gap": 24,
+          "grid": "166.656px 166.672px 166.672px 166.656px 166.672px 166.672px",
+          "first": "1:1",
+          "real": 12,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 2,
+          "widths": [
+            166.65625,
+            166.671875,
+            166.671875,
+            166.65625,
+            166.671875,
+            166.671875,
+            166.65625,
+            166.671875,
+            166.671875,
+            166.65625,
+            166.671875,
+            166.671875
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            {
+              "w": 166.65625,
+              "h": 140,
+              "bottomGap": 22,
+              "box": 229
+            }
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Get all the Coral Club benefits",
+          "id": "mpAnyBenefits",
+          "content": "banners",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 1120,
+          "gap": 0,
+          "grid": "160px 160px 160px 160px 160px 160px 160px",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            160
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Heart and Vessels",
+          "id": "mpAnyHeart",
+          "content": "four-cols",
+          "slider": "false",
+          "orig": true,
+          "width": 1120,
+          "gap": 24,
+          "grid": "166.656px 166.672px 166.672px 166.656px 166.672px 166.672px",
+          "first": "1:1",
+          "real": 12,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 2,
+          "widths": [
+            166.65625,
+            166.671875,
+            166.671875,
+            166.65625,
+            166.671875,
+            166.671875,
+            166.65625,
+            166.671875,
+            166.671875,
+            166.65625,
+            166.671875,
+            166.671875
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            {
+              "w": 166.65625,
+              "h": 140,
+              "bottomGap": 22,
+              "box": 229
+            }
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Events",
+          "id": "mpAnyEvents",
+          "content": "events",
+          "slider": "true",
+          "orig": false,
+          "width": 1120,
+          "gap": 24,
+          "grid": "262px 262px 262px 262px 262px 262px 262px 262px 262px 262px 262px 262px 262px 262px 262px 262px 262px 262px",
+          "first": "1:1",
+          "real": 6,
+          "slide": true,
+          "hidden": -12,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262
+          ],
+          "leftGap": -3432,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            null
+          ],
+          "scroll": 1716
+        },
+        {
+          "title": "Bestsellers",
+          "id": "mpBestsellers",
+          "content": "mixed",
+          "slider": "true",
+          "orig": false,
+          "width": 1120,
+          "gap": 24,
+          "grid": "none",
+          "first": "1:1",
+          "real": 12,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            548,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Coral Blog",
+          "id": "mpPromos",
+          "content": "promos",
+          "slider": "true",
+          "orig": false,
+          "width": 1120,
+          "gap": 24,
+          "grid": "none",
+          "first": "1:1",
+          "real": 12,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            222,
+            222,
+            222,
+            222,
+            222,
+            222,
+            222,
+            222,
+            222,
+            222,
+            222,
+            222
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Categories",
+          "id": "mpTiles",
+          "content": "tiles",
+          "slider": "true",
+          "orig": false,
+          "width": 1120,
+          "gap": 24,
+          "grid": "none",
+          "first": "1:1",
+          "real": 8,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Get all the Coral Club benefits",
+          "id": "mpBenefits",
+          "content": "banners",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 1120,
+          "gap": 0,
+          "grid": "160px 160px 160px 160px 160px 160px 160px",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            160
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        }
+      ],
+      "invalid": [
+        [
+          "mpAnyPromotions",
+          "gap",
+          24,
+          12
+        ],
+        [
+          "mpAnyPromotions",
+          "overflow/edges",
+          -6864,
+          null,
+          true
+        ],
+        [
+          "mpAnyPromotions",
+          "slider edges",
+          -6864,
+          null,
+          true
+        ],
+        [
+          "mpBestsellers",
+          "slider edges",
+          0,
+          null,
+          true
+        ]
+      ]
+    },
+    {
+      "page": "main-page.html",
+      "viewport": 1024,
+      "measures": [
+        {
+          "title": "Popular categories",
+          "id": "mpCats",
+          "content": "categories",
+          "slider": "true",
+          "orig": true,
+          "width": 960,
+          "gap": 0,
+          "grid": "none",
+          "first": "1:1",
+          "real": 7,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Promotions",
+          "id": "mpAnyPromotions",
+          "content": "four-cols",
+          "slider": "true",
+          "orig": false,
+          "width": 960,
+          "gap": 0,
+          "grid": "none",
+          "first": "1:1",
+          "real": 12,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            {
+              "w": 160,
+              "h": 140,
+              "bottomGap": 8,
+              "box": 205.703125
+            }
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Detox & Cleansing",
+          "id": "mpAnyDetox",
+          "content": "four-cols",
+          "slider": "false",
+          "orig": true,
+          "width": 960,
+          "gap": 0,
+          "grid": "160px 160px 160px 160px 160px 160px",
+          "first": "1:1",
+          "real": 12,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 2,
+          "widths": [
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            {
+              "w": 160,
+              "h": 160,
+              "bottomGap": 22,
+              "box": 205.703125
+            }
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Get all the Coral Club benefits",
+          "id": "mpAnyBenefits",
+          "content": "banners",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 960,
+          "gap": 0,
+          "grid": "160px 160px 160px 160px 160px 160px",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            160
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Heart and Vessels",
+          "id": "mpAnyHeart",
+          "content": "four-cols",
+          "slider": "false",
+          "orig": true,
+          "width": 960,
+          "gap": 0,
+          "grid": "160px 160px 160px 160px 160px 160px",
+          "first": "1:1",
+          "real": 12,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 2,
+          "widths": [
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            {
+              "w": 160,
+              "h": 160,
+              "bottomGap": 22,
+              "box": 205.703125
+            }
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Events",
+          "id": "mpAnyEvents",
+          "content": "events",
+          "slider": "true",
+          "orig": false,
+          "width": 960,
+          "gap": 24,
+          "grid": "222px 222px 222px 222px 222px 222px",
+          "first": "1:1",
+          "real": 6,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            222,
+            222,
+            222,
+            222,
+            222,
+            222
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Bestsellers",
+          "id": "mpBestsellers",
+          "content": "mixed",
+          "slider": "true",
+          "orig": false,
+          "width": 960,
+          "gap": 0,
+          "grid": "none",
+          "first": "1:1",
+          "real": 12,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            320,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Coral Blog",
+          "id": "mpPromos",
+          "content": "promos",
+          "slider": "true",
+          "orig": false,
+          "width": 960,
+          "gap": 0,
+          "grid": "none",
+          "first": "1:1",
+          "real": 12,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Categories",
+          "id": "mpTiles",
+          "content": "tiles",
+          "slider": "true",
+          "orig": true,
+          "width": 960,
+          "gap": 0,
+          "grid": "none",
+          "first": "1:1",
+          "real": 8,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Get all the Coral Club benefits",
+          "id": "mpBenefits",
+          "content": "banners",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 960,
+          "gap": 0,
+          "grid": "160px 160px 160px 160px 160px 160px",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            160
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        }
+      ],
+      "invalid": [
+        [
+          "mpAnyPromotions",
+          "gap",
+          0,
+          12
+        ],
+        [
+          "mpAnyPromotions",
+          "overflow/edges",
+          0,
+          null,
+          true
+        ],
+        [
+          "mpAnyPromotions",
+          "slider edges",
+          0,
+          null,
+          true
+        ],
+        [
+          "mpBestsellers",
+          "slider edges",
+          0,
+          null,
+          true
+        ]
+      ]
+    },
+    {
+      "page": "main-page.html",
+      "viewport": 768,
+      "measures": [
+        {
+          "title": "Popular categories",
+          "id": "mpCats",
+          "content": "categories",
+          "slider": "true",
+          "orig": true,
+          "width": 704,
+          "gap": 0,
+          "grid": "none",
+          "first": "1:1",
+          "real": 7,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Promotions",
+          "id": "mpAnyPromotions",
+          "content": "four-cols",
+          "slider": "true",
+          "orig": false,
+          "width": 704,
+          "gap": 0,
+          "grid": "none",
+          "first": "1:1",
+          "real": 12,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            {
+              "w": 160,
+              "h": 140,
+              "bottomGap": 24,
+              "box": 205.703125
+            }
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Detox & Cleansing",
+          "id": "mpAnyDetox",
+          "content": "four-cols",
+          "slider": "false",
+          "orig": true,
+          "width": 704,
+          "gap": 0,
+          "grid": "176px 176px 176px 176px",
+          "first": "1:1",
+          "real": 12,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 3,
+          "widths": [
+            176,
+            176,
+            176,
+            176,
+            176,
+            176,
+            176,
+            176,
+            176,
+            176,
+            176,
+            176
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            {
+              "w": 176,
+              "h": 152,
+              "bottomGap": 24,
+              "box": 226.28125
+            }
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Get all the Coral Club benefits",
+          "id": "mpAnyBenefits",
+          "content": "banners",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 704,
+          "gap": 0,
+          "grid": "176px 176px 176px 176px",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            176
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Heart and Vessels",
+          "id": "mpAnyHeart",
+          "content": "four-cols",
+          "slider": "false",
+          "orig": true,
+          "width": 704,
+          "gap": 0,
+          "grid": "176px 176px 176px 176px",
+          "first": "1:1",
+          "real": 12,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 3,
+          "widths": [
+            176,
+            176,
+            176,
+            176,
+            176,
+            176,
+            176,
+            176,
+            176,
+            176,
+            176,
+            176
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            {
+              "w": 176,
+              "h": 152,
+              "bottomGap": 24,
+              "box": 226.28125
+            }
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Events",
+          "id": "mpAnyEvents",
+          "content": "events",
+          "slider": "true",
+          "orig": false,
+          "width": 704,
+          "gap": 16,
+          "grid": "344px 344px 344px 344px 344px 344px",
+          "first": "1:1",
+          "real": 6,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            344,
+            344,
+            344,
+            344,
+            344,
+            344
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Bestsellers",
+          "id": "mpBestsellers",
+          "content": "mixed",
+          "slider": "true",
+          "orig": false,
+          "width": 704,
+          "gap": 0,
+          "grid": "none",
+          "first": "1:1",
+          "real": 12,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            320,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Coral Blog",
+          "id": "mpPromos",
+          "content": "promos",
+          "slider": "true",
+          "orig": false,
+          "width": 704,
+          "gap": 0,
+          "grid": "none",
+          "first": "1:1",
+          "real": 12,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Categories",
+          "id": "mpTiles",
+          "content": "tiles",
+          "slider": "true",
+          "orig": false,
+          "width": 704,
+          "gap": 0,
+          "grid": "none",
+          "first": "1:1",
+          "real": 8,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Get all the Coral Club benefits",
+          "id": "mpBenefits",
+          "content": "banners",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 704,
+          "gap": 0,
+          "grid": "176px 176px 176px 176px",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            176
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        }
+      ],
+      "invalid": [
+        [
+          "mpAnyPromotions",
+          "gap",
+          0,
+          12
+        ],
+        [
+          "mpAnyPromotions",
+          "overflow/edges",
+          0,
+          null,
+          true
+        ],
+        [
+          "mpAnyPromotions",
+          "slider edges",
+          0,
+          null,
+          true
+        ],
+        [
+          "mpBestsellers",
+          "slider edges",
+          0,
+          null,
+          true
+        ]
+      ]
+    },
+    {
+      "page": "main-page.html",
+      "viewport": 390,
+      "measures": [
+        {
+          "title": "Popular categories",
+          "id": "mpCats",
+          "content": "categories",
+          "slider": "true",
+          "orig": false,
+          "width": 358,
+          "gap": 0,
+          "grid": "none",
+          "first": "1:1",
+          "real": 7,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Promotions",
+          "id": "mpAnyPromotions",
+          "content": "four-cols",
+          "slider": "true",
+          "orig": false,
+          "width": 358,
+          "gap": 0,
+          "grid": "none",
+          "first": "1:1",
+          "real": 12,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            {
+              "w": 160,
+              "h": 140,
+              "bottomGap": 24,
+              "box": 205.703125
+            }
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Detox & Cleansing",
+          "id": "mpAnyDetox",
+          "content": "four-cols",
+          "slider": "false",
+          "orig": true,
+          "width": 358,
+          "gap": 0,
+          "grid": "179px 179px",
+          "first": "1:1",
+          "real": 12,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 6,
+          "widths": [
+            179,
+            179,
+            179,
+            179,
+            179,
+            179,
+            179,
+            179,
+            179,
+            179,
+            179,
+            179
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            {
+              "w": 179,
+              "h": 152,
+              "bottomGap": 24,
+              "box": 230.140625
+            }
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Get all the Coral Club benefits",
+          "id": "mpAnyBenefits",
+          "content": "banners",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 358,
+          "gap": 0,
+          "grid": "179px 179px",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            179
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Heart and Vessels",
+          "id": "mpAnyHeart",
+          "content": "four-cols",
+          "slider": "false",
+          "orig": true,
+          "width": 358,
+          "gap": 0,
+          "grid": "179px 179px",
+          "first": "1:1",
+          "real": 12,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 6,
+          "widths": [
+            179,
+            179,
+            179,
+            179,
+            179,
+            179,
+            179,
+            179,
+            179,
+            179,
+            179,
+            179
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            {
+              "w": 179,
+              "h": 152,
+              "bottomGap": 24,
+              "box": 230.140625
+            }
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Events",
+          "id": "mpAnyEvents",
+          "content": "events",
+          "slider": "true",
+          "orig": false,
+          "width": 358,
+          "gap": 16,
+          "grid": "358px 358px 358px 358px 358px 358px",
+          "first": "1:1",
+          "real": 6,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            358,
+            358,
+            358,
+            358,
+            358,
+            358
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Bestsellers",
+          "id": "mpBestsellers",
+          "content": "mixed",
+          "slider": "true",
+          "orig": false,
+          "width": 358,
+          "gap": 0,
+          "grid": "none",
+          "first": "1:1",
+          "real": 12,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            320,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Coral Blog",
+          "id": "mpPromos",
+          "content": "promos",
+          "slider": "true",
+          "orig": false,
+          "width": 358,
+          "gap": 0,
+          "grid": "none",
+          "first": "1:1",
+          "real": 12,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            252,
+            252,
+            252,
+            252,
+            252,
+            252,
+            252,
+            252,
+            252,
+            252,
+            252,
+            252
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Categories",
+          "id": "mpTiles",
+          "content": "tiles",
+          "slider": "true",
+          "orig": false,
+          "width": 358,
+          "gap": 0,
+          "grid": "none",
+          "first": "1:1",
+          "real": 8,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Get all the Coral Club benefits",
+          "id": "mpBenefits",
+          "content": "banners",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 358,
+          "gap": 0,
+          "grid": "179px 179px",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            179
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        }
+      ],
+      "invalid": [
+        [
+          "mpAnyPromotions",
+          "gap",
+          0,
+          12
+        ],
+        [
+          "mpAnyPromotions",
+          "overflow/edges",
+          0,
+          null,
+          true
+        ],
+        [
+          "mpAnyPromotions",
+          "slider edges",
+          0,
+          null,
+          true
+        ],
+        [
+          "mpBestsellers",
+          "slider edges",
+          0,
+          null,
+          true
+        ]
+      ]
+    },
+    {
+      "page": "product-page.html",
+      "viewport": 1440,
+      "measures": [
+        {
+          "title": "null",
+          "id": "ppCertificates",
+          "content": "products",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 1240,
+          "gap": 24,
+          "grid": "156.562px 156.562px 156.562px 156.562px 156.562px 156.562px 156.562px",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            156.5625
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "They work great together",
+          "id": "ppRelated",
+          "content": "products",
+          "slider": "false",
+          "cols": "4",
+          "orig": true,
+          "width": 1240,
+          "gap": 24,
+          "grid": "292px 292px 292px 292px",
+          "first": "1:1",
+          "real": 8,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 2,
+          "widths": [
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            {
+              "w": 292,
+              "h": 140,
+              "bottomGap": 22,
+              "box": 229
+            }
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Bestsellers",
+          "id": "ppAfterBestsellers",
+          "content": "mixed",
+          "slider": "false",
+          "orig": true,
+          "width": 1240,
+          "gap": 24,
+          "grid": "156.562px 156.578px 156.562px 156.578px 156.562px 156.578px 156.562px",
+          "first": "1:1",
+          "real": 12,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 2,
+          "widths": [
+            337.140625,
+            156.5625,
+            156.578125,
+            156.5625,
+            156.578125,
+            156.5625,
+            156.5625,
+            156.578125,
+            156.5625,
+            156.578125,
+            156.5625,
+            156.578125
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Bestsellers",
+          "id": "ppAfterBestsellersMore",
+          "content": "products",
+          "slider": "false",
+          "orig": true,
+          "width": 1240,
+          "gap": 24,
+          "grid": "292px 292px 292px 292px",
+          "first": "1:1",
+          "real": 12,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 3,
+          "widths": [
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            {
+              "w": 292,
+              "h": 140,
+              "bottomGap": 22,
+              "box": 229
+            }
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "null",
+          "id": "ppProductsAction",
+          "content": "action",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 1240,
+          "gap": 24,
+          "grid": "repeat(auto-fill, minmax(148px, 1fr))",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            1240
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Bestsellers",
+          "id": "ppAfterAction",
+          "content": "products",
+          "slider": "true",
+          "orig": false,
+          "width": 1240,
+          "gap": 24,
+          "grid": "none",
+          "first": "1:1",
+          "real": 12,
+          "slide": true,
+          "hidden": -24,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292,
+            292
+          ],
+          "leftGap": -7584,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            {
+              "w": 292,
+              "h": 238,
+              "bottomGap": 24,
+              "box": 330
+            }
+          ],
+          "scroll": 3792
+        },
+        {
+          "title": "null",
+          "id": "ppProductsActionEnd",
+          "content": "action",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 1240,
+          "gap": 24,
+          "grid": "repeat(auto-fill, minmax(148px, 1fr))",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            1240
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Frequently Asked Questions",
+          "id": "ppFaq",
+          "content": "faq",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 1240,
+          "gap": 24,
+          "grid": "156.562px 156.562px 156.562px 156.562px 156.562px 156.562px 156.562px",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            156.5625
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        }
+      ],
+      "invalid": [
+        [
+          "ppAfterBestsellersMore",
+          "gap",
+          24,
+          12
+        ],
+        [
+          "ppAfterAction",
+          "slider edges",
+          -7584,
+          null,
+          true
+        ]
+      ]
+    },
+    {
+      "page": "product-page.html",
+      "viewport": 1280,
+      "measures": [
+        {
+          "title": "null",
+          "id": "ppCertificates",
+          "content": "products",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 1120,
+          "gap": 24,
+          "grid": "166.656px 166.656px 166.656px 166.656px 166.656px 166.656px",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            166.65625
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "They work great together",
+          "id": "ppRelated",
+          "content": "products",
+          "slider": "false",
+          "cols": "4",
+          "orig": true,
+          "width": 1120,
+          "gap": 24,
+          "grid": "262px 262px 262px 262px",
+          "first": "1:1",
+          "real": 8,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 2,
+          "widths": [
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            {
+              "w": 262,
+              "h": 140,
+              "bottomGap": 22,
+              "box": 229
+            }
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Bestsellers",
+          "id": "ppAfterBestsellers",
+          "content": "mixed",
+          "slider": "false",
+          "orig": true,
+          "width": 1120,
+          "gap": 24,
+          "grid": "166.656px 166.672px 166.672px 166.656px 166.672px 166.672px",
+          "first": "1:1",
+          "real": 12,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 3,
+          "widths": [
+            357.328125,
+            166.671875,
+            166.65625,
+            166.671875,
+            166.671875,
+            166.65625,
+            166.671875,
+            166.671875,
+            166.65625,
+            166.671875,
+            166.671875,
+            166.65625
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Bestsellers",
+          "id": "ppAfterBestsellersMore",
+          "content": "products",
+          "slider": "false",
+          "orig": true,
+          "width": 1120,
+          "gap": 24,
+          "grid": "357.328px 357.328px 357.344px",
+          "first": "1:1",
+          "real": 12,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 4,
+          "widths": [
+            357.328125,
+            357.328125,
+            357.34375,
+            357.328125,
+            357.328125,
+            357.34375,
+            357.328125,
+            357.328125,
+            357.34375,
+            357.328125,
+            357.328125,
+            357.34375
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            {
+              "w": 357.328125,
+              "h": 140,
+              "bottomGap": 22,
+              "box": 229
+            }
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "null",
+          "id": "ppProductsAction",
+          "content": "action",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 1120,
+          "gap": 24,
+          "grid": "repeat(auto-fill, minmax(148px, 1fr))",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            1120
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Bestsellers",
+          "id": "ppAfterAction",
+          "content": "products",
+          "slider": "true",
+          "orig": false,
+          "width": 1120,
+          "gap": 24,
+          "grid": "none",
+          "first": "1:1",
+          "real": 12,
+          "slide": true,
+          "hidden": -24,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262,
+            262
+          ],
+          "leftGap": -6864,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            {
+              "w": 262,
+              "h": 238,
+              "bottomGap": 24,
+              "box": 330
+            }
+          ],
+          "scroll": 3432
+        },
+        {
+          "title": "null",
+          "id": "ppProductsActionEnd",
+          "content": "action",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 1120,
+          "gap": 24,
+          "grid": "repeat(auto-fill, minmax(148px, 1fr))",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            1120
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Frequently Asked Questions",
+          "id": "ppFaq",
+          "content": "faq",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 1120,
+          "gap": 24,
+          "grid": "166.656px 166.656px 166.656px 166.656px 166.656px 166.656px",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            166.65625
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        }
+      ],
+      "invalid": [
+        [
+          "ppAfterBestsellersMore",
+          "wrong number of rows/cards",
+          12,
+          4,
+          4,
+          [
+            357.328125,
+            357.328125,
+            357.34375,
+            357.328125,
+            357.328125,
+            357.34375,
+            357.328125,
+            357.328125,
+            357.34375,
+            357.328125,
+            357.328125,
+            357.34375
+          ],
+          "357.328px 357.328px 357.344px"
+        ],
+        [
+          "ppAfterBestsellersMore",
+          "gap",
+          24,
+          12
+        ],
+        [
+          "ppAfterBestsellersMore",
+          "track width",
+          [
+            357.328125,
+            357.328125,
+            357.34375,
+            357.328125,
+            357.328125,
+            357.34375,
+            357.328125,
+            357.328125,
+            357.34375,
+            357.328125,
+            357.328125,
+            357.34375
+          ]
+        ],
+        [
+          "ppAfterAction",
+          "slider edges",
+          -6864,
+          null,
+          true
+        ]
+      ]
+    },
+    {
+      "page": "product-page.html",
+      "viewport": 1024,
+      "measures": [
+        {
+          "title": "null",
+          "id": "ppCertificates",
+          "content": "products",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 960,
+          "gap": 16,
+          "grid": "178.391px 178.391px 178.391px 178.391px 178.391px",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            178.390625
+          ],
+          "leftGap": 2,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "They work great together",
+          "id": "ppRelated",
+          "content": "products",
+          "slider": "false",
+          "cols": "4",
+          "orig": true,
+          "width": 960,
+          "gap": 16,
+          "grid": "228px 228px 228px 228px",
+          "first": "1:1",
+          "real": 8,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 2,
+          "widths": [
+            228,
+            228,
+            228,
+            228,
+            228,
+            228,
+            228,
+            228
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            {
+              "w": 228,
+              "h": 160,
+              "bottomGap": 22,
+              "box": 293.140625
+            }
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Bestsellers",
+          "id": "ppAfterBestsellers",
+          "content": "mixed",
+          "slider": "false",
+          "orig": true,
+          "width": 960,
+          "gap": 0,
+          "grid": "159.328px 159.328px 159.328px 159.344px 159.328px 159.328px",
+          "first": "1:1",
+          "real": 12,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 3,
+          "widths": [
+            318.65625,
+            159.328125,
+            159.34375,
+            159.328125,
+            159.328125,
+            159.328125,
+            159.328125,
+            159.328125,
+            159.34375,
+            159.328125,
+            159.328125,
+            159.328125
+          ],
+          "leftGap": 2,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Bestsellers",
+          "id": "ppAfterBestsellersMore",
+          "content": "products",
+          "slider": "false",
+          "orig": true,
+          "width": 960,
+          "gap": 0,
+          "grid": "320px 320px 320px",
+          "first": "1:1",
+          "real": 12,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 4,
+          "widths": [
+            320,
+            320,
+            320,
+            320,
+            320,
+            320,
+            320,
+            320,
+            320,
+            320,
+            320,
+            320
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            {
+              "w": 320,
+              "h": 160,
+              "bottomGap": 22,
+              "box": 411.421875
+            }
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "null",
+          "id": "ppProductsAction",
+          "content": "action",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 960,
+          "gap": 16,
+          "grid": "repeat(auto-fill, minmax(148px, 1fr))",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            960
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Bestsellers",
+          "id": "ppAfterAction",
+          "content": "products",
+          "slider": "true",
+          "orig": false,
+          "width": 960,
+          "gap": 0,
+          "grid": "none",
+          "first": "1:1",
+          "real": 12,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160
+          ],
+          "leftGap": 2,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            {
+              "w": 144,
+              "h": 185.140625,
+              "bottomGap": 24,
+              "box": 185.140625
+            }
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "null",
+          "id": "ppProductsActionEnd",
+          "content": "action",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 960,
+          "gap": 16,
+          "grid": "repeat(auto-fill, minmax(148px, 1fr))",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            960
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Frequently Asked Questions",
+          "id": "ppFaq",
+          "content": "faq",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 960,
+          "gap": 16,
+          "grid": "178.391px 178.391px 178.391px 178.391px 178.391px",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            178.390625
+          ],
+          "leftGap": 2,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        }
+      ],
+      "invalid": [
+        [
+          "ppAfterBestsellersMore",
+          "wrong number of rows/cards",
+          12,
+          4,
+          4,
+          [
+            320,
+            320,
+            320,
+            320,
+            320,
+            320,
+            320,
+            320,
+            320,
+            320,
+            320,
+            320
+          ],
+          "320px 320px 320px"
+        ],
+        [
+          "ppAfterBestsellersMore",
+          "gap",
+          0,
+          12
+        ],
+        [
+          "ppAfterBestsellersMore",
+          "track width",
+          [
+            320,
+            320,
+            320,
+            320,
+            320,
+            320,
+            320,
+            320,
+            320,
+            320,
+            320,
+            320
+          ]
+        ],
+        [
+          "ppAfterAction",
+          "slider edges",
+          2,
+          null,
+          true
+        ]
+      ]
+    },
+    {
+      "page": "product-page.html",
+      "viewport": 768,
+      "measures": [
+        {
+          "title": "null",
+          "id": "ppCertificates",
+          "content": "products",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 704,
+          "gap": 16,
+          "grid": "163px 163px 163px 163px",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            163
+          ],
+          "leftGap": 2,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "They work great together",
+          "id": "ppRelated",
+          "content": "products",
+          "slider": "false",
+          "cols": "4",
+          "orig": true,
+          "width": 704,
+          "gap": 16,
+          "grid": "164px 164px 164px 164px",
+          "first": "1:1",
+          "real": 8,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 2,
+          "widths": [
+            164,
+            164,
+            164,
+            164,
+            164,
+            164,
+            164,
+            164
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            {
+              "w": 164,
+              "h": 152,
+              "bottomGap": 24,
+              "box": 210.84375
+            }
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Bestsellers",
+          "id": "ppAfterBestsellers",
+          "content": "mixed",
+          "slider": "false",
+          "orig": true,
+          "width": 704,
+          "gap": 0,
+          "grid": "175px 175px 175px 175px",
+          "first": "1:1",
+          "real": 12,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 4,
+          "widths": [
+            350,
+            175,
+            175,
+            175,
+            175,
+            175,
+            175,
+            175,
+            175,
+            175,
+            175,
+            175
+          ],
+          "leftGap": 2,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Bestsellers",
+          "id": "ppAfterBestsellersMore",
+          "content": "products",
+          "slider": "false",
+          "orig": true,
+          "width": 704,
+          "gap": 0,
+          "grid": "352px 352px",
+          "first": "1:1",
+          "real": 12,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 6,
+          "widths": [
+            352,
+            352,
+            352,
+            352,
+            352,
+            352,
+            352,
+            352,
+            352,
+            352,
+            352,
+            352
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            {
+              "w": 352,
+              "h": 152,
+              "bottomGap": 24,
+              "box": 452.5625
+            }
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "null",
+          "id": "ppProductsAction",
+          "content": "action",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 704,
+          "gap": 16,
+          "grid": "repeat(auto-fill, minmax(148px, 1fr))",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            704
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Bestsellers",
+          "id": "ppAfterAction",
+          "content": "products",
+          "slider": "true",
+          "orig": false,
+          "width": 704,
+          "gap": 0,
+          "grid": "none",
+          "first": "1:1",
+          "real": 12,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160
+          ],
+          "leftGap": 2,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            {
+              "w": 144,
+              "h": 160,
+              "bottomGap": 38,
+              "box": 185.140625
+            }
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "null",
+          "id": "ppProductsActionEnd",
+          "content": "action",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 704,
+          "gap": 16,
+          "grid": "repeat(auto-fill, minmax(148px, 1fr))",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            704
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Frequently Asked Questions",
+          "id": "ppFaq",
+          "content": "faq",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 704,
+          "gap": 16,
+          "grid": "163px 163px 163px 163px",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            163
+          ],
+          "leftGap": 2,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        }
+      ],
+      "invalid": [
+        [
+          "ppAfterBestsellersMore",
+          "wrong number of rows/cards",
+          12,
+          3,
+          6,
+          [
+            352,
+            352,
+            352,
+            352,
+            352,
+            352,
+            352,
+            352,
+            352,
+            352,
+            352,
+            352
+          ],
+          "352px 352px"
+        ],
+        [
+          "ppAfterBestsellersMore",
+          "gap",
+          0,
+          12
+        ],
+        [
+          "ppAfterBestsellersMore",
+          "track width",
+          [
+            352,
+            352,
+            352,
+            352,
+            352,
+            352,
+            352,
+            352,
+            352,
+            352,
+            352,
+            352
+          ]
+        ],
+        [
+          "ppAfterAction",
+          "slider edges",
+          2,
+          null,
+          true
+        ]
+      ]
+    },
+    {
+      "page": "product-page.html",
+      "viewport": 390,
+      "measures": [
+        {
+          "title": "null",
+          "id": "ppCertificates",
+          "content": "products",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 358,
+          "gap": 12,
+          "grid": "171px 171px",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            171
+          ],
+          "leftGap": 2,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "They work great together",
+          "id": "ppRelated",
+          "content": "products",
+          "slider": "false",
+          "cols": "4",
+          "orig": true,
+          "width": 358,
+          "gap": 12,
+          "grid": "110px 110px 110px",
+          "first": "1:1",
+          "real": 8,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 3,
+          "widths": [
+            110,
+            110,
+            110,
+            110,
+            110,
+            110,
+            110,
+            110
+          ],
+          "leftGap": 2,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            {
+              "w": 110,
+              "h": 141.421875,
+              "bottomGap": 24,
+              "box": 141.421875
+            }
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Bestsellers",
+          "id": "ppAfterBestsellers",
+          "content": "mixed",
+          "slider": "false",
+          "orig": true,
+          "width": 358,
+          "gap": 0,
+          "grid": "177px 177px",
+          "first": "1:1",
+          "real": 12,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 7,
+          "widths": [
+            354,
+            177,
+            177,
+            177,
+            177,
+            177,
+            177,
+            177,
+            177,
+            177,
+            177,
+            177
+          ],
+          "leftGap": 2,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Bestsellers",
+          "id": "ppAfterBestsellersMore",
+          "content": "products",
+          "slider": "false",
+          "orig": true,
+          "width": 358,
+          "gap": 0,
+          "grid": "177px 177px",
+          "first": "1:1",
+          "real": 12,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 6,
+          "widths": [
+            177,
+            177,
+            177,
+            177,
+            177,
+            177,
+            177,
+            177,
+            177,
+            177,
+            177,
+            177
+          ],
+          "leftGap": 2,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            {
+              "w": 165,
+              "h": 152,
+              "bottomGap": 24,
+              "box": 212.140625
+            }
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "null",
+          "id": "ppProductsAction",
+          "content": "action",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 358,
+          "gap": 12,
+          "grid": "repeat(auto-fill, minmax(148px, 1fr))",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            358
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Bestsellers",
+          "id": "ppAfterAction",
+          "content": "products",
+          "slider": "true",
+          "orig": false,
+          "width": 358,
+          "gap": 0,
+          "grid": "none",
+          "first": "1:1",
+          "real": 12,
+          "slide": true,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160
+          ],
+          "leftGap": 2,
+          "rightGap": null,
+          "overflow": true,
+          "images": [
+            {
+              "w": 148,
+              "h": 152,
+              "bottomGap": 24,
+              "box": 190.28125
+            }
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "null",
+          "id": "ppProductsActionEnd",
+          "content": "action",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 358,
+          "gap": 12,
+          "grid": "repeat(auto-fill, minmax(148px, 1fr))",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            358
+          ],
+          "leftGap": 0,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        },
+        {
+          "title": "Frequently Asked Questions",
+          "id": "ppFaq",
+          "content": "faq",
+          "slider": "false",
+          "cols": "1",
+          "orig": true,
+          "width": 358,
+          "gap": 12,
+          "grid": "171px 171px",
+          "first": "1:1",
+          "real": 1,
+          "slide": false,
+          "hidden": 0,
+          "clones": 0,
+          "rows": 1,
+          "widths": [
+            171
+          ],
+          "leftGap": 2,
+          "rightGap": null,
+          "overflow": false,
+          "images": [
+            null
+          ],
+          "scroll": 0
+        }
+      ],
+      "invalid": [
+        [
+          "ppAfterBestsellersMore",
+          "gap",
+          0,
+          12
+        ],
+        [
+          "ppAfterBestsellersMore",
+          "track width",
+          [
+            177,
+            177,
+            177,
+            177,
+            177,
+            177,
+            177,
+            177,
+            177,
+            177,
+            177,
+            177
+          ]
+        ],
+        [
+          "ppAfterBestsellersMore",
+          "overflow/edges",
+          2,
+          null,
+          false
+        ],
+        [
+          "ppAfterAction",
+          "slider edges",
+          2,
+          null,
+          true
+        ]
+      ]
+    }
+  ],
+  "errors": []
+}

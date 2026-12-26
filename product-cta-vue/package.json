@@ -1,0 +1,20 @@
+{
+  "name": "coral-product-cta",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build --config vite.preview.js",
+    "build:embed": "vite build --config vite.consumer.js",
+    "build:pages": "vite build --config vite.consumer.js && node scripts/package-stand.mjs",
+    "dev": "vite --host 127.0.0.1 --config vite.consumer.js"
+  },
+  "dependencies": {
+    "@coralclub/c3": "0.100.5",
+    "vue": "3.5.48"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.4",
+    "sass": "1.109.0",
+    "vite": "^6.4.6"
+  }
+}

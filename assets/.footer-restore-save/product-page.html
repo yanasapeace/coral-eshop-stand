@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../assets/footer-region.css">
+<script src="../assets/footer-region.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product page</title>
+<meta name="color-scheme" content="light">
+<meta name="claude:search" content="Product page">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<!-- The @coralclub/c3 tokens the stand ships inline, split out so a page and the stand
+     share one copy instead of each carrying its own. Without it every --c3-st-* / --c3-ot-*
+     reference below resolves to nothing and the sections collapse. -->
+<link rel="stylesheet" href="../assets/c3-tokens.css">
+<!-- The C3 components c3-tokens.css does not carry: Chip and Breadcrumbs. Without
+     this the chips render unstyled — square corners, 22 px tall, display:block. -->
+<link rel="stylesheet" href="../assets/c3-addon.css">
+<!-- The Section component's own styles, taken from the stand as-is: this is the
+     stand's stylesheet, not a re-typed copy, so spacing and hover are identical. -->
+<!-- Match the catalog's cascade: the sort build's generic C3 rules must precede the card styles. -->
+<link rel="stylesheet" href="../assets/sort-vue.css">
+<link rel="stylesheet" href="../assets/section-component.css">
+<!-- The product-page components' own styles — Product Gallery, Purchase module,
+     Product Top and Product Info — copied verbatim out of the stand's index.html.
+     Without it the components render as unstyled markup: the star SVG below grows
+     to the width of its container, and the blocks lose every token they bind to. -->
+<link rel="stylesheet" href="../assets/product-description.css?v=viewport-fit-87ab0d6">
+<link rel="stylesheet" href="../assets/product-components.css">
+<link rel="stylesheet" href="../assets/product-top-v2.css">
+<link rel="stylesheet" href="../assets/faq-items.css">
+<script type="module" src="../assets/faq-items.js"></script>
+<link rel="stylesheet" href="../assets/related-queries.css">
+<script type="module" src="../assets/related-queries.js"></script>
+
+<style id="related-products-viewport">
+/* The catalog also keeps the picture inside the ListingItem's preview box.
+   This is clipping, not a card image-size or object-fit override. */
+#ppRelated .li__preview .li__img,
+#ppAfterBestsellers .li__preview .li__img,
+#ppAfterBestsellersMore .li__preview .li__img {
+  box-sizing: border-box;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: clip;
+  clip-path: inset(0);
+}
+</style>
+<style id="products-action-layout">
+/* Last Section of the product flow — RFD Product Page ES 2.0, Section 11793:118110.
+   Standard Section, one column, section title hidden. C3 Button:
+   size md (44 px high), look secondary, Intent Neutral (C3 palette neutral), full width. */
+#ppProductsAction [data-content="action"] .sec-items,
+#ppProductsActionEnd [data-content="action"] .sec-items {
+  display: block; margin: 0; padding: 0; overflow: visible;
+}
+#ppProductsAction [data-content="action"] .sec-col,
+#ppProductsActionEnd [data-content="action"] .sec-col {
+  display: block; width: 100%; max-width: none; padding: 0;
+}
+#ppProductsAction .pp-products-action__button.c3-button--secondary,
+#ppProductsActionEnd .pp-products-action__button.c3-button--secondary {
+  display: flex; width: 100%; max-width: none; box-sizing: border-box;
+  align-items: center; justify-content: center;
+  gap: 0;
+  height: 44px; min-height: 44px; padding-inline: 18px;
+  border-radius: var(--c3-st-selectable-borderRadius-size-pill);
+  text-align: center;
+}
+/* C3 neutral hover is #406481 at 12% (.121569); at full hover opacity C3's
+   neutral intent would darken the subtle button to slate — keep the subtle
+   surface instead, with the C3 neutral hover foreground on top. */
+#ppProductsAction .pp-products-action__button.c3-button--secondary.c3-palette--neutral:hover,
+#ppProductsActionEnd .pp-products-action__button.c3-button--secondary.c3-palette--neutral:hover {
+  --sys-palette-background: var(--c3-st-action-background-color-neutral-subtle-hover);
+  --sys-palette-background-opacity: var(--c3-st-action-background-color-neutral-subtle-hover-opacity);
+}
+#ppProductsAction .pp-products-action__button .c3-button__label,
+#ppProductsActionEnd .pp-products-action__button .c3-button__label {
+  flex: none; padding-inline: 0; text-align: center;
+}
+@media (max-width:767px) {
+  #ppProductsAction .pp-products-action__button.c3-button--secondary,
+  #ppProductsActionEnd .pp-products-action__button.c3-button--secondary { padding-inline: 16px; }
+}
+/* Product carousel under the CTA (ppAfterAction): keep the stand's cloning loop, but
+   size each clone exactly like its real card — four full-width cards per desktop row.
+   The common page override only zeroes the Section gutter; ListingItem auto size
+   stays on the desktop rung (lg: 186x238 image) in this Section instead of taking
+   the smaller narrow-card border/control variables for clones. */
+#ppAfterAction .sec[data-slider="true"][data-content="products"] { --pad-y:16px; }
+#ppAfterAction .sec[data-slider="true"][data-content="products"] .sec-col { flex:0 0 var(--col-w); }
+#ppAfterAction .sec[data-slider="true"][data-content="products"] .li--auto {
+  --li-ph:330px; --li-ih:238px; --li-iw:186px; --li-ib:24px;
+}
+#ppAfterAction .sec[data-slider="true"][data-content="products"] .li--auto .li__preview { height:var(--li-ph); }
+#ppAfterAction .sec[data-slider="true"][data-content="products"] .li--auto .li__img {
+  width:100%; height:var(--li-ih); max-height:100%; object-fit:contain;
+}
+@media (max-width:1023px) {
+  #ppAfterAction .sec[data-slider="true"][data-content="products"] .li--auto {
+    --li-ph:229px; --li-ih:160px; --li-iw:100%; --li-ib:22px;
+  }
+}
+@media (max-width:767px) {
+  #ppAfterAction .sec[data-slider="true"][data-content="products"] .li--auto {
+    --li-ph:180px; --li-ih:152px; --li-iw:100%; --li-ib:8px;
+    --li-bi:8px; --li-fi:8px; --li-fic:28px; --li-fig:20px;
+    --li-cs:36px; --li-cic:20px; --li-cr:12px; --li-cb:12px; --li-cg:12px;
+  }
+  #ppAfterAction .sec[data-slider="true"][data-content="products"] .li--auto .li__preview {
+    height:auto; aspect-ratio:140 / 180;
+  }
+}
+</style>
+<style id="product-certificates-layout">
+/* Product certificates — RFD Product Page ES 2.0, Certificate component
+ * I11793:117934;2462:9679;2447:6872;2447:6848. Full-width banner inside the
+ * standard one-column Section (no section title): the photo fills the surface,
+ * copy sits centred over it. */
+.product-certificates { box-sizing: border-box; width: 100%; display: block; color: white; }
+.product-certificates__photo { object-position: center center; }
+.product-certificates__surface {
+  box-sizing: border-box;
+  container: pp-certificates / inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1920 / 540;
+  min-height: max(240px, min(269px, 28.125vw));
+  max-height: max(240px, min(269px, 28.125vw));
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--c3-st-selectable-borderRadius-size-xs);
+  background-color: rgb(var(--c3-ot-light-semantic-color-slate-800));
+}
+.product-certificates__photo-layer {
+  box-sizing: border-box;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: inherit;
+  background-color: rgb(57 68 76 / 40%);
+  pointer-events: none;
+}
+.product-certificates__photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: inherit;
+  pointer-events: none;
+}
+/* Local frame around the photograph and its shade: equal inset and size at every breakpoint. */
+.product-certificates__copy {
+  position: relative; z-index: 2; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 16px;
+  width: 100%; min-width: 0; margin: 0; padding: 0 8px;
+  color: white; pointer-events: none;
+}
+.product-certificates__title {
+  box-sizing: border-box; display: block; flex-shrink: 0;
+  width: 100%; max-width: 100%; margin: 0; padding: 0;
+  font-family: var(--c3-ot-typography-fontFamily-base), sans-serif;
+  font-size: var(--c3-ot-typography-fontSize-size-scale-200);
+  font-style: normal; font-weight: var(--c3-ot-typography-fontWeight-600);
+  line-height: var(--c3-ot-typography-lineHeight-250);
+  letter-spacing: var(--c3-ot-typography-tracking-lg);
+  text-align: center; text-wrap: balance; white-space: normal; color: white;
+}
+.product-certificates__link {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: auto; min-height: var(--c3-ot-dimension-150); margin: 0; padding: 0; border: 0;
+  font-family: var(--c3-ot-typography-fontFamily-base), sans-serif;
+  font-size: var(--c3-ot-typography-fontSize-size-scale-100);
+  font-style: normal; font-weight: var(--c3-ot-typography-fontWeight-400);
+  line-height: var(--c3-ot-typography-lineHeight-150);
+  color: white; background-color: transparent; appearance: none; -webkit-appearance: none;
+  text-decoration-line: underline; text-underline-offset: 2px;
+  pointer-events: auto; cursor: pointer;
+}
+.product-certificates__link:hover { text-decoration-line: none; }
+.product-certificates__link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@container pp-certificates (width < 1240px) {
+  .product-certificates__surface { padding: 0; min-height: max(228px, min(269px, 28.125vw)); max-height: none; }
+  .product-certificates__copy { padding-inline: 16px; gap: 12px; }
+  .product-certificates__title { font-size: var(--c3-ot-typography-fontSize-size-scale-150); line-height: var(--c3-ot-typography-lineHeight-200); }
+}
+@container pp-certificates (width >= 1240px) {
+  .product-certificates__title { font-size: var(--c3-ot-typography-fontSize-size-scale-200); line-height: var(--c3-ot-typography-lineHeight-250); }
+}
+@media (prefers-reduced-motion: reduce) { .product-certificates__link { transition: none; } }
+</style>
+<style>
+/* ============================================================
+   MAIN PAGE — an ASSEMBLED page, kept out of the component stand.
+   The stand (../index.html) is the catalogue of components; this file is a real
+   page built from them. Separate file on purpose: a page is a ~1 MB bundle, and
+   loading pages into the stand is what makes the stand heavy.
+
+   The page owns nothing but the composition:
+     · header and footer are the real components, embedded from ../header.html;
+     · the hero banner is the real coral-hero-vue build (../hero-vue/);
+     · sections between them are placeholders for now — the shells are here, the
+       content lands next.
+   ============================================================ */
+
+/* The page gutter — the same scale as header.html and every section on the stand
+   (Figma "Responsive" group: Mobile 16 · Tablet 32 · desktops 80 / 100 / 180 / 280).
+   Header, Product Top's right column, Product Description, the Bestsellers Section
+   and the footer all start on these lines; no second gutter anywhere. */
+:root{--page-pad:280px}
+@media (width<=2199px){:root{--page-pad:180px}}
+@media (width<=1799px){:root{--page-pad:100px}}
+@media (width<=1439px){:root{--page-pad:80px}}
+@media (width<=1279px){:root{--page-pad:32px}}
+@media (width<=767px){:root{--page-pad:16px}}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#1b1f22;font:400 14px/20px Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid #004c50;outline-offset:2px;border-radius:4px}
+img{max-width:100%;display:block}
+
+/* ---------- Header slot ----------
+   The real Shop header, embedded as ../header.html?embed=1. The slot keeps the
+   header's own height so the page below never jumps, while the frame is absolute
+   inside it and grows over the page whenever a menu or the search opens — the
+   component reports its height through postMessage({type:'header:size'}).
+   Transparent, not white: the header paints its own surface. */
+/* Taken from the stand's own Page builder (`.b-head`, index.html): the slot is STICKY,
+   so the bar parks at the top of the viewport instead of scrolling away with the page —
+   that is what keeps the header on screen. A fixed `height: 105px` is right there because
+   the frame is absolute inside it and the component draws the bar at its own height; the
+   slot only has to reserve the room. The script writes the reported height onto the frame,
+   so a taller mobile bar (156px at 390 wide) is covered too. */
+.mp-head{position:sticky;top:0;z-index:20;height:105px}
+.mp-head iframe{position:absolute;inset:0;width:100%;height:105px;border:0;display:block;background:transparent;color-scheme:normal}
+/* The scrolled shadow belongs to the BAR's lower edge, so it is drawn on the frame, not on
+   the slot. The slot reserves the closed bar height (117) while the frame follows the bar as
+   it collapses (down to 73) — a shadow on the slot therefore hangs 44px below the visible bar
+   and reads as detached, sitting on the content instead of under the header. The frame is
+   exactly as tall as the bar, so its bottom edge is the right place. It is absolutely
+   positioned, so the shadow is not clipped by the slot. */
+.mp-head.is-scrolled iframe{box-shadow:0 2px 8px #04080d14,0 2px 2px #04080d14}
+
+/* ---------- Section shell ----------
+   Every block on the page sits in one of these, so gutters and vertical rhythm
+   are decided in a single place. Sections are independent: they adapt to their
+   own width, not the viewport. */
+.mp-sec{padding:0 var(--page-pad)}
+.mp-sec.pp--top{padding-inline:0}
+.mp-sec + .mp-sec{margin-top:40px}
+@media (width<=1279px){.mp-sec + .mp-sec{margin-top:32px}}
+@media (width<=767px){.mp-sec + .mp-sec{margin-top:24px}}
+/* Air between the header and the product itself: the header is sticky, so the
+   first section below it needs its own top margin. */
+.mp-head + main > .mp-sec:first-child{margin-top:40px}
+.mp-head + main > .mp-sec.pp--top:first-child{margin-top:0}
+@media (width<=767px){.mp-head + main > .mp-sec:first-child{margin-top:24px}}
+
+/* The Section component brings its own surface and its own gutters, because on the
+   stand it is a block on a page of its own. Here every section already sits inside
+   .mp-sec, which supplies the page gutter, so the component's padding would double
+   the indent and its white surface would paint a card the page does not want. Zero
+   its box and let the page own both — the component's internals (grid, gaps, hover)
+   stay untouched. `--pad-x` is what .sec computes its side padding from; `--pad-y`
+   its vertical. */
+.mp-section .sec{--pad-x:0px;--pad-y:0px;background:none}
+/* Section arrows (outside the strip, 16px gap, centred on the preview, hit band over
+   the whole section + gutters) live in assets/section-component.css + .js. */
+
+.mp-sec__head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 16px}
+.mp-sec__title{margin:0;font:600 24px/32px Inter,system-ui,sans-serif}
+@media (width<=767px){.mp-sec__title{font:600 20px/28px Inter,system-ui,sans-serif}}
+.mp-sec__more{font:500 14px/20px Inter,system-ui,sans-serif;color:#004c50;white-space:nowrap}
+
+/* ---------- Product Top layout ----------
+   The Product Top component owns its responsive composition (assets/product-top-v2.css):
+   at >=1024 it is a full-bleed two-column grid with the gallery at the left edge and
+   the product header in the right half with the page gutter; below 1024 the gallery
+   becomes the full-width slider and the header follows underneath. */
+/* 128 px between Product Top and Product Description on every width (overrides the
+   section rhythm step below, which would otherwise give 40/32/24). */
+.mp-sec.pp--top + .mp-sec{margin-top:128px}
+/* 128 px after Product Description, before Certificates (and therefore before the
+   section that follows Certificates, which touches it). */
+.mp-sec.pp--desc + .mp-sec{margin-top:128px}
+
+/* ---------- Footer slot ---------- */
+.mp-foot{position:relative;margin-top:64px;background:#f7f9fa}
+.mp-foot iframe{display:block;width:100%;border:0}
+@media (width<=767px){.mp-foot{margin-top:40px}}
+
+/* ---------- Page badge ----------
+   Marks this as an assembled page, with the way back to the stand. */
+.mp-top{display:flex;align-items:center;gap:8px;padding:8px var(--page-pad);background:#eef1f3;border-bottom:1px solid #e1e6ea;font:500 12px/16px Inter,system-ui,sans-serif;color:#5b6872}
+.mp-top a{color:#004c50}
+.mp-top .mp-top__sp{margin-left:auto}
+
+/* The product sections share these cards, including the carousel's cloned nodes. */
+.sec[data-slider="false"] .sec-items:has(> .sec-col > .li){--grid-gap:var(--c3-st-global-distance-space-inline-xl);margin:0;padding:0;gap:var(--grid-gap);overflow:visible}
+.sec[data-slider="false"] .sec-items:has(> .sec-col > .li) > .sec-col{--span:1 !important;min-width:0;flex:auto;padding:0;width:auto}
+.sec[data-slider="false"] .sec-items > .sec-col > .li{width:100%}
+@container sec (max-width:1023px){
+  .sec[data-slider="false"] .li--auto{--li-ph:229px;--li-ih:160px;--li-iw:140px;--li-ib:22px}
+}
+@container sec (max-width:767px){
+  .sec[data-slider="false"] .li--auto{--li-ph:180px;--li-ih:152px;--li-iw:100%;--li-ib:8px}
+  .sec[data-slider="false"] .li--auto .li__preview{height:auto!important;aspect-ratio:140 / 180}
+}
+@container sec (min-width:704px){.sec[data-slider="false"] .sec-items:has(> .sec-col > .li){--grid-gap:var(--c3-st-global-distance-space-inline-2xl)}}
+@container sec (min-width:1120px){.sec[data-slider="false"] .sec-items:has(> .sec-col > .li){--grid-gap:var(--c3-st-global-distance-space-inline-4xl)}}
+.li__old,.li__qty{display:none}
+</style>
+</head>
+<body class="c3-main">
+
+<!-- Way back to the stand: pages are separate files, so this rail explains where you are -->
+<div class="mp-top">
+  <span>Product page — assembled page</span>
+  <span class="mp-top__sp"></span>
+  <a href="../index.html#section">← Component stand</a>
+</div>
+
+<!-- Header: the real component, embedded -->
+<div class="mp-head" id="mpHead">
+  <iframe id="mpHeadFrame" src="../header.html?embed=1" title="Site header"></iframe>
+</div>
+
+
+<main>
+  <!-- ============================================================
+       PRODUCT PAGE — an ASSEMBLED page, kept out of the component stand.
+       This file owns the data and the order only. The product block is
+       ProductTop.render() from ../assets/product-top-v2.js; the products
+       section below it is the stand's own Section component.
+
+       In page order:
+         1. Product Top         — gallery + header + details (responsive)
+         2. Product Description — ProductDescription.render()
+         3. They work great together — CoralSection (products preset, static grid)
+       ============================================================ -->
+
+  <!-- ============================================================
+       Product Top — gallery at the left edge, product header on the right.
+       One component owns the whole top block: at >=1024 the gallery sits in
+       its own scrollable sticky column and the header takes the right half
+       with the page gutter; below 1024 the gallery is a full-width slider
+       and the same header follows underneath.  The section is full bleed,
+       so the gallery starts at the viewport edge as in the mock.
+       ============================================================ -->
+  <section class="mp-sec pp pp--top">
+    <div id="ppTop"></div>
+  </section>
+
+  <!-- ============================================================
+       Product Description — the long copy block with its sticky media card.
+       Its side insets are the page gutter (.mp-sec: 16 / 32 / 80 / 100 / 180 / 280),
+       the same as the Section below and the right column of Product Top; the block
+       itself only carries its two inner columns.
+       ============================================================ -->
+  <section class="mp-sec pp pp--desc" style="padding-inline:0">
+    <div id="ppDescription"></div>
+    <!-- Maskible C3 source icon size registration for the Paragraph children. -->
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><symbol id="pd-c3-browser" viewBox="0 0 24 24"><path d="M3 10L21 10M18 7H18.01M6 21H18C19.6569 21 21 19.6569 21 18V7C21 5.34315 19.6569 4 18 4H6C4.34315 4 3 5.34315 3 7V18C3 19.6569 4.34315 21 6 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol><symbol id="pd-c3-maximize" viewBox="0 0 24 24"><path d="M9 3H5C3.89543 3 3 3.89543 3 5V9M15 3H19C20.1046 3 21 3.89543 21 5V9M15 21H19C20.1046 21 21 20.1046 21 19V15M3 15V19C3 20.1046 3.89543 21 5 21H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol><symbol id="pd-c3-status-dot" viewBox="0 0 24 24"><path d="M16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12Z" fill="currentColor"/></symbol></svg>
+  </section>
+
+  <!-- ============================================================
+       Certificates (RFD Product Page ES 2.0, Section 11793-117934)
+       Standard one-column Section, same host as Bestsellers below:
+       1 column, no section header, the Certificate component is the column content.
+       The page gutter (.mp-sec) carries the Certificate's own horizontal inset.
+       ============================================================ -->
+  <section class="mp-sec pp pp--certificates">
+    <div class="sec-host mp-section" id="ppCertificates"></div>
+  </section>
+
+  <!-- Related products: the stand's own Section and ListingItem; this page clips the picture to the component's preview frame. -->
+  <section class="mp-sec">
+    <div class="sec-host mp-section" id="ppRelated"></div>
+  </section>
+
+  <!-- Untitled copy of the related-product cards, directly after it. -->
+  <section class="mp-sec">
+    <div class="sec-host mp-section" id="ppRelatedMore"></div>
+  </section>
+
+  <!-- Last section of the product flow: standard Section, one column, CTA button. -->
+  <section class="mp-sec pp pp--products-action">
+    <div class="sec-host mp-section" id="ppProductsAction"></div>
+  </section>
+
+  <!-- Standard products Section carousel directly after the CTA section. -->
+  <section class="mp-sec">
+    <div class="sec-host mp-section" id="ppAfterAction"></div>
+  </section>
+
+  <!-- Product cards after Bestsellers: static grid, heading, no arrows. -->
+  <section class="mp-sec">
+    <div class="sec-host mp-section" id="ppAfterBestsellers"></div>
+  </section>
+
+  <!-- A second static product grid below the titled one, with no section heading. -->
+  <section class="mp-sec">
+    <div class="sec-host mp-section" id="ppAfterBestsellersMore"></div>
+  </section>
+
+  <!-- One final CTA section, after the last card carousel and before the footer. -->
+  <section class="mp-sec pp pp--products-action">
+    <div class="sec-host mp-section" id="ppProductsActionEnd"></div>
+  </section>
+
+  <!-- FAQ: a one-column Section with the reusable FaqItems component. -->
+  <section class="mp-sec pp pp--faq">
+    <div class="sec-host mp-section" id="ppFaq"></div>
+  </section>
+
+  <!-- Related queries: one-column Section after FAQ, wrapping the C3 Chip group. -->
+  <section class="mp-sec pp pp--related-queries">
+    <div class="sec-host mp-section" id="ppRelatedQueries"></div>
+  </section>
+
+</main>
+
+<!-- Footer: the real component, embedded -->
+<div class="mp-foot" id="mpFoot">
+  <iframe id="mpFootFrame" class="ft-region-embed" src="../footer-region.html" title="Site footer"></iframe>
+</div>
+
+<!-- The Section component (the shelf below the product), loaded from the stand's own source -->
+<!-- The header's own wiring — its height, its full-screen menu overlay and the mobile
+     hide-on-scroll — is shared by every Shop page, so it lives in one file rather than
+     being re-declared per page. The stand's Page builder is the reference for it. -->
+<script src="../assets/page-header.js"></script>
+<!-- Published storefront titles, photos, ordinary prices and badges for the listing cards. -->
+<script src="../assets/product-real.js"></script>
+<script src="../assets/section-component.js"></script>
+<!-- The product-page components — Product Gallery, Product Top, Product Info and the
+     Purchase module — copied verbatim out of the stand's index.html. A page loads
+     these instead of re-declaring their markup, so a block here and the same block
+     on the stand are the same code. -->
+<script src="../assets/product-description.js?v=orig-clean2"></script>
+<script src="../assets/product-components.js"></script>
+<script src="../assets/product-top-v2.js"></script>
+<script>
+</script>
+<script>
+/* Certificates: the component HTML is rendered as the single Col of the
+   one-column Section below. The component module only exposes its markup. */
+(() => {
+  const CERTIFICATES_HTML = `
+    <div class="product-certificates" aria-labelledby="certificates-title">
+      <div class="product-certificates__surface">
+        <div class="product-certificates__photo-layer" aria-hidden="true"></div>
+        <img class="product-certificates__photo" alt="" width="1920" height="540" loading="lazy" decoding="async" src="../assets/product-top/certificate-photo.webp">
+        <div class="product-certificates__copy">
+          <h2 id="certificates-title" class="product-certificates__title">This product has been clinically\u00a0certified</h2>
+          <button class="product-certificates__link" type="button" aria-controls="product-certificates">See certificates</button>
+        </div>
+      </div>
+    </div>`;
+  window.ProductCertificates = { html: CERTIFICATES_HTML };
+})();
+</script>
+
+<!-- The same Vue Action Sheet / info sheet the catalog's Read more uses. -->
+<script type="module" src="../assets/sort-vue.js"></script>
+<script type="module" src="./cta-on-product-page.js"></script>
+<script type="module" src="./cta-primary-css.js"></script>
+<script type="module" src="./cta-primary-button.js"></script>
+
+<script type="module" src="../product-page-cta.js"></script>
+<script>
+(() => {
+  /* The header (its height, its full-screen menu overlay and the mobile hide-on-scroll)
+     is wired by ../assets/page-header.js, which every Shop page loads — the same code
+     the stand's Page builder uses. It is not repeated here. */
+
+  /* Space between the description media card and the viewport edges is a gap,
+     not extra height: subtract it together with the measured sticky header. */
+  if (headSlot) {
+    const syncDescriptionViewport = () => {
+      const height = getComputedStyle(headSlot).getPropertyValue('--cp-bar-h').trim();
+      for (const id of ['ppDescription']) {
+        const section = document.getElementById(id)?.closest('.pp--desc');
+        if (section) section.style.setProperty('--ptop-head-h', height || '105px');
+      }
+      const computed = parseFloat(height);
+      document.getElementById('ppDescription')?.style.setProperty('--ptop-head-h', (Number.isFinite(computed) ? computed : 105) + 'px');
+    };
+    new MutationObserver(syncDescriptionViewport).observe(headSlot, { attributes: true, attributeFilter: ['style'] });
+    addEventListener('resize', syncDescriptionViewport, { passive: true });
+    syncDescriptionViewport();
+  }
+
+  /* ---------- Sticky Product Top gallery offset ----------
+     page-header.js publishes the height of the visible bar in --cp-bar-h on the
+     header slot (the bar collapses its upper strip while scrolling). Mirror that
+     value to the document so the sticky gallery stays 24 px below the visible bar. */
+  const headSlot = document.querySelector('.mp-head');
+  const syncPtopHead = () => {
+    if (!headSlot) return;
+    const cssHeight = parseFloat(getComputedStyle(headSlot).getPropertyValue('--cp-bar-h'));
+    const frameHeight = headSlot.querySelector('iframe')?.getBoundingClientRect().height;
+    const bar = Number.isFinite(cssHeight) ? cssHeight : frameHeight;
+    document.documentElement.style.setProperty('--ptop-head-h', (Number.isFinite(bar) ? bar : 105) + 'px');
+  };
+  if (headSlot) {
+    new MutationObserver(syncPtopHead).observe(headSlot, { attributes: true, attributeFilter: ['style'] });
+    addEventListener('resize', syncPtopHead, { passive: true });
+    syncPtopHead();
+  }
+
+  /* ---------- Footer height ----------
+     The footer is a Vue app that mounts AFTER the frame's `load` event, so a
+     one-shot measurement races it: measure on load, again shortly after, then
+     keep the frame in step through a ResizeObserver. */
+  const footFrame = document.getElementById('mpFootFrame');
+  function adoptFootHeight() {
+    try {
+      const doc = footFrame.contentDocument;
+      if (!doc || !doc.body) return;
+      const h = Math.ceil(Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight));
+      if (h > 0) footFrame.style.height = h + 'px';
+    } catch (_) { footFrame.style.height = '560px'; }
+  }
+  function watchFoot() {
+    adoptFootHeight();
+    setTimeout(adoptFootHeight, 400);
+    try {
+      const doc = footFrame.contentDocument;
+      if (doc && doc.body && window.ResizeObserver) {
+        new ResizeObserver(adoptFootHeight).observe(doc.body);
+      }
+    } catch (_) { /* the load-time measurements already applied */ }
+  }
+  footFrame.addEventListener('load', watchFoot);
+  /* The iframe usually finishes loading BEFORE this script runs — it sits at the end
+     of <body> — and a `load` listener attached now would never fire. So measure at
+     once when the frame is already complete, and keep the listener for reloads. */
+  if (footFrame.contentDocument && footFrame.contentDocument.readyState === 'complete') watchFoot();
+  addEventListener('resize', () => { clearTimeout(adoptFootHeight._t); adoptFootHeight._t = setTimeout(adoptFootHeight, 200); });
+
+  /* ---------- Sections ----------
+     None of these sections is re-implemented here: they are the stand's own Section
+     component, loaded from ../assets/section-component.js and driven by the stand's
+     own PRESETS. This mirrors `render()` in index.html — the same props, in the same
+     shape:
+
+       · title / link / content / groups / stretch come straight from the preset;
+       · `extra` is the builder's "more" switch: it passes the preset's extra items
+         when the switch is on, and an empty list when it is off. On, here.
+       · `groupOn` / `colOn` are its Col Group / Col toggles, all on;
+       · `arrows` is off for Popular categories in the builder itself
+         (`mk('categories', { arrows:false })`) and on for the rest.
+
+     So the markup, the spacing and the hover all come from the component. A section
+     on this page and the same section on the stand are the same code. */
+  const { createSection, PRESETS } = window.CoralSection;
+  const storefrontCards = window.CoralProductCards || {};
+
+  /* Keep the Section's own cards and layout; supply the visual fields from each
+     published storefront offer, in its order. Missing data falls back to the stand. */
+  function placeStandProducts(hostId, title, over = {}) {
+    const host = document.getElementById(hostId);
+    const p = PRESETS.products;
+    if (!host || !p) return;
+    const sourceKey = over.source || 'products';
+    const source = storefrontCards[sourceKey];
+    const groups = source ? Array.from({ length: Math.ceil(source.length / 4) }, (_, i) => source.slice(i * 4, i * 4 + 4)) : p.groups;
+    const fromSource = (item, gi, ci) => item && item.type === 'product' && groups[gi]?.[ci]?.type === 'product'
+      ? { ...item, category: null, old: null, points: null, cart: true, ...groups[gi][ci] } : item;
+    createSection(host, {
+      title: title ?? p.title, link: over.link !== undefined ? over.link : p.link,
+      content: source ? 'products' : p.content,
+      groups: source ? groups : p.groups.map(g => g.map(fromSource)),
+      stretch: p.stretch,
+      extra: source ? [] : (over.extra !== undefined ? over.extra : p.extra).map(fromSource),
+      showTitle: title != null, slider: false, arrows: false, cols: 4,
+      groupOn: source ? groups.map(() => true) : [true, true],
+      colOn: source ? groups.map(g => g.map(() => true)) : [[true, true, true, true], [true, true, true, true]],
+      ...over
+    });
+  }
+
+  function place(hostId, presetName, opts = {}) {
+    const preset = PRESETS[presetName];
+    if (!preset || !document.getElementById(hostId)) return;
+    createSection(document.getElementById(hostId), {
+      title: opts.title ?? preset.title, link: opts.link !== undefined ? opts.link : preset.link, content: preset.content,
+      groups: preset.groups, stretch: preset.stretch,
+      extra: opts.extra !== undefined ? opts.extra : (preset.extra || []),
+      showTitle: opts.showTitle !== false,
+      slider: opts.slider !== false,
+      arrows: !!opts.arrows,
+      /* `cols` is how many columns share the content width. It is not in the preset —
+         the builder adds it in mk() (1 for the benefits banner, 0 = the content type's
+         own count otherwise). The CSS derives --col-w from it, so leaving it out
+         collapses the full-width banner into a single narrow column. */
+      cols: opts.cols || 0,
+      groupOn: [true, true],
+      colOn: [[true, true, true, true], [true, true, true, true]]
+    });
+  }
+
+  /* The stand's data carries root-relative paths ('assets/…', 'hero-vue/…'), because
+     in the stand the page IS the root. This page lives one level down, so those
+     resolve to pages/assets/… and 404. Rewrite them once, here, instead of editing
+     the extracted data — the component and its data stay exactly as the stand has
+     them, and anything already absolute is left alone. */
+  const rebase = p => (!p || /^(https?:|data:|\/|\.\.\/|#)/.test(p) ? p : '../' + p);
+  Object.values(PRESETS).forEach(preset => {
+    preset.groups.flat().forEach(item => {
+      if (!item) return;
+      if (item.img) item.img = rebase(item.img);
+      if (item.bg && /^assets\//.test(item.bg)) item.bg = rebase(item.bg);
+    });
+  });
+
+  // Use the shared section copy, including the links on the product sections.
+  const allProductsLabel = 'Show all (15)';
+  PRESETS.products.link = allProductsLabel;
+  placeStandProducts('ppRelated', 'They work great together', { source: 'energy' });
+  placeStandProducts('ppRelatedMore', null, { source: 'digestion' });
+  const button = window.CoralSection.C3.button({
+    tag: 'a', label: allProductsLabel, look: 'secondary', size: 'md', roundedFull: true,
+    palette: 'neutral', cls: 'pp-products-action__button', attrs: ` href="#" aria-label="${allProductsLabel}"`
+  });
+  window.CoralSection.createSection(document.getElementById('ppProductsAction'), {
+    title: null, link: null, content: 'action', stretch: false,
+    groups: [[{ type: 'action', html: button }]], extra: [],
+    showTitle: false, slider: false, arrows: false, cols: 1,
+    groupOn: [true, true], colOn: [[true, true, true, true], [true, true, true, true]]
+  });
+  /* Standard products Section carousel placed directly after the CTA button. */
+  place('ppAfterAction', 'products', { title: 'Similar products', showTitle: true, slider: true, arrows: true, link: allProductsLabel });
+  place('ppAfterBestsellers', 'products', { title: 'Hot this summer', showTitle: true, slider: false, arrows: false, cols: 4, link: allProductsLabel });
+  place('ppAfterBestsellersMore', 'products', { showTitle: false, slider: false, arrows: false, cols: 4 });
+  /* Keep the Section's controls and order, but replace its demo offers with real ones. */
+  function useSiteCards(sec, offers) {
+    const strip = sec?.querySelector('.sec-items');
+    if (!strip || !offers.length) return;
+    const originals = [...strip.children].filter(c => !c.hasAttribute('data-clone'));
+    const slots = originals.flatMap(c => c.querySelector('.li') ? [c] : [...c.querySelectorAll('.li')].map(el => el.parentElement));
+    const cards = strip.querySelectorAll('[data-clone] .li, .sec-col > .li');
+    cards.forEach(el => el.querySelectorAll('.li__old,.li__qty').forEach(n => n.remove()));
+    clearInterval(sec._cardWatch);
+    const paint = el => {
+      const holder=el.parentElement, key=holder.dataset.col ? Number(holder.dataset.col)-1 : slots.indexOf(holder) % slots.length;
+      const card=offers[key]||offers[0], img=el.querySelector('.li__img');
+      img.src=card.img; img.alt=card.name; img.removeAttribute('onload');
+      el.querySelector('.li__preview').style.setProperty('--li-bg',card.bg||'#f6f6f6');
+      el.querySelector('.li__name').textContent=card.name;
+      el.querySelector('.li__now').textContent=window.productDisplayPrice(card.price);
+      el.querySelectorAll('.li__cat,.li__old,.li__qty,.li__pts,.li__badge,.li__badges').forEach(n=>n.remove());
+      if(!el.querySelector('.li__cart'))el.querySelector('.li__preview').insertAdjacentHTML('beforeend',window.CoralSection.C3.button({icon:'cart-01',look:'outlined',roundedFull:true,size:'md',aria:'Add to cart',cls:'li__cart'}));
+      if(card.badges.length)el.querySelector('.li__preview').insertAdjacentHTML('beforeend','<div class="li__badges">'+card.badges.map(b=>window.CoralSection.C3.badge({label:b.text,size:'sm',look:b.sale?'secondary':'outlined',palette:b.sale?'asparagus':'neutral',cls:'li__badge'})).join('')+'</div>');
+    };
+    const render = () => strip.querySelectorAll('.li').forEach(paint);
+    render();
+    const observer = new MutationObserver(() => {
+      strip.querySelectorAll('[data-clone]').forEach(k => k.querySelectorAll('.li').forEach(paint));
+      observer.disconnect(); // Paint before the Section restores its scroll position.
+      observer.observe(strip, {childList:true});
+    });
+    observer.observe(strip, {childList:true});
+  }
+  [[ 'ppAfterAction','digestion','energy' ], [ 'ppAfterBestsellers','energy' ], [ 'ppAfterBestsellersMore','digestion' ]].forEach(([id,...keys])=>
+    useSiteCards(document.getElementById(id)?.querySelector('.sec'),keys.flatMap(key=>storefrontCards[key]||[])));
+  place('ppCertificates', 'certificates', { showTitle: false, slider: false, cols: 1, arrows: false });
+  /* Repeat the CTA section after the last cards, using the same C3 button and Section. */
+  window.CoralSection.createSection(document.getElementById('ppProductsActionEnd'), {
+    title: null, link: null, content: 'action', stretch: false,
+    groups: [[{ type: 'action', html: window.CoralSection.C3.button({
+      tag: 'a', label: allProductsLabel, look: 'secondary', size: 'md', roundedFull: true,
+      palette: 'neutral', cls: 'pp-products-action__button', attrs: ` href="#" aria-label="${allProductsLabel}"`
+    }) }]], extra: [], showTitle: false, slider: false, arrows: false, cols: 1,
+    groupOn: [true, true], colOn: [[true, true, true, true], [true, true, true, true]]
+  });
+  /* Faq Items at the end of the product page (Figma Section 11793:117958):
+     one Section, a single full-width FaqItems accordion. Reuse the shared data. */
+  place('ppFaq', 'faqItems', { showTitle: true, slider: false, arrows: false, cols: 1, link: null, extra: [] });
+  /* The next Section uses the same one-column shell and standard title as the FAQ above. */
+  place('ppRelatedQueries', 'relatedQueries', { showTitle: true, slider: false, arrows: false, cols: 1, link: null, extra: [] });
+
+  /* ============================================================
+     PRODUCT PAGE BLOCKS
+     Each block below is one call into the stand's own module. The page's job is
+     the data and the order — never the markup. The copy is the one the stand's
+     Product Top demo already carries (index.html, PRODUCT TOP — stand), so the
+     page and the stand render the same product and any difference between them
+     is a real difference in the component, not in the sample text.
+     ============================================================ */
+  const { ProductGallery, ProductTop, ProductInfo, PurchaseModule } = window;
+
+  /* ---------- 1–5 · Product Top ----------
+     One responsive Product Top block — the gallery at the left edge and the
+     whole Product Header at the right (breadcrumbs, title, synopsis, buy box,
+     delivery, attributes, details, ingredients, disclaimer). At 1024 the same
+     two-column layout uses the tablet gallery; below 1024 the gallery turns
+     into the swipe slider and the header sits underneath it. */
+  /* Gallery, title and Your price match the published collagen 2270 page:
+     https://us-storefront.dev.neo.coralclub.online/shop/promarine-collagen-tripeptides-pack-2270/ */
+  const MEDIA = 'https://us-storefront.dev.neo.coralclub.online/media/';
+  const galleryPhoto = (alt, ...urls) => ({
+    src: MEDIA + urls.at(-1), alt,
+    srcset: urls.map((url, i) => `${MEDIA + url} ${[400, 480, 960][i]}w`).join(', '),
+    sizes: '(max-width: 767px) 100vw, min(50vw, 680px)'
+  });
+  const GALLERY = [
+    galleryPhoto('Promarine Collagen Tripeptides', 'bac4251dbe28f5516b198b2b5977da0b49356d8d83954076313e3d2d5e1b7a80.webp', '7d7b17b6364c5b14fae93b0a58f33bd1a2a6da910e3b791d8c3d4a84c834c37c.webp', 'b6f56c50178ae2fab8efa774fe5f43d2528e95badb92e84ba145a80390872af2.webp'),
+    galleryPhoto('Promarine Collagen Tripeptides', '12c80c47b63dfdbcde37d329fb6d460cd8f9840cfb10896d5e23a4418114f9b1.webp', '1b7756445e07b6501ebf23f3698f988b0821579ec52b0d609c9b60733c575b58.webp', 'd6fdf02515b53b389741917a070ed9dfbfa2d0cf5ea098c8871f5229d584cb9a.webp'),
+    galleryPhoto('Promarine Collagen Tripeptides', '7bb91fd5771a4fd9e208774e1901fa43f450e625d066cda147f10729a5b8a96e.webp', '7ee256ea85b2ca74afe5f0e248d5e5f77d44c644f3ebaaef5cfe9d806dd91602.webp', '4352b5fcf1c909681f038b01008b9dd37f6f75c76b7366255d6396cb33525333.webp'),
+    galleryPhoto('Promarine Collagen Tripeptides', '9ca138354930a3a993e17bd8138bf21f061cddfb137e7dedca06fb270d0964b5.webp', '3f9b59ad5d777951f2200c09d1890fe203ed720f9d865786539322a581760639.webp', 'a589928f29f3f26ebb3e9b8f9f1617456461ce153502a22b6eecde3f8bb27d41.webp'),
+    galleryPhoto('Promarine Collagen Tripeptides', '8b08800bd0b91af60f5d87ae40475e21c2b8f6c0cc1fa6c28030f7160a398ffe.webp', '4e2658f423ed06aac216303d841414da10985827e849520c9188c5e417b20fe8.webp', '94fb85ede05796a506b54242a652e3f6faf5d0436996499b0a6a2c356d538cc2.webp'),
+    galleryPhoto('Promarine Collagen Tripeptides', '400b14cb4a0ee035d021527d631a7f1c065028d4d2dcbe5c802e1740a4d1f776.webp', '4d825ba88fd33d08047db54237b2b54f6b6439c26747efd47bc9cc804e215364.webp', 'a58df2b777cab30cb46205f3c7de4dd4d8760a871d34b6e8f4dde10438520ba4.webp')
+  ];
+
+  const INGREDIENT_ROWS = [
+    ['Vitamin C (ascorbyl palmitate)', '50 mg', '56%'],
+    ['Bamboo (Bambusa vulgaris) extract', '7.5 mg', '-'],
+    ['Manganese (manganese gluconate)', '0.3 mg', '13%'],
+    ['Bamboo (Bambusa vulgaris) extract', '7.5 mg', '-'],
+    ['Manganese (manganese gluconate)', '0.3 mg', '13%'],
+    ['Bamboo (Bambusa vulgaris) extract', '7.5 mg', '-']
+  ];
+
+  /* Product Info, Type=How to Use (Rich components 3017:21562). */
+  const HOW_TO_USE = {
+    steps: [
+      'Take 1 capsule a day until well-being improves',
+      'In 3 rows, gently wipe with a dry, fluffy cloth',
+      'Paint against the grain'
+    ],
+    video: {
+      src: '../assets/product-top/collagen-hero.webp',
+      time: '00:00:15',
+      alt: 'Product video'
+    },
+    rows: [
+      { title: 'Use it when', desc: 'Your skin gets dry and you feel exhausted' },
+      { title: 'Allergens', desc: 'Penicillin, aspirin' },
+      { title: 'Counter Indications', desc: 'Certain cosmetic or beauty treatments might be contraindicated for pregnant or breastfeeding mothers because of potential risks to the child' }
+    ]
+  };
+
+  /* Product Info, Type=Manufactoring details (Rich components 3016:23177).
+     The ingredient block sits after the five main rows, as in the component. */
+  const MANUFACTURING = {
+    rows: [
+      { icon: 'location-pin', title: 'Country of Origin', desc: 'Germany, Australia' },
+      { icon: 'delivery-package-01', title: 'Shipping weight', desc: '0.61 kg' },
+      { icon: 'calendar', title: 'Expiration date', desc: '2 years from the date of manufacture' },
+      { icon: 'safe', title: 'Storage method', desc: 'Store in a dry place, protected from direct sunlight, out of reach of children at a temperature not exceeding +25°C. After opening, store the bottle in the refrigerator' },
+      { icon: 'location-globe', title: 'Region of register', desc: 'Source' }
+    ],
+    listTitle: 'Ingridient list ',
+    list: 'Vitamin C (ascorbyl palmitate), bamboo extract (Bambusa vulgaris), manganese (manganese gluconate).',
+    factsTitle: 'Supplement Facts',
+    table: {
+      head: ['Amount Per Serving 1 capsule', '%DV*'],
+      rows: INGREDIENT_ROWS,
+      note: '* Percent Daily Values are based on a 2.000 calorie diet'
+    },
+    legal: 'Dietary supplement. Not a medicine.'
+  };
+
+  const PRODUCT_TOP = {
+    crumbs: ['Products', 'Beauty', 'Collagen Promarine Tripeptides'],
+    category: 'Emu Oil',
+    title: 'Promarine Collagen Tripeptides',
+    sku: '#5710',
+    note: '#5710, Emu Oil',
+    rating: 3.4,
+    caption: '25 ratings, 12 reviews',
+    synopsis: [
+      'Imagine your skin looking <b>smoother</b>, your hair <b>shinier</b>, your nails <b>stronger</b> – all in just one daily vial.',
+      'Thousands already trust <b>Collagen Promarine Tripeptides</b> as their go-to beauty upgrade. Quick to take, delicious in taste, and scientifically formulated – your beauty from within starts here.'
+    ],
+    params: [
+      { label: 'Release form:', value: '2 x 500 ml' }
+    ],
+    price: '81.25 USD',
+    points: '+16 points',
+    priceNote: '2 bottles / lasts 1 month',
+    value: 1,
+    prices: [
+      { type: 'regular', title: 'Regular Price', price: '25 250 USD', checked: true },
+      { type: 'club', title: 'Club Price', note: '25% Savings', price: '20 250 USD' }
+    ],
+    tabs: [
+      { id: 'howto', title: 'How to use', html: ProductInfo.howToUse({ data: HOW_TO_USE }) },
+      { id: 'manufacturing', title: 'Manufacturing details', html: ProductInfo.manufacturing({ data: MANUFACTURING }) }
+    ]
+  };
+
+  document.getElementById('ppTop').innerHTML = ProductTop.render({
+    level: 'h1',
+    gallery: {
+      images: GALLERY,
+      options: { limit: 6, hideBadges: true }
+    },
+    data: PRODUCT_TOP
+  });
+
+  /* ---------- 6. Product Description ----------
+     Same component as the Product Description block on the stand. The outer
+     insets are the shared page gutter set by .mp-sec; the block adapts its inner
+     layout to the platform: card first full width on mobile / tablet, two
+     columns from 1024. */
+  document.getElementById('ppDescription').innerHTML = ProductDescription.render({data: { paragraphs: [
+      {"title":"Why you will love Collagen Promarine Tripeptides","size":"xl","body":"lg","text":"Powered by MaxiCollagen™ Tripeptides – one of the most advanced forms of collagen, combined with hyaluronic acid, hibiscus, white currant extract, and essential vitamins. Scientifically developed for maximum absorption and effectiveness."},
+      {"title":"What it gives you","size":"xl","kind":"bullet","list":["You want radiant, well-hydrated skin that feels plump and youthful","You’re looking for stronger nails and shinier hair without extra effort","You value quick absorption and visible results with advanced tripeptides","You prefer a clean formula: natural flavors, lactose-free, non-GMO, pescatarian-friendly","Your beauty routine on the go"]},
+      {"header":false,"size":"xl","list":[
+        {"type":"drawn-icon","text":"Visible results in only 7 days  "},
+        {"type":"drawn-icon","text":"Can be combined with our Ocean glow face masks "}
+      ]},
+      {"title":"What Collagen Promarine Tripeptides does for you","size":"xl","body":"lg","text":[
+        "Collagen Promarine Tripeptides delivers 15,000 mg of advanced liquid collagen enriched with hyaluronic acid, hibiscus, white currant extract, and essential vitamins – supporting beauty from the inside out. MAXICOLLAGEN Tripeptides is the next step in the evolution of collagen supplements, which became the basis of Promarine Collagen Tripeptides.",
+        "In addition, Promarine Collagen Tripeptides is convenient and easy to use. The liquid form allows for accurate dosing, quick ingestion, promotes rapid absorption and is convenient to take with you. Instead of sugar, we have added apple juice and blueberry juice concentrates, as well as natural flavorings and vegetable sweeteners to delight you with a pleasant taste."
+      ].join(String.fromCharCode(10, 10))},
+      {"size":"xl","header":false,"kind":"bullet","list":[
+        "You want radiant, well-hydrated skin that feels plump and youthful",
+        "You’re looking for stronger nails and shinier hair without extra effort",
+        "You value quick absorption and visible results with advanced tripeptides",
+        "You prefer a clean formula: natural flavors, lactose-free, non-GMO, pescatarian-friendly",
+        "Your beauty routine on the go"
+      ]}
+    ], features: {
+      /* Page-owned photography; the card itself is the shared component. */
+      src: '../assets/product-top/description-portrait-1440.webp',
+      alt: 'Woman with dewy skin surrounded by lush foliage in a rainforest',
+      title: 'Clean & Conscious Beauty',
+      items: ['Naturally flavored & sweetened', 'Suitable for pescatarians', 'Non-GMO']
+    } }
+  });
+  /* ---------- Behaviour ----------
+     Bind once for the whole page: chips, previews, "See more", the collapsible
+     rows, "Show all", the counter and the price radio group are all driven by
+     the stand's own handlers, scoped to the element they are given. */
+  const page = document.querySelector('main');
+  ProductTop.bind(page);
+  PurchaseModule.bind(page);
+})();
+</script>
+</body>
+</html>

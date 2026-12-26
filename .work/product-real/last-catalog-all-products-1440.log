@@ -1,0 +1,2 @@
+PROBE_ERROR: {"exceptionId":1,"text":"Uncaught","lineNumber":21,"columnNumber":136,"scriptId":"25","exception":{"type":"object","subtype":"error","className":"SyntaxError","description":"SyntaxError: Unexpected token ')'","objectId":"3534276688578681317.5.2"}}
+saved .work/product-real/last-catalog-all-products-1440.png

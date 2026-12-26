@@ -1,0 +1,145 @@
+/* Certificates — RFD Product Page ES 2.0, section 13321:659708.
+ * Full-bleed inside the page grid: banner widths at mock breakpoints are
+ * 768 / 960 / 1120 / 1240 / 1440 / 1640, never a fixed 1440 across viewports.
+ * Component-local query, its own gutters; photo and scrim share one surface. */
+.product-certificates {
+  box-sizing: border-box;
+  container: certificates-layout / inline-size;
+  width: 100%;
+  min-width: 0;
+}
+.product-certificates .product-certificates__surface.c3-section {
+  container: certificates / inline-size;
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  border-radius: var(--c3-st-selectable-borderRadius-size-xs);
+  overflow: hidden;
+  background-color: transparent;
+  padding: var(--c3-st-global-distance-space-inset-2xl);
+  gap: var(--c3-st-global-distance-space-stack-3xl);
+}
+.product-certificates .product-certificates__photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  pointer-events: none;
+}
+/* Figma uses a gradient fill as a flat 64 percent Slate/800 overlay, not a baked image.
+ * Composite over the real photo, independent of its intrinsic ratio and the text height. */
+.product-certificates .product-certificates__surface.c3-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(rgb(var(--c3-ot-light-semantic-color-alpha-slate-800) / var(--c3-ot-light-semantic-color-alpha-slate-800-opacity)), rgb(var(--c3-ot-light-semantic-color-alpha-slate-800) / var(--c3-ot-light-semantic-color-alpha-slate-800-opacity)));
+  opacity: .64;
+  pointer-events: none;
+}
+.product-certificates .product-certificates__copy.c3-header {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--c3-st-global-distance-space-stack-2xl);
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: var(--c3-st-global-distance-space-inset-5xl) var(--c3-st-global-distance-space-inset-2xl) var(--c3-st-global-distance-space-inset-3xl);
+  color: rgb(var(--c3-ot-light-semantic-color-alpha-white-900) / var(--c3-ot-light-semantic-color-alpha-white-900-opacity));
+  pointer-events: none;
+}
+.product-certificates .product-certificates__title.c3-header__label {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: var(--c3-st-global-distance-space-inset-2xl) 0 0;
+  color: inherit;
+  font-family: var(--c3-ot-typography-fontFamily-base), sans-serif;
+  font-size: var(--c3-ot-typography-fontSize-size-scale-200);
+  font-weight: var(--c3-ot-typography-fontWeight-600);
+  line-height: var(--c3-ot-typography-lineHeight-250);
+  letter-spacing: var(--c3-ot-typography-tracking-lg);
+  text-align: center;
+  text-wrap: balance;
+}
+.product-certificates .product-certificates__link.c3-button {
+  --sys-color: var(--c3-ot-light-semantic-color-alpha-white-900);
+  --sys-color-opacity: var(--c3-ot-light-semantic-color-alpha-white-900-opacity);
+  --c3-button-padding: 0px;
+  --sys-height: var(--c3-ot-dimension-150);
+  display: flex;
+  flex-shrink: 0;
+  width: auto;
+  min-height: var(--c3-ot-dimension-150);
+  margin: 0;
+  color: rgb(var(--sys-color) / var(--sys-color-opacity));
+  font-family: var(--c3-ot-typography-fontFamily-base), sans-serif;
+  font-size: var(--c3-ot-typography-fontSize-size-scale-100);
+  font-weight: var(--c3-ot-typography-fontWeight-400);
+  line-height: var(--c3-ot-typography-lineHeight-150);
+  pointer-events: auto;
+}
+.product-certificates .product-certificates__link .c3-button__label {
+  padding-inline: 0;
+  white-space: normal;
+  text-align: center;
+  text-decoration-line: none;
+  text-underline-offset: var(--c3-st-global-distance-space-inset-xs);
+}
+.product-certificates .product-certificates__link:hover .c3-button__label { text-decoration-line: underline; }
+.product-certificates .product-certificates__link:focus-visible {
+  outline: 2px solid rgb(var(--sys-color) / var(--sys-color-opacity));
+  outline-offset: 2px;
+  border-radius: var(--c3-st-selectable-borderRadius-size-xs);
+}
+/* Tablet/compact desktop: the Figma 768 banner sits edge to edge, with 24/32 title. */
+@container certificates-layout (width <= 1023.99px) {
+  .product-certificates .product-certificates__surface.c3-section {
+    padding: 0 0 var(--c3-st-global-distance-space-inset-2xl);
+    gap: 0;
+  }
+  .product-certificates .product-certificates__copy.c3-header {
+    padding: 43px var(--c3-st-global-distance-space-inset-2xl) var(--c3-st-global-distance-space-inset-6xl);
+    gap: 43px;
+  }
+  .product-certificates .product-certificates__title.c3-header__label {
+    padding-top: var(--c3-st-global-distance-space-inset-3xl);
+    font-size: var(--c3-ot-typography-fontSize-size-scale-150);
+    line-height: var(--c3-ot-typography-lineHeight-200);
+  }
+}
+/* 1024 to 1279: top rule 99, title 32/40, content inset 32; surface still 269. */
+@container certificates-layout (min-width: 1024px) and (max-width: 1279.99px) {
+  .product-certificates .product-certificates__surface.c3-section { padding: var(--c3-st-global-distance-space-inset-2xl) var(--c3-st-global-distance-space-inset-2xl) var(--c3-st-global-distance-space-inset-3xl); }
+  .product-certificates .product-certificates__copy.c3-header { padding: var(--c3-st-global-distance-space-inset-6xl) var(--c3-st-global-distance-space-inset-2xl) var(--c3-st-global-distance-space-inset-4xl); gap: var(--c3-st-global-distance-space-stack-5xl); }
+  .product-certificates .product-certificates__title.c3-header__label { padding-top: var(--c3-st-global-distance-space-inset-5xl); padding-inline: var(--c3-st-global-distance-space-inset-2xl); }
+}
+/* >=1280: 32/40, leading 95; inner inset steps with the layout container. */
+@container certificates-layout (min-width: 1280px) {
+  .product-certificates .product-certificates__copy.c3-header { padding: var(--c3-st-global-distance-space-inset-6xl) var(--c3-st-global-distance-space-inset-4xl) var(--c3-st-global-distance-space-inset-3xl); gap: var(--c3-st-global-distance-space-stack-2xl); padding-top: calc(var(--c3-st-global-distance-space-inset-6xl) + var(--c3-ot-dimension-6)); }
+  .product-certificates .product-certificates__title.c3-header__label { padding-top: 0; padding-inline: var(--c3-st-global-distance-space-inset-4xl); }
+}
+/* Below the 768 reference: flexible title, same media surface with all text inside. */
+@container certificates-layout (width < 640px) {
+  .product-certificates .product-certificates__surface.c3-section { padding: var(--c3-st-global-distance-space-inset-2xl); gap: var(--c3-st-global-distance-space-stack-3xl); }
+  .product-certificates .product-certificates__copy.c3-header { padding: var(--c3-st-global-distance-space-inset-3xl) 0 0; gap: var(--c3-st-global-distance-space-stack-xl); }
+  .product-certificates .product-certificates__title.c3-header__label { padding-top: var(--c3-st-global-distance-space-stack-xl); padding-inline: 0; font-size: var(--c3-ot-typography-fontSize-size-scale-150); line-height: var(--c3-ot-typography-lineHeight-200); }
+}
+@media (prefers-reduced-motion: reduce) { .product-certificates .c3-button__label { transition: none; } }
+@media (forced-colors: active) { .product-certificates .product-certificates__surface.c3-section::after { opacity: 0; } }

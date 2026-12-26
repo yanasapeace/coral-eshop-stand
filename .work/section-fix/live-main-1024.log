@@ -1,0 +1,2 @@
+PROBE:"[{\"id\":\"mpAnyDetox\",\"page\":\"/pages/main-page.html\",\"viewport\":1024,\"grid\":\"160px 160px 160px 160px 160px 160px\",\"gap\":\"0px\",\"width\":960,\"style\":\"--mp-col-w: 222px;\",\"cols\":12,\"image\":160,\"classList\":\"sec-items\"},{\"id\":\"mpAnyHeart\",\"page\":\"/pages/main-page.html\",\"viewport\":1024,\"grid\":\"160px 160px 160px 160px 160px 160px\",\"gap\":\"0px\",\"width\":960,\"style\":\"--mp-col-w: 222px;\",\"cols\":12,\"image\":160,\"classList\":\"sec-items\"}]"
+saved .work/section-fix/live-main-1024.png

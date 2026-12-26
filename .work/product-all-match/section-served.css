@@ -1,0 +1,994 @@
+
+/* ============================================================
+   TOKENS — @coralclub/c3 (package CSS is inlined above)
+   ============================================================ */
+:root{
+  /* all colours / radii / shadows come from @coralclub/c3 tokens (--c3-st-*, --c3-ot-*) */
+  --sec-fg:rgba(var(--c3-st-content-foreground-color-neutral-primary), var(--c3-st-content-foreground-color-neutral-primary-opacity,1));
+}
+
+/* ============================================================
+   BUTTONS — one shape for the whole stand: pill
+   The package sets a per-size radius on .c3-button--size--* (xs/sm → radius-sm,
+   md → radius-md, …), which reads as a rounded rectangle. The stand uses the
+   pill everywhere, so every size is pointed at the design system's own pill
+   token — the same one C3Button already applies for roundedFull and link.
+   Kept after the inlined package CSS so the size rules cannot win.
+   `--inverse` and `--roundedFull` are left alone: the first is a borderless
+   variant, the second already resolves to this same token.
+   ============================================================ */
+.c3-button:not(.c3-button--inverse),
+.c3-button--size--autoSm,
+.c3-button--size--autoMd,
+.c3-button--size--autoLg,
+.c3-button--size--autoXl{
+  border-radius:var(--c3-st-selectable-borderRadius-size-pill);
+}
+
+/* ============================================================
+   SECTION — the component itself
+   Platform is determined by container width (container queries):
+   <768 Mobile 360+ · 768–1023 Tablet 768+ · 1024–1279 Tablet (1024) · ≥1280 Desktop
+   ============================================================ */
+.sec-host{container-type:inline-size;container-name:sec;width:100%}
+.sec{
+  /* Side padding is the page gutter, shared with the hero banner, the header and the
+     footer. Its scale is the Figma "Margin" collection (responsive):
+     360+ 16 · 768+ 32 · 1280+ 80 · 1440+ 100 · 1800+ 180 · 2200+ 280.
+     Every block resolves it from its own width, so one page lines up on one grid. */
+  --pad-x:16px; --pad-y:8px; --title-gap:0px;
+  --col-w:160px; --col-px:6px; --col-py:8px; --col-gap:0px; --items-px:2px;
+  --arrow-inset:12px;
+  position:relative; box-sizing:border-box; width:100%;
+  padding:var(--pad-y) var(--pad-x);
+  background:rgba(var(--c3-st-content-background-color-default-solid-normal), var(--c3-st-content-background-color-default-solid-normal-opacity,1));
+  color:var(--sec-fg);
+  gap:var(--title-gap);            /* .c3-section is a flex column; the gap follows the Figma section per platform */
+  overflow:hidden;
+}
+.sec *,.sec *::before,.sec *::after{box-sizing:border-box}
+
+/* ---------- Section Title — C3Section header + C3Header (tag h2) ---------- */
+.sec .c3-section__header{min-height:52px}
+.sec .c3-header{flex:1;min-width:0}
+.sec .c3-header__label{padding:var(--c3-st-global-distance-space-stack-xl) 0 var(--c3-st-global-distance-space-stack-xl) var(--c3-st-global-distance-space-inline-md);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-125);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-600);--sys-line-height:var(--c3-ot-typography-lineHeight-175);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-62)}
+.sec-title__link{display:none}                 /* C3Button link md — “See all …” (tablet 1024 / desktop) */
+.sec-title__chevron{flex:none}                 /* C3Button ghost icon chevron-right (mobile / tablet 768) */
+.sec-title__info{display:inline-flex;flex:none;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border:0;
+  background:none;cursor:pointer;margin-inline-start:var(--c3-st-global-distance-space-inline-xs);
+  --sys-color:var(--c3-st-content-foreground-color-neutral-tetriary);
+  --sys-color-opacity:var(--c3-st-content-foreground-color-neutral-tetriary-opacity,1)}
+.sec-title__info:hover{--sys-color:var(--c3-st-content-foreground-color-primary-primary);
+  --sys-color-opacity:var(--c3-st-content-foreground-color-primary-primary-opacity,1)}
+.sec-title__count{display:none;flex:none}
+@container sec (max-width:767px){
+  .sec-title__count{display:inline-flex}
+  .sec-title__chevron{min-width:25px;width:25px;padding:0;justify-content:flex-end}
+  .sec-title__chevron .c3-icon{margin-inline:0}
+}
+
+/* ---------- Section Items (scroller) ---------- */
+.sec-items{
+  position:relative;display:flex;align-items:stretch;gap:var(--col-gap);
+  margin:0 calc(-1 * var(--pad-x));
+  padding:0 calc(var(--pad-x) + var(--items-px));
+  scroll-padding-inline:calc(var(--pad-x) + var(--items-px));
+  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.sec-items::-webkit-scrollbar{display:none}
+
+/* Col — a slot for any content (Instance swap in Figma) */
+.sec-col{
+  flex:0 0 calc(var(--col-w) * var(--span,1) + (var(--col-gap) + var(--col-px)*0) * (var(--span,1) - 1));
+  width:calc(var(--col-w) * var(--span,1) + var(--col-gap) * (var(--span,1) - 1));
+  padding:var(--col-py) var(--col-px);
+  scroll-snap-align:start;display:flex;flex-direction:column;
+}
+.sec-col > *{flex:1 1 auto}
+.sec-col[hidden]{display:none}
+
+/* Slider=false — no scrolling, columns share the width */
+.sec[data-slider="false"] .sec-items{
+  display:grid;overflow:visible;scroll-snap-type:none;
+  grid-template-columns:repeat(auto-fill,minmax(var(--grid-min,148px),1fr));
+  margin:0;padding:0 var(--items-px);
+}
+.sec[data-slider="false"] .sec-col{width:auto;grid-column:span var(--span,1)}
+.sec[data-cols="1"][data-slider="false"] .sec-items{grid-template-columns:minmax(0,1fr)}
+.sec[data-cols="1"] .sec-col{min-width:0;width:100%;max-width:100%}
+.sec[data-slider="false"][data-content="tiles"]{--grid-min:80px}
+/* ---------- Popular categories (Figma: Section + Category Slider, node 9090:106646) ----------
+   Mobile / 768: horizontal strip, tiles 128 px, 12 px apart, title text/label/sm 14/16
+   1024: 6 tiles in a row, 16 px apart · Desktop: 6 tiles in a row, 24 px apart; title text/label/lg 18/24 */
+.sec[data-content="categories"]{--col-w:140px;--col-px:6px}
+.sec[data-content="categories"] .ai--auto{--ai-gap:var(--c3-st-global-distance-space-stack-md);--ai-tg:0px;--ai-clamp:2}
+.sec[data-content="categories"] .ai--auto .ai__title{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-87);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-100);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)}
+@container sec (min-width:1024px){
+  .sec[data-content="categories"]{--col-gap:0px;--col-px:8px;--col-w:calc((100cqw - 2 * var(--pad-x)) / 6)}   /* 8px col padding → 16px between tiles, edges aligned with the title */
+  .sec[data-content="categories"] .ai--auto .ai__title{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-112);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-150);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)}
+}
+/* The category strip at its desktop step: 24 px between tiles and no side padding,
+   so the row starts and ends flush with the title above it (Figma Category Slider,
+   Platform=Desctop: 8 tiles of 137 with 24 between = 1264 across).
+
+   The threshold is the section's OWN width, so it has to clear the page gutter:
+   at 1440 the content is 1240 (1440 − 2 × 100), and at 1280 it is 1216. A 1280
+   threshold therefore never fired on a real page — the strip silently kept the
+   1024 step (8 px of side padding, 16 px between tiles) on every desktop, which is
+   what made the row look inset and the last tile run past the content edge. 1024
+   is the honest boundary: below it the gutter is 80 or less and the tighter step
+   is the intended one. */
+@container sec (min-width:1024px){
+  .sec[data-content="categories"]{--col-gap:24px;--col-px:0px;--col-w:calc((100cqw - 2 * var(--pad-x) - 5 * 24px) / 6)}
+}
+/* The same desktop step for a strip that carries its own column count (data-cols).
+   The mockup's catalog head has EIGHT categories, not six, so the six-column formula
+   above cannot lay it out: the row would total more than the section is wide and the
+   last tile would run past the content edge. `--col-min` is dropped here too — it
+   guards Listing Item cards (148 px), while a category tile is a picture and may be
+   narrower than that on a narrow desktop. */
+@container sec (min-width:1024px){
+  .sec[data-cols][data-content="categories"]{
+    --col-min:0px;
+    --col-gap:24px;
+    --col-px:0px;
+  }
+}
+
+/* ---------- Section Arrows — C3Button outlined · roundedFull · icon (md at 1024, lg on desktop) ---------- */
+.sec-arrow{
+  position:absolute;top:50%;z-index:3;transform:translateY(-50%);
+  display:none;opacity:0;pointer-events:none;
+  transition:opacity var(--d-sys-transitionDuration-standard,.2s) ease;
+}
+/* arrows live in .sec-body (the strip wrapper) — vertically centred on the columns */
+.sec-body{position:relative}
+.sec-arrow--prev{left:calc(var(--arrow-inset) - var(--pad-x))}
+.sec-arrow--next{right:calc(var(--arrow-inset) - var(--pad-x))}
+.sec-arrow:focus-visible{opacity:1;pointer-events:auto}
+
+/* ---------- Platforms ---------- */
+/* Tablet 768+ */
+@container sec (min-width:704px){
+  .sec{--pad-x:32px;--col-px:8px}
+}
+/* Tablet (1024) — Section Arrows size=md, “See all” link */
+@container sec (min-width:1024px){
+  .sec{--pad-y:8px;--title-gap:8px;--items-px:0px;--arrow-inset:12px;
+       --col-w:186px;--col-px:8px}  /* Listing Item sm 170 + 2×8 */
+  /* no inline inset here: the section's own --pad-x is the page gutter, and an extra
+     8 px would push the title off the line the hero, the header and the footer share */
+  .sec .c3-section__header{min-height:56px;padding:0}
+  .sec .c3-header__label{padding-inline-start:0;font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-150);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-600);--sys-line-height:var(--c3-ot-typography-lineHeight-200);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)}
+  .sec-title__chevron{display:none}
+  .sec-title__link{display:inline-flex}
+  .sec[data-slider="true"][data-arrows="true"] .sec-arrow{display:inline-flex}
+  .sec-arrow--lg{display:none!important}
+}
+/* Desktop 1280+ — Section Arrows size=lg */
+@container sec (min-width:1120px){
+  .sec{--pad-x:80px;--pad-y:16px;--title-gap:32px;--col-gap:24px;--col-px:0px;--col-py:0px;--items-px:0px;
+       --arrow-inset:48px;--col-w:calc((100cqw - 2 * var(--pad-x) - 72px) / 4)}  /* exactly 4 lg columns across the content width */
+  /* Mask: the strip is clipped to the content area (80px margins) — whatever doesn't fit is hidden */
+  .sec-items{margin:0;padding:0;scroll-padding-inline:0}
+  .sec .c3-section__header{min-height:60px;padding:0}
+  .sec .c3-header__label{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-175);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-600);--sys-line-height:var(--c3-ot-typography-lineHeight-225);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-87)}
+  .sec-title__link{align-self:flex-end;margin-bottom:var(--c3-st-global-distance-space-stack-2xl)}
+  .sec[data-slider="true"][data-arrows="true"] .sec-arrow--lg{display:inline-flex!important}
+  .sec-arrow--md{display:none!important}
+}
+/* Wider desktops keep the same gutter scale as the hero, the header and the footer:
+   1440+ 100 · 1800+ 180 · 2200+ 280 (Figma "Margin" collection). */
+@container sec (min-width:1240px){ .sec{--pad-x:100px} }
+@container sec (min-width:1240px){ .sec{--pad-x:180px} }
+@container sec (min-width:1640px){ .sec{--pad-x:280px} }
+/* Arrows appear on hover over the WHOLE section, and only when there is something to scroll */
+@media (hover:hover){
+  .sec:hover .sec-arrow:not([data-off]){opacity:1;pointer-events:auto}
+}
+/* On touch screens (1024 tablet without a mouse) arrows aren't needed — swipe works */
+@media (hover:none){ .sec-arrow{display:none!important} }
+
+/* ============================================================
+   COLUMN CONTENT
+   ============================================================ */
+/* --- 1. Listing Item — separate module (card.css / card.js); the section sets its size per breakpoint --- */
+/* ============================================================
+   LISTING ITEM — product card (Figma: Listing Item, node 17770:232406)
+   Built on @coralclub/c3: C3Badge, C3Button (cart / favourites), C3Icon (heart, cart-01, diamond-02),
+   c3-font typography classes, --c3-st-* colour tokens, C3Skeleton for the loading state.
+   Geometry per size comes from CSS variables (see SIZES in card.js):
+   .li--lg (desktop 272) · .li--md (360) · .li--sm (170) · .li--xs (148) · .li--auto (variables from the parent)
+   ============================================================ */
+.li{
+  position:relative;display:flex;flex-direction:column;gap:var(--li-cg);
+  width:100%;min-width:0;text-decoration:none;cursor:pointer;
+  color:rgba(var(--c3-st-content-foreground-color-neutral-primary), var(--c3-st-content-foreground-color-neutral-primary-opacity,1));
+}
+.li *,.li *::before,.li *::after{box-sizing:border-box}
+.li__preview{position:relative;height:var(--li-ph);flex:none;overflow:hidden;
+  border-radius:var(--c3-st-selectable-borderRadius-size-x);
+  /* background = the product photo's own background (sampled from the image, see ListingItem.tint); token until it loads */
+  background:var(--li-bg, rgba(var(--c3-st-content-background-color-neutral-surface), var(--c3-st-content-background-color-neutral-surface-opacity,1)))}
+.li__img{position:absolute;left:50%;bottom:var(--li-ib);width:var(--li-iw);height:var(--li-ih);
+  transform:translateX(-50%);transform-origin:50% 100%;object-fit:contain}  /* no hover zoom in product cards */
+/* The picture spans the card's own width, its height following its proportions — the
+   bottle stays whole (object-fit: contain), it is just as wide as the box. The box is
+   painted the photo's own background colour (--li-bg, read off the picture), so the
+   picture's edges meet the box's edges with no seam. This is the card's rule, not a
+   page override: every Listing Item benefits. */
+.li__preview .li__img{width:100%;height:var(--li-ih);left:0;transform:none;object-fit:contain;top:auto;bottom:var(--li-ib)}
+/* On a phone the picture sits 16 px higher in its box — the box keeps its height and
+   only the picture moves up. Written as a media query so it does not depend on a section
+   container being present: the card can be used anywhere. */
+@media (max-width:1023px){
+  .li__preview .li__img{bottom:calc(var(--li-ib) + 16px)}
+}
+.li__badges{position:absolute;left:var(--li-bi);top:var(--li-bi);right:calc(var(--li-fi) + var(--li-fic) + var(--li-bgap));display:flex;flex-wrap:wrap;
+  gap:var(--c3-st-global-distance-space-stack-xs) var(--li-bgap)}
+/* C3Button ghost / icon — favourites (Figma 4100:94317). Like the mockup, the button box is larger
+   than the glyph: 28 × 28 for every-size glyph (24 + 2×2 on lg, 20 + 4×4 on md/sm/xs). The outer
+   inset --li-fi (12/8) is measured to the box edge, so it still lands on 12/12 and 8/8 — the glyph
+   sits 2–4 px inside it, exactly as the component does. The box is square, so the difference of the
+   two tokens centres the glyph. */
+.li__fav{position:absolute;top:var(--li-fi);right:var(--li-fi);width:var(--li-fic);height:var(--li-fic);
+  min-width:0;padding:calc((var(--li-fic) - var(--li-fig)) / 2);
+  --sys-height:var(--li-fic);--c3-icon-width:var(--li-fig)}
+/* the ghost tint would otherwise be a square exactly on the glyph, so it moves to the 32 px
+   hit area that the size 'x' button has in the package (transparent, so it never shifts the glyph).
+   With the 28 px box this resolves to -2 px on every side = a 32 px target. */
+.li__fav,.li__fav:hover,.li__fav:active{background-color:transparent!important}
+.li__fav::before{content:"";position:absolute;border-radius:var(--c3-st-selectable-borderRadius-size-x);
+  inset:calc((var(--li-fic) - var(--c3-ot-dimension-200)) / 2)}
+.li__fav:hover::before{background-color:rgba(var(--c3-st-action-background-color-neutral-ghost-hover),
+  var(--c3-st-action-background-color-neutral-ghost-hover-opacity,1))}
+.li__fav:active::before{background-color:rgba(var(--c3-st-action-background-color-neutral-ghost-active),
+  var(--c3-st-action-background-color-neutral-ghost-active-opacity,1))}
+/* The solid glyph is a separate icon in the package (solid-heart), not a CSS fill, so the active
+   state swaps the mask rather than recolouring the outline. */
+.li{--li-fav-active:url("data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='heart'%3e%3cpath%20id='icon'%20d='M4.75%203.73688C2.11939%205.25566%201.21808%208.6194%202.73686%2011.25C4.16672%2013.7266%208.45548%2018.4091%2011.4616%2020.6177C11.7869%2020.8568%2012.2259%2020.8563%2012.5509%2020.6167C15.5473%2018.4076%2019.8466%2013.7262%2021.2763%2011.25C22.7951%208.6194%2021.8937%205.25566%2019.2631%203.73688C16.3567%202.05883%2014%203.50005%2012.0066%206.00003C10%203.50005%207.62877%202.07482%204.75%203.73688Z'%20fill='black'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/g%3e%3c/svg%3e")}
+/* The three states of the Favourites set (col 1 inactive / col 2 default / col 3 active) drawn full-strength:
+   the inheriting 0.8 alpha would wash jade-700 out to a pale teal. */
+.li__fav .c3-image{--sys-color:var(--c3-st-content-foreground-color-neutral-primary);--sys-color-opacity:1}
+/* active: jade-700 + solid glyph, not a recoloured outline */
+.li:not(.is-disabled) .li__fav[aria-pressed="true"] .c3-image{--sys-color:var(--c3-st-content-foreground-color-primary-primary);
+  -webkit-mask-image:var(--li-fav-active)!important;mask-image:var(--li-fav-active)!important}
+/* disabled card: the inactive state of the same set — slate-400 outline */
+.li.is-disabled .li__fav .c3-image{--sys-color:var(--c3-st-content-foreground-color-neutral-secondary)}
+/* C3Button outlined / roundedFull / icon — add to cart, elevation from the mockup */
+.li__cart{position:absolute;right:var(--li-cr);bottom:var(--li-cb);box-shadow:var(--c3-st-elevation-onLight-down-lg);--c3-icon-width:var(--li-cic)}
+.li__desc{display:flex;flex-direction:column;gap:var(--li-dg);padding-top:var(--li-dpt);transition:opacity .2s}
+.li__main{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-sm)}
+/* in a strip the content stays together under the title (hug content); free space, if any, stays at the bottom of the card */
+.li__name{margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transition:color .2s}  /* label--md */
+.li__cat{margin:0;min-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;                                 /* body--sm */
+  color:rgba(var(--c3-st-content-foreground-color-neutral-secondary), var(--c3-st-content-foreground-color-neutral-secondary-opacity,1))}
+.li__cat--reserve{visibility:hidden}
+.li p+p{padding-top:0}                              /* c3.css adds paragraph spacing to p + p — not inside the card */               /* Reserve category: space of the same height */
+.li__pe{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-xs)}
+.li__expiry{height:24px;padding-bottom:var(--c3-st-global-distance-space-stack-xs);display:flex}
+.li__price{display:flex;flex-direction:column;gap:var(--li-pgap)}
+.li__top{display:flex;flex-direction:var(--li-pdir);gap:var(--c3-st-global-distance-space-inline-xs);align-items:var(--li-palign);flex-wrap:wrap}
+.li__now{white-space:normal;overflow-wrap:anywhere;                                                                         /* heading--xxs; prices wrap in narrow cards */
+  color:rgba(var(--c3-st-content-foreground-color-primary-primary), var(--c3-st-content-foreground-color-primary-primary-opacity,1))}
+.li__sub{display:flex;gap:var(--c3-st-global-distance-space-inline-md);align-items:center;padding-bottom:var(--li-subpb)}
+/* The second amount (club price) is not shown on listing cards; only the first price is. */
+.li__sub:has(.li__old){display:none}
+.li__old,.li__qty{display:none}
+.li__pts{display:inline-flex;gap:var(--c3-st-global-distance-space-inline-xs);align-items:center;white-space:nowrap;          /* label--xxs + C3Icon diamond-02 2xs */
+  color:rgba(var(--c3-st-content-foreground-color-primary-primary), var(--c3-st-content-foreground-color-primary-primary-opacity,1))}
+.li__qty{white-space:nowrap;                                                                                                 /* label--xs */
+  color:rgba(var(--c3-st-content-foreground-color-neutral-tetriary), var(--c3-st-content-foreground-color-neutral-tetriary-opacity,1))}
+
+/* --- State = Hover (on devices with a mouse, or forced via .is-hover) --- */
+@media (hover:hover){
+  .li:not(.is-disabled):not(.is-loading):hover .li__name{color:rgba(var(--c3-st-content-foreground-color-neutral-secondary), var(--c3-st-content-foreground-color-neutral-secondary-opacity,1))}
+}
+.li.is-hover .li__name{color:rgba(var(--c3-st-content-foreground-color-neutral-secondary), var(--c3-st-content-foreground-color-neutral-secondary-opacity,1))}
+/* --- State = Disabled --- */
+.li.is-disabled{cursor:default}
+.li.is-disabled .li__desc{opacity:var(--c3-layout-opacity-disabled,.5)}
+.li.is-disabled .li__cart{display:none}
+/* --- State = Loading — C3Skeleton (visible): blocks marked .c3-skeleton__background --- */
+.li.is-loading{cursor:default}
+.li__sk{height:var(--li-sk);border-radius:var(--c3-st-selectable-borderRadius-size-x)}
+.li__sk-desc{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-lg);padding-top:var(--li-dpt);opacity:var(--c3-ot-opacity-50,.5)}
+.li__bar{display:block;border-radius:var(--c3-st-selectable-borderRadius-size-x)}
+@media (prefers-reduced-motion:reduce){.li__img{transition:none!important}}
+
+/* --- Announce Item — separate module (announce.css / announce.js) --- */
+/* ============================================================
+   ANNOUNCE ITEM — announcement (Figma: Announce Item, node 10274:151353)
+   Built on @coralclub/c3: c3-font typography, --c3-st-* tokens, C3Icon (file-01 / camera / calendar), C3Skeleton.
+   Size: lg (heading--xxs) · md (label--lg) · sm (label--md, 3 lines)
+   State: Normal · Hover · Disabled · Sceleton
+   ============================================================ */
+.ai--lg{--ai-gap:var(--c3-st-global-distance-space-stack-3xl);--ai-tg:var(--c3-st-global-distance-space-stack-md);--ai-clamp:2}
+.ai--md{--ai-gap:var(--c3-st-global-distance-space-stack-2xl);--ai-tg:var(--c3-st-global-distance-space-stack-sm);--ai-clamp:2}
+.ai--sm{--ai-gap:var(--c3-st-global-distance-space-stack-2xl);--ai-tg:var(--c3-st-global-distance-space-stack-sm);--ai-clamp:3}
+.ai--lg .ai__title{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-125);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-600);--sys-line-height:var(--c3-ot-typography-lineHeight-175);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-62)}
+.ai--md .ai__title{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-112);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-150);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)}
+.ai--sm .ai__title{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-100);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-125);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)}
+.ai{
+  box-sizing:border-box;display:flex;flex-direction:column;gap:var(--ai-gap);width:100%;min-width:0;text-decoration:none;cursor:pointer;
+  color:rgba(var(--c3-st-content-foreground-color-neutral-primary), var(--c3-st-content-foreground-color-neutral-primary-opacity,1));
+}
+.ai *,.ai *::before,.ai *::after{box-sizing:border-box}
+.ai__preview{position:relative;aspect-ratio:5/3;flex:none;overflow:hidden;border-radius:var(--c3-st-selectable-borderRadius-size-x);
+  background:rgba(var(--c3-st-content-background-color-neutral-surface), var(--c3-st-content-background-color-neutral-surface-opacity,1))}
+.ai--square .ai__preview{aspect-ratio:187/174}   /* Announce Preview, Ratio = Square (category tiles) */
+/* Category tile: on hover the image slowly grows by 20% over 8s inside the frame; returns quickly */
+.ai--square .ai__img{transform:scale(1);transition:transform .6s ease-out}
+@media (hover:hover){ .ai--square:not(.is-disabled):not(.is-skeleton):hover .ai__img{transform:scale(1.2);transition:transform 8s ease-out} }
+.ai--square.is-hover .ai__img{transform:scale(1.2);transition:transform 8s ease-out}
+.ai__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Visual slot — C3Icon xs on a 24px plate */
+.ai__visual{position:absolute;left:var(--c3-st-global-distance-space-inset-2xl);top:var(--c3-st-global-distance-space-inset-2xl);
+  width:24px;height:24px;border-radius:var(--c3-st-selectable-borderRadius-size-xs);display:flex;align-items:center;justify-content:center;
+  background:rgba(var(--c3-st-content-background-color-info-surface), var(--c3-st-content-background-color-info-surface-opacity,1))}
+.ai__main{display:flex;flex-direction:column;gap:var(--ai-tg)}
+.ai__title{margin:0;display:-webkit-box;-webkit-line-clamp:var(--ai-clamp);-webkit-box-orient:vertical;overflow:hidden;transition:color .2s}
+.ai__sub{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;   /* body--sm */
+  color:rgba(var(--c3-st-content-foreground-color-neutral-secondary), var(--c3-st-content-foreground-color-neutral-secondary-opacity,1))}
+/* State = Hover — title switches to the secondary colour */
+@media (hover:hover){ .ai:not(.is-disabled):not(.is-skeleton):hover .ai__title{color:rgba(var(--c3-st-content-foreground-color-neutral-secondary), var(--c3-st-content-foreground-color-neutral-secondary-opacity,1))} }
+.ai.is-hover .ai__title{color:rgba(var(--c3-st-content-foreground-color-neutral-secondary), var(--c3-st-content-foreground-color-neutral-secondary-opacity,1))}
+.ai:focus-visible{outline:2px solid rgba(var(--c3-st-content-foreground-color-primary-primary));outline-offset:4px;border-radius:var(--c3-st-selectable-borderRadius-size-x)}
+/* State = Disabled */
+.ai.is-disabled{opacity:var(--c3-layout-opacity-disabled,.5);cursor:default}
+/* State = Sceleton — C3Skeleton */
+.ai.is-skeleton{cursor:default}
+.ai__sk{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-md);opacity:var(--c3-ot-opacity-50,.5)}
+.ai__bar{display:block;border-radius:var(--c3-st-selectable-borderRadius-size-x)}
+@media (prefers-reduced-motion:reduce){.ai__title,.ai--square .ai__img{transition:none!important}}
+.ai p+p{padding-top:0}   /* c3.css adds paragraph spacing to p + p — not inside the card */
+
+/* announcement size per platform: Mobile → sm, Tablet 768 → md, Tablet 1024 and Desktop → lg */
+.sec .ai--auto{--ai-gap:var(--c3-st-global-distance-space-stack-2xl);--ai-tg:var(--c3-st-global-distance-space-stack-sm);--ai-clamp:3}
+.sec .ai--auto .ai__title{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-100);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-125);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)}
+.sec[data-content="promos"]{--col-w:252px}                       /* Mobile column 240 + 6 padding */
+@container sec (min-width:704px){
+  .sec .ai--auto{--ai-clamp:2}
+  .sec .ai--auto .ai__title{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-112);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-150);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)}
+  .sec[data-content="promos"]{--col-w:256px}                     /* 240 + 8 padding */
+}
+@container sec (min-width:1024px){
+  .sec .ai--auto{--ai-gap:var(--c3-st-global-distance-space-stack-3xl);--ai-tg:var(--c3-st-global-distance-space-stack-md);--ai-clamp:2}
+  .sec .ai--auto .ai__title{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-125);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-600);--sys-line-height:var(--c3-ot-typography-lineHeight-175);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-62)}
+  .sec[data-content="promos"]{--col-w:calc((100cqw - 48px) / 3)} /* Tablet 1024: 3 announcements per row, as in the mockup */
+}
+@container sec (min-width:1120px){
+  .sec[data-content="promos"]{--col-w:calc((100cqw - 160px - 72px) / 4)}
+}
+
+/* Listing Item .li--auto inside the section: C3Badge / C3Button sizes per platform (xs → sm at 1024 → lg on desktop) */
+.sec .li--auto .li__cart{--c3-button-padding:var(--c3-st-global-distance-space-inset-xl);--sys-height:var(--c3-ot-dimension-225);height:var(--sys-height);font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-87);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-100);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75);border-radius:var(--c3-st-selectable-borderRadius-size-sm);border-radius:var(--c3-st-selectable-borderRadius-size-pill)}
+@container sec (min-width:1024px){ .sec .li--auto .li__cart{--c3-button-padding:var(--c3-st-global-distance-space-inset-2xl);--sys-height:var(--c3-ot-dimension-250);height:var(--sys-height);font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-87);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-100);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75);border-radius:var(--c3-st-selectable-borderRadius-size-sm);border-radius:var(--c3-st-selectable-borderRadius-size-pill)} }
+@container sec (min-width:1120px){ .sec .li--auto .li__cart{--c3-button-padding:calc(var(--c3-st-global-distance-space-inset-3xl) - var(--c3-ot-dimension-12));--sys-height:calc(var(--c3-ot-dimension-300) - var(--c3-ot-dimension-25));height:var(--sys-height);font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-100);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-125);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75);border-radius:var(--c3-st-selectable-borderRadius-size-md);border-radius:var(--c3-st-selectable-borderRadius-size-pill)} .sec .li--auto .li__badge{--c3-badge-padding:var(--c3-st-global-distance-space-inset-lg);--sys-height:var(--c3-ot-dimension-150);height:var(--sys-height);font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-87);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-100);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)} }
+
+/* --- 2. Banner — separate module (banner.css / banner.js) --- */
+/* ============================================================
+   BANNER (Figma: Banner, node 10274:150121)
+   Built on @coralclub/c3: c3-font typography, --c3-st-* / --c3-ot-* tokens, C3Icon, C3Button (actions).
+   Size xl · lg · md · sm · xs · xxs   Content Top · Bottom   Mode Dark (jade-300) · Light (asparagus-80)
+   State Normal · Hover · Disabled     Show Icon · Meta · Text · Actions
+   ============================================================ */
+.bn--xl {--bn-pt:var(--c3-st-global-distance-space-inset-8xl);--bn-px:var(--c3-st-global-distance-space-inset-9xl);--bn-pb:var(--c3-st-global-distance-space-inset-9xl);--bn-gap:var(--c3-st-global-distance-space-stack-6xl);--bn-tg:var(--c3-st-global-distance-space-stack-xl);--bn-ic:24px;--bn-minh:256px}
+.bn--lg {--bn-pt:var(--c3-st-global-distance-space-inset-6xl);--bn-px:var(--c3-st-global-distance-space-inset-7xl);--bn-pb:var(--c3-st-global-distance-space-inset-7xl);--bn-gap:var(--c3-st-global-distance-space-stack-5xl);--bn-tg:var(--c3-st-global-distance-space-stack-xl);--bn-ic:24px;--bn-minh:228px}
+.bn--md {--bn-pt:var(--c3-st-global-distance-space-inset-3xl);--bn-px:var(--c3-st-global-distance-space-inset-4xl);--bn-pb:var(--c3-st-global-distance-space-inset-4xl);--bn-gap:var(--c3-st-global-distance-space-stack-4xl);--bn-tg:var(--c3-st-global-distance-space-stack-md);--bn-ic:24px;--bn-minh:184px}
+.bn--sm {--bn-pt:var(--c3-st-global-distance-space-inset-2xl);--bn-px:var(--c3-st-global-distance-space-inset-3xl);--bn-pb:var(--c3-st-global-distance-space-inset-3xl);--bn-gap:var(--c3-st-global-distance-space-stack-4xl);--bn-tg:var(--c3-st-global-distance-space-stack-xs);--bn-ic:20px;--bn-minh:160px}
+.bn--xs {--bn-pt:var(--c3-st-global-distance-space-inset-2xl);--bn-px:var(--c3-st-global-distance-space-inset-3xl);--bn-pb:var(--c3-st-global-distance-space-inset-3xl);--bn-gap:var(--c3-st-global-distance-space-stack-4xl);--bn-tg:var(--c3-st-global-distance-space-stack-xs);--bn-ic:20px;--bn-minh:132px;--bn-meta:none}
+.bn--xxs{--bn-pt:var(--c3-st-global-distance-space-inset-xl);--bn-px:var(--c3-st-global-distance-space-inset-2xl);--bn-pb:var(--c3-st-global-distance-space-inset-2xl);--bn-gap:var(--c3-st-global-distance-space-stack-4xl);--bn-tg:var(--c3-st-global-distance-space-stack-xs);--bn-ic:20px;--bn-minh:120px;--bn-meta:none}
+/* typography per size — c3-font classes */
+.bn--xl .bn__title{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-225);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-600);--sys-line-height:var(--c3-ot-typography-lineHeight-275);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-112)}
+.bn--lg .bn__title{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-200);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-600);--sys-line-height:var(--c3-ot-typography-lineHeight-250);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-100)}
+.bn--md .bn__title{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-150);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-600);--sys-line-height:var(--c3-ot-typography-lineHeight-200);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)}
+.bn--sm .bn__title{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-125);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-600);--sys-line-height:var(--c3-ot-typography-lineHeight-175);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-62)}
+.bn--xs .bn__title{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-112);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-150);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)}
+.bn--xxs .bn__title{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-100);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-500);--sys-line-height:var(--c3-ot-typography-lineHeight-125);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)}
+.bn--xl .bn__desc,.bn--lg .bn__desc,.bn--md .bn__desc{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-100);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-400);--sys-line-height:var(--c3-ot-typography-lineHeight-150);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)}
+.bn--sm .bn__desc,.bn--xs .bn__desc,.bn--xxs .bn__desc{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-87);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-400);--sys-line-height:var(--c3-ot-typography-lineHeight-125);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)}
+.bn{
+  /* foreground: text and C3Icon colour (icons read --sys-color) */
+  --sys-color:var(--c3-st-content-foreground-color-neutral-invert-primary);
+  --sys-color-opacity:var(--c3-st-content-foreground-color-neutral-invert-primary-opacity,1);
+  --bn-bg:rgb(var(--c3-ot-light-asemantic-color-jade-300));
+  --bn-tint:rgba(var(--c3-st-content-background-color-neutral-mute), var(--c3-st-content-background-color-neutral-mute-opacity,1));
+  box-sizing:border-box;position:relative;isolation:isolate;display:flex;flex-direction:column;gap:var(--bn-gap);
+  justify-content:flex-start;width:100%;min-width:0;min-height:var(--bn-minh);
+  padding:var(--bn-pt) var(--bn-px) var(--bn-pb);border-radius:var(--c3-st-selectable-borderRadius-size-xs);overflow:hidden;
+  background:linear-gradient(var(--bn-tint),var(--bn-tint)),var(--bn-bg);background-size:cover;background-position:center;
+  color:rgba(var(--sys-color), var(--sys-color-opacity));text-decoration:none;cursor:pointer;
+  transition:box-shadow var(--d-sys-transitionDuration-standard,.2s) ease;
+}
+.bn *,.bn *::before,.bn *::after{box-sizing:border-box}
+.bn.is-light{
+  --sys-color:var(--c3-st-content-foreground-color-neutral-primary);
+  --sys-color-opacity:var(--c3-st-content-foreground-color-neutral-primary-opacity,1);
+  --bn-bg:rgb(var(--c3-ot-light-semantic-color-asparagus-80));
+  --bn-tint:rgba(var(--c3-st-content-background-color-neutral-surface), var(--c3-st-content-background-color-neutral-surface-opacity,1))}
+/* Photo background. The Figma Banner keeps Background=Color as its only variant,
+   but a photo can be swapped in (as in the mobile section instance), and the
+   component then paints a scrim over it — GRADIENT_LINEAR from rgba(0,0,0,0) to
+   rgba(0,0,0,.64) — so the title and the button stay legible. The scrim is listed
+   first, i.e. on top; the photo sits under it and is cover-fitted. */
+.bn.has-img{
+  background-image:linear-gradient(to top, rgba(0,0,0,.64), rgba(0,0,0,0)), var(--bn-img);
+  background-size:auto, cover;
+  background-position:center, center;
+  background-repeat:no-repeat, no-repeat;
+}
+/* Content = Bottom: actions first, then text; top/bottom padding swap, no icon */
+.bn.content-bottom{flex-direction:column-reverse;justify-content:flex-end;padding:var(--bn-pb) var(--bn-px) var(--bn-pt)}
+.bn.content-bottom .bn__icon{display:none}
+/* vertical alignment when the banner is taller than its content (e.g. stretched to the row height) */
+.bn.align-end{justify-content:flex-end}
+.bn.content-bottom.align-end{justify-content:flex-start}
+.bn.align-between{justify-content:space-between}
+.bn__content{display:flex;gap:var(--c3-st-global-distance-space-inline-4xl);align-items:flex-start}
+.bn__text{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--bn-tg)}
+.bn__title,.bn__meta,.bn__desc{margin:0}
+.bn__meta{display:var(--bn-meta,block)}                                    /* label--md */
+.bn__icon{flex:none;display:flex;--c3-icon-width:var(--bn-ic)}
+.bn__actions{display:flex;align-items:center;justify-content:space-between;gap:var(--c3-st-global-distance-space-inline-xl);min-height:24px}
+.bn__sec{display:flex;gap:var(--c3-st-global-distance-space-inline-xl);align-items:center;flex:1;min-width:0}
+.bn__ia{display:flex;padding:0;border:0;background:none;cursor:pointer;opacity:.94}
+.bn__ia:hover{opacity:1}
+.bn__pri{flex:none;display:flex;margin-left:var(--c3-st-global-distance-space-inline-xl)}
+/* C3Button md in the Secondary Action slot.
+   Figma sizes it per platform, and the difference is deliberate:
+     • Desktop / Tablet — the “⚙️ Cell / Action” hugs its label (136 × 48), and the
+       row is space-between, so the Primary Action arrow stays pinned to the right;
+     • Mobile — Actions Layout = FILL and the cell has layoutGrow 1, so the button
+       stretches across the whole banner (295 of 295 in the 343 × 370 instance).
+   The banner’s own size already tracks the platform (see .sec .bn--auto below:
+   md on Mobile/Tablet, lg from 1280), so the stretch keys off the same sizes.
+   NB: .bn__actions is a flex ROW, so the button stretches along the main axis —
+   width, not align-self (that would only move it vertically). */
+.bn__btn{align-self:flex-start}
+.bn--md .bn__btn,
+.bn--sm .bn__btn,
+.bn--xs .bn__btn,
+.bn--xxs .bn__btn{width:100%}
+.bn:focus-visible{outline:2px solid rgb(var(--c3-st-content-foreground-color-primary-primary));outline-offset:3px}
+/* State */
+@media (hover:hover){ .bn:not(.is-disabled):hover{box-shadow:var(--c3-st-elevation-onLight-down-lg)} }
+.bn.is-hover{box-shadow:var(--c3-st-elevation-onLight-down-lg)}
+.bn.is-disabled{opacity:var(--c3-layout-opacity-disabled,.5);cursor:default}
+.bn p+p{padding-top:0}   /* c3.css adds paragraph spacing to p + p — not inside the banner */
+
+/* banner size per platform: Mobile / Tablet → md, Desktop → lg */
+.sec .bn--auto{--bn-pt:var(--c3-st-global-distance-space-inset-3xl);--bn-px:var(--c3-st-global-distance-space-inset-4xl);--bn-pb:var(--c3-st-global-distance-space-inset-4xl);--bn-gap:var(--c3-st-global-distance-space-stack-4xl);--bn-tg:var(--c3-st-global-distance-space-stack-md);--bn-ic:24px;--bn-minh:184px}
+/* In a section the banner is Size=md on Mobile and Tablet, Size=lg on Desktop. Figma
+   stretches the button on the md platform (Actions Layout = FILL, cell layoutGrow 1)
+   and lets it hug on lg — so the stretch lives here and the 1280 block below resets it. */
+.sec .bn--auto .bn__btn{width:100%}
+.sec .bn--auto .bn__title{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-150);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-600);--sys-line-height:var(--c3-ot-typography-lineHeight-200);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)}
+.sec .bn--auto .bn__desc{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-100);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-400);--sys-line-height:var(--c3-ot-typography-lineHeight-150);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)}
+.sec .bn--auto.has-img{min-height:max(var(--bn-minh), 300px)}
+.sec[data-content="banners"]{--col-w:calc(100cqw - 20px)}           /* Mobile: full-width banner, as in the mockup (343) */
+.sec[data-content="banners"] .sec-col{--span:1 !important}
+@container sec (min-width:704px){
+  .sec[data-content="banners"]{--col-w:calc((100cqw - 52px) / 2)}    /* Tablet 768: 2 per row */
+}
+@container sec (min-width:1024px){
+  .sec[data-content="banners"]{--col-w:calc((100cqw - 48px) / 3)}
+  .sec[data-content="banners"] .sec-col{--span:initial}
+}
+@container sec (min-width:1120px){
+  .sec .bn--auto{--bn-pt:var(--c3-st-global-distance-space-inset-6xl);--bn-px:var(--c3-st-global-distance-space-inset-7xl);--bn-pb:var(--c3-st-global-distance-space-inset-7xl);--bn-gap:var(--c3-st-global-distance-space-stack-5xl);--bn-tg:var(--c3-st-global-distance-space-stack-xl);--bn-minh:228px}
+  .sec .bn--auto .bn__title{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-200);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-600);--sys-line-height:var(--c3-ot-typography-lineHeight-250);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-100)}
+  .sec .bn--auto.has-img{min-height:max(var(--bn-minh), 380px)}
+  /* Desktop reads as Size=lg, where Figma lets the button hug its label again */
+  .sec .bn--auto .bn__btn{width:auto}
+  .sec[data-content="banners"]{--col-w:calc((100cqw - 160px - 72px) / 4)}
+}
+
+/* ---------- One banner across the whole content width ----------
+   The “Get all the Coral Club benefits” section from the mockup (DSGN — E-shop 2.0,
+   node 6258:1429301): a single Banner, Size=xl, across the section's content width —
+   1440 × 368 on Desktop. A banner section normally splits into 2–4 columns, so this
+   mode re-states the width for every breakpoint (the generic rules above are tied on
+   specificity and would otherwise win) and pins the column count to one. */
+.sec[data-stretch="true"][data-content="banners"]{--col-w:calc(100cqw - 2 * var(--items-px));--col-gap:0px}
+.sec[data-stretch="true"][data-content="banners"] .sec-col{--span:1 !important}
+/* xl: the banner fills the section width and keeps the component's own 256 px floor */
+.sec[data-stretch="true"][data-content="banners"] .bn--auto{--bn-minh:256px}
+/* Desktop: the Image size box is 368 px tall at 1440 wide, and the card reads as xl
+   (padding 40/48/48/48, gap 32, title 36/44 Semi Bold) */
+@container sec (min-width:1120px){
+  .sec[data-stretch="true"][data-content="banners"]{--col-w:calc(100cqw - 2 * var(--items-px))}
+  .sec[data-stretch="true"][data-content="banners"] .bn--auto.has-img{min-height:max(var(--bn-minh), 368px)}
+  .sec[data-stretch="true"][data-content="banners"] .bn--auto{--bn-minh:368px;--bn-pt:var(--c3-st-global-distance-space-inset-8xl);--bn-px:var(--c3-st-global-distance-space-inset-9xl);--bn-pb:var(--c3-st-global-distance-space-inset-9xl);--bn-gap:var(--c3-st-global-distance-space-stack-6xl);--bn-tg:var(--c3-st-global-distance-space-stack-xl)}
+  .sec[data-stretch="true"][data-content="banners"] .bn--auto .bn__title{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-225);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-600);--sys-line-height:var(--c3-ot-typography-lineHeight-275);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-112)}
+}
+
+/* --- 4. Category tile (for Slider=false) --- */
+.tile{display:flex;flex-direction:column;align-items:center;gap:var(--c3-st-global-distance-space-stack-md);text-align:center;color:inherit;text-decoration:none}
+.tile__pic{width:100%;aspect-ratio:1;border-radius:var(--c3-st-selectable-borderRadius-size-2xl);display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:rgba(var(--c3-st-content-background-color-neutral-surface), var(--c3-st-content-background-color-neutral-surface-opacity,1))}
+.tile__pic img{width:80%;height:80%;object-fit:contain;transition:transform .6s ease-out}
+@media (hover:hover){ .tile:hover .tile__pic img{transform:scale(1.2);transition:transform 8s ease-out} }   /* category: image grows 20% over 8s */
+.tile__name{color:var(--sec-fg)}   /* label--xs */
+
+/* ---------- Columns — how many columns share the content width ----------
+   Page builder → Section settings → Columns puts the chosen count on the section (--cols, 1–6).
+   This block sits after every content type on purpose: each type sets its own count and its own
+   gutter (4 for cards, banners and announcements, 6 for popular categories, a full-width banner),
+   and a section's own choice has to win over all of them. Without the attribute nothing changes. */
+.sec[data-cols]{
+  /* a column never gets narrower than the smallest card the design has (Listing Item xs = 148):
+     on a phone a strip of 4 would squash the cards, so it keeps 148 px and scrolls instead */
+  --col-min:148px;
+  /* the strip's inner inset: the page gutter plus its own 2 px, or just 2 px when it wraps */
+  --col-inset:calc(var(--pad-x) + var(--items-px));
+  /* the gutter lives in the gap, not in the column padding, so the outer columns keep their
+     edges on the page gutter — the same line as the title, the hero, the header and the footer.
+     Mobile had 6 px of padding on each side, i.e. a 12 px gutter. */
+  --col-px:0px;
+  --col-gap:var(--c3-st-global-distance-space-inline-xl);
+}
+/* tiny square tiles (the Slider=false category tile) stay small — 80 px, as in their grid rule */
+.sec[data-cols][data-content="tiles"]{--col-min:80px}
+.sec[data-cols] .sec-items{
+  --col-w:max(var(--col-min), calc((100cqw - 2 * var(--col-inset) - (var(--cols) - 1) * var(--col-gap)) / var(--cols)));
+}
+/* Product grids have no horizontal slide; space the cards as grid cells. */
+.sec[data-slider="false"] .sec-items.is-static-grid{
+  display:grid;grid-template-columns:none;grid-auto-flow:column;
+  grid-auto-columns:min(100%,max(var(--col-min,148px),calc((100% - (var(--grid-cols,4) - 1) * var(--col-gap,12px)) / var(--grid-cols,4))));
+  gap:var(--col-gap,12px);overflow-x:auto;margin:0;padding:0 var(--items-px);scroll-padding-inline:var(--items-px);
+  overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.sec[data-slider="false"] .sec-items.is-static-grid::-webkit-scrollbar{display:none}
+@container sec (min-width:704px){
+  .sec[data-slider="false"] .sec-items.is-static-grid{padding-inline:0;scroll-padding-inline:0}
+  .sec[data-slider="false"] .sec-items.is-static-grid > .sec-col{padding-inline:0}
+}
+.sec[data-slider="false"] .sec-items.is-static-grid > .sec-col{width:auto;grid-column:auto;min-width:0;flex:none;scroll-snap-align:start}
+.sec[data-slider="false"] .sec-items.is-static-grid > .sec-col > .li{width:100%}
+@container sec (min-width:704px) and (max-width:1023px){
+  .sec[data-slider="false"] .li--auto{--li-ph:229px;--li-ih:160px;--li-iw:140px;--li-ib:22px}
+}
+@container sec (max-width:767px){
+  .sec[data-slider="false"] .li--auto .li__preview{height:auto!important;aspect-ratio:140 / 180}
+  .sec[data-slider="false"] .li--auto{--li-ph:180px;--li-ih:152px;--li-iw:100%;--li-ib:8px}
+}
+/* The gutter between chosen columns follows the same steps as the rest of the page:
+   12 px on mobile, 16 on tablet, 24 on desktop and above. */
+@container sec (min-width:704px){.sec[data-cols]{--col-gap:var(--c3-st-global-distance-space-inline-2xl)}}
+@container sec (min-width:1120px){.sec[data-cols]{--col-gap:var(--c3-st-global-distance-space-inline-4xl)}}
+
+/* ============================================================
+   DEMO PLAYGROUND (not part of the component)
+   ============================================================ */
+/* NB: no `background` here. This block is the stand's demo canvas, and this
+   stylesheet is linked by the assembled PAGES — which paint their own surface.
+   A background on `body` here would leak the stand's grey onto every page and
+   beat the page's own rule by order, so the canvas is left to the stand, which
+   carries its own inline copy of this block. */
+body{margin:0;font:400 14px/20px "Inter",system-ui,sans-serif;color:#1d262d}
+.stand{max-width:1520px;margin:0 auto;padding:24px 16px 64px}
+.stand h1{font:600 24px/32px "Inter";margin:0 0 4px}
+.stand .lead{margin:0 0 20px;color:#5b6872;max-width:900px}
+.panel{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start;background:#fff;border-radius:12px;padding:16px;margin-bottom:16px;
+  box-shadow:0 1px 2px #0000000d}
+.grp{display:flex;flex-direction:column;gap:6px}
+.grp > b{font:600 11px/16px "Inter";text-transform:uppercase;letter-spacing:.06em;color:#75828b}
+.seg{display:inline-flex;background:#eef1f3;border-radius:8px;padding:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:6px 10px;border-radius:6px;font:500 13px/16px "Inter";color:#39444c;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 3px #00000022;color:#004c50}
+.chk{display:flex;gap:12px;flex-wrap:wrap}
+.chk label{display:inline-flex;gap:6px;align-items:center;font:500 13px/16px "Inter";cursor:pointer;user-select:none}
+.chk input{accent-color:#004c50}
+.cols{display:flex;gap:4px;align-items:center}
+.cols .sep{width:8px}
+.cols label{display:flex}
+.cols input{appearance:none;width:22px;height:22px;border-radius:4px;border:1px solid #b8c2c9;background:#fff;cursor:pointer;position:relative}
+.cols input:checked{background:#004c50;border-color:#004c50}
+.cols input:checked::after{content:attr(data-n);position:absolute;inset:0;color:#fff;font:600 11px/20px "Inter";text-align:center}
+.cols input:not(:checked)::after{content:attr(data-n);position:absolute;inset:0;color:#8e9aa4;font:600 11px/20px "Inter";text-align:center}
+.cols input:disabled{opacity:.35;cursor:not-allowed}
+.hint{font-size:12px;line-height:16px;color:#75828b;max-width:280px}
+.stage{background:repeating-conic-gradient(#e4e8eb 0 25%,#eef1f3 0 50%) 0 0/16px 16px;border-radius:12px;padding:16px;overflow:hidden}
+.stage__meta{display:flex;justify-content:space-between;font:500 12px/16px "Inter";color:#5b6872;margin-bottom:8px}
+.viewport{margin:0 auto;transform-origin:top left;box-shadow:0 2px 12px #00000014;background:#fff}
+.legend{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.legend div{background:#fff;border-radius:12px;padding:12px 16px;color:#39444c}
+.legend b{display:block;font:600 13px/18px "Inter";margin-bottom:4px}
+/* ---------- Listing Item playground ---------- */
+.block{background:#fff;border-radius:12px;padding:20px 24px 28px;margin-bottom:16px}
+.block h2{font:600 18px/24px "Inter";margin:0 0 4px;color:#39444c}
+.block p.note{margin:0 0 20px;color:#75828b;font-size:13px}
+.row{display:flex;gap:32px;align-items:flex-start;overflow-x:auto;padding-bottom:4px}
+.cell{flex:none;display:flex;flex-direction:column;gap:10px}
+.cell__label{font:600 12px/16px "Inter";color:#75828b;display:flex;gap:8px;align-items:baseline}
+.cell__label i{font-style:normal;font-weight:500;color:#a3adb4}
+.feed{display:grid;grid-template-columns:repeat(4,272px);gap:24px;overflow-x:auto;padding-bottom:4px}
+/* ---------- Product Gallery (Figma “Product Gallery”, node 2772:36039) ----------
+   Geometry comes from the Type variants through --pg-*: Desctop 680 = hero 453 over a
+   2 × 338 line with a 4 px gap; Mobile 360 = a single square frame plus the dots row.
+   Badge inset is the variant inset (32 / 16), so the component keeps its own padding. */
+.pg{width:var(--pg-w);flex:none}
+.pg__grid{position:relative;display:flex;flex-direction:column;gap:var(--pg-gap);width:var(--pg-w)}
+.pg__line{display:flex;gap:var(--pg-gap)}
+.pg__cell{position:relative;margin:0;overflow:hidden;border-radius:var(--pg-radius);background:rgb(var(--c3-st-content-background-color-neutral-surface))}
+.pg__cell--hero{height:var(--pg-hero)}
+.pg__cell:not(.pg__cell--hero){width:var(--pg-tile);height:var(--pg-tile);flex:none}
+.pg__img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.pg__img--empty{width:100%;height:100%}
+.pg__badges{position:absolute;top:var(--pg-inset);left:var(--pg-inset);display:flex;flex-wrap:wrap;gap:var(--c3-st-global-distance-space-stack-xs) var(--c3-st-global-distance-space-inline-xs)}
+/* the video tile dims the picture, the play mark sits in the middle (Figma “Video Button”) */
+.pg__cell.is-video .pg__img{filter:brightness(.55)}
+.pg__play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgb(var(--c3-ot-light-semantic-color-alpha-white-1000))}
+.pg__dots{display:flex;justify-content:center;gap:var(--c3-st-global-distance-space-inline-xl);padding:var(--c3-st-global-distance-space-inset-xl) var(--pg-inset)}
+.pg__dot{width:8px;height:8px;border-radius:50%;background:rgb(var(--c3-ot-light-semantic-color-alpha-white-1000));opacity:.94}
+.pg__dot[aria-selected="true"]{opacity:1}
+.pg__sk{width:100%;height:var(--pg-hero)}
+.pg__sk:not(:first-child){width:var(--pg-tile);height:var(--pg-tile)}
+/* ---------- Purchase module (Figma “Purchase module”, node 2778:37618) ----------
+   Sizes and tokens follow the component set and its specification sheet
+   (1.2 Purchase module — Спецификации): CTA Button 40/48/56 px pill; Price Item
+   343 px, radius 8, club 60 / regular 56 / mobile 76; inset 12 vertical, 16 horizontal.
+   Colour roles from the same sheet: button #004c50, accent and selected border
+   #006b70, text #39444c, secondary #75828b, default border #d1d8dd, badge #6fac45. */
+/* the module root class carries no variables of its own: every rule below binds
+   straight to the design-system token, so a component used on its own still works */
+/* --- Product CTA Button: one primary action, pill, icon + label.
+   Fill, label and icon come from the C3 button (look=primary); these rules only
+   fix the height of each placement — Header 40, Desktop 48, Mobile 56 full width. --- */
+.pm-cta--header{--pm-cta-h:40px}
+.pm-cta--desctop{--pm-cta-h:48px}
+.pm-cta--mobile{--pm-cta-h:56px}
+.pm-cta{height:var(--pm-cta-h);--sys-height:var(--pm-cta-h)}
+.pm-cta--mobile{width:100%}
+/* the spec sheet requires a 48 x 48 hit area for every size but Header (40 x 40) */
+.pm-cta::after{content:"";position:absolute;inset:calc((var(--pm-cta-h) - max(40px, var(--pm-cta-h))) / 2) 0;min-height:40px}
+/* --- counter: − input + , buttons 6 px radius, 20/24 px glyph --- */
+.pm-count{display:inline-flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-md)}
+.pm-count__btn{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;
+ border-radius:var(--c3-st-selectable-borderRadius-size-sm);border:0;background:none;cursor:pointer;
+ color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pm-count__btn:disabled{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary));cursor:default}
+.pm-count__input{width:var(--c3-ot-dimension-125);height:48px;text-align:center;border:0;background:none;
+ color:rgb(var(--c3-st-content-foreground-color-neutral-primary));font:inherit;-moz-appearance:textfield}
+.pm-count__input::-webkit-outer-spin-button,.pm-count__input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+/* --- Product CTA: counter + button, horizontal or vertical.
+   Heights from the specification sheet: Horizontal 64 (desktop) and 72 (mobile),
+   Vertical 144. The 8 px inset against the 48 px button and 56 px mobile button
+   gives those totals, so the box is padded rather than fixed in height. --- */
+.pm-cta-row{display:flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-2xl);
+ padding:var(--c3-st-global-distance-space-inset-md) 0}
+/* Vertical is 144: the counter row and the button row are equal halves (72 each) */
+.pm-cta-col{display:flex;flex-direction:column;gap:0}
+.pm-cta-col>.pm-count{height:72px;align-items:center}
+.pm-cta-col>.pm-cta-grow{height:72px}
+.pm-cta-col .pm-cta{height:100%;width:100%}
+.pm-cta-row--stack{padding:var(--c3-st-global-distance-space-inset-md) 0}
+/* --- Price Item: radiogroup card. Selected = accent border + filled indicator + shadow --- */
+.pm-prices{display:flex;gap:var(--c3-st-global-distance-space-inline-lg)}
+.pm-price{display:flex;align-items:center;width:343px;flex:none;box-sizing:border-box;
+ padding:var(--c3-st-global-distance-space-inset-xl) var(--c3-st-global-distance-space-inset-2xl);
+ border-radius:var(--c3-st-selectable-borderRadius-size-md);border:1px solid rgb(var(--c3-st-interaction-border-color-neutral-normal));
+ background:rgb(var(--c3-st-content-background-color-default-solid-normal));cursor:pointer;text-align:left}
+.pm-price[aria-checked="true"]{border-width:2px;border-color:rgb(var(--c3-st-content-foreground-color-primary-secondary));
+ box-shadow:0 8px 16px -2px rgb(4 8 13 / .12),0 2px 4px -2px rgb(4 8 13 / .12)}
+/* heights from the specification sheet: Club 60, Regular 56, mobile 76 */
+.pm-price--club{height:60px}
+.pm-price--regular{height:56px}
+.pm-price--mobile{height:76px}
+.pm-price--mobile.pm-price--club,.pm-price--mobile.pm-price--regular{height:76px}
+.pm-price__body{display:flex;align-items:center;justify-content:space-between;width:100%;gap:var(--c3-st-global-distance-space-inline-xl)}
+.pm-price__lead{display:flex;flex-direction:column;min-width:0}
+.pm-price__right{display:flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-lg)}
+.pm-price__title{color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pm-price__save{color:rgb(var(--c3-st-content-foreground-color-primary-secondary))}
+.pm-price__amount{color:rgb(var(--c3-st-content-foreground-color-neutral-primary));white-space:nowrap}
+/* the indicator is not colour-only: a filled dot inside the ring marks the choice */
+.pm-price__radio{flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;
+ border-radius:50%;border:2px solid rgb(var(--c3-st-interaction-border-color-neutral-normal))}
+.pm-price[aria-checked="true"] .pm-price__radio{border-color:rgb(var(--c3-st-content-foreground-color-primary-secondary))}
+.pm-price[aria-checked="true"] .pm-price__radio::after{content:"";width:8px;height:8px;border-radius:50%;
+ background:rgb(var(--c3-st-content-foreground-color-primary-secondary))}
+/* --- Notifications: out-of-stock subscribe form --- */
+.pm-notify{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-2xl);width:433px}
+.pm-notify__title{color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pm-notify__text{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+.pm-notify__form{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-sm)}
+.pm-notify__input{height:48px;padding-inline:var(--c3-st-global-distance-space-inset-2xl);border-radius:var(--c3-st-selectable-borderRadius-size-md);
+ border:1px solid rgb(var(--c3-st-interaction-border-color-neutral-normal));background:none;font:inherit;
+ color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pm-notify__input::placeholder{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+/* --- points chip over the price: light accent pill with dark accent text (Figma 9518:33092) --- */
+.pm-points{display:inline-flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-xs);
+ padding:var(--c3-st-global-distance-space-inset-xs) var(--c3-st-global-distance-space-inset-sm);
+ border-radius:var(--c3-st-selectable-borderRadius-size-pill);background:rgb(var(--c3-ot-light-asemantic-color-jade-40));
+ color:rgb(var(--c3-ot-light-asemantic-color-jade-700))}
+/* --- Purchase block: price, counter, action --- */
+.pm-block{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-2xl)}
+.pm-block__price{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-xs)}
+.pm-block__line{display:flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-xl)}
+.pm-block__amount{color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pm-block__desc{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+.pm-block__bottom{display:flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-2xl)}
+/* --- CTA Floating: sticky bar with the product name and a compact action --- */
+.pm-float{display:flex;align-items:center;justify-content:space-between;gap:var(--c3-st-global-distance-space-inline-2xl);
+ width:100%;height:72px;padding-inline:var(--c3-st-global-distance-space-inset-9xl);
+ background:rgb(var(--c3-st-content-background-color-default-solid-normal));
+ border-top:1px solid rgb(var(--c3-st-interaction-border-color-neutral-normal))}
+.pm-float--mobile{height:88px;padding-inline:var(--c3-st-global-distance-space-inset-2xl)}
+.pm-float__name{color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+code{font:500 12px/16px ui-monospace,Menlo,monospace;background:#eef1f3;border-radius:4px;padding:1px 5px}
+/* playground chrome keeps its own compact type; .c3-main on <body> provides the C3 tokens and Inter.
+   No background: the pages share this stylesheet and paint their own surface. */
+body.c3-main{font-size:14px;line-height:20px;letter-spacing:normal}
+
+/* ---------- Tabs ---------- */
+.tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e1e6ea}
+.tabs__top{max-width:1520px;margin:0 auto;padding:0 16px;display:flex;gap:16px;align-items:flex-end;border-bottom:1px solid #eef1f3}
+.tabs__in{max-width:1520px;margin:0 auto;padding:0 16px;display:flex;gap:4px;align-items:flex-end;overflow-x:auto;scrollbar-width:none}
+.tabs__in[hidden]{display:none}
+.tabs__brand{font:600 14px/20px "Inter";color:#004c50;white-space:nowrap;padding:16px 8px 16px 0}
+/* level 1 — product area: Shop / Checkout */
+/* level 1 — product area: Shop / Checkout tabs (same tab style as level 2, larger) */
+.areas{display:flex;gap:4px;align-self:stretch;align-items:flex-end;overflow-x:auto;scrollbar-width:none}
+.areas::-webkit-scrollbar{display:none}
+.tabs .areas a{padding:15px 16px 13px;font:600 15px/20px "Inter"}
+.tabs a{display:block;padding:14px 14px 12px;border-bottom:2px solid transparent;font:500 14px/20px "Inter";color:#5b6872;text-decoration:none;white-space:nowrap}
+.tabs a:hover{color:#39444c}
+.tabs a[aria-current="page"]{color:#004c50;border-bottom-color:#004c50}
+.tabs a:focus-visible{outline:2px solid #004c50;outline-offset:-2px;border-radius:4px}
+/* ---------- Pages dropdown ----------
+   Assembled pages live in their own files and are NOT part of this stand: the stand
+   stays the component catalogue. The menu only links out to them, so opening a page
+   never loads its ~1 MB bundle into the stand. Same tab metrics as .tabs a, plus a
+   chevron; <details> keeps it working with no JS and reachable by keyboard. */
+.tabs__pages{position:relative;flex:none;align-self:flex-end}
+.tabs__pages>summary{display:flex;align-items:center;gap:6px;padding:14px 14px 12px;border-bottom:2px solid transparent;font:500 14px/20px "Inter";color:#5b6872;cursor:pointer;list-style:none;white-space:nowrap}
+.tabs__pages>summary::-webkit-details-marker{display:none}
+.tabs__pages>summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translate(-1px,-1px);margin-top:-3px}
+.tabs__pages>summary:hover{color:#39444c}
+.tabs__pages[open]>summary{color:#004c50;border-bottom-color:#004c50}
+.tabs__pages[open]>summary::after{transform:rotate(-135deg) translate(-1px,-1px);margin-top:2px}
+.tabs__pages>summary:focus-visible{outline:2px solid #004c50;outline-offset:-2px;border-radius:4px}
+.tabs__menu{position:absolute;top:100%;left:0;z-index:30;min-width:240px;padding:6px;background:#fff;border:1px solid #e1e6ea;border-radius:10px;box-shadow:0 8px 24px #0000001f}
+.tabs__menu a{display:block;padding:9px 10px;border-radius:6px;border-bottom:0;color:#39444c}
+.tabs__menu a:hover{background:#eef1f3}
+.tabs__menu a[aria-current="page"]{color:#004c50;background:#eef7f7}
+.tabs__menu small{display:block;font:400 12px/16px "Inter";color:#75828b;margin-top:2px}
+.tabs__menu hr{margin:6px 4px;border:0;border-top:1px solid #eef1f3}
+/* Purchase module — the same dropdown, reused for a component group inside the
+   stand rather than for the assembled pages. Its routes live in the same file,
+   so the menu opens the tab directly; the group stays highlighted while any of
+   its six views is open (see GROUPS in the router). */
+.tabs__group{position:relative;flex:none;align-self:flex-end}
+.tabs__group>summary{display:flex;align-items:center;gap:6px;padding:14px 14px 12px;border-bottom:2px solid transparent;font:500 14px/20px "Inter";color:#5b6872;cursor:pointer;list-style:none;white-space:nowrap}
+.tabs__group>summary::-webkit-details-marker{display:none}
+.tabs__group>summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translate(-1px,-1px);margin-top:-3px}
+.tabs__group>summary:hover{color:#39444c}
+.tabs__group[open]>summary,.tabs__group.is-current>summary{color:#004c50;border-bottom-color:#004c50}
+.tabs__group[open]>summary::after{transform:rotate(-135deg) translate(-1px,-1px);margin-top:2px}
+.tabs__group>summary:focus-visible{outline:2px solid #004c50;outline-offset:-2px;border-radius:4px}
+.view[hidden]{display:none}
+#view-card .panel,#view-announce .panel{position:sticky;top:98px;z-index:5}
+/* ---------- Page builder ---------- */
+.builder{display:block}
+/* collapsible settings above the preview — preview uses the full width */
+.b-settings{background:#fff;border-radius:12px;margin-bottom:16px;box-shadow:0 1px 2px #0000000d}
+.b-settings>summary{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;list-style:none;font:600 14px/20px "Inter";color:#39444c;border-radius:12px}
+.b-settings>summary::-webkit-details-marker{display:none}
+.b-settings>summary::before{content:"";width:8px;height:8px;border-right:2px solid #5b6872;border-bottom:2px solid #5b6872;transform:rotate(-45deg);transition:transform .2s;margin-right:4px}
+.b-settings[open]>summary::before{transform:rotate(45deg)}
+.b-settings>summary:focus-visible{outline:2px solid #004c50;outline-offset:2px}
+.b-count{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#004c50;color:#fff;font:600 12px/1 "Inter"}
+.b-hint{font-weight:400;color:#75828b;font-size:13px}
+@media (max-width:600px){.b-hint{display:none}}
+.b-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px;padding:0 16px 16px}
+/* gaps between sections: 16 mobile · 24 tablet · 40 desktop */
+#bViewport{container-type:inline-size;container-name:page}
+.b-page{gap:16px}
+@container page (min-width:768px){.b-page{gap:24px}}
+@container page (min-width:1280px){.b-page{gap:40px}}
+/* Page builder → Hero section: the frame is exactly as tall as the banner inside it,
+   never a shorter box. The banner's height is not a constant — on mobile the master
+   derives it from the viewport, and the container queries change it with the section
+   width — so the script measures the mounted component and writes the height.
+   These are the fallback sizes (the component's own min-heights), used when the embed
+   cannot be measured because `file://` blocks reading the same-origin document. */
+#bPage .hero-host iframe{display:block;border:0;width:100%;height:476px}
+@container hero (max-width:1279px){#bPage .hero-host iframe{height:380px}}
+@container hero (max-width:767px){#bPage .hero-host iframe{height:480px}}
+.b-item{background:#f7f9fa;border:1px solid #e6eaed;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.b-item__head{display:flex;gap:8px;align-items:center}
+.b-num{flex:none;width:24px;height:24px;border-radius:50%;background:#004c50;color:#fff;font:600 12px/24px "Inter";text-align:center}
+.b-item select{flex:1;min-width:0;width:0;height:32px;border:1px solid #d3dade;border-radius:8px;padding:0 8px;font:500 14px "Inter";color:#39444c;background:#fff}
+.b-tools{display:flex;gap:2px}
+.b-tools button{width:28px;height:32px;border:0;border-radius:6px;background:#eef1f3;color:#39444c;font:500 14px/1 "Inter";cursor:pointer}
+.b-tools button:hover:not(:disabled){background:#e1e6ea}
+.b-tools button:disabled{opacity:.35;cursor:default}
+.b-tools button[data-a="del"]:hover{background:#fde8ea;color:#c0392b}
+.b-item *{box-sizing:border-box}
+.b-title{height:36px;border:1px solid #d3dade;border-radius:8px;padding:0 10px;font:500 16px "Inter";color:#39444c;width:100%}
+.b-title:disabled{background:#f4f6f7;color:#a3adb4}
+/* Columns — one segment per count, under the same label style as the panel groups */
+.b-cols{display:flex;flex-direction:column;gap:6px}
+.b-cols__head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.b-cols__label{font:600 11px/16px "Inter";text-transform:uppercase;letter-spacing:.06em;color:#75828b}
+.b-cols .seg{background:#e8ecef}
+.b-cols .seg button{flex:1;padding:5px 2px;min-width:0;font-variant-numeric:tabular-nums}
+/* Seven narrow segments in a row: the stand's white pill needs a hairline to read clearly */
+.b-cols .seg button[aria-pressed="true"]{box-shadow:inset 0 0 0 1px #cfd8dd,0 1px 2px #00000014}
+.b-hint-inline{font:400 12px/16px "Inter";color:#8e9aa4}
+.b-item select:focus-visible,.b-title:focus-visible,.b-tools button:focus-visible,.b-cols button:focus-visible,.btn-ghost:focus-visible{outline:2px solid #004c50;outline-offset:1px}
+.btn-ghost{height:32px;padding:0 12px;border:1px solid #d3dade;border-radius:8px;background:#fff;font:500 13px "Inter";color:#39444c;cursor:pointer}
+/* The stand's own control (Page builder → “Reset to sample”), not a C3 component:
+   same pill shape as every C3Button */
+.btn-ghost{border-radius:var(--c3-st-selectable-borderRadius-size-pill)}
+.b-empty{margin:0;padding:16px;background:#f7f9fa;border-radius:10px;color:#75828b;grid-column:1/-1}
+.b-empty--page{text-align:center;padding:64px 16px}
+.b-page{display:flex;flex-direction:column}
+/* ---------- Banner playground ---------- */
+.bn-grid{display:flex;flex-wrap:wrap;gap:24px 24px;align-items:flex-start}
+.bn-grid .cell{flex:none}
+#view-banner .panel{position:sticky;top:49px;z-index:5}
+
+/* ---------- Checkout (adaptive page, full width) ---------- */
+.co-bar{max-width:1520px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.co-bar__meta{font:500 12px/16px "Inter";color:#5b6872}
+.co-bar__sp{flex:1}
+.co-bar__open{display:inline-flex;align-items:center;text-decoration:none}
+.co-stage{margin:0 16px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 2px #0000000d}
+.co-stage iframe{border:0;display:block;margin:0 auto;transform-origin:top left;background:#fff}
+/* Note shown when the sidebar is deliberately absent (collapsed state).
+   The stage clips its iframe, so the note floats above it instead. */
+#mbStage{position:relative}
+.mb-note{position:absolute;inset-block-start:24px;inset-inline-start:24px;max-width:520px;margin:0;
+  font:400 13px/20px "Inter";color:#5b6872}
+.co-notes{max-width:1520px;margin:16px auto 48px;padding:0 16px;color:#39444c}
+.co-notes summary{cursor:pointer;font:600 13px/20px "Inter";color:#5b6872}
+.co-notes__in{background:#fff;border-radius:12px;padding:12px 16px;margin-top:8px;max-width:900px}
+.co-notes__in p{margin:0 0 8px}
+.co-notes code{font:500 12px/16px ui-monospace,Menlo,monospace;background:#eef1f3;border-radius:4px;padding:1px 5px}
+
+/* header stand switches */
+.hd-sw{display:inline-flex;align-items:center;gap:6px;font:500 13px/20px "Inter";color:#39444c;cursor:pointer}
+.hd-sw input{accent-color:#004c50;margin:0}
+
+/* ---------- Hero banner (Figma: Promo Carousel → Promo Banner, 1800 × 476) ---------- */
+/* Every colour, radius and type step comes from @coralclub/c3 tokens; the pill CTA and
+   the badges are the C3 Button / C3 Badge primitives, not local look-alikes. */
+.hero-host{container-type:inline-size;container-name:hero;width:100%}
+.hero{position:relative;display:flex;align-items:center;box-sizing:border-box;isolation:isolate;
+  min-height:476px;padding:40px 10% 64px;overflow:hidden;
+  background-color:rgba(var(--c3-st-content-background-color-neutral-mute), 1)}
+.hero__media{position:absolute;inset:0;z-index:0}
+.hero__media img{display:block;width:100%;height:100%;object-fit:cover}
+.hero__media::after{content:"";position:absolute;inset:0;
+  background-color:rgba(var(--c3-st-content-background-color-neutral-mute), .18)}
+.hero__content{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;
+  gap:32px;width:min(792px,100%);min-height:372px;box-sizing:border-box}
+.hero__badges{display:flex;flex-wrap:wrap;gap:6px}
+.hero__badges .c3-badge{border-color:transparent}   /* the mockup shows no badge outline */
+.hero__cta{display:flex;flex-direction:column;align-items:flex-start;gap:32px}
+.hero .hero__title{margin:0;max-width:680px;text-wrap:balance;
+  /* the stand's .block h2 rule (0,1,1) would otherwise win over .c3-font--* (0,1,0) */
+  font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-600);
+  line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);
+  color:rgba(var(--c3-st-content-foreground-color-neutral-invert-primary), .94)}
+.hero__btn.c3-button{border-radius:var(--c3-st-selectable-borderRadius-size-pill)}
+.hero__btn:focus-visible{outline:2px solid rgba(var(--c3-st-content-foreground-color-neutral-invert-primary), 1);outline-offset:3px}
+.hero__dots{position:absolute;left:0;right:0;bottom:24px;z-index:2;display:flex;justify-content:center;gap:12px;padding:4px 6px}
+.hero__dot{width:8px;height:8px;padding:0;border:0;border-radius:var(--c3-st-selectable-borderRadius-size-pill);
+  cursor:pointer;transition:opacity .2s;
+  background-color:rgba(var(--c3-st-content-foreground-color-neutral-invert-primary), .94);opacity:.35}
+.hero__dot[aria-current="true"]{opacity:1}
+.hero__dot:focus-visible{outline:2px solid rgba(var(--c3-st-content-foreground-color-neutral-invert-primary), 1);outline-offset:2px}
+/* Down-scale the type through the c3-font variables themselves, so the step stays token-driven:
+   heading--xl (40/48) → heading--md (32/40) → heading--xs (24/32). */
+@container hero (max-width:1279px){
+  .hero{min-height:0;padding:32px 6% 56px}
+  .hero__content{min-height:0;gap:24px}
+  .hero .hero__title{--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-200);
+    --sys-line-height:var(--c3-ot-typography-lineHeight-250)}
+}
+@container hero (max-width:767px){
+  .hero{align-items:flex-end;padding:24px 20px 56px;min-height:380px}
+  .hero__content{width:100%;gap:20px}
+  .hero .hero__title{max-width:none;
+    --sys-font-size:var(--c3-ot-typography-fontSize-size-scale-150);
+    --sys-line-height:var(--c3-ot-typography-lineHeight-200)}
+  .hero__btn.c3-button{--sys-height:48px;height:var(--sys-height)}
+}
+
+/* ---------- Hero playground ---------- */
+/* A full-height sandbox: the window minus the app chrome. Nothing inside it
+   scrolls; the preview is scaled down to fit instead. */
+.hero-sandbox{display:flex;flex-direction:column;min-height:0;
+  height:calc(100dvh - var(--sandbox-chrome,102px));overflow:hidden}
+.hero-sandbox__bar{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;
+  padding:6px 12px;background:#fff;border-bottom:1px solid #e6eaed}
+.hero-sandbox__bar h1{font-size:14px}
+.hero-sandbox__bar .seg button{padding:4px 8px;font-size:12px;line-height:16px}
+.hero-sandbox__bar h1{margin:0;font:600 16px/22px "Inter";color:#1b1f22}
+.hero-sandbox__bar .grp{display:flex;align-items:center;gap:8px}
+.hero-sandbox__bar .grp b{font:500 12px/16px "Inter";color:#5b6872;white-space:nowrap}
+.hero-sandbox__meta{margin-left:auto;font:500 12px/16px "Inter";color:#5b6872;white-space:nowrap}
+
+/* the stage is the only scroll container, and it is centred */
+.hero-sandbox__stage{flex:1;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;background:#eef1f3}
+.hero-sandbox__frame{position:relative;flex:none;line-height:0}
+.hero-sandbox__frame iframe{display:block;border:0;background:#fff;transform-origin:top left}
+
+/* page builder: site header on top of the page */
+/* The real Shop header, embedded as header.html?embed=1. The slot keeps the header's own
+   height so the page below never jumps; the frame is absolute inside it and grows over the
+   page while a menu or the search is open (header.html reports its height via postMessage). */
+.b-head{position:sticky;top:0;z-index:6;height:105px}
+/* Transparent, not white: the header paints its own surface, and a white frame would turn
+   the search scrim opaque instead of letting the page show through it. */
+.b-head iframe{position:absolute;left:0;top:0;width:100%;height:105px;border:0;display:block;background:transparent;color-scheme:normal}
+/* The scrolled shadow is drawn by the component, but it falls outside a frame that is only
+   as tall as the header and gets clipped there. The slot mirrors it instead. */
+.b-head.is-scrolled{box-shadow:0 2px 8px #04080d14,0 2px 2px #04080d14}
+/* The stage clips the scaled preview, but `overflow:hidden` would make it a scroll
+   container — the sticky header would then scroll away with the page instead of
+   parking under the tab bar. `clip` clips without creating one. */
+#view-page .stage{overflow:clip}
+
+/* Footer: the same component at the end of the page, so the page closes the way the
+   real one does and the gutter can be checked against the blocks above it. */
+.b-foot{position:relative;margin-top:16px}
+.b-foot iframe{display:block;width:100%;border:0;background:#fff;color-scheme:normal}
+
+/* ============================================================
+   BACK OFFICE LAYOUT — menu bar + header + content (+ mobile tab bar)
+   Source: Figma "Шаблоны и компоненты", page "Лэйауты":
+     • "Back Office: 1440+ (Main+Side)" (353:119905) — horizontal: menu 284 +
+       column (header and content in ONE box, 36 px padding, 0 gap);
+     • "Back Office: tablet 1024" (9:8784) / "tablet 768" (4:4599) — vertical,
+       NO sidebar: header on top (burger opens the menu), content below;
+     • "Back Office: 360+" (507:80720) — vertical: mobile header, content, tab bar.
+   Only the ARRANGEMENT comes from the mockups; the blocks are the stand's own pages.
+   ============================================================ */
+.bol{position:relative;display:flex;align-items:stretch;height:var(--bol-h,760px);overflow:hidden;background:#fff}
+/* Menu Bar: HUG in Figma (284 open / 84 collapsed), so the column follows the menu */
+.bol__aside{flex:none;width:284px;display:flex;min-height:0;border-right:1px solid #e5ecf1;
+  transition:width .2s ease}
+.bol__aside iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.bol--rail .bol__aside{width:84px}
+/* Right column: header on top of content, gap 0 — they share the same box (pad 0/36/24/36) */
+.bol__main{flex:1;min-width:0;display:flex;flex-direction:column;padding:0 36px 24px}
+.bol__head{flex:none}
+/* Height is synced from the frame's own content (52 px tablet / 80 px desktop) */
+.bol__head iframe{display:block;width:100%;height:52px;border:0;background:#fff}
+/* Content fills the rest and scrolls itself: no card, no radius, no extra padding */
+.bol__body{flex:1;min-height:0;overflow:auto;background:#fff}
+.bol__body iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+@media (min-width:1280px){ .bol__head iframe{height:80px} }
+/* Below 1280 there is no sidebar: the tablet composition opens the menu from the
+   burger. Below 1024 the mobile composition adds the tab bar and drops the padding. */
+@media (max-width:1279px){
+  .bol{flex-direction:column}
+  .bol__aside{display:none}
+  /* Планшет и мобильный: боковое поле несёт контент, а не колонка — так шапка
+     остаётся во всю ширину со своими внутренними отступами (мобильный макет:
+     Container pad 0/16/0/8), а контент получает 16 px, как блоки header-page
+     мобильного макета (pad 8/16/8/16). */
+  .bol__main{padding:0}
+}
+/* Below 1280 the menu is not a column but a slide-over drawer opened by the header's
+   burger (the tablet mockup keeps the burger and no permanent sidebar). */
+.bol__scrim{position:absolute;inset:0;z-index:5;background:rgb(9 22 32 / .45);
+  opacity:0;pointer-events:none;transition:opacity .2s ease}
+.bol--drawer .bol__scrim{opacity:1;pointer-events:auto}
+@media (max-width:1279px){
+  .bol--drawer .bol__aside{display:flex;position:absolute;z-index:6;inset-block:0;
+    inset-inline-start:0;width:284px;box-shadow:0 8px 32px rgb(9 22 32 / .22)}
+  .bol--drawer.bol--rail .bol__aside{width:84px}
+}
+@media (max-width:1023px){
+}

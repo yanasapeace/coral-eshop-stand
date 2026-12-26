@@ -1,0 +1,2 @@
+PROBE_ERROR: {"exceptionId":1,"text":"Uncaught","lineNumber":21,"columnNumber":136,"scriptId":"3","exception":{"type":"object","subtype":"error","className":"SyntaxError","description":"SyntaxError: Unexpected token ')'","objectId":"6394434604223122217.2.2"}}
+saved .work/product-real/last-index-1440.png

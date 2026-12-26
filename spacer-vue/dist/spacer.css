@@ -1,0 +1,64 @@
+/* RFD Product Page — Spacer, Figma component set 1:1958 (instance 11793:117996).
+   Styling belongs to the component. The page only supplies the stand's section. */
+.rfd-spacer-frame { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--c3-st-global-distance-space-stack-2xl); min-width: 0; }
+.rfd-spacer-stage { display: flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box; width: var(--c3-ot-dimension-400); height: var(--c3-ot-dimension-400); padding: var(--c3-ot-dimension-300); border-radius: var(--c3-st-selectable-borderRadius-size-md); background: rgb(var(--c3-ot-light-semantic-color-slate-100)); color: rgb(var(--c3-st-content-foreground-color-neutral-primary)); }
+.rfd-spacer-stage--vertical { width: calc(var(--c3-ot-dimension-400) + var(--c3-ot-dimension-150) + var(--c3-ot-dimension-24)); }
+.rfd-spacer { position: relative; flex: none; }
+.rfd-spacer--horizontal { width: 10px; }
+.rfd-spacer--vertical { height: 10px; }
+.rfd-spacer--cell.rfd-spacer--horizontal { height: var(--size); }
+.rfd-spacer--cell.rfd-spacer--vertical { width: var(--size); }
+.rfd-spacer .rfd-spacer__hairline { position: absolute; display: block; min-height: var(--c3-ot-dimension-6); background: rgb(var(--c3-st-content-border-color-neutral-onsubtle)); }
+.rfd-spacer--horizontal .rfd-spacer__hairline { inset-inline: 0; height: var(--c3-ot-dimension-6); }
+.rfd-spacer--vertical .rfd-spacer__hairline { inset-block: 0; width: var(--c3-ot-dimension-6); height: 100%; }
+.rfd-spacer .rfd-spacer__tint { display: block; flex: none; background-color: rgb(var(--c3-ot-light-semantic-color-alpha-slate-60) / .12); background-image: none; }
+.rfd-spacer-caption { display: flex; flex-direction: column; align-items: center; gap: var(--c3-st-global-distance-space-stack-xs); color: rgb(var(--c3-st-content-foreground-color-neutral-secondary)); text-align: center; }
+.rfd-spacer-caption__measure { font-family: var(--c3-ot-typography-fontFamily-base),sans-serif; font-size: var(--c3-ot-typography-fontSize-size-scale-87); line-height: var(--c3-ot-typography-lineHeight-100); font-weight: var(--c3-ot-typography-fontWeight-500); }
+.rfd-spacer-caption__type { font-family: var(--c3-ot-typography-fontFamily-base),sans-serif; font-size: var(--c3-ot-typography-fontSize-size-scale-75); line-height: var(--c3-ot-typography-fontSize-size-scale-100); }
+
+/* The properties panel and its samples live on the component stand. */
+.rfd-freeform { background: rgb(var(--c3-st-content-background-color-default-solid-normal)); color: rgb(var(--c3-st-content-foreground-color-neutral-primary)); min-height: 100vh; box-sizing: border-box; font-family: var(--c3-ot-typography-fontFamily-base),sans-serif; font-size: var(--c3-ot-typography-fontSize-size-scale-100); line-height: var(--c3-ot-typography-lineHeight-150); }
+.rfd-freeform *.rfd-spacer-stage { background: rgb(var(--c3-ot-light-semantic-color-slate-100)); }
+.rfd-freeform__shell { width: min(100% - var(--c3-ot-dimension-300), 880px); margin-inline: auto; padding-block: var(--c3-ot-dimension-300) var(--c3-ot-dimension-600); box-sizing: border-box; }
+.rfd-freeform__mast { display: flex; align-items: center; justify-content: space-between; gap: var(--c3-st-global-distance-space-inline-4xl); margin-bottom: var(--c3-ot-dimension-200); }
+.rfd-freeform__mast a { color: rgb(var(--c3-st-action-foreground-color-primary-normal)); text-decoration: underline; text-underline-offset: 2px; }
+.rfd-freeform h1 { font-size: var(--c3-ot-typography-fontSize-size-scale-200); line-height: var(--c3-ot-typography-lineHeight-250); margin: 0 0 var(--c3-ot-dimension-100); }
+.rfd-freeform__intro { margin: 0; max-width: 70ch; color: rgb(var(--c3-st-content-foreground-color-neutral-secondary)); }
+.rfd-freeform__playground { display: grid; grid-template-columns: 1fr 1fr; gap: var(--c3-ot-dimension-150); align-items: stretch; margin-block: var(--c3-ot-dimension-300); }
+.rfd-freeform__panel { box-sizing: border-box; padding: var(--c3-ot-dimension-200); border: 1px solid rgb(var(--c3-st-content-border-color-neutral-onsubtle)); border-radius: var(--c3-st-selectable-borderRadius-size-lg); background: rgb(var(--c3-st-content-background-color-default-solid-normal)); min-width: 0; }
+.rfd-freeform__title { margin: 0 0 var(--c3-ot-dimension-175); font-size: var(--c3-ot-typography-fontSize-size-scale-100); line-height: var(--c3-ot-typography-lineHeight-150); }
+.rfd-spacer-props { display: flex; flex-direction: column; gap: var(--c3-ot-dimension-175); }
+.rfd-spacer-props__row { display: flex; flex-direction: column; gap: var(--c3-ot-dimension-75); min-width: 0; }
+.rfd-spacer-props__row:first-child { padding-bottom: var(--c3-ot-dimension-100); border-bottom: 1px solid rgb(var(--c3-st-content-border-color-neutral-onsubtle)); }
+.rfd-spacer-props__label { color: rgb(var(--c3-st-content-foreground-color-neutral-secondary)); font-size: var(--c3-ot-typography-fontSize-size-scale-87); line-height: var(--c3-ot-typography-lineHeight-100); }
+#spacerProps .c3-segmentControl { padding: 0; }
+.rfd-freeform__output { border-radius: var(--c3-st-selectable-borderRadius-size-lg); margin-bottom: var(--c3-ot-dimension-300); }
+.rfd-freeform__output .rfd-spacer-stage { margin-inline: auto; }
+.rfd-freeform__code { margin: var(--c3-ot-dimension-200) 0 0; color: rgb(var(--c3-st-content-foreground-color-neutral-secondary)); font: var(--c3-ot-typography-fontSize-size-scale-87)/var(--c3-ot-typography-lineHeight-150) ui-monospace,Menlo,monospace; overflow-wrap: anywhere; }
+.rfd-freeform__matrix { display: flex; flex-direction: column; gap: var(--c3-ot-dimension-175); margin-top: var(--c3-ot-dimension-200); }
+.rfd-spacer-matrix__group { box-sizing: border-box; min-width: 0; padding: var(--c3-ot-dimension-200); border: 1px solid rgb(var(--c3-st-content-border-color-neutral-onsubtle)); border-radius: var(--c3-st-selectable-borderRadius-size-lg); background: rgb(var(--c3-st-content-background-color-default-solid-normal)); }
+.rfd-spacer-matrix__title { margin: 0; font-size: var(--c3-ot-typography-fontSize-size-scale-112); line-height: var(--c3-ot-typography-lineHeight-150); }
+.rfd-spacer-matrix__note { margin: var(--c3-ot-dimension-50) 0 var(--c3-ot-dimension-175); color: rgb(var(--c3-st-content-foreground-color-neutral-secondary)); font-size: var(--c3-ot-typography-fontSize-size-scale-87); }
+.rfd-spacer-matrix__cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(65px,1fr)); gap: var(--c3-ot-dimension-200) var(--c3-ot-dimension-100); align-items: start; }
+.rfd-spacer-matrix__card { min-width: 0; }
+.rfd-spacer-matrix__card .rfd-spacer-stage { width: var(--c3-ot-dimension-400); max-width: 100%; height: var(--c3-ot-dimension-400); padding: var(--c3-ot-dimension-150); }
+.rfd-spacer-matrix__card .rfd-spacer-stage--vertical { width: 90px; }
+.rfd-spacer .rfd-spacer__hairline { min-height: var(--c3-ot-dimension-6); }
+.rfd-spacer--vertical .rfd-spacer__hairline { min-height: 100%; min-width: var(--c3-ot-dimension-6); }
+#spacerProps [class*='horizontalScroll'] { box-sizing: border-box; width: 100%; max-width: 100%; }
+#spacerProps [class*='horizontalScroll'] > * { flex: 1 0 auto; }
+#spacerProps [role='tab'] { min-width: var(--c3-ot-dimension-350); }
+html:not(.c3-dark) .rfd-spacer-stage { background: rgb(var(--c3-ot-light-semantic-color-slate-100)); }
+html.c3-dark .rfd-spacer-stage { background: rgb(32 42 50); color: rgb(var(--c3-st-content-foreground-color-neutral-primary)); }
+.rfd-spacer-matrix__group { background-color: rgb(var(--c3-st-content-background-color-default-solid-normal)); }
+.rfd-spacer-matrix__card .rfd-spacer-frame { gap: var(--c3-ot-dimension-75); }
+.rfd-spacer-matrix__card .rfd-spacer-caption__type { display: none; }
+.rfd-freeform a:focus-visible, .rfd-freeform button:focus-visible { outline: 2px solid rgb(var(--c3-st-action-foreground-color-primary-normal)); outline-offset: 2px; }
+@media (max-width: 600px) {
+  .rfd-freeform__shell { width: calc(100% - var(--c3-ot-dimension-300)); padding-block: var(--c3-ot-dimension-200) var(--c3-ot-dimension-300); }
+  .rfd-freeform__playground { grid-template-columns: minmax(0,1fr); }
+  .rfd-freeform__mast { font-size: var(--c3-ot-typography-fontSize-size-scale-87); }
+  .rfd-freeform__panel { padding: var(--c3-ot-dimension-150); }
+  .rfd-spacer-props { gap: var(--c3-ot-dimension-100); }
+}
+@media (prefers-reduced-motion: reduce) { .rfd-freeform *, .rfd-spacer * { scroll-behavior: auto; transition: none; } }

@@ -1,0 +1,340 @@
+.stories {
+  /* How far the row bleeds past its own box, and therefore how much the scroller has
+     to hand back as inline padding for the circles to land on the page gutter. Named,
+     because the same number is used in two places and they must agree. */
+  --stories-bleed: var(--c3-st-global-distance-space-inline-2xl);
+  margin-inline: calc(-1 * var(--stories-bleed));
+  margin-block: var(--c3-st-global-distance-space-stack-none);
+  container-type: inline-size;
+  container-name: stories;
+}
+/* The row bleeds 16px out on each side, and the scroller has to be allowed to
+   reach into that bleed. `overflow:hidden` here (as the site has it) clips the
+   track at the container's padding box, so the last 16px of the last circle can
+   never be scrolled to — at 390px that left the final card ~118px short. The
+   clipping is the scroller's own job: it already hides its scrollbar, and the
+   neighbouring content is what the bleed is for. */
+.stories__preview { position: relative; }
+.stories__track { display: flex; padding-top: var(--c3-st-global-distance-space-stack-md); }
+/* The arrows, from the mockup's own `Section Arrow` (Rich components 2364:9547,
+   State=Hover): `Button Outline`, Size=xs, Intent=Neutral, Icon=Only — a 36x36
+   outlined round button carrying a 20px `chevron-left` / `chevron-right`.
+   They sit 44px in from each edge of the row and vertically centred on the circle
+   band (the mockup's `Section Arrows` is a 48px band starting at y=16 of the 104px
+   row), not on the whole card. */
+.stories__nav {
+  z-index: 1;
+  position: absolute;
+  display: none;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: var(--c3-st-global-distance-space-inset-7xl);
+  height: var(--c3-st-global-distance-space-inset-7xl);
+  padding: 0;
+  border-width: 1px;
+  border-style: solid;
+  border-color: rgba(var(--c3-st-action-foreground-color-neutral-normal), var(--c3-st-action-foreground-color-neutral-normal-opacity, 1));
+  background-color: rgba(var(--c3-st-content-background-color-default-subtle-normal), var(--c3-st-content-background-color-default-subtle-normal-opacity, 1));
+  border-radius: 50%;
+  cursor: pointer;
+  /* Centred on the circle, not on the card. Inside the scroller the circle's middle
+     is 4px of ring padding plus half of the 80px circle = 44px down; the control is
+     36px tall, so its top works out at 26px. The C3 scale has no 26px step (20, then
+     24, then 28), so the nearest step is used and the arrow is centred on the circle
+     to within those 2px, with no off-scale value. */
+  top: var(--c3-st-global-distance-space-inset-4xl);
+}
+/* The mockup insets the pair 44px from the row's edges. That is not a step on the
+   C3 scale (which runs 40 then 48), so the nearest step is used rather than an
+   off-scale value. */
+.stories__nav--prev { inset-inline-start: var(--c3-st-global-distance-space-inset-8xl); }
+.stories__nav--next { inset-inline-end: var(--c3-st-global-distance-space-inset-8xl); }
+@container stories (min-width: 768px) { .stories__nav { display: flex; } }
+.stories__nav[hidden] { display: none; }
+.stories__scroller {
+  display: flex;
+  /* 16px between circles on the narrow platforms — the mockup's Platform=Mobil
+     Stories Carousel steps 16 → 124 → 232 with 92px items, i.e. exactly 16. */
+  gap: var(--c3-st-global-distance-space-inline-2xl);
+  overflow-x: auto;
+  /* The scroller clips on both axes (it has to, to scroll), so the hover ring — drawn
+     on the circle's ::before, 4px outside it — needs that much room or it is cut at
+     the top and on the right, where the row is flush with its own box. Vertical only
+     for the ring; the inline padding goes back to the page gutter, because the row
+     bleeds by the gutter below and has to bring the circles back to it (the mockup's
+     mobile row is `padding: 0 16px` with its first item on x=16). */
+  padding-block: var(--c3-st-global-distance-space-inset-xs);
+  padding-inline: calc(var(--stories-bleed) + var(--c3-st-global-distance-space-inset-xs));
+  /* the row is inset by the ring's own 4px, so the bleed below is widened to match */
+  margin-inline: calc(-1 * var(--c3-st-global-distance-space-inset-xs));
+  /* The snap line has to follow the padding, or `x mandatory` snaps the first slide to
+     the box edge and silently scrolls the padding away: the row then sat 20px left of
+     the gutter with scrollLeft already at 20 on load. The C3 library's own
+     HorizontalScroll carries the same pairing. */
+  scroll-padding-inline: calc(var(--stories-bleed) + var(--c3-st-global-distance-space-inset-xs));
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+}
+.stories__scroller::-webkit-scrollbar { display: none; }
+.stories__slide { flex: 0 0 auto; scroll-snap-align: start; width: 92px; }
+.stories__scroller--grid { flex-wrap: wrap; overflow: visible; scroll-snap-type: none; }
+
+.stories-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--c3-st-global-distance-space-stack-md);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
+.stories-card__wrapper, .stories-card__image { display: flex; position: relative; justify-content: center; align-items: center; }
+.stories-card__image::before {
+  content: "";
+  display: none;
+  position: absolute;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  border-width: 1px;
+  border-style: solid;
+  border-color: rgba(var(--c3-st-content-border-color-neutral-explicit), var(--c3-st-content-border-color-neutral-explicit-opacity, 1));
+  border-radius: 50%;
+}
+.stories-card:hover .stories-card__image::before { display: block; }
+.stories-card:focus-visible { outline: none; }
+.stories-card:focus-visible .stories-card__image::before { display: block; }
+.stories-card:hover .stories-card__name { text-decoration: underline; }
+.stories-card__icon {
+  border-width: 1px;
+  border-style: solid;
+  border-color: rgba(var(--c3-st-content-border-color-default-normal), var(--c3-st-content-border-color-default-normal-opacity, 1));
+}
+.stories-card__name { white-space: nowrap; text-overflow: ellipsis; text-align: center; overflow: hidden; max-width: 92px; }
+.stories-card--is-card {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--c3-st-global-distance-space-inline-md);
+  color: rgba(var(--c3-st-content-foreground-color-neutral-invert-primary), var(--c3-st-content-foreground-color-neutral-invert-primary-opacity, 1));
+}
+.stories-card--is-card .stories-card__name { overflow: unset; max-width: none; }
+
+.stories-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100vw;
+  height: 100dvh;
+  background-color: rgba(var(--c3-st-content-background-color-default-subtle-invert), var(--c3-st-content-background-color-default-subtle-invert-opacity, 1));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.stories-modal[hidden] { display: none; }
+.stories-modal__stage { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.stories-slider { position: relative; width: 100%; height: 100%; }
+.stories-slider__wrapper {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  /* Swiper centres the active slide by translating the whole track; this component
+     does the same, and transform is the property it writes. */
+  transition: transform 0.3s;
+  will-change: transform;
+}
+.stories-slider__slide {
+  flex-shrink: 0;
+  display: flex;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition-property: width, height, margin-inline;
+  transition-duration: 0.3s;
+  /* On a phone a story is full-screen: the card fills the viewport and there is no
+     neighbour peeking at the sides, which is what the mockup's Platform=Mobile
+     variant shows. The site instead keeps the desktop card (333 x 592) on mobile
+     too, so it floats in the middle of the screen with the page visible around it. */
+  width: 100%;
+  height: 100%;
+  margin-inline: 0;
+}
+.stories-slider__slide--active { cursor: auto; }
+/* From the tablet step the site's geometry is kept: the active card is 416 x 740,
+   its neighbours 333 x 592 and dimmed, so the row reads as a carousel. The viewer
+   is a fixed overlay, outside the row's container, so the breakpoint here is the
+   viewport's own — which is what the site reads too. */
+@media (min-width: 768px) {
+  .stories-slider__slide {
+    margin-inline: var(--c3-st-global-distance-space-inline-3xl);
+    width: 333px;
+    height: 592px;
+  }
+  .stories-slider__slide--active { width: 416px; height: 740px; }
+}
+
+.stories-item {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: transparent;
+  /* full-screen on a phone: no rounding and no dimmed neighbour beside it */
+  border-radius: 0;
+}
+@media (min-width: 768px) {
+  .stories-item { border-radius: var(--c3-st-selectable-borderRadius-size-md); }
+}
+.stories-item__overlay {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(var(--c3-st-content-background-color-neutral-mute), var(--c3-st-content-background-color-neutral-mute-opacity, 1));
+  box-shadow: var(--c3-st-elevation-onLight-down-md);
+  transition: 0.3s;
+}
+.stories-item:hover .stories-item__overlay { background-color: rgba(var(--c3-st-content-background-color-neutral-subtle), var(--c3-st-content-background-color-neutral-subtle-opacity, 1)); }
+.stories-slider__slide--active .stories-item__overlay { opacity: 0; visibility: hidden; }
+.stories-item__card { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.stories-item-story {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 0.5625 / 1;
+  opacity: 0;
+  transition-property: opacity;
+  transition-duration: 0.5s;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+}
+.stories-item-story--active { opacity: 1; }
+.stories-item-story__image, .stories-item-story__image img {
+  position: absolute; top: 0; inset-inline-start: 0; width: 100%; height: 100%;
+}
+.stories-item-story__image img { object-fit: cover; }
+.stories-item__video { position: absolute; top: 0; inset-inline-start: 0; width: 100%; height: 100%; object-fit: cover; display: flex; }
+.stories-item-story__content { width: 100%; height: 100%; }
+
+.stories-item-content { width: 100%; height: 100%; }
+.stories-item-content__overlay { position: absolute; inset-inline-start: 0; width: 100%; height: 280px; visibility: visible; transition: 0.3s; }
+.stories-item-content__overlay--top { top: 0; height: 130px; background: linear-gradient(rgb(7 18 27 / 0.255) 15.38%, rgb(7 18 27 / 0) 80%); }
+.stories-item-content__overlay--bottom { bottom: 0; background: linear-gradient(179.73deg, rgb(7 18 27 / 0) 8.05%, rgb(7 18 27 / 0.408) 59.33%); }
+/* The mockup's Content is a Header and a Footer, not one padded box:
+     Header  pad 24 all round, gap 8
+     Footer  pad 24 sides, 48 at the BOTTOM  (Platform=Mobil, node 2500:7615)
+   so the bottom block carries the extra 48px, and the title, the text and the
+   button are 24px apart inside it. */
+.stories-item-content__wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: var(--c3-st-global-distance-space-inset-4xl);
+  color: rgba(var(--c3-st-content-background-color-default-solid-normal), var(--c3-st-content-background-color-default-solid-normal-opacity, 1));
+  display: flex;
+  flex-direction: column;
+}
+.stories-item-content__spacer { flex: 1 1 auto; }
+.stories-item-content__title { margin-bottom: var(--c3-st-global-distance-space-stack-4xl); }
+.stories-item-content__description { margin-top: 0; }
+.stories-item-content__button { margin-top: var(--c3-st-global-distance-space-stack-4xl); }
+@media (max-width: 767px) {
+  .stories-item-content__wrapper { padding-bottom: var(--c3-st-global-distance-space-inset-9xl); }
+}
+.stories-item-interaction { position: absolute; top: 0; inset-inline-start: 0; width: 100%; height: 100%; }
+.stories-item-interaction__prev, .stories-item-interaction__next {
+  position: absolute; top: 0; width: 50%; height: 100%; background: none; border: 0; padding: 0;
+}
+.stories-item-interaction__prev { inset-inline-start: 0; }
+.stories-item-interaction__next { inset-inline-end: 0; }
+.stories-item__info {
+  position: absolute;
+  top: var(--c3-st-global-distance-space-stack-4xl);
+  z-index: 1;
+  width: 100%;
+  padding-block: var(--c3-st-global-distance-space-stack-none);
+  padding-inline: var(--c3-st-global-distance-space-inline-4xl);
+}
+.stories-item__pagination { margin-bottom: var(--c3-st-global-distance-space-stack-md); }
+/* The header row: the circle + name on the left, the close control on the right,
+   8px apart — the mockup's Title row with its Button Secondary beside it. */
+.stories-item__titlerow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--c3-st-global-distance-space-inline-md);
+}
+/* The close control, in both placements the mockup gives it.
+   DSGN — E-shop 2.0 (2830:98129, the 1440+ viewer) and Rich components
+   (2500:7615, Platform=Mobil) specify the same thing:
+     Button Secondary · Size=x · Intent=Neutral · Icon=Only — 32x32,
+     a subtle white-tinted disc (fill: white at 5%) carrying a white `x-md`.
+   No border ring. The glyph is an icon mask, so it is painted by inheriting the
+   control's colour; the `--sys-color` chain the C3 button uses would paint it with
+   the light-surface ink instead — a dark cross on a dark viewer. */
+.stories-item__close,
+.stories-modal__closeBtn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--c3-st-global-distance-space-inset-6xl);
+  height: var(--c3-st-global-distance-space-inset-6xl);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgb(255 255 255 / 0.05);
+  color: rgb(255 255 255);
+  cursor: pointer;
+}
+/* the mask takes the control's own colour */
+.stories-item__close .c3-icon__icon,
+.stories-modal__closeBtn .c3-icon__icon { background-color: currentColor; }
+.stories-item__close:hover,
+.stories-modal__closeBtn:hover { background-color: rgb(255 255 255 / 0.12); }
+.stories-item__close:focus-visible,
+.stories-modal__closeBtn:focus-visible {
+  outline: 2px solid rgb(255 255 255 / 0.9);
+  outline-offset: 2px;
+}
+/* Mobile: the close lives in the card's header row (the mockup's Platform=Mobil).
+   Desktop: it moves to the top-right of the screen (the mockup's 1440+ viewer). */
+.stories-modal__close { display: none; }
+@media (min-width: 768px) {
+  .stories-modal__close {
+    display: block;
+    position: absolute;
+    top: var(--c3-st-global-distance-space-stack-4xl);
+    inset-inline-end: var(--c3-st-global-distance-space-inline-4xl);
+    z-index: 2;
+  }
+  .stories-item__close { display: none; }
+}
+.stories-item-pagination { display: flex; gap: var(--c3-st-global-distance-space-inline-xs); width: 100%; }
+.stories-item-pagination__item { position: relative; height: 3px; width: 100%; }
+.stories-item-pagination__overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--c3-st-selectable-borderRadius-size-x);
+  background-color: rgba(var(--c3-st-content-background-color-neutral-mute), var(--c3-st-content-background-color-neutral-mute-opacity, 1));
+}
+.stories-item-pagination__overlay--white { background-color: rgba(var(--c3-st-content-background-color-default-solid-normal), var(--c3-st-content-background-color-default-solid-normal-opacity, 1)); }
+.stories-item-pagination__item--current .stories-item-pagination__overlay { transition: 0.1s linear; }
+.stories-item-pagination__item--video .stories-item-pagination__overlay { transition: 0.3s linear; }
+
+/* the stand's own frame around the block — the host is separate from the
+   container on purpose, or the block's @container queries would never match */
+/* the stand's own device frame around the block. `.st-host` is a separate element
+   from the container inside it on purpose: a container must not match its own
+   query, or every breakpoint inside the block would silently die. */

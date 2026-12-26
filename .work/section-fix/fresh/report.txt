@@ -1,0 +1,33 @@
+response status { 'section-component.css': 200, 'section-component.js': 200 } {"w":1440,"cols":["mpAnyDetox","mpAnyBenefits","mpAnyHeart","mpBenefits"]}
+ma 1440 mpAnyPromotions          mode=true  rows=1 tracks=36 width=292.00 gap=24 image={"w":292,"h":140,"bottomGap":22,"box":229}
+ma 1440 mpBestsellers            mode=true  rows=1 tracks=12 width=292.00 gap=24 image={"w":292,"h":140,"bottomGap":22,"box":229}
+main-page.html 1440: [["mpAnyPromotions","gap",24,12],["mpAnyPromotions","overflow/edges",-7584,null,true],["mpAnyPromotions","slider edges",-7584,null,true],["mpBestsellers","slider edges",0,null,true]]
+ma 1280 mpAnyPromotions          mode=true  rows=1 tracks=36 width=262.00 gap=24 image={"w":262,"h":140,"bottomGap":22,"box":229}
+ma 1280 mpBestsellers            mode=true  rows=1 tracks=12 width=262.00 gap=24 image={"w":262,"h":140,"bottomGap":22,"box":229}
+main-page.html 1280: [["mpAnyPromotions","gap",24,12],["mpAnyPromotions","overflow/edges",-6864,null,true],["mpAnyPromotions","slider edges",-6864,null,true],["mpBestsellers","slider edges",0,null,true]]
+ma 1024 mpAnyPromotions          mode=true  rows=1 tracks=12 width=160.00 gap=0 image={"w":160,"h":140,"bottomGap":8,"box":205.703125}
+ma 1024 mpBestsellers            mode=true  rows=1 tracks=12 width=160.00 gap=0 image={"w":160,"h":140,"bottomGap":8,"box":205.703125}
+main-page.html 1024: [["mpAnyPromotions","gap",0,12],["mpAnyPromotions","overflow/edges",0,null,true],["mpAnyPromotions","slider edges",0,null,true],["mpBestsellers","slider edges",0,null,true]]
+ma 768 mpAnyPromotions          mode=true  rows=1 tracks=12 width=160.00 gap=0 image={"w":160,"h":140,"bottomGap":24,"box":205.703125}
+ma 768 mpBestsellers            mode=true  rows=1 tracks=12 width=160.00 gap=0 image={"w":160,"h":140,"bottomGap":24,"box":205.703125}
+main-page.html 768: [["mpAnyPromotions","gap",0,12],["mpAnyPromotions","overflow/edges",0,null,true],["mpAnyPromotions","slider edges",0,null,true],["mpBestsellers","slider edges",0,null,true]]
+ma 390 mpAnyPromotions          mode=true  rows=1 tracks=12 width=160.00 gap=0 image={"w":160,"h":140,"bottomGap":24,"box":205.703125}
+ma 390 mpBestsellers            mode=true  rows=1 tracks=12 width=160.00 gap=0 image={"w":160,"h":140,"bottomGap":24,"box":205.703125}
+main-page.html 390: [["mpAnyPromotions","gap",0,12],["mpAnyPromotions","overflow/edges",0,null,true],["mpAnyPromotions","slider edges",0,null,true],["mpBestsellers","slider edges",0,null,true]]
+response status { 'section-component.css': 200, 'section-component.js': 200 } {"w":390,"cols":["ppCertificates","ppRelated","ppAfterBestsellers","ppAfterBestsellersMore","ppProductsAction","ppProductsActionEnd","ppFaq"]}
+pr 1440 ppAfterBestsellersMore   mode=false rows=3 tracks=12 width=292.00 gap=24 image={"w":292,"h":140,"bottomGap":22,"box":229}
+pr 1440 ppAfterAction            mode=true  rows=1 tracks=36 width=292.00 gap=24 image={"w":292,"h":238,"bottomGap":24,"box":330}
+product-page.html 1440: [["ppAfterBestsellersMore","gap",24,12],["ppAfterAction","slider edges",-7584,null,true]]
+pr 1280 ppAfterBestsellersMore   mode=false rows=4 tracks=12 width=357.33 gap=24 image={"w":357.328125,"h":140,"bottomGap":22,"box":229}
+pr 1280 ppAfterAction            mode=true  rows=1 tracks=36 width=262.00 gap=24 image={"w":262,"h":238,"bottomGap":24,"box":330}
+product-page.html 1280: [["ppAfterBestsellersMore","wrong number of rows/cards",12,4,4,[357.328125,357.328125,357.34375,357.328125,357.328125,357.34375,357.328125,357.328125,357.34375,357.328125,357.328125,357.34375],"357.328px 357.328px 357.344px"],["ppAfterBestsellersMore","gap",24,12],["ppAfterBestsellersMore","track width",[357.328125,357.328125,357.34375,357.328125,357.328125,357.34375,357.328125,357.328125,357.34375,357.328125,357.328125,357.34375]],["ppAfterAction","slider edges",-6864,null,true]]
+pr 1024 ppAfterBestsellersMore   mode=false rows=4 tracks=12 width=320.00 gap=0 image={"w":320,"h":160,"bottomGap":22,"box":411.421875}
+pr 1024 ppAfterAction            mode=true  rows=1 tracks=12 width=160.00 gap=0 image={"w":144,"h":185.140625,"bottomGap":24,"box":185.140625}
+product-page.html 1024: [["ppAfterBestsellersMore","wrong number of rows/cards",12,4,4,[320,320,320,320,320,320,320,320,320,320,320,320],"320px 320px 320px"],["ppAfterBestsellersMore","gap",0,12],["ppAfterBestsellersMore","track width",[320,320,320,320,320,320,320,320,320,320,320,320]],["ppAfterAction","slider edges",2,null,true]]
+pr 768 ppAfterBestsellersMore   mode=false rows=6 tracks=12 width=352.00 gap=0 image={"w":352,"h":152,"bottomGap":24,"box":452.5625}
+pr 768 ppAfterAction            mode=true  rows=1 tracks=12 width=160.00 gap=0 image={"w":144,"h":160,"bottomGap":38,"box":185.140625}
+product-page.html 768: [["ppAfterBestsellersMore","wrong number of rows/cards",12,3,6,[352,352,352,352,352,352,352,352,352,352,352,352],"352px 352px"],["ppAfterBestsellersMore","gap",0,12],["ppAfterBestsellersMore","track width",[352,352,352,352,352,352,352,352,352,352,352,352]],["ppAfterAction","slider edges",2,null,true]]
+pr 390 ppAfterBestsellersMore   mode=false rows=6 tracks=12 width=177.00 gap=0 image={"w":165,"h":152,"bottomGap":24,"box":212.140625}
+pr 390 ppAfterAction            mode=true  rows=1 tracks=12 width=160.00 gap=0 image={"w":148,"h":152,"bottomGap":24,"box":190.28125}
+product-page.html 390: [["ppAfterBestsellersMore","gap",0,12],["ppAfterBestsellersMore","track width",[177,177,177,177,177,177,177,177,177,177,177,177]],["ppAfterBestsellersMore","overflow/edges",2,null,false],["ppAfterAction","slider edges",2,null,true]]
+Runtime errors: []

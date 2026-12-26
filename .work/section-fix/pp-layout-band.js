@@ -1,0 +1,4 @@
+(async()=>{
+ await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+ const s=[...document.querySelectorAll('main > section.mp-sec')].filter(x=>x.querySelector('.sec')).map(x=>{let c=x.querySelector('.sec'),it=c.querySelector('.sec-items'),b=c.getBoundingClientRect(),btn=c.querySelector('.pp-products-action__button'),head=c.querySelector('.c3-section__header .c3-header__label');return {id:x.querySelector('.sec-host').id,title:head?.textContent||null,slider:c.dataset.slider,cols:c.dataset.cols,section:b.toJSON(),cards:it?[...it.children].filter(x=>!x.hidden).length:0,button:btn?{text:btn.textContent.trim(),w:btn.getBoundingClientRect().width,h:btn.getBoundingClientRect().height}:null};});return JSON.stringify({viewport:innerWidth,sections:s});
+})()

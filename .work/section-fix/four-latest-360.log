@@ -1,0 +1,2 @@
+PROBE:"{\"viewport\":360,\"slider\":\"false\",\"cols\":\"4\",\"source\":\"four-cols\",\"grid\":\"64px 64px 64px 64px 64px 64px 64px 64px 64px 64px 64px 64px\",\"flow\":\"column\",\"gap\":24,\"perRow\":12,\"rows\":1,\"columns\":[64,64,64,64,64,64,64,64,64,64,64,64],\"rowSplit\":[[16,104,192,280,368,456,544,632,720,808,896,984],1048],\"expected\":64,\"width\":328,\"contentWidth\":1038,\"overflow\":\"auto\",\"scrollSnap\":\"x mandatory\",\"image\":[64,152],\"cardStyle\":null,\"parentClasses\":\"sec-host mp-section mp-four-cols\"}"
+saved .work/section-fix/four-latest-360.png

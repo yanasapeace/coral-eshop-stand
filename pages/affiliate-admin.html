@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affiliate admin</title>
+<meta name="color-scheme" content="light">
+<meta name="claude:search" content="Affiliate admin — the operators' panel: Applications, Waiting for RAO, Affiliates, Reports, Rates offers gifts.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/700.css">
+<!-- See affiliate-portal.html: the tokens, then the affiliate screens' stylesheet. -->
+<link rel="stylesheet" href="../assets/c3-tokens.css">
+<link rel="stylesheet" href="../assets/affiliate-components.css">
+<style>
+/* ============================================================
+   AFFILIATE ADMIN — the operators' panel.
+
+   Source: the prototype «Coral Club Affiliate — Portal & Admin»,
+   Admin.dc.html (artboard «Admin panel (operators)»). Same rebuild as the portal:
+   the structure, the copy and the five screens stay, the skin becomes
+   @coralclub/c3 — which is why the sidebar here is the dark one (.afs--admin),
+   as it was in the prototype.
+
+   What is interactive, and why it matters for a review:
+     · an application can be opened, approved, sent back for information or
+       rejected — and approving really moves it into «Waiting for RAO»;
+     · «Waiting for RAO» can be marked done, which creates the affiliate and makes
+       them show up on the Affiliates screen — the prototype's own chain, and the
+       reason both screens read from one array;
+     · opening an affiliate shows their activation checklist;
+     · offers and gifts can be paused and activated.
+   Nothing here writes to a server: it is a prototype, so the state lives in the
+   page and resets on reload.
+   ============================================================ */
+.afa__badge {
+  min-width: 20px;
+  padding: 0 var(--c3-st-global-distance-space-inset-xs);
+  border-radius: var(--c3-st-selectable-borderRadius-size-pill);
+  background: rgb(var(--c3-st-content-background-color-warning-surface));
+  color: rgb(var(--c3-st-content-foreground-color-warning-primary));
+  font: 600 12px/20px Inter, system-ui, sans-serif;
+  text-align: center;
+}
+/* The two settings cards sit side by side; the offers table is full width below. */
+.afa__cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--c3-st-global-distance-space-inline-2xl);
+  align-items: start;
+}
+.afa__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--c3-st-global-distance-space-inline-md);
+  padding-top: var(--c3-st-global-distance-space-inset-2xl);
+  border-top: 1px solid rgb(var(--c3-ot-light-semantic-color-slate-100));
+}
+</style>
+</head>
+<body class="c3-main">
+<div class="afs afs--admin">
+  <aside class="afs__aside">
+    <div class="afs__brand">
+      <span class="afs__logo">coralclub</span>
+      <span class="afs__role c3-font--body--sm">Affiliate admin · operators</span>
+    </div>
+
+    <nav class="afs__nav" id="afaNav" aria-label="Affiliate admin sections">
+      <button type="button" class="afs__item" data-go="apps" aria-current="true">
+        <span class="afs__label">Applications</span><span class="afa__badge" id="afaNavApps"></span>
+      </button>
+      <button type="button" class="afs__item" data-go="queue">
+        <span class="afs__label">Waiting for RAO</span><span class="afa__badge" id="afaNavQueue" hidden></span>
+      </button>
+      <button type="button" class="afs__item" data-go="affs"><span class="afs__label">Affiliates</span></button>
+      <button type="button" class="afs__item" data-go="reports"><span class="afs__label">Reports</span></button>
+      <button type="button" class="afs__item" data-go="settings"><span class="afs__label">Rates, offers, gifts</span></button>
+    </nav>
+
+    <div class="afs__user">
+      <span class="c3-font--body--xs">Signed in as Nathalla ·<br>Affiliate team</span>
+    </div>
+  </aside>
+
+  <main class="afs__main">
+
+    <!-- ============================================================
+         SCREEN 1 — APPLICATIONS
+         The open application first, then the queue of all of them. The open card is
+         the decision surface: everything an operator needs to judge, then the three
+         outcomes. The sponsor select is the prototype's one editable field here.
+         ============================================================ -->
+    <section class="afs__panel" id="afa-apps">
+      <div class="afh">
+        <div>
+          <h1 class="afh__t c3-font--heading--xl">Applications</h1>
+          <p class="afh__d c3-font--body--md">Referrer comes from the distributor's REF_CODE in the landing link; no code means the company account. Sample data.</p>
+        </div>
+      </div>
+
+      <div class="afc afc--focus" id="afaDetail"></div>
+
+      <div class="afc">
+        <div class="aft__scroll">
+          <table class="aft">
+            <thead>
+              <tr><th>Applicant</th><th>Channel · audience</th><th>Location</th><th>Referred by</th><th>Waiting</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody id="afaApps"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 2 — WAITING FOR RAO
+         The hand-off step: Coral ID is created here, RAO switches the account by
+         hand, and marking it done is what sends the «You're live» email and creates
+         the affiliate record. That is why this screen is not just a filter view.
+         ============================================================ -->
+    <section class="afs__panel" id="afa-queue" hidden>
+      <div class="afh">
+        <div>
+          <h1 class="afh__t c3-font--heading--xl">Waiting for RAO</h1>
+          <p class="afh__d c3-font--body--md">Coral ID is created on approval. RAO switches the account to affiliate by hand, then marks it done here. That sends the “You're live” email.</p>
+        </div>
+      </div>
+
+      <div class="afc" id="afaQueueCard">
+        <div class="aft__scroll">
+          <table class="aft">
+            <thead>
+              <tr><th>Applicant</th><th>Coral ID</th><th>Sponsor</th><th>Waiting</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody id="afaQueue"></tbody>
+          </table>
+        </div>
+        <p class="afnote c3-font--body--sm" id="afaQueueEmpty" hidden>Nothing waiting. Approve an application to see it here.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 3 — AFFILIATES
+         The open affiliate's activation checklist, then the roster. The checklist is
+         the same six facts the affiliate sees from the other side, which is the
+         point: support and the affiliate argue from one list.
+         ============================================================ -->
+    <section class="afs__panel" id="afa-affs" hidden>
+      <h1 class="afh__t c3-font--heading--xl">Affiliates</h1>
+
+      <div class="afc afc--focus" id="afaAffDetail" hidden></div>
+
+      <div class="afc">
+        <div class="aft__scroll">
+          <table class="aft">
+            <thead>
+              <tr><th>Affiliate</th><th>Code</th><th>Status</th><th>Contract</th><th>Orders</th><th>Commission</th><th>Gift</th><th></th></tr>
+            </thead>
+            <tbody id="afaAffs"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 4 — REPORTS
+         One row per affiliate: clicks, the order split by status, sales and
+         commission. The export is a real download — the button builds the CSV from
+         the same rows that are on screen, so the file and the table cannot differ.
+         ============================================================ -->
+    <section class="afs__panel" id="afa-reports" hidden>
+      <div class="afh">
+        <div>
+          <h1 class="afh__t c3-font--heading--xl">Combined report</h1>
+          <p class="afh__d c3-font--body--md">Affiliate details, sales and link clicks in one place. Sample data.</p>
+        </div>
+        <div class="afh__side">
+          <div class="aff__box">
+            <label class="aff__l" for="afaPeriod">Period</label>
+            <select class="aff__in" id="afaPeriod">
+              <option>November 2026</option>
+              <option>October 2026</option>
+              <option>Last 90 days</option>
+            </select>
+          </div>
+          <button type="button" class="afb afb--primary" id="afaExport">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="afc">
+        <div class="aft__scroll">
+          <table class="aft">
+            <thead>
+              <tr><th>Affiliate</th><th>Sponsor</th><th>Contract</th><th>Clicks</th><th>Paid</th><th>In delivery</th><th>Cancelled</th><th>Returned</th><th>Sales</th><th>Commission</th></tr>
+            </thead>
+            <tbody id="afaReport"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 5 — RATES, OFFERS AND GIFTS
+         What the programme pays and what it hands out. The rate card and the rule
+         card are reference; the offers table is the one thing an operator changes
+         here. The two undecided rules stay marked as undecided — they are open
+         questions in the source, not filled in with a guess.
+         ============================================================ -->
+    <section class="afs__panel" id="afa-settings" hidden>
+      <h1 class="afh__t c3-font--heading--xl">Rates, offers and gifts</h1>
+
+      <div class="afa__cols">
+        <div class="afc">
+          <h2 class="afc__t c3-font--heading--sm">Commission rate</h2>
+          <div class="afkv">
+            <div class="afkv__r"><span>Base rate</span><strong>10%</strong></div>
+            <div class="afkv__r"><span>Promo rate</span><strong>20%</strong></div>
+            <div class="afkv__r"><span>Promo dates</span><strong>1 Nov 2026 – 28 Feb 2027</strong></div>
+          </div>
+          <p class="afc__d c3-font--body--sm">Applies to orders through the affiliate's link or code and their own orders. Shown to affiliates with its end date.</p>
+        </div>
+
+        <div class="afc">
+          <h2 class="afc__t c3-font--heading--sm">Code and credit rules</h2>
+          <div class="afkv">
+            <div class="afkv__r"><span>Personal code</span><strong>Auto on activation, name only</strong></div>
+            <div class="afkv__r"><span>Code changes</span><strong>Team approval</strong></div>
+            <div class="afkv__r"><span>New customers</span><strong>Affiliate becomes sponsor</strong></div>
+            <div class="afkv__r"><span>Existing members</span><strong>Keep sponsor</strong></div>
+            <div class="afkv__r"><span>Coupon sites, brand ads</span><strong>Not allowed</strong></div>
+            <div class="afkv__r"><span>Stack with other promos</span><strong>Off</strong></div>
+            <div class="afkv__r"><span>Attribution window</span><strong data-todo="true">[TO DECIDE]</strong></div>
+            <div class="afkv__r"><span>Link vs code conflict</span><strong data-todo="true">[TO DECIDE]</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="afc">
+        <h2 class="afc__t c3-font--heading--sm">Offers and welcome gifts</h2>
+        <div class="aft__scroll">
+          <table class="aft">
+            <thead>
+              <tr><th>Name</th><th>Type</th><th>Detail</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody id="afaItems"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+/*
+ * One array per kind of record, and every screen renders from it. That is not
+ * tidiness for its own sake: approving an application has to move it into the RAO
+ * queue, and marking the queue done has to create an affiliate, so the screens are
+ * views of the same data rather than five independent mockups.
+ */
+(function () {
+  'use strict'
+
+  var $ = function (id) { return document.getElementById(id) }
+
+  /* ---------- sample data ---------- */
+  /* `base` is what every applicant starts with; the placeholders stay placeholders
+     so an unfinished application never looks like a complete one. */
+  var base = {
+    legal: '[LEGAL NAME]',
+    contact: '[EMAIL] · [PHONE]',
+    uses: 'No',
+    docusign: 'Sent in the portal after approval',
+    why: '[THEIR ANSWER]',
+    about: '[THEIR DESCRIPTION]'
+  }
+
+  var STATE = {
+    tab: 'apps',
+    sel: 0,
+    aff: -1,
+    period: 'November 2026',
+    apps: [
+      Object.assign({}, base, { name: 'Maya Lopez', handle: '@mayamoves', channel: 'Instagram', audience: '10k–50k followers', place: 'US · TX', loc: 'Austin, TX · English', ref: 'Coral ID 7712045 (from link)', wait: '2 days', date: 'Nov 29', status: 'New', socials: 'instagram.com/mayamoves · tiktok.com/@mayamoves', category: 'Fitness', coralId: '—' }),
+      Object.assign({}, base, { name: 'Jordan Lee', handle: '@jordanlifts', channel: 'TikTok', audience: '1k–10k followers', place: 'US · CA', loc: 'San Diego, CA · English', ref: 'Company account (no code)', wait: '1 day', date: 'Nov 30', status: 'New', socials: 'tiktok.com/@jordanlifts', category: 'Fitness', coralId: '—' }),
+      Object.assign({}, base, { name: 'Priya Shah', handle: '@priyaglow', channel: 'Instagram', audience: 'Offline community', place: 'US · NJ', loc: 'Newark, NJ · English', ref: 'Coral ID 6630911 (from link)', wait: 'Today', date: 'Dec 1', status: 'New', socials: 'instagram.com/@priyaglow', category: 'Nutrition, women’s clubs', coralId: '8850629', uses: 'Yes' }),
+      Object.assign({}, base, { name: 'Sam Carter', handle: '@samcooks', channel: 'YouTube', audience: '50k+ subscribers', place: 'US · NY', loc: 'Buffalo, NY · English', ref: 'Company account (no code)', wait: '—', date: 'Nov 25', status: 'Rejected', socials: 'youtube.com/@samcooks', category: 'Food', coralId: '—' })
+    ],
+    affs: [
+      { name: 'Anna Rivera', handle: '@annawellness', cid: '8850629', sponsor: 'Coral ID 7712045', status: 'Active', contract: true, tax: false, gift: true, orders: 37, com: '$412.00', sale: true },
+      { name: 'Leo Grant', handle: '@leotrains', cid: '9151205', sponsor: 'Company account', status: 'Active', contract: true, tax: true, gift: false, orders: 15, com: '$182.00', sale: true },
+      { name: 'Ella Moore', handle: '@ellaeats', cid: '8896935', sponsor: 'Coral ID 6630911', status: 'Active', contract: true, tax: true, gift: true, orders: 58, com: '$696.00', sale: true }
+    ],
+    items: [
+      { name: '10% off first order', type: 'Offer', detail: '42 codes created', on: true },
+      { name: '15% off bundles', type: 'Offer', detail: '9 codes created', on: true },
+      { name: 'Beauty set', type: 'Welcome gift', detail: '120 in stock · 31 claimed', on: true },
+      { name: 'Collagen set', type: 'Welcome gift', detail: '80 in stock · 18 claimed', on: true },
+      { name: "Leaders' pick", type: 'Welcome gift', detail: '[PRODUCTS TO CONFIRM]', on: false }
+    ]
+  }
+
+  /* Status → pill modifier. A state of the record, so the palette decides. */
+  var PILL = {
+    New: 'afpill--warning', 'Info requested': 'afpill--info', 'Waiting for RAO': 'afpill--info',
+    Active: 'afpill--positive', Rejected: '', Paused: '',
+    'Not signed': 'afpill--warning', Signed: 'afpill--positive'
+  }
+  var pill = function (t) { return '<span class="afpill ' + (PILL[t] || '') + '">' + t + '</span>' }
+  var isTodo = function (v) { return /^\[.*\]$/.test(String(v)) }
+  var esc = function (v) {
+    return String(v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+    })
+  }
+  /* A field the applicant left as a placeholder is shown as unfinished. */
+  var val = function (v) {
+    return '<span class="afd__v"' + (isTodo(v) ? ' data-todo="true"' : '') + '>' + esc(v) + '</span>'
+  }
+
+  /* ---------- routing ---------- */
+  var SCREENS = ['apps', 'queue', 'affs', 'reports', 'settings']
+  var TITLES = { apps: 'Applications', queue: 'Waiting for RAO', affs: 'Affiliates', reports: 'Combined report', settings: 'Rates, offers and gifts' }
+
+  function go (name) {
+    if (SCREENS.indexOf(name) < 0) name = 'apps'
+    STATE.tab = name
+    SCREENS.forEach(function (s) { $('afa-' + s).hidden = s !== name })
+    Array.prototype.forEach.call(document.querySelectorAll('#afaNav .afs__item'), function (b) {
+      b.setAttribute('aria-current', b.dataset.go === name ? 'true' : 'false')
+    })
+    document.title = TITLES[name] + ' — Affiliate admin'
+    window.scrollTo(0, 0)
+  }
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-go]')
+    if (el) go(el.dataset.go)
+  })
+
+  /* ---------- derived views ---------- */
+  /* Pending = anything an operator still has to decide. Only those can be acted on;
+     a decided application shows its outcome instead of the buttons. */
+  var isPending = function (a) { return a.status === 'New' || a.status === 'Info requested' }
+  var queue = function () { return STATE.apps.filter(function (a) { return a.status === 'Waiting for RAO' }) }
+
+  /* ---------- applications screen ---------- */
+  function renderApps () {
+    var a = STATE.apps[STATE.sel] || STATE.apps[0]
+
+    /* The decision card. Its checklist of what was submitted is laid out as a
+       definition grid, because it is read field by field, not as prose. */
+    $('afaDetail').innerHTML =
+      '<div class="afc__row">' +
+        '<div>' +
+          '<h2 class="afc__t c3-font--heading--sm">' + esc(a.name) + ' <span class="afnote c3-font--body--sm">' + esc(a.handle) + '</span></h2>' +
+          '<p class="afc__d c3-font--body--sm">Applied ' + esc(a.date) + ' · waiting ' + esc(a.wait) + '</p>' +
+        '</div>' +
+        '<div class="afc__actions">' + pill(a.status) + '</div>' +
+      '</div>' +
+      '<div class="afd">' +
+        '<div><span class="afd__k c3-font--body--xs">Legal name</span>' + val(a.legal) + '</div>' +
+        '<div><span class="afd__k c3-font--body--xs">Email · phone</span>' + val(a.contact) + '</div>' +
+        '<div><span class="afd__k c3-font--body--xs">Location · language</span>' + val(a.loc) + '</div>' +
+        '<div><span class="afd__k c3-font--body--xs">Social profiles</span>' + val(a.socials) + '</div>' +
+        '<div><span class="afd__k c3-font--body--xs">Content category</span>' + val(a.category) + '</div>' +
+        '<div><span class="afd__k c3-font--body--xs">Audience</span>' + val(a.audience) + '</div>' +
+        '<div><span class="afd__k c3-font--body--xs">Uses Coral products</span>' + val(a.uses) + '</div>' +
+        '<div><span class="afd__k c3-font--body--xs">Existing Coral ID</span>' + val(a.coralId) + '</div>' +
+        '<div><span class="afd__k c3-font--body--xs">Agreement</span>' + val(a.docusign) + '</div>' +
+        '<div><span class="afd__k c3-font--body--xs">About their content</span>' + val(a.about) + '</div>' +
+        '<div><span class="afd__k c3-font--body--xs">Why Coral Club</span>' + val(a.why) + '</div>' +
+      '</div>' +
+      (isPending(a)
+        ? '<div class="aff__box">' +
+            '<label class="aff__l" for="afaSponsor">Sponsor distributor</label>' +
+            '<select class="aff__in" id="afaSponsor">' +
+              '<option>Coral ID 7712045 (from link)</option>' +
+              '<option>Coral ID 6630911 (from link)</option>' +
+              '<option>Company account (no code)</option>' +
+            '</select>' +
+          '</div>' +
+          '<div class="afa__actions">' +
+            '<button type="button" class="afb afb--primary" data-app="approve">Approve and create Coral ID</button>' +
+            '<button type="button" class="afb afb--secondary" data-app="ask">Ask for info</button>' +
+            '<button type="button" class="afb afb--outlined" data-app="reject">Reject</button>' +
+          '</div>'
+        : '<p class="afnote c3-font--body--sm">' +
+            (a.status === 'Waiting for RAO'
+              ? 'Coral ID ' + esc(a.newId) + ' created · emails E4, N2, N3 sent'
+              : a.status === 'Active' ? 'Active affiliate' : 'Applicant notified (E2)') +
+          '</p>')
+
+    $('afaApps').innerHTML = STATE.apps.map(function (x, i) {
+      return '<tr>' +
+        '<td><span class="aft__name">' + esc(x.name) + '</span><span class="aft__sub c3-font--body--xs">' + esc(x.handle) + '</span></td>' +
+        '<td>' + esc(x.channel) + '<span class="aft__sub c3-font--body--xs">' + esc(x.audience) + '</span></td>' +
+        '<td>' + esc(x.place) + '</td>' +
+        '<td>' + esc(x.ref) + '</td>' +
+        '<td>' + esc(x.wait) + '</td>' +
+        '<td>' + pill(x.status) + '</td>' +
+        '<td class="aft__cell"><button type="button" class="afb afb--secondary" data-open="' + i + '">Open</button></td>' +
+      '</tr>'
+    }).join('')
+
+    /* The count in the sidebar is the number still to decide — it changes as
+       applications are worked through, so it is rendered, not typed in. */
+    var pending = STATE.apps.filter(function (x) { return x.status === 'New' }).length
+    var badge = $('afaNavApps')
+    badge.textContent = String(pending)
+    badge.hidden = pending === 0
+  }
+
+  /* Open / approve / ask / reject. Index-based, because the array is the record. */
+  document.addEventListener('click', function (e) {
+    var open = e.target.closest('[data-open]')
+    if (open) {
+      STATE.sel = Number(open.dataset.open)
+      renderApps()
+      go('apps')
+      return
+    }
+    var act = e.target.closest('[data-app]')
+    if (!act) return
+    var i = STATE.sel
+    var a = STATE.apps[i]
+    if (!a) return
+    if (act.dataset.app === 'approve') {
+      /* Approval creates the Coral ID; the account is then switched by hand (RAO),
+         which is the next screen. The ID is derived so it is stable per row. */
+      a.status = 'Waiting for RAO'
+      a.newId = String(9200000 + i * 137)
+      a.wait = '—'
+    } else if (act.dataset.app === 'ask') {
+      a.status = 'Info requested'
+    } else {
+      a.status = 'Rejected'
+      a.wait = '—'
+    }
+    renderApps(); renderQueue()
+  })
+
+  /* ---------- waiting for RAO ---------- */
+  function renderQueue () {
+    var q = queue()
+    $('afaQueueEmpty').hidden = q.length > 0
+    $('afaQueueCard').querySelector('.aft__scroll').hidden = q.length === 0
+
+    $('afaQueue').innerHTML = q.map(function (a) {
+      return '<tr>' +
+        '<td><span class="aft__name">' + esc(a.name) + '</span><span class="aft__sub c3-font--body--xs">' + esc(a.handle) + '</span></td>' +
+        '<td class="aft__code">' + esc(a.newId) + '</td>' +
+        '<td>' + esc(a.ref.replace(' (from link)', '')) + '</td>' +
+        '<td>' + esc(a.wait) + '</td>' +
+        '<td>' + pill(a.status) + '</td>' +
+        '<td class="aft__cell"><button type="button" class="afb afb--primary" data-rao="' + esc(a.name) + '">Mark done</button></td>' +
+      '</tr>'
+    }).join('')
+
+    var badge = $('afaNavQueue')
+    badge.textContent = String(q.length)
+    badge.hidden = q.length === 0
+  }
+
+  /* Marking done is the moment the affiliate starts to exist. */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-rao]')
+    if (!b) return
+    var name = b.dataset.rao
+    var a = STATE.apps.filter(function (x) { return x.name === name })[0]
+    if (!a) return
+    a.status = 'Active'
+    STATE.affs.push({
+      name: a.name, handle: a.handle, cid: a.newId,
+      sponsor: a.ref.replace(' (from link)', ''), status: 'Active',
+      contract: false, tax: false, gift: false, orders: 0, com: '$0.00', sale: false
+    })
+    renderApps(); renderQueue(); renderAffs(); renderReport()
+  })
+
+  /* ---------- affiliates ---------- */
+  function renderAffs () {
+    var f = STATE.aff >= 0 ? STATE.affs[STATE.aff] : null
+
+    if (!f) {
+      $('afaAffDetail').hidden = true
+    } else {
+      /* The same six facts the affiliate sees on their own Home screen — support
+         and the affiliate read one list, not two. */
+      var checks = [
+        ['Coral ID created', true],
+        ['Status switched by RAO', f.status === 'Active'],
+        ['Agreement signed', f.contract],
+        ['Tax form on file', f.tax],
+        ['Welcome gift claimed', f.gift],
+        ['First sale', f.sale]
+      ]
+      $('afaAffDetail').hidden = false
+      $('afaAffDetail').innerHTML =
+        '<div class="afc__row">' +
+          '<div>' +
+            '<h2 class="afc__t c3-font--heading--sm">' + esc(f.name) + ' <span class="afnote c3-font--body--sm">' + esc(f.handle) + '</span></h2>' +
+            '<p class="afc__d c3-font--body--sm">Coral ID ' + esc(f.cid) + ' · sponsor ' + esc(f.sponsor) + ' · rate 20% until 28 Feb 2027</p>' +
+          '</div>' +
+          '<div class="afc__actions">' +
+            '<button type="button" class="afb afb--secondary">Resend welcome email</button>' +
+            '<button type="button" class="afb afb--secondary" data-affclose="1">Close</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="afd">' +
+          checks.map(function (c) {
+            return '<div class="afd__r c3-font--body--sm" data-done="' + (c[1] ? 'true' : 'false') + '">' +
+              (c[1] ? '\u2713' : '\u25CB') + '  ' + esc(c[0]) + '</div>'
+          }).join('') +
+        '</div>' +
+        '<p class="afnote c3-font--body--sm">' + (f.contract
+          ? 'Payouts: released monthly after RAO calculation.'
+          : 'Payouts: held until the agreement is signed. Balance can be spent on products.') + '</p>'
+    }
+
+    $('afaAffs').innerHTML = STATE.affs.map(function (x, i) {
+      var code = x.name.toUpperCase().replace(/[^A-Z]/g, '')
+      return '<tr>' +
+        '<td><span class="aft__name">' + esc(x.name) + '</span><span class="aft__sub c3-font--body--xs">' + esc(x.handle) + '</span></td>' +
+        '<td class="aft__code">' + esc(code) + '</td>' +
+        '<td>' + pill(x.status) + '</td>' +
+        '<td>' + (x.contract ? 'Signed' : 'Not signed') + '</td>' +
+        '<td>' + x.orders + '</td>' +
+        '<td class="aft__num">' + esc(x.com) + '</td>' +
+        '<td>' + (x.gift ? 'Claimed' : 'Not yet') + '</td>' +
+        '<td class="aft__cell">' +
+          '<button type="button" class="afb afb--secondary" data-affopen="' + i + '">Open</button> ' +
+          '<button type="button" class="afb afb--secondary">Disable code</button>' +
+        '</td>' +
+      '</tr>'
+    }).join('')
+  }
+
+  document.addEventListener('click', function (e) {
+    var o = e.target.closest('[data-affopen]')
+    if (o) { STATE.aff = Number(o.dataset.affopen); renderAffs(); return }
+    if (e.target.closest('[data-affclose]')) { STATE.aff = -1; renderAffs() }
+  })
+
+  /* ---------- reports ---------- */
+  /* Per-affiliate traffic and the order split by status. The figures are sample
+     data keyed by position, so the first three affiliates keep the prototype's
+     numbers and anyone created later starts from zero. */
+  var REPORT = [
+    { clicks: '1,284', paid: 24, del: 9, can: 2, ret: 2, sales: '$2,060' },
+    { clicks: '642', paid: 11, del: 3, can: 1, ret: 0, sales: '$910' },
+    { clicks: '2,310', paid: 41, del: 12, can: 3, ret: 2, sales: '$3,480' }
+  ]
+  var ZERO = { clicks: '0', paid: 0, del: 0, can: 0, ret: 0, sales: '$0' }
+
+  function reportRows () {
+    return STATE.affs.map(function (f, i) {
+      var r = REPORT[i] || ZERO
+      return Object.assign({ name: f.name, sponsor: f.sponsor, contract: f.contract ? 'Signed' : 'Not signed', com: f.com }, r)
+    })
+  }
+
+  function renderReport () {
+    $('afaReport').innerHTML = reportRows().map(function (r) {
+      return '<tr>' +
+        '<td class="aft__name">' + esc(r.name) + '</td>' +
+        '<td>' + esc(r.sponsor) + '</td>' +
+        '<td>' + esc(r.contract) + '</td>' +
+        '<td>' + esc(r.clicks) + '</td>' +
+        '<td>' + r.paid + '</td>' +
+        '<td>' + r.del + '</td>' +
+        '<td>' + r.can + '</td>' +
+        '<td>' + r.ret + '</td>' +
+        '<td class="aft__num">' + esc(r.sales) + '</td>' +
+        '<td class="aft__num">' + esc(r.com) + '</td>' +
+      '</tr>'
+    }).join('')
+  }
+
+  /* The export writes the rows that are on screen. A CSV built from a second,
+     hand-written list is the classic way for the file and the page to disagree. */
+  $('afaExport').addEventListener('click', function () {
+    var head = ['Affiliate', 'Sponsor', 'Contract', 'Clicks', 'Paid', 'In delivery', 'Cancelled', 'Returned', 'Sales', 'Commission']
+    var quote = function (v) { return '"' + String(v).replace(/"/g, '""') + '"' }
+    var lines = [head.map(quote).join(',')].concat(reportRows().map(function (r) {
+      return [r.name, r.sponsor, r.contract, r.clicks, r.paid, r.del, r.can, r.ret, r.sales, r.com].map(quote).join(',')
+    }))
+    var blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' })
+    var url = URL.createObjectURL(blob)
+    var a = document.createElement('a')
+    a.href = url
+    a.download = 'affiliates-' + STATE.period.toLowerCase().replace(/\s+/g, '-') + '.csv'
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
+    setTimeout(function () { URL.revokeObjectURL(url) }, 1000)
+
+    var b = this
+    var was = b.textContent
+    b.textContent = 'Exported to CSV'
+    setTimeout(function () { b.textContent = was }, 1800)
+  })
+
+  $('afaPeriod').addEventListener('change', function () { STATE.period = this.value })
+
+  /* ---------- rates, offers and gifts ---------- */
+  function renderItems () {
+    $('afaItems').innerHTML = STATE.items.map(function (o, i) {
+      var status = o.on ? 'Active' : 'Paused'
+      return '<tr>' +
+        '<td class="aft__name">' + esc(o.name) + '</td>' +
+        '<td>' + esc(o.type) + '</td>' +
+        '<td>' + esc(o.detail) + '</td>' +
+        '<td>' + pill(status) + '</td>' +
+        '<td class="aft__cell"><button type="button" class="afb afb--secondary" data-item="' + i + '">' +
+          (o.on ? 'Pause' : 'Activate') + '</button></td>' +
+      '</tr>'
+    }).join('')
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-item]')
+    if (!b) return
+    var o = STATE.items[Number(b.dataset.item)]
+    o.on = !o.on
+    renderItems()
+  })
+
+  /* ---------- first paint ---------- */
+  renderApps()
+  renderQueue()
+  renderAffs()
+  renderReport()
+  renderItems()
+  go('apps')
+})()
+</script>
+</body>
+</html>

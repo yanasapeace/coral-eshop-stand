@@ -1,0 +1,22 @@
+{
+  "name": "coral-switch-language",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "prebuild": "node scripts/register-window-styles.mjs > .window-styles.css",
+    "build": "vite build",
+    "build:stand": "npm run build && node build-isolated-stand.mjs",
+    "build:footer": "node build-footer-region.mjs"
+  },
+  "dependencies": {
+    "@coralclub/c3": "0.100.5",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.4",
+    "vite": "^6.4.6",
+    "sass": "1.109.0"
+  }
+}

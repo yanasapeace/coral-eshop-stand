@@ -1,0 +1,2 @@
+PROBE_ERROR: {"exceptionId":1,"text":"Uncaught","lineNumber":4,"columnNumber":71,"scriptId":"17","exception":{"type":"object","subtype":"error","className":"SyntaxError","description":"SyntaxError: Malformed arrow function parameter list","objectId":"4086609475454917765.2.2"}}
+saved .work/collagen-match/measure-desktop.png

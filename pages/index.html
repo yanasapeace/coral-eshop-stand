@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pages — E-shop 2.0</title>
+<meta name="color-scheme" content="light">
+<meta name="claude:search" content="List of assembled Coral Club e-shop pages, separate from the component stand.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+/* ============================================================
+   PAGES — the list of assembled pages.
+   Kept separate from the component stand: the stand shows components, this list
+   shows whole pages. Every page is its own file, so opening one never loads its
+   bundle into the stand.
+   ============================================================ */
+:root{--page-pad:280px}
+@media (width<=2199px){:root{--page-pad:180px}}
+@media (width<=1799px){:root{--page-pad:100px}}
+@media (width<=1439px){:root{--page-pad:80px}}
+@media (width<=1279px){:root{--page-pad:32px}}
+@media (width<=767px){:root{--page-pad:16px}}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1b1f22;font:400 14px/20px Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid #004c50;outline-offset:2px;border-radius:4px}
+.pg-top{display:flex;align-items:center;gap:12px;padding:16px var(--page-pad);background:#fff;border-bottom:1px solid #e1e6ea}
+.pg-top h1{margin:0;font:600 20px/28px Inter,system-ui,sans-serif}
+.pg-top .pg-top__sp{margin-left:auto}
+.pg-top a{font:500 14px/20px Inter,system-ui,sans-serif;color:#004c50}
+.pg-wrap{max-width:1520px;margin:0 auto;padding:32px var(--page-pad)}
+.pg-lead{margin:0 0 24px;max-width:70ch;color:#5b6872}
+/* grouped by project, like the stand's tabs: the project name is a heading, not a tag */
+.pg-h{margin:32px 0 12px;font:600 16px/22px Inter,system-ui,sans-serif;color:#39444c}
+.pg-h:first-of-type{margin-top:0}
+.pg-none{margin:0;max-width:70ch;color:#5b6872}
+.pg-none code{font:500 12px/16px ui-monospace,Menlo,monospace;background:#eef1f3;border-radius:4px;padding:1px 5px}
+.pg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.pg-card{display:flex;flex-direction:column;gap:8px;padding:20px;background:#fff;border:1px solid #d9e0e5;border-radius:12px;transition:box-shadow .16s ease,border-color .16s ease}
+.pg-card:hover{box-shadow:0 8px 24px #00000014;border-color:#c3ced6}
+.pg-card__t{font:600 16px/22px Inter,system-ui,sans-serif;color:#004c50}
+.pg-card__d{color:#5b6872}
+.pg-card__tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.pg-tag{padding:2px 8px;border-radius:999px;background:#eef1f3;color:#5b6872;font:500 12px/18px Inter,system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div class="pg-top">
+  <h1>Pages</h1>
+  <span class="pg-top__sp"></span>
+  <a href="../index.html#section">← Component stand</a>
+</div>
+<div class="pg-wrap">
+  <p class="pg-lead">Assembled pages live in their own files, outside the component stand — the stand stays a catalogue of components and never carries a page bundle. Like the stand's tabs, they are grouped by project: the storefront, the checkout, the back office and the affiliate programme.</p>
+
+  <h2 class="pg-h">Shop</h2>
+  <div class="pg-grid">
+    <a class="pg-card" href="main-page.html">
+      <span class="pg-card__t">Main page</span>
+      <span class="pg-card__d">Hero banner, categories and navigation — the default layout every new page starts from.</span>
+      <span class="pg-card__tags"><span class="pg-tag">Hero banner</span><span class="pg-tag">Categories</span><span class="pg-tag">Navigation</span></span>
+    </a>
+    <a class="pg-card" href="product-page.html">
+      <span class="pg-card__t">Product page</span>
+      <span class="pg-card__d">A product: gallery, the Product Top block, the purchase block, product details and Product Info, on the stand's own components.</span>
+      <span class="pg-card__tags"><span class="pg-tag">Gallery</span><span class="pg-tag">Product Top</span><span class="pg-tag">Purchase</span><span class="pg-tag">Details</span></span>
+    </a>
+    <a class="pg-card" href="catalog-page.html">
+      <span class="pg-card__t">Catalog page</span>
+      <span class="pg-card__d">A category of the catalog: the Category Head — breadcrumbs, page title, the category slider on Announce Item, the synopsis and the filter chips — then two product sections in a four-column card grid.</span>
+      <span class="pg-card__tags"><span class="pg-tag">Category Head</span><span class="pg-tag">Breadcrumbs</span><span class="pg-tag">Category slider</span><span class="pg-tag">Product grid</span></span>
+    </a>
+  </div>
+
+  <h2 class="pg-h">Backoffice</h2>
+  <div class="pg-grid">
+    <a class="pg-card" href="backoffice-dashboard.html">
+      <span class="pg-card__t">Backoffice dashboard</span>
+      <span class="pg-card__d">The back office as a page: the menu bar, the header and Business Pulse composed into the Figma layout, each block embedded as it is.</span>
+      <span class="pg-card__tags"><span class="pg-tag">Menu bar</span><span class="pg-tag">Header</span><span class="pg-tag">Dashboard</span></span>
+    </a>
+    <a class="pg-card" href="backoffice-personal-account.html">
+      <span class="pg-card__t">Backoffice personal account</span>
+      <span class="pg-card__d">The personal account — «Личный аккаунт» — as a page: the menu bar, the header and the «Мои данные» screen with the messengers and basic-information tabs. Built as a Vue + C3 component, embedded the same way the dashboard is.</span>
+      <span class="pg-card__tags"><span class="pg-tag">Menu bar</span><span class="pg-tag">Header</span><span class="pg-tag">Мои данные</span><span class="pg-tag">ИИН</span></span>
+    </a>
+  </div>
+
+  <h2 class="pg-h">Checkout</h2>
+  <p class="pg-none">No assembled page yet — the checkout is still a prototype, embedded whole from <code>checkout.html</code>.</p>
+
+  <h2 class="pg-h">Affiliate</h2>
+  <div class="pg-grid">
+    <a class="pg-card" href="affiliate-portal.html">
+      <span class="pg-card__t">Affiliate portal</span>
+      <span class="pg-card__d">The affiliate's own cabinet — Home with the setup checklist, Orders, Money, Links and codes, Product library, Documents and the welcome gift. The hold on earnings, the code change and the gift order all really work.</span>
+      <span class="pg-card__tags"><span class="pg-tag">Home</span><span class="pg-tag">Orders</span><span class="pg-tag">Money</span><span class="pg-tag">Links and codes</span><span class="pg-tag">Welcome gift</span></span>
+    </a>
+    <a class="pg-card" href="affiliate-admin.html">
+      <span class="pg-card__t">Affiliate admin</span>
+      <span class="pg-card__d">The operators' panel — applications with the approve / ask / reject decision, the hand-off to RAO, the affiliate roster with its activation checklist, the combined report with a real CSV export, and the programme's rates, offers and gifts.</span>
+      <span class="pg-card__tags"><span class="pg-tag">Applications</span><span class="pg-tag">Waiting for RAO</span><span class="pg-tag">Affiliates</span><span class="pg-tag">Reports</span></span>
+    </a>
+  </div>
+</div>
+</body>
+</html>

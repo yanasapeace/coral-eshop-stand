@@ -1,0 +1,77 @@
+@import url('./faq-items-c3.css');
+
+/* Faq Items — product-page section. C3Accordion and C3Cell own the disclosure. */
+.faq-items-mount, .faq-items { display: block; width: 100%; min-width: 0; }
+.faq-items > .c3-motionTransform__context { width: 100%; }
+
+/* The section heading keeps the C3 Section title scale. */
+.faq-items-mount + .c3-section__header,
+[data-content="faq"] > .c3-section__header { padding-top: var(--c3-st-global-distance-space-inset-none); }
+.faq-items-mount + .c3-section__header .c3-header__label,
+[data-content="faq"] > .c3-section__header .c3-header__label {
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+  font-family: var(--c3-ot-typography-fontFamily-base), sans-serif;
+  font-size: var(--c3-ot-typography-fontSize-size-scale-175);
+  line-height: var(--c3-ot-typography-lineHeight-225);
+  font-weight: var(--c3-ot-typography-fontWeight-600);
+  letter-spacing: var(--c3-ot-typography-tracking-lg);
+}
+
+/* No inset on the question or answer; use the C3 text classes for both. */
+.faq-items .faq-items__cell {
+  padding-inline: var(--c3-st-global-distance-space-inset-none);
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+  --c3-layout-paddingX: var(--c3-st-global-distance-space-inset-none);
+  font-size: var(--c3-ot-typography-fontSize-size-scale-100);
+  line-height: var(--c3-ot-typography-lineHeight-150);
+}
+/* This interaction only has a foreground state: hide the C3Cell hover/active backdrop. */
+.faq-items .faq-items__cell:is(.c3-cell--dynamic,.c3-cell--dynamicHover):is(:hover,:active),
+.faq-items .faq-items__cell:is(.c3-cell--dynamic,.c3-cell--dynamicHover):is(:hover,:active)::before {
+  background-image: none;
+}
+.faq-items .faq-items__cell .c3-cell__label {
+  flex: 1 1 auto;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+  font-size: var(--c3-ot-typography-fontSize-size-scale-112);
+  line-height: var(--c3-ot-typography-lineHeight-150);
+  font-weight: var(--c3-ot-typography-fontWeight-400);
+  letter-spacing: var(--c3-ot-typography-tracking-lg);
+  text-decoration: none;
+}
+/* Mobile uses the same readable heading scale here; the section title sits outside .faq-items. */
+@media (width <= 767px) {
+  .faq-items .faq-items__cell .c3-cell__label.c3-font--body--sm {
+    font-size: var(--c3-ot-typography-fontSize-size-scale-112);
+    line-height: var(--c3-ot-typography-lineHeight-150);
+  }
+}
+.faq-items .c3-cell__label { color: rgb(var(--c3-st-content-foreground-color-neutral-primary)); }
+.faq-items .c3-cell__label::before,.faq-items .c3-cell__label::after { content: none; }
+/* The nested C3Accordion divider receives its line from the previous row. */
+.faq-items__row + .faq-items__row > .c3-accordion .c3-motionTransform__head {
+  border-top-width: var(--c3-accordion-borderWidth);
+  border-top-style: solid;
+  border-top-color: rgb(var(--c3-accordion-borderColor));
+}
+.faq-items .c3-cell__trailing { padding: 0; }
+.faq-items .c3-accordion__body { padding-inline: var(--c3-st-global-distance-space-inset-none); }
+.faq-items .faq-items__answer { padding: 0; }
+.faq-items__copy { margin: 0; color: rgb(var(--c3-st-content-foreground-color-neutral-secondary)); font-size: var(--c3-ot-typography-fontSize-size-scale-100); line-height: var(--c3-ot-typography-lineHeight-150); }
+.faq-items .c3-cell__trailing { color: rgb(var(--c3-st-content-foreground-color-neutral-primary)); }
+
+/* C3Accordion opens the answer; keep the icon in transit on the same state. */
+.faq-items .c3-cell__trailing .c3-icon__icon {
+  transition: transform var(--d-sys-transitionDuration-standard) linear;
+}
+.faq-items .c3-motionTransform[data-open="open"] .c3-cell__trailing .c3-icon__icon {
+  transform: rotate(180deg);
+}
+
+/* A hovered question changes its text and chevron only, never its background. */
+@media (hover: hover) {
+  .faq-items__row:has(.c3-cell:hover) .c3-cell__label,
+  .faq-items__row:has(.c3-cell:hover) .c3-cell__trailing .c3-icon__icon {
+    color: rgb(var(--c3-st-action-foreground-color-primary-normal));
+  }
+}

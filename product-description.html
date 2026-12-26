@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product Description · RFD Product Page 2.0</title>
+<link rel="stylesheet" href="assets/c3-tokens.css">
+<link rel="stylesheet" href="assets/product-components.css">
+<link rel="stylesheet" href="assets/product-description.css">
+<link rel="stylesheet" href="assets/product-description-demo.css">
+<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs><symbol id="pd-c3-browser" viewBox="0 0 24 24"><path d="M3 10L21 10M18 7H18.01M6 21H18C19.6569 21 21 19.6569 21 18V7C21 5.34315 19.6569 4 18 4H6C4.34315 4 3 5.34315 3 7V18C3 19.6569 4.34315 21 6 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol><symbol id="pd-c3-maximize" viewBox="0 0 24 24"><path d="M9 3H5C3.89543 3 3 3.89543 3 5V9M15 3H19C20.1046 3 21 3.89543 21 5V9M15 21H19C20.1046 21 21 20.1046 21 19V15M3 15V19C3 20.1046 3.89543 21 5 21H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol><symbol id="pd-c3-status-dot" viewBox="0 0 24 24"><path d="M16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12Z" fill="currentColor"/></symbol></defs></svg><script src="assets/product-description.js"></script>
+</head><body class="c3-main desc-standalone">
+<header><h1>Product Description</h1><p>RFD Product Page 2.0 · 11793:117971</p></header>
+<div class="desc-standalone__panel"><button type="button" data-v="desktops" aria-pressed="true">Desktop</button><button type="button" data-v="mobile" aria-pressed="false">Mobile</button></div>
+<div id="standaloneStage"></div>
+<script>
+(()=>{
+ const sample={ paragraphs:[{"title":"Why you will love Collagen Promarine Tripeptides","text":"Forget complicated beauty approaches. You like results? We, too!","size":"xl"},{"title":"What it gives you","size":"xl","kind":"bullet","list":["You want radiant, well-hydrated skin that feels plump and youthful","You’re looking for stronger nails and shinier hair without extra effort","You value quick absorption and visible results with advanced tripeptides","You prefer a clean formula: natural flavors, lactose-free, non-GMO, pescatarian-friendly","Your beauty routine on the go"]},{"title":"Why it is convenient","size":"xl","kind":"icon","list":["Visible results in only 7 days  ","Can be combined with our Ocean glow face masks "]},{"title":"What Collagen Promarine Tripeptides does for you","size":"xl","text":"Collagen Promarine Tripeptides delivers 15,000 mg of advanced liquid collagen enriched with hyaluronic acid, hibiscus, white currant extract, and essential vitamins – supporting beauty from the inside out.","afterText":[{"lead":"Keeps your skin plump & radiant","detail":"Locks in hydration and helps maintain elasticity"},{"lead":"Supports stronger nails & shinier hair","detail":"With biotin and B-vitamins for daily care from within"},{"lead":"Boosts collagen production naturally","detail":"Vitamin C contributes to normal collagen formation for skin structure"},{"lead":"Notice results faster","detail":"Tripeptides with ultra-low molecular weight ensure optimal absorption"},{"lead":"Simple, clean & convenient","detail":"Easy daily use, naturally flavored, non-GMO, pescatarian-friendly"}]},{"title":"Benefits at a glance","size":"xl","kind":"bullet","list":["Keeps your skin plump & radiant — locks in hydration and helps maintain elasticity","Supports stronger nails & shinier hair — with biotin and B-vitamins for daily care from within","Boosts collagen production naturally — vitamin C contributes to normal collagen formation","Notice results faster — tripeptides with ultra-low molecular weight ensure optimal absorption","Simple, clean & convenient — easy daily use, naturally flavored, non-GMO"]}], features:{
+   src:'assets/product-top/description-portrait-1440.webp', alt:'Woman with dewy skin surrounded by lush foliage',
+   title:'Clean & Conscious Beauty', items:['Naturally flavored & sweetened','Suitable for pescatarians','Non-GMO']
+ }}; const stage=document.getElementById('standaloneStage');
+ const draw=state=>{stage.dataset.state=state; stage.innerHTML=ProductDescription.render({data:sample,device:state==='mobile'?'mobile':'auto'}); document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===state)));};
+ document.querySelector('.desc-standalone__panel').addEventListener('click',e=>{const b=e.target.closest('button');if(b)draw(b.dataset.v)}); draw('desktops');
+})();
+</script>
+</body></html>

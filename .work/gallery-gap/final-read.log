@@ -1,0 +1,2 @@
+PROBE_ERROR: {"exceptionId":1,"text":"Uncaught","lineNumber":0,"columnNumber":271,"scriptId":"17","exception":{"type":"object","subtype":"error","className":"SyntaxError","description":"SyntaxError: Unexpected token ')'","objectId":"-731714384462444810.2.2"}}
+saved .work/gallery-gap/final-read.png

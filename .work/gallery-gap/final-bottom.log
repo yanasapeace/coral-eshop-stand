@@ -1,0 +1,2 @@
+PROBE_ERROR: {"exceptionId":1,"text":"Uncaught (in promise) TypeError: Cannot read properties of null (reading 'querySelector')","lineNumber":3,"columnNumber":59,"scriptId":"5","stackTrace":{"callFrames":[{"functionName":"","scriptId":"5","url":"","lineNumber":2,"columnNumber":58}]},"exception":{"type":"object","subtype":"error","className":"TypeError","description":"TypeError: Cannot read properties of null (reading 'querySelector')\n    at <anonymous>:3:59","objectId":"8359800910693199690.1.1"}}
+saved .work/gallery-gap/final-bottom.png

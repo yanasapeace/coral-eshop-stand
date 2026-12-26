@@ -1,0 +1,2 @@
+PROBE:"{\"rules\":[[\"CSSContainerRule\",null,\"ptop (min-width: 1024px)\",4,\".ptop__main { position: static; }\\n  .ptop.ptop--sticky-gallery > .ptop__gallery > .pgf { position: sticky; top: var(--ptop-sticky-top); }\\n  .ptop.ptop--sticky-price > .ptop__main { position: sticky; top: var(--ptop-sticky-top); align-self: start; }\\n}\"]],\"children\":[[\"DIV\",\"pgf pgf--fill\",787.328125]],\"style\":[null,null]}"
+saved .work/collagen-match/style-mode.png

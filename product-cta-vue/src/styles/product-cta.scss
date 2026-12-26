@@ -1,0 +1,61 @@
+@use '@coralclub/c3/ui-properties' as ui;
+
+.product-cta {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+  background-color: rgb(var(--c3-st-content-background-color-info-surface));
+  border-block-start-style: solid;
+  border-block-start-width: var(--c3-st-global-lineWidth-size-xs);
+  border-block-start-color: rgb(var(--c3-st-interaction-border-color-neutral-normal));
+  container-type: inline-size;
+  padding-inline: var(--c3-st-layout-paddingX);
+  container-name: product-cta;
+
+  &[hidden] { display: none; }
+}
+
+.product-cta__row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: var(--c3-st-global-distance-space-stack-xl);
+
+  @include ui.containerMinWidth('sm') {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--c3-st-global-distance-space-inset-md);
+  }
+
+  @include ui.containerMinWidth('lg') {
+    padding-block: var(--c3-st-global-distance-space-inset-2xl);
+  }
+}
+
+.product-cta__title {
+  min-width: 0;
+  margin: 0;
+  padding-block: var(--c3-st-global-distance-space-inset-2xl) var(--c3-st-global-distance-space-inset-xs);
+  padding-inline: 0;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+
+  @include ui.containerMinWidth('sm') {
+    padding: 0;
+  }
+}
+
+.product-cta__action.c3-button {
+  flex: 0 0 auto;
+  width: auto;
+  margin: 0;
+
+  @include ui.containerMaxWidth('md') {
+    width: 100%;
+    margin: 0 0 var(--c3-st-global-distance-space-inset-2xl);
+  }
+}

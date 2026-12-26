@@ -1,0 +1,775 @@
+/* ============================================================
+   AFFILIATE — the two affiliate screens of the stand, on @coralclub/c3 tokens.
+
+   Where this comes from: the prototype project
+   «Coral Club Affiliate — Portal & Admin» (Main.dc.html, Admin.dc.html),
+   built from the Release 1 deep dive. Those two files are standalone
+   prototypes with their own palette (#C8473F, Inter, 12 px cards) and their own
+   idea of a shell; they are NOT part of the stand and never will be. This
+   stylesheet re-skins them onto the design system so the affiliate tab sits in
+   the same visual family as Shop, Checkout and Backoffice.
+
+   Two screens, one stylesheet, on purpose:
+     · .afp-*  — the affiliate's own portal (affiliate-portal.html)
+     · .afa-*  — the operators' admin panel (affiliate-admin.html)
+   They share the shell (.afs-*), the cards, the tables and the status pills, and
+   differ only in the sidebar palette — light for the affiliate, dark for the
+   operators — exactly as in the prototypes.
+
+   Reference: @coralclub/c3@0.100.5 — tokens from assets/c3-tokens.css.
+   ============================================================ */
+
+/* ---------- Buttons ----------
+   Why these are declared here and not taken from the design system's own
+   stylesheet: C3's Button (carried in c3-tokens.css) is driven entirely by
+   `--sys-*` variables — `min-width: var(--sys-height, 0)`, `padding: 0`,
+   `font-size: var(--sys-font-size)` — which the component library sets at runtime
+   when a Vue app mounts. A static page has no such runtime, so `.c3-button` there
+   renders as 15 px of bare text: right colour, no box. Every other mechanical part
+   of Button is still used verbatim (the `.c3-button__label` slot, the disabled and
+   focus states); only the box is defined here, and it is defined in C3 tokens — the
+   same palette, radii and spacing the component would have used.
+
+   Three variants, and no more: primary (the one action), secondary (the other
+   choice), outlined (the destructive one). Exactly the three the screens need. */
+.afb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--c3-st-global-distance-space-inline-md);
+  min-height: 44px;
+  padding: var(--c3-st-global-distance-space-inset-lg) var(--c3-st-global-distance-space-inset-3xl);
+  border: 1px solid transparent;
+  border-radius: var(--c3-st-selectable-borderRadius-size-md);
+  font: 600 14px/20px Inter, system-ui, sans-serif;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.afb:focus-visible {
+  outline: 2px solid rgb(var(--c3-st-content-foreground-color-primary-primary));
+  outline-offset: 2px;
+}
+.afb--primary {
+  background: rgb(var(--c3-st-action-background-color-primary-solid-normal));
+  border-color: rgb(var(--c3-st-action-background-color-primary-solid-normal));
+  color: rgb(var(--c3-st-action-foreground-color-onprimary-normal));
+}
+.afb--primary:hover {
+  background: rgb(var(--c3-st-action-background-color-primary-solid-hover));
+  border-color: rgb(var(--c3-st-action-background-color-primary-solid-hover));
+}
+.afb--primary:active {
+  background: rgb(var(--c3-st-action-background-color-primary-solid-active));
+}
+.afb--secondary {
+  background: rgb(var(--c3-ot-light-semantic-color-alpha-white-1000));
+  border-color: rgb(var(--c3-ot-light-semantic-color-slate-200));
+  color: rgb(var(--c3-st-action-foreground-color-neutral-normal));
+}
+.afb--secondary:hover {
+  background: rgb(var(--c3-ot-light-semantic-color-slate-20));
+  border-color: rgb(var(--c3-ot-light-semantic-color-slate-300));
+}
+.afb--outlined {
+  background: transparent;
+  border-color: rgb(var(--c3-ot-light-semantic-color-slate-200));
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+}
+.afb--outlined:hover {
+  background: rgb(var(--c3-ot-light-semantic-color-slate-20));
+}
+.afb:disabled {
+  opacity: var(--c3-layout-opacity-disabled);
+  cursor: default;
+}
+/* A button that only carries an icon keeps a square box. */
+.afb--icon {
+  padding: var(--c3-st-global-distance-space-inset-lg);
+}
+
+/* ---------- Shell ----------
+   Menu column | content column. 240 px is the affiliate portal's own width (the
+   prototype uses a 220 px flex basis that resolves to 260 at 1440); one width for
+   both screens keeps the two from drifting apart. */
+
+/* `[hidden]` must win over every `display` this file sets.
+   The browser's own `[hidden] { display: none }` is a type-less rule, so any
+   class-level `display: flex` / `grid` below beats it and a "hidden" block stays on
+   screen. Every container that can be hidden therefore needs its own rule — this is
+   what put the gift checkout and the gift confirmation on the page at once. */
+[hidden] {
+  display: none !important;
+}
+
+.afs {
+  display: flex;
+  align-items: stretch;
+  min-height: 100vh;
+  background: rgb(var(--c3-ot-light-semantic-color-slate-0));
+}
+
+.afs__aside {
+  flex: none;
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--c3-st-global-distance-space-stack-xs);
+  padding: var(--c3-st-global-distance-space-inset-4xl) var(--c3-st-global-distance-space-inset-2xl)
+           var(--c3-st-global-distance-space-inset-4xl);
+  background: rgb(var(--c3-ot-light-semantic-color-alpha-white-1000));
+  border-right: 1px solid rgb(var(--c3-ot-light-semantic-color-slate-100));
+}
+/* Operators' sidebar: the dark bar, as in the admin prototype. */
+.afs--admin .afs__aside {
+  background: rgb(var(--c3-ot-light-semantic-color-slate-900));
+  border-right-color: rgb(var(--c3-ot-light-semantic-color-slate-800));
+}
+
+.afs__brand {
+  padding: 0 var(--c3-st-global-distance-space-inset-xl) var(--c3-st-global-distance-space-stack-2xl);
+}
+.afs__logo {
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+}
+.afs--admin .afs__logo {
+  color: rgb(var(--c3-st-content-foreground-color-neutral-invert-primary));
+}
+/* The stand has no coralclub wordmark component; the prototype sets it in the
+   product's own type. Kept as one line of type with a token colour, not a logo. */
+.afs__logo {
+  font: 700 20px/24px Inter, system-ui, sans-serif;
+  letter-spacing: -0.5px;
+}
+.afs__role {
+  display: block;
+  margin-top: var(--c3-st-global-distance-space-stack-xs);
+  color: rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+}
+.afs--admin .afs__role {
+  color: rgb(var(--c3-st-content-foreground-color-neutral-invert-secondary));
+}
+
+/* ---------- Navigation ----------
+   Real buttons: a nav is one tab stop, not seven, and the active item is a
+   pressed state, not a link the reader can re-open. */
+.afs__nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--c3-st-global-distance-space-stack-xs);
+  flex: 1;
+  min-height: 0;
+}
+.afs__item {
+  display: flex;
+  align-items: center;
+  gap: var(--c3-st-global-distance-space-inline-md);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--c3-st-global-distance-space-inset-lg) var(--c3-st-global-distance-space-inset-xl);
+  border: 0;
+  border-radius: var(--c3-st-selectable-borderRadius-size-md);
+  background: transparent;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+  font: 500 14px/20px Inter, system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.afs__item:hover {
+  background: rgb(var(--c3-ot-light-semantic-color-slate-20));
+}
+.afs__item:focus-visible {
+  outline: 2px solid rgb(var(--c3-st-content-foreground-color-primary-primary));
+  outline-offset: -2px;
+}
+/* Active item: a tinted jade surface under jade text — the same signal the
+   Backoffice menu bar uses for its selected item.
+   NOT `--c3-st-action-background-color-primary-subtle-normal`: in this version of
+   the design system that alias resolves to `primary-solid-normal`, i.e. the full
+   jade-700 block, and the label then sits white-on-teal and disappears. The tint
+   is `jade-0`, the lightest step of the same ramp. */
+.afs__item[aria-current="true"] {
+  background: rgb(var(--c3-ot-light-asemantic-color-jade-0));
+  color: rgb(var(--c3-st-content-foreground-color-primary-primary));
+  font-weight: 600;
+}
+.afs__label {
+  flex: 1;
+  min-width: 0;
+}
+/* The count of things waiting on an operator. */
+.afs__count {
+  flex: none;
+  min-width: 20px;
+  padding: 0 var(--c3-st-global-distance-space-inset-xs);
+  border-radius: var(--c3-st-selectable-borderRadius-size-pill);
+  background: rgb(var(--c3-st-content-background-color-warning-surface));
+  color: rgb(var(--c3-st-content-foreground-color-warning-primary));
+  font: 600 12px/20px Inter, system-ui, sans-serif;
+  text-align: center;
+}
+
+.afs--admin .afs__item {
+  color: rgb(var(--c3-st-content-foreground-color-neutral-invert-secondary));
+}
+/* On the dark bar the alpha tokens must be read together with their `-opacity`
+   companion: `alpha-white-80` is the COLOUR (255,255,255) and `…-80-opacity` is the
+   alpha (.12). Using the colour alone paints an opaque white block. */
+.afs--admin .afs__item:hover {
+  background: rgb(var(--c3-ot-light-semantic-color-alpha-white-80) / var(--c3-ot-light-semantic-color-alpha-white-80-opacity));
+}
+.afs--admin .afs__item[aria-current="true"] {
+  /* The dark bar cannot use the light jade tint: on slate-900 it reads as a hole.
+     The selected item is a lifted white film instead, with the label at full white —
+     the same treatment the Backoffice menu bar uses on its rail. */
+  background: rgb(var(--c3-ot-light-semantic-color-alpha-white-80) / var(--c3-ot-light-semantic-color-alpha-white-80-opacity));
+  color: rgb(var(--c3-st-content-foreground-color-neutral-invert-primary));
+}
+/* The count on the dark bar is a light chip: warning-surface on the dark slate. */
+.afs--admin .afs__count {
+  background: rgb(var(--c3-st-content-background-color-warning-surface));
+  color: rgb(var(--c3-st-content-foreground-color-warning-primary));
+}
+
+/* ---------- Who is signed in ---------- */
+.afs__user {
+  margin-top: var(--c3-st-global-distance-space-stack-4xl);
+  padding-top: var(--c3-st-global-distance-space-inset-2xl);
+  border-top: 1px solid rgb(var(--c3-ot-light-semantic-color-slate-100));
+}
+.afs--admin .afs__user {
+  border-top-color: rgb(var(--c3-ot-light-semantic-color-slate-800));
+}
+.afs__user strong {
+  display: block;
+  font: 600 14px/20px Inter, system-ui, sans-serif;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+}
+.afs__user span {
+  display: block;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+}
+.afs--admin .afs__user strong {
+  color: rgb(var(--c3-st-content-foreground-color-neutral-invert-primary));
+}
+.afs--admin .afs__user span {
+  color: rgb(var(--c3-st-content-foreground-color-neutral-invert-secondary));
+}
+
+/* ---------- Content column ---------- */
+.afs__main {
+  flex: 1;
+  min-width: 0;
+  padding: var(--c3-st-global-distance-space-inset-5xl) var(--c3-st-global-distance-space-inset-5xl)
+           var(--c3-st-global-distance-space-inset-9xl);
+}
+.afs__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--c3-st-global-distance-space-stack-4xl);
+  max-width: 1180px;
+}
+.afs__panel[hidden] {
+  display: none;
+}
+
+/* ---------- Page head ---------- */
+.afh {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--c3-st-global-distance-space-inline-2xl);
+}
+.afh__t {
+  margin: 0;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+}
+.afh__d {
+  margin: var(--c3-st-global-distance-space-stack-xs) 0 0;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+}
+.afh__side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--c3-st-global-distance-space-inline-md);
+}
+
+/* ---------- Card ---------- */
+.afc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--c3-st-global-distance-space-stack-2xl);
+  padding: var(--c3-st-global-distance-space-inset-4xl);
+  background: rgb(var(--c3-ot-light-semantic-color-alpha-white-1000));
+  border: 1px solid rgb(var(--c3-ot-light-semantic-color-slate-100));
+  border-radius: var(--c3-st-selectable-borderRadius-size-xl);
+}
+/* A card that carries a decision — an application waiting, an affiliate open.
+   The border says "this one is live", it is not decoration. `jade-200` is the
+   accent ramp's border step: visible without shouting. */
+.afc--focus {
+  border-color: rgb(var(--c3-ot-light-asemantic-color-jade-200));
+}
+/* The alert surface: earnings on hold, promo rate. `warning-surface` is the tint
+   (255,251,248); the border is the same family one step in, not the dark
+   `warning-primary`, which is the text colour and reads as an error frame. */
+.afc--warning {
+  background: rgb(var(--c3-st-content-background-color-warning-surface));
+  border-color: rgb(var(--c3-ot-light-semantic-color-goldenrod-200));
+}
+.afc__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--c3-st-global-distance-space-inline-2xl);
+}
+.afc__t {
+  margin: 0;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+}
+.afc__d {
+  margin: 0;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+}
+.afc__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--c3-st-global-distance-space-inline-md);
+}
+
+/* ---------- Metrics ---------- */
+.afm {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--c3-st-global-distance-space-inline-xl);
+}
+.afm__card {
+  padding: var(--c3-st-global-distance-space-inset-4xl);
+  background: rgb(var(--c3-ot-light-semantic-color-alpha-white-1000));
+  border: 1px solid rgb(var(--c3-ot-light-semantic-color-slate-100));
+  border-radius: var(--c3-st-selectable-borderRadius-size-xl);
+}
+.afm__k {
+  display: block;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+}
+.afm__v {
+  display: block;
+  margin-top: var(--c3-st-global-distance-space-stack-xs);
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+}
+.afm__v--accent {
+  color: rgb(var(--c3-st-content-foreground-color-primary-primary));
+}
+
+/* ---------- Progress ---------- */
+.afp {
+  height: 8px;
+  border-radius: var(--c3-st-selectable-borderRadius-size-xs);
+  background: rgb(var(--c3-ot-light-semantic-color-slate-40));
+  overflow: hidden;
+}
+.afp__bar {
+  height: 100%;
+  border-radius: var(--c3-st-selectable-borderRadius-size-xs);
+  background: rgb(var(--c3-st-content-foreground-color-primary-primary));
+}
+
+/* ---------- Checklist ---------- */
+.afck {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--c3-st-global-distance-space-inline-md);
+}
+.afck__i {
+  display: flex;
+  align-items: center;
+  gap: var(--c3-st-global-distance-space-inline-md);
+  min-height: 44px;
+  padding: var(--c3-st-global-distance-space-inset-lg) var(--c3-st-global-distance-space-inset-xl);
+  border: 1px solid rgb(var(--c3-ot-light-semantic-color-slate-100));
+  border-radius: var(--c3-st-selectable-borderRadius-size-md);
+  background: rgb(var(--c3-ot-light-semantic-color-alpha-white-1000));
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+  font: 500 14px/20px Inter, system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.afck__i:hover {
+  border-color: rgb(var(--c3-ot-light-semantic-color-slate-300));
+}
+.afck__i:focus-visible {
+  outline: 2px solid rgb(var(--c3-st-content-foreground-color-primary-primary));
+  outline-offset: 2px;
+}
+.afck__mark {
+  flex: none;
+  width: 20px;
+  text-align: center;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+}
+/* Done items read as done by COLOUR only — the glyph is the same ○/✓ pair the
+   prototype uses, and a screen reader gets the state from the text below. */
+.afck__i[data-done="true"] {
+  color: rgb(var(--c3-st-content-foreground-color-positive-primary));
+}
+.afck__i[data-done="true"] .afck__mark {
+  color: rgb(var(--c3-st-content-foreground-color-positive-primary));
+}
+
+/* ---------- Pills ---------- */
+.afpill {
+  display: inline-block;
+  padding: 3px var(--c3-st-global-distance-space-inset-lg);
+  border-radius: var(--c3-st-selectable-borderRadius-size-pill);
+  background: rgb(var(--c3-ot-light-semantic-color-slate-40));
+  color: rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+  font: 600 12px/18px Inter, system-ui, sans-serif;
+  white-space: nowrap;
+}
+.afpill--positive {
+  background: rgb(var(--c3-st-content-background-color-positive-surface));
+  color: rgb(var(--c3-st-content-foreground-color-positive-primary));
+}
+.afpill--warning {
+  background: rgb(var(--c3-st-content-background-color-warning-surface));
+  color: rgb(var(--c3-st-content-foreground-color-warning-primary));
+}
+.afpill--info {
+  background: rgb(var(--c3-st-content-background-color-info-surface));
+  color: rgb(var(--c3-st-content-foreground-color-info-primary));
+}
+.afpill--negative {
+  background: rgb(var(--c3-st-content-background-color-negative-surface));
+  color: rgb(var(--c3-st-content-foreground-color-negative-primary));
+}
+
+/* ---------- Tables ----------
+   A table is the right component here: these are comparisons across rows, not
+   lists. It scrolls on its own so a narrow screen never widens the page. */
+.aft {
+  width: 100%;
+  border-collapse: collapse;
+}
+.aft__scroll {
+  overflow-x: auto;
+}
+.aft th {
+  padding: var(--c3-st-global-distance-space-inset-lg) var(--c3-st-global-distance-space-inset-md);
+  border-bottom: 1px solid rgb(var(--c3-ot-light-semantic-color-slate-100));
+  color: rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+  font: 600 12px/16px Inter, system-ui, sans-serif;
+  text-align: left;
+  white-space: nowrap;
+}
+.aft td {
+  padding: var(--c3-st-global-distance-space-inset-xl) var(--c3-st-global-distance-space-inset-md);
+  border-bottom: 1px solid rgb(var(--c3-ot-light-semantic-color-slate-20));
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+  font: 400 14px/20px Inter, system-ui, sans-serif;
+  text-align: left;
+  white-space: nowrap;
+}
+.aft tr:last-child td {
+  border-bottom: 0;
+}
+.aft__name {
+  font-weight: 600;
+}
+.aft__sub {
+  display: block;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+  font-weight: 400;
+}
+.aft__num {
+  font-weight: 600;
+}
+.aft__code {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.aft__cell {
+  text-align: right;
+}
+
+/* ---------- Month groups (Orders) ---------- */
+.afg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--c3-st-global-distance-space-stack-2xl);
+}
+.afg__i {
+  padding: var(--c3-st-global-distance-space-inset-4xl);
+  background: rgb(var(--c3-ot-light-semantic-color-alpha-white-1000));
+  border: 1px solid rgb(var(--c3-ot-light-semantic-color-slate-100));
+  border-radius: var(--c3-st-selectable-borderRadius-size-xl);
+}
+.afg__sum {
+  display: flex;
+  align-items: center;
+  gap: var(--c3-st-global-distance-space-inline-md);
+  cursor: pointer;
+  list-style: none;
+}
+.afg__sum::-webkit-details-marker {
+  display: none;
+}
+.afg__sum:focus-visible {
+  outline: 2px solid rgb(var(--c3-st-content-foreground-color-primary-primary));
+  outline-offset: 2px;
+  border-radius: var(--c3-st-selectable-borderRadius-size-xs);
+}
+.afg__sign {
+  flex: none;
+  width: 16px;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+}
+.afg__label {
+  flex: 1;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+}
+.afg__count {
+  color: rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+}
+.afg__body {
+  margin-top: var(--c3-st-global-distance-space-stack-2xl);
+}
+
+/* ---------- Key/value rows (settings, summaries) ---------- */
+.afkv {
+  display: flex;
+  flex-direction: column;
+  gap: var(--c3-st-global-distance-space-stack-xl);
+}
+.afkv__r {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--c3-st-global-distance-space-inline-2xl);
+  color: rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+}
+.afkv__r strong {
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+  font-weight: 600;
+  text-align: right;
+}
+/* A value the business has not decided yet — «[TO DECIDE]». Warning, not error. */
+.afkv__r strong[data-todo="true"] {
+  color: rgb(var(--c3-st-content-foreground-color-warning-primary));
+}
+
+/* ---------- Fields ---------- */
+.aff {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--c3-st-global-distance-space-inline-md);
+}
+.aff__box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--c3-st-global-distance-space-stack-sm);
+  min-width: 0;
+  flex: 1 1 220px;
+}
+.aff__l {
+  color: rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+  font: 600 13px/18px Inter, system-ui, sans-serif;
+}
+.aff__in {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--c3-st-global-distance-space-inset-lg) var(--c3-st-global-distance-space-inset-xl);
+  border: 1px solid rgb(var(--c3-ot-light-semantic-color-slate-200));
+  border-radius: var(--c3-st-selectable-borderRadius-size-md);
+  background: rgb(var(--c3-ot-light-semantic-color-alpha-white-1000));
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+  font: 400 14px/20px Inter, system-ui, sans-serif;
+}
+.aff__in:focus-visible {
+  outline: 2px solid rgb(var(--c3-st-content-foreground-color-primary-primary));
+  outline-offset: -1px;
+}
+.aff__in--read {
+  background: rgb(var(--c3-ot-light-semantic-color-slate-20));
+}
+.aff__note {
+  color: rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+}
+.aff__err {
+  color: rgb(var(--c3-st-content-foreground-color-negative-primary));
+  font: 400 13px/18px Inter, system-ui, sans-serif;
+}
+/* The one place a dashed border is right: the code the affiliate is meant to
+   read out loud, set apart from an ordinary input. */
+.aff__code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: var(--c3-st-global-distance-space-inset-lg) var(--c3-st-global-distance-space-inset-xl);
+  border: 2px dashed rgb(var(--c3-st-content-foreground-color-primary-primary));
+  border-radius: var(--c3-st-selectable-borderRadius-size-md);
+  color: rgb(var(--c3-st-content-foreground-color-primary-primary));
+  font: 700 22px/28px Inter, system-ui, sans-serif;
+  letter-spacing: 0.04em;
+}
+/* The ready-to-post line: quoted copy, so a tinted block, not a field. */
+.aff__quote {
+  padding: var(--c3-st-global-distance-space-inset-lg) var(--c3-st-global-distance-space-inset-xl);
+  border-radius: var(--c3-st-selectable-borderRadius-size-md);
+  background: rgb(var(--c3-ot-light-semantic-color-slate-20));
+  color: rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+}
+
+/* ---------- Data grid (application fields, affiliate checks) ---------- */
+.afd {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--c3-st-global-distance-space-inline-2xl) var(--c3-st-global-distance-space-inline-3xl);
+}
+.afd__k {
+  display: block;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+}
+.afd__v {
+  display: block;
+  margin-top: var(--c3-st-global-distance-space-stack-xs);
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+}
+/* A field the applicant has not filled in yet: «[LEGAL NAME]». */
+.afd__v[data-todo="true"] {
+  color: rgb(var(--c3-st-content-foreground-color-warning-primary));
+}
+.afd__r {
+  padding: var(--c3-st-global-distance-space-inset-lg) var(--c3-st-global-distance-space-inset-xl);
+  border: 1px solid rgb(var(--c3-ot-light-semantic-color-slate-100));
+  border-radius: var(--c3-st-selectable-borderRadius-size-md);
+  color: rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+}
+.afd__r[data-done="true"] {
+  color: rgb(var(--c3-st-content-foreground-color-positive-primary));
+}
+
+/* ---------- Attribution products (library, gifts) ---------- */
+.afgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--c3-st-global-distance-space-inline-2xl);
+}
+.afphoto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--c3-st-selectable-borderRadius-size-lg);
+  background: rgb(var(--c3-ot-light-asemantic-color-jade-0));
+  color: rgb(var(--c3-st-content-foreground-color-primary-primary));
+  font: 600 13px/18px Inter, system-ui, sans-serif;
+}
+.afcard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--c3-st-global-distance-space-stack-xl);
+  padding: var(--c3-st-global-distance-space-inset-4xl);
+  background: rgb(var(--c3-ot-light-semantic-color-alpha-white-1000));
+  border: 1px solid rgb(var(--c3-ot-light-semantic-color-slate-100));
+  border-radius: var(--c3-st-selectable-borderRadius-size-xl);
+}
+.afcard__t {
+  margin: 0;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+}
+.afcard__d {
+  margin: 0;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+}
+/* The gift cards push their button to the bottom so a short description and a
+   long one still line their buttons up. */
+.afcard__sp {
+  flex: 1;
+}
+
+/* ---------- Footnote ---------- */
+.afnote {
+  margin: 0;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-secondary));
+}
+
+/* ============================================================
+   ADAPTIVE
+   Only the shell actually changes: below 1024 the sidebar becomes a horizontal
+   bar above the content — the same move the Backoffice layout makes, so the two
+   behave alike. Everything inside a screen is a fluid grid or a scrolling table
+   and needs no breakpoint of its own.
+   ============================================================ */
+@media (max-width: 1023px) {
+  .afs {
+    flex-direction: column;
+  }
+  .afs__aside {
+    width: 100%;
+    border-right: 0;
+    border-bottom: 1px solid rgb(var(--c3-ot-light-semantic-color-slate-100));
+    padding: var(--c3-st-global-distance-space-inset-2xl);
+  }
+  .afs--admin .afs__aside {
+    border-bottom-color: rgb(var(--c3-ot-light-semantic-color-slate-800));
+  }
+  .afs__brand {
+    padding: 0 0 var(--c3-st-global-distance-space-stack-xl);
+  }
+  /* The nav scrolls sideways instead of wrapping into five rows of chrome. */
+  .afs__nav {
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: var(--c3-st-global-distance-space-inset-xs);
+  }
+  .afs__nav::-webkit-scrollbar {
+    display: none;
+  }
+  .afs__item {
+    width: auto;
+    flex: none;
+    white-space: nowrap;
+  }
+  .afs__user {
+    margin-top: var(--c3-st-global-distance-space-stack-2xl);
+  }
+  .afs__main {
+    padding: var(--c3-st-global-distance-space-inset-3xl) var(--c3-st-global-distance-space-inset-2xl)
+             var(--c3-st-global-distance-space-inset-7xl);
+  }
+}
+
+@media (max-width: 767px) {
+  .afs__main {
+    padding: var(--c3-st-global-distance-space-inset-2xl) var(--c3-st-global-distance-space-inset-2xl)
+             var(--c3-st-global-distance-space-inset-6xl);
+  }
+  .afc,
+  .afm__card,
+  .afcard,
+  .afg__i {
+    padding: var(--c3-st-global-distance-space-inset-2xl);
+  }
+  .afh {
+    align-items: flex-start;
+  }
+  .afc__row {
+    align-items: flex-start;
+  }
+  .afck {
+    grid-template-columns: 1fr;
+  }
+  .afgrid {
+    grid-template-columns: 1fr;
+  }
+  .afd {
+    grid-template-columns: 1fr;
+  }
+}

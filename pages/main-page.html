@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Main page — E-shop 2.0</title>
+<meta name="color-scheme" content="light">
+<meta name="claude:search" content="Assembled Coral Club e-shop main page: site header, hero banner carousel, product categories and navigation menu.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<!-- The @coralclub/c3 tokens the stand ships inline, split out so a page and the stand
+     share one copy instead of each carrying its own. Without it every --c3-st-* / --c3-ot-*
+     reference below resolves to nothing and the sections collapse. -->
+<link rel="stylesheet" href="../assets/c3-tokens.css">
+<!-- The C3 components c3-tokens.css does not carry: Chip and Breadcrumbs. Without
+     this the chips render unstyled — square corners, 22 px tall, display:block. -->
+<link rel="stylesheet" href="../assets/c3-addon.css">
+<!-- The Section component's own styles, taken from the stand as-is: this is the
+     stand's stylesheet, not a re-typed copy, so spacing and hover are identical. -->
+<link rel="stylesheet" href="../assets/section-component.css">
+<!-- Stories, the stand's own component stylesheet, likewise taken as-is. -->
+<link rel="stylesheet" href="../assets/stories-component.css">
+<style>
+/* ============================================================
+   MAIN PAGE — an ASSEMBLED page, kept out of the component stand.
+   The stand (../index.html) is the catalogue of components; this file is a real
+   page built from them. Separate file on purpose: a page is a ~1 MB bundle, and
+   loading pages into the stand is what makes the stand heavy.
+
+   The page owns nothing but the composition:
+     · header and footer are the real components, embedded from ../header.html;
+     · the hero banner is the real coral-hero-vue build (../hero-vue/);
+     · sections between them are placeholders for now — the shells are here, the
+       content lands next.
+   ============================================================ */
+
+/* The page gutter — the same scale as header.html and every section on the stand
+   (Figma "Margin": Mobile 16 · Tablet 32 · desktops 80 / 100 / 180 / 280).
+   Never introduce a second gutter: the header, the hero and the sections must all
+   start on one vertical line. */
+:root{--page-pad:280px}
+@media (width<=2199px){:root{--page-pad:180px}}
+@media (width<=1799px){:root{--page-pad:100px}}
+@media (width<=1439px){:root{--page-pad:80px}}
+@media (width<=1279px){:root{--page-pad:32px}}
+@media (width<=767px){:root{--page-pad:16px}}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#1b1f22;font:400 14px/20px Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid #004c50;outline-offset:2px;border-radius:4px}
+img{max-width:100%;display:block}
+
+/* ---------- Header slot ----------
+   The real Shop header, embedded as ../header.html?embed=1. The slot keeps the
+   header's own height so the page below never jumps, while the frame is absolute
+   inside it and grows over the page whenever a menu or the search opens — the
+   component reports its height through postMessage({type:'header:size'}).
+   Transparent, not white: the header paints its own surface. */
+/* Taken from the stand's own Page builder (`.b-head`, index.html): the slot is STICKY,
+   so the bar parks at the top of the viewport instead of scrolling away with the page —
+   that is what keeps the header on screen. A fixed `height: 105px` is right there because
+   the frame is absolute inside it and the component draws the bar at its own height; the
+   slot only has to reserve the room. The script writes the reported height onto the frame,
+   so a taller mobile bar (156px at 390 wide) is covered too. */
+.mp-head{position:sticky;top:0;z-index:20;height:105px}
+.mp-head iframe{position:absolute;inset:0;width:100%;height:105px;border:0;display:block;background:transparent;color-scheme:normal}
+/* The scrolled shadow belongs to the BAR's lower edge, so it is drawn on the frame, not on
+   the slot. The slot reserves the closed bar height (117) while the frame follows the bar as
+   it collapses (down to 73) — a shadow on the slot therefore hangs 44px below the visible bar
+   and reads as detached, sitting on the content instead of under the header. The frame is
+   exactly as tall as the bar, so its bottom edge is the right place. It is absolutely
+   positioned, so the shadow is not clipped by the slot. */
+.mp-head.is-scrolled iframe{box-shadow:0 2px 8px #04080d14,0 2px 2px #04080d14}
+
+/* ---------- Section shell ----------
+   Every block on the page sits in one of these, so gutters and vertical rhythm
+   are decided in a single place. Sections are independent: they adapt to their
+   own width, not the viewport. */
+.mp-sec{padding:0 var(--page-pad)}
+.mp-sec + .mp-sec{margin-top:40px}
+@media (width<=1279px){.mp-sec + .mp-sec{margin-top:32px}}
+@media (width<=767px){.mp-sec + .mp-sec{margin-top:24px}}
+/* Space between the hero banner and the first section below it: 64px. */
+.mp-hero + .mp-sec{margin-top:64px}
+/* Stories opens the page under the hero, and the two gaps around it are their own
+   sizes — 40px from the hero above, 64px to the categories below. Both are stated
+   here rather than left to the rules above: the hero rule would give Stories 64 and
+   the section rule would give the categories 40, and neither is what the layout
+   calls for. Written as adjacent-sibling pairs so nothing else shifts. */
+.mp-hero + .mp-sec:has(.mp-stories){margin-top:40px}
+.mp-sec:has(.mp-stories) + .mp-sec{margin-top:64px}
+/* On a phone the mockup tightens both rungs, and to its own values — not a scaled
+   copy of the desktop pair. Main - 360+ (1376:40542) stacks them as
+   Promo Carousel → Spacer 32 → Stories → Spacer 24 → categories, where the desktop
+   frame (1376:40460) has 40 then 64. */
+@media (width<=767px){
+  .mp-hero + .mp-sec:has(.mp-stories){margin-top:32px}
+  .mp-sec:has(.mp-stories) + .mp-sec{margin-top:24px}
+}
+
+/* The Section component brings its own surface and its own gutters, because on the
+   stand it is a block on a page of its own. Here every section already sits inside
+   .mp-sec, which supplies the page gutter, so the component's padding would double
+   the indent and its white surface would paint a card the page does not want. Zero
+   its box and let the page own both — the component's internals (grid, gaps, hover)
+   stay untouched. `--pad-x` is what .sec computes its side padding from; `--pad-y`
+   its vertical.
+
+   `--col-px` and `--items-px` have to go with them. They are not gutters the page
+   supplies; together they are the 8px the strip adds *inside* the section on the
+   narrow platforms (col 6 + items 2), which the component pairs with its own
+   `--pad-x` — the Figma mobile section is `pad 8` and its strip `pad 8`, so the two
+   land the first tile exactly on the gutter. Zeroing only `--pad-x` left that 8px
+   behind and pushed every card to 24px from the edge while the section title stayed
+   on the 16px line: the section's own content no longer started where its heading
+   did. Desktop never showed it because the 1280+ step already sets both to 0. */
+.mp-section .sec{--pad-x:0px;--pad-y:0px;--col-px:0px;--items-px:0px;background:none}
+
+.mp-sec__head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 16px}
+.mp-sec__title{margin:0;font:600 24px/32px Inter,system-ui,sans-serif}
+@media (width<=767px){.mp-sec__title{font:600 20px/28px Inter,system-ui,sans-serif}}
+.mp-sec__more{font:500 14px/20px Inter,system-ui,sans-serif;color:#004c50;white-space:nowrap}
+
+/* Stories: the circles are centred on the page.
+   The row keeps the component's own 16px bleed on each side — that bleed is what
+   makes the centring possible at all. The row is 1252px wide (11 x 92 + 10 x 24),
+   and the content column at 1440 is 1240px, so without the bleed the row would
+   overflow by 12px and an overflowing scroller cannot centre its content.
+
+   The centring turns on only where the row actually fits, and the row stays a
+   plain left-anchored swipe below that. `justify-content: safe center` is not a
+   substitute: `safe` does fall back to `start`, but it still reserves the centring
+   space at the end of the track, so the tail of the row stops being reachable.
+
+   1400px is where the row actually starts to fit, measured rather than assumed:
+   the scroller is the content column plus the 16px bleed on each side, so it
+   reaches the row's 1252px from 1400 up. Below that the row is a swipe. */
+@media (min-width:1400px){
+  .mp-stories .stories__scroller{justify-content:center}
+  /* the snap line has to follow the centring, or a snapped slide jumps back to
+     the left edge on every scroll */
+  .mp-stories .stories__slide{scroll-snap-align:center}
+}
+
+/* ---------- Hero slot ----------
+   The hero is the real coral-hero-vue component. It derives its own height (on
+   mobile from the viewport), so the slot is measured after load instead of being
+   given a magic number. */
+.mp-hero{position:relative;background:#f2f4f5;min-height:200px}
+.mp-hero.is-fitted{min-height:0}
+.mp-hero iframe{display:block;width:100%;height:100%;border:0}
+.mp-hero__sk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:500 13px/18px Inter,system-ui,sans-serif;color:#75828b}
+/* `hidden` must win over `display:flex` — otherwise the placeholder stays painted on
+   top of the banner even after the hero has been measured. */
+.mp-hero__sk[hidden]{display:none}
+
+/* ---------- Placeholder blocks ----------
+   Marked so they are impossible to mistake for finished sections. */
+.mp-ph{border:1px dashed #cfd8dd;border-radius:12px;background:#f7f9fa;padding:24px;color:#75828b;font:400 14px/20px Inter,system-ui,sans-serif}
+.mp-ph b{display:block;font:600 16px/22px Inter,system-ui,sans-serif;color:#39444c;margin-bottom:4px}
+
+/* ---------- Footer slot ---------- */
+.mp-foot{position:relative;margin-top:64px;background:#f7f9fa}
+.mp-foot iframe{display:block;width:100%;border:0}
+@media (width<=767px){.mp-foot{margin-top:40px}}
+
+/* ---------- Page badge ----------
+   Marks this as an assembled page, with the way back to the stand. */
+.mp-top{display:flex;align-items:center;gap:8px;padding:8px var(--page-pad);background:#eef1f3;border-bottom:1px solid #e1e6ea;font:500 12px/16px Inter,system-ui,sans-serif;color:#5b6872}
+.mp-top a{color:#004c50}
+.mp-top .mp-top__sp{margin-left:auto}
+
+/* Product card sections: strictly 4 columns at every width, incl. phone.
+   The Section component ships its own grid for slider=false later in the cascade
+   and under a more specific selector, so these rules pin the layout here. */
+.sec-host.mp-four-cols .sec[data-content="four-cols"] .sec-items{
+  display:grid !important;
+  grid-template-columns:none !important;
+  grid-auto-flow:column !important;
+  grid-auto-columns:calc((100% - 72px) / 4) !important;
+  gap:24px !important;overflow-x:auto !important;overflow-y:hidden !important;
+  margin:0 !important;padding:0 !important;
+  scroll-snap-type:x mandatory !important;scroll-padding-left:0;
+}
+.sec-host.mp-four-cols .sec[data-content="four-cols"] .sec-items > .sec-col{
+  grid-column:auto !important;grid-row:auto !important;width:auto !important;min-width:0 !important;
+  flex:none !important;padding:0 !important;scroll-snap-align:start;
+}
+.sec-host.mp-four-cols .sec[data-content="four-cols"] .sec-items > .sec-col > *{min-width:0}
+.sec-host.mp-four-cols .sec[data-content="four-cols"] .sec-items > .sec-col > .li{width:100%}
+.sec-host.mp-four-cols .sec[data-content="four-cols"] .sec-items > .sec-col > .li .li__name,
+.sec-host.mp-four-cols .sec[data-content="four-cols"] .sec-items > .sec-col > .li p{min-width:0;white-space:normal}
+
+/* Events (Figma 6263:1687425) and Coral Blog share one geometry here: the stand's
+   Announce Item cards in the `promos` Section. Three cards in view on desktop (24px
+   gap), the strip scrolls/snaps; title 28/36, link at the right; 2 lines for title,
+   date as the second line. */
+:is(#mpAnyEvents, #mpPromos) .sec[data-content="promos"]{--events-cols:3}
+:is(#mpAnyEvents, #mpPromos) .sec[data-content="promos"] .sec-items{
+  display:grid;grid-auto-flow:column;
+  grid-auto-columns:calc((100% - (var(--events-cols) - 1) * var(--ev-gap,24px)) / var(--events-cols));
+  gap:var(--ev-gap,24px);overflow-x:auto;margin:0;padding:0;scroll-snap-type:x mandatory;
+}
+:is(#mpAnyEvents, #mpPromos) .sec[data-content="promos"] .sec-col{width:auto;min-width:0;padding:0;scroll-snap-align:start}
+/* the Section sets a 10px row gap on each column, which the grid puts between rows
+   of the strip; the card's own gap is already in --ai-gap (32px) */
+:is(#mpAnyEvents, #mpPromos) .sec[data-content="promos"] .sec-col{gap:0}
+:is(#mpAnyEvents, #mpPromos) .sec[data-content="promos"] .sec-title__link{text-decoration:underline;text-underline-offset:3px}
+/* The Announce Item keeps the stand's own geometry, exactly like Coral Blog:
+   the component's `.sec .ai--auto{--ai-gap:…}` (16 / 20 / 24 by platform).
+   Measured in Figma (DSGN — E-shop 2.0, node 6263:1687425): the gap between the
+   preview and Main Title is 20px — the same value the component sets on desktop,
+   so the card needs no gap override here. */
+:is(#mpAnyEvents, #mpPromos) .sec[data-content="promos"] .ai__preview{aspect-ratio:3 / 2}
+:is(#mpAnyEvents, #mpPromos) .sec[data-content="promos"] .ai__visual{display:none}
+:is(#mpAnyEvents, #mpPromos) .sec[data-content="promos"] .ai--auto .ai__main{gap:8px}
+/* The title colour comes from the component's own states: the page rule here only
+   sets the typography, so the hover (title → secondary) and focus-visible states work
+   exactly as in Coral Blog. The dark title is the neutral-primary token. */
+:is(#mpAnyEvents, #mpPromos) .sec[data-content="promos"] .ai--auto .ai__title{
+  font:600 20px/28px Inter,system-ui,sans-serif;--ai-clamp:2;
+}
+:is(#mpAnyEvents, #mpPromos) .sec[data-content="promos"] .ai--auto .ai__sub{
+  font:400 14px/20px Inter,system-ui,sans-serif;color:rgba(var(--c3-st-content-foreground-color-neutral-secondary), var(--c3-st-content-foreground-color-neutral-secondary-opacity,1));
+}
+:is(#mpAnyEvents, #mpPromos) .sec[data-content="promos"] .ai--square .ai__img,
+:is(#mpAnyEvents, #mpPromos) .sec[data-content="promos"] .ai:not(.is-disabled):not(.is-skeleton):hover .ai__img{transform:none}
+@media (max-width:1023px){
+  :is(#mpAnyEvents, #mpPromos) .sec[data-content="promos"]{--events-cols:2;--ev-gap:16px}
+}
+@media (max-width:599px){
+  :is(#mpAnyEvents, #mpPromos) .sec[data-content="promos"]{--events-cols:1}
+}
+</style>
+</head>
+<body class="c3-main">
+
+<!-- Way back to the stand: pages are separate files, so this rail explains where you are -->
+<div class="mp-top">
+  <span>Main page — assembled page</span>
+  <span class="mp-top__sp"></span>
+  <a href="../index.html#section">← Component stand</a>
+</div>
+
+<!-- Header: the real component, embedded -->
+<div class="mp-head" id="mpHead">
+  <iframe id="mpHeadFrame" src="../header.html?embed=1" title="Site header"></iframe>
+</div>
+
+<main>
+  <!-- Hero banner: the real coral-hero-vue component -->
+  <div class="mp-hero" id="mpHero">
+    <div class="mp-hero__sk" id="mpHeroSk">Hero banner…</div>
+    <iframe id="mpHeroFrame" src="../hero-vue/index.html" title="Hero banner"></iframe>
+  </div>
+
+  <!-- Stories — the circles row from the storefront, the stand's own component.
+       It sits directly under the hero, as it does on the site. -->
+  <section class="mp-sec">
+    <div class="mp-stories" id="mpStories"></div>
+  </section>
+
+  <!-- Popular categories — the Section component from the stand, rendered as-is -->
+  <section class="mp-sec">
+    <div class="sec-host mp-section" id="mpCats"></div>
+  </section>
+
+  <!-- Promotions — product cards in the Section slider -->
+  <section class="mp-sec">
+    <div class="sec-host mp-section" id="mpAnyPromotions"></div>
+  </section>
+
+  <!-- Detox & Cleansing — same product cards, without the slider -->
+  <section class="mp-sec">
+    <div class="sec-host mp-section" id="mpAnyDetox"></div>
+  </section>
+
+  <!-- Full-width banner — same preset as Get all the Coral Club benefits -->
+  <section class="mp-sec">
+    <div class="sec-host mp-section" id="mpAnyBenefits"></div>
+  </section>
+
+  <!-- Heart and Vessels — product cards, without the slider -->
+  <section class="mp-sec">
+    <div class="sec-host mp-section" id="mpAnyHeart"></div>
+  </section>
+
+  <!-- The closing banner of the page, right below Heart and Vessels -->
+  <section class="mp-sec">
+    <div class="sec-host mp-section" id="mpBenefits"></div>
+  </section>
+
+  <!-- Remaining sections of the main page, each the stand's own Section component
+       with one of its own presets (see render() in index.html). -->
+  <section class="mp-sec">
+    <div class="sec-host mp-section" id="mpBestsellers"></div>
+  </section>
+
+  <!-- Events — same announce cards as Coral Blog, shown above it -->
+  <section class="mp-sec">
+    <div class="sec-host mp-section" id="mpAnyEvents"></div>
+  </section>
+
+  <section class="mp-sec">
+    <div class="sec-host mp-section" id="mpPromos"></div>
+  </section>
+</main>
+
+<!-- Footer: the real component, embedded -->
+<div class="mp-foot" id="mpFoot">
+  <iframe id="mpFootFrame" src="../header.html?embed=1&amp;view=footer" title="Site footer"></iframe>
+</div>
+
+<!-- The Section component itself, loaded from the stand's own source -->
+<!-- The header's own wiring — its height, its full-screen menu overlay and the mobile
+     hide-on-scroll — is shared by every Shop page, so it lives in one file rather than
+     being re-declared per page. The stand's Page builder is the reference for it. -->
+<script src="../assets/page-header.js"></script>
+<script src="../assets/product-real.js"></script>
+<script src="../assets/section-component.js"></script>
+<!-- Stories is its own stand component, so the page loads it the same way: the
+     component renders the row and the viewer, the page only gives it a host. -->
+<script src="../assets/stories-component.js"></script>
+<script>
+(() => {
+  /* The header (its height, its full-screen menu overlay and the mobile hide-on-scroll)
+     is wired by ../assets/page-header.js, which every Shop page loads — the same code
+     the stand's Page builder uses. It is not repeated here. */
+
+  /* ---------- Hero height ----------
+     The banner computes its own height — on mobile it derives it from the viewport
+     and container queries change it with the width — so the slot is measured
+     instead of being given a constant. The hero is a Vue app that mounts AFTER the
+     frame's `load` event, so a one-shot measurement races it; a ResizeObserver on
+     the frame's body keeps the slot correct through mount, image decode and resize.
+
+     One thing the frame cannot work out for itself: from 1024 up the banner is sized
+     so 70% of the Stories row stays visible whatever the browser height. Inside the
+     frame `100svh` is the IFRAME's height, which the page sets from the frame's own
+     content — so the two would chase each other and the banner would never grow. The
+     slot is therefore driven from here, where the real viewport is known, and the
+     frame simply fills it.
+
+     Everything above the Stories row, measured on the page rather than assumed: the
+     stand's own bar 33 + header 117 + the 40 rung = 190, and 70% of the 112px Stories
+     row is 78.4, so the banner is `100svh - 268.4`. */
+  const hero = document.getElementById('mpHero');
+  const heroFrame = document.getElementById('mpHeroFrame');
+  const heroSk = document.getElementById('mpHeroSk');
+  /* Both steps anchor the banner to how much of the Stories row stays in view, but
+     they differ in how much, and the numbers are measured on the page rather than
+     copied from the spec frames — its browser chrome and rows are not the page's:
+       desktop: stack 190 (bar 33 + header 117 + the 40 rung) + 70% of Stories 112 = 78.4
+                -> 268.4
+       mobile : stack 221 (bar 33 + header 156 + the 32 rung) + 50% of Stories 112 = 56
+                -> 277
+     The desktop band used to be a slice of the Categories block (128px in the spec,
+     then 40 here); it is now a share of the Stories row, which is what the mobile step
+     always used, so the two steps read the same way. */
+  const HERO_RESERVED_DESKTOP = 268.4;
+  const HERO_RESERVED_MOBILE = 277;
+  function viewportHeroHeight() {
+    if (innerWidth < 768) {
+      /* mobile keeps its own 480 floor — the banner is sized from the viewport above
+         that, so it starts following the browser once there is room to do so */
+      return Math.round(Math.max(480, innerHeight - HERO_RESERVED_MOBILE));
+    }
+    /* 768–1279 keeps the frame's own per-step sizes (380 at both steps). The formula
+       belongs to the WIDE steps only: the master is 476 high at 1440+ / 1280+ but 380
+       at 1024+ / 768+, so driving a 1024-wide tablet from the wide-step formula made
+       the banner 632px at a 900px browser — 252px taller than its own variant, and
+       the empty band under the picture is what that looked like. */
+    if (innerWidth < 1280) return 0;
+    /* No ceiling any more: the banner follows the browser at every height, held only
+       by the 380 floor. A cap would freeze it from the height where the formula first
+       crossed it, and every taller browser would then show more than the 70% asked
+       for instead of the same 70%. */
+    return Math.round(Math.max(380, innerHeight - HERO_RESERVED_DESKTOP));
+  }
+  /* Writing `--hero-h` into the frame resizes the frame's body, which is exactly what
+     the ResizeObserver below watches — so the observer would call this again, change
+     the height again, and the banner would oscillate between the two numbers instead
+     of settling. Two guards stop that: remember the last value written (a repeat is a
+     no-op), and ignore the observer's own echoes while a write is in flight. */
+  let heroWritten = null;
+  let heroWriting = false;
+  function adoptHeroHeight() {
+    const fromViewport = viewportHeroHeight();
+    if (fromViewport) {
+      if (heroWritten === fromViewport) return;   // already applied — nothing to resize
+      heroWriting = true;
+      heroWritten = fromViewport;
+      hero.style.height = fromViewport + 'px';
+      hero.classList.add('is-fitted');
+      heroSk.hidden = true;
+      /* hand the number to the component as well: inside the frame `100svh` is the
+         iframe, so the component cannot derive the real viewport itself */
+      try {
+        const doc = heroFrame.contentDocument;
+        if (doc && doc.documentElement) doc.documentElement.style.setProperty('--hero-h', fromViewport + 'px');
+      } catch (_) { /* cross-origin (file://) — the slot height alone still applies */ }
+      requestAnimationFrame(() => { heroWriting = false; });
+      return;
+    }
+    /* below 1024 the frame owns its height, so the slot follows the frame again */
+    try {
+      const doc = heroFrame.contentDocument;
+      if (!doc || !doc.body) return;
+      doc.documentElement.style.removeProperty('--hero-h');
+      heroWritten = null;
+      const h = Math.ceil(Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight));
+      if (h > 0) { hero.style.height = h + 'px'; hero.classList.add('is-fitted'); heroSk.hidden = true; }
+    } catch (_) { /* cross-origin (file://) — keep the fallback height */ }
+  }
+  /* The observer's only job in the viewport-driven range is to be ignored: the slot is
+     set from the viewport there, so a frame resize must not feed back into it. */
+  function adoptHeroHeightFromFrame() {
+    if (heroWriting || viewportHeroHeight()) return;
+    adoptHeroHeight();
+  }
+  function watchHero() {
+    adoptHeroHeight();
+    try {
+      const doc = heroFrame.contentDocument;
+      if (!doc || !doc.body || !window.ResizeObserver) return;
+      if (watchHero._ro) watchHero._ro.disconnect();
+      watchHero._ro = new ResizeObserver(adoptHeroHeightFromFrame);
+      watchHero._ro.observe(doc.body);
+      watchHero._ro.observe(doc.documentElement);
+    } catch (_) { /* fall back to the load + resize handlers below */ }
+  }
+  heroFrame.addEventListener('load', () => { watchHero(); setTimeout(adoptHeroHeight, 300); setTimeout(adoptHeroHeight, 1200); });
+  /* The iframe usually finishes loading BEFORE this script runs — it sits at the end
+     of <body> — and a `load` listener attached now would never fire. So measure at
+     once when the frame is already complete, and keep the listener for reloads. */
+  if (heroFrame.contentDocument && heroFrame.contentDocument.readyState === 'complete') {
+    watchHero();
+    setTimeout(adoptHeroHeight, 300);
+    setTimeout(adoptHeroHeight, 1200);
+  }
+  addEventListener('resize', () => { clearTimeout(adoptHeroHeight._t); adoptHeroHeight._t = setTimeout(adoptHeroHeight, 150); });
+
+  /* ---------- Footer height ----------
+     Same Vue-mounts-after-load race as the hero: measure once, then keep the frame
+     in step with the footer through a ResizeObserver. */
+  const footFrame = document.getElementById('mpFootFrame');
+  function adoptFootHeight() {
+    try {
+      const doc = footFrame.contentDocument;
+      if (!doc || !doc.body) return;
+      const h = Math.ceil(Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight));
+      if (h > 0) footFrame.style.height = h + 'px';
+    } catch (_) { footFrame.style.height = '560px'; }
+  }
+  function watchFoot() {
+    adoptFootHeight();
+    setTimeout(adoptFootHeight, 400);
+    try {
+      const doc = footFrame.contentDocument;
+      if (doc && doc.body && window.ResizeObserver) {
+        new ResizeObserver(adoptFootHeight).observe(doc.body);
+      }
+    } catch (_) { /* the load-time measurements already applied */ }
+  }
+  footFrame.addEventListener('load', watchFoot);
+  /* same late-listener trap as the hero: the frame is already complete here */
+  if (footFrame.contentDocument && footFrame.contentDocument.readyState === 'complete') watchFoot();
+  addEventListener('resize', () => { clearTimeout(adoptFootHeight._t); adoptFootHeight._t = setTimeout(adoptFootHeight, 200); });
+
+  /* ---------- Sections ----------
+     None of these sections is re-implemented here: they are the stand's own Section
+     component, loaded from ../assets/section-component.js and driven by the stand's
+     own PRESETS. This mirrors `render()` in index.html — the same props, in the same
+     shape:
+
+       · title / link / content / groups / stretch come straight from the preset;
+       · `extra` is the builder's "more" switch: it passes the preset's extra items
+         when the switch is on, and an empty list when it is off. On, here.
+       · `groupOn` / `colOn` are its Col Group / Col toggles, all on;
+       · `arrows` is off for Popular categories in the builder itself
+         (`mk('categories', { arrows:false })`) and on for the rest.
+
+     So the markup, the spacing and the hover all come from the component. A section
+     on this page and the same section on the stand are the same code. */
+  const { createSection, PRESETS, RENDER } = window.CoralSection;
+
+  function place(hostId, presetName, opts = {}) {
+    const preset = PRESETS[presetName];
+    if (!preset || !document.getElementById(hostId)) return;
+    /* Product sections on this page show four columns on every width: a snap grid
+       that scrolls on narrow screens (or slides via the arrows when the slider is on)
+       instead of squeezing the product cards. Only `product` items are affected. */
+    const isProductCard = item => !!item && item.type === 'product';
+    const allProductCards = preset.groups.flat().concat(preset.extra || []).every(isProductCard);
+    const fourCols = opts.cols === 'four' && allProductCards;
+    const content = fourCols ? 'four-cols' : preset.content;
+    if (fourCols) {
+      RENDER['four-cols'] = RENDER['four-cols'] || RENDER.product;
+    }
+    const groups = opts.groups || preset.groups;
+    const host = document.getElementById(hostId);
+    const section = createSection(host, {
+      title: opts.title || preset.title, link: opts.link || preset.link, content,
+      groups, stretch: preset.stretch,
+      extra: opts.extra !== undefined ? opts.extra : (preset.extra || []),
+      showTitle: opts.showTitle !== false,
+      slider: opts.slider !== false,
+      arrows: !!opts.arrows,
+      /* `cols` is how many columns share the content width. It is not in the preset —
+         the builder adds it in mk() (1 for the benefits banner, 0 = the content type's
+         own count otherwise). The CSS derives --col-w from it, so leaving it out
+         collapses the full-width banner into a single narrow column. */
+      cols: fourCols ? 4 : opts.cols || 0,
+      groupOn: opts.groupOn || [true, true],
+      colOn: opts.colOn || [[true, true, true, true], [true, true, true, true]]
+    });
+    if (fourCols && section) fixFourCols(section);
+  }
+
+  /* Four columns at every width, including 390px mobile. The Section's own data-cols
+     strips keep a 148px minimum and still flex; product sections here always have 4
+     equal tracks that share the section width and scroll/snap horizontally when narrow. */
+  function fixFourCols(sec) {
+    sec.classList.add('mp-four-cols');
+    if (sec.parentElement) sec.parentElement.classList.add('mp-four-cols');
+    const items = sec.querySelector('.sec-items');
+    if (!items) return;
+    const gap = () => parseFloat(getComputedStyle(items).columnGap) || 24;
+    /* The component's arrows scroll by its own column width; for a card section on
+       this page one press moves exactly one page of four cards. */
+    const step = dir => items.scrollBy({ left: dir * (items.firstElementChild ? items.firstElementChild.getBoundingClientRect().width * 4 + gap() * 4 : items.clientWidth), behavior: 'smooth' });
+    sec.querySelectorAll('.sec-arrow--prev').forEach(b => { b.onclick = () => step(-1); });
+    sec.querySelectorAll('.sec-arrow--next').forEach(b => { b.onclick = () => step(1); });
+    const update = () => {
+      const max = items.scrollWidth - items.clientWidth;
+      const scrollable = sec.dataset.slider === 'true' && max > 2;
+      sec.querySelectorAll('.sec-arrow--prev').forEach(b => b.toggleAttribute('data-off', !scrollable || items.scrollLeft <= 2));
+      sec.querySelectorAll('.sec-arrow--next').forEach(b => b.toggleAttribute('data-off', !scrollable || items.scrollLeft >= max - 2));
+    };
+    items.addEventListener('scroll', update, { passive: true });
+    requestAnimationFrame(update);
+  }
+
+  /* The stand's data carries root-relative paths ('assets/…', 'hero-vue/…'), because
+     in the stand the page IS the root. This page lives one level down, so those
+     resolve to pages/assets/… and 404. Rewrite them once, here, instead of editing
+     the extracted data — the component and its data stay exactly as the stand has
+     them, and anything already absolute is left alone. */
+  const rebase = p => (!p || /^(https?:|data:|\/|\.\.\/|#)/.test(p) ? p : '../' + p);
+  Object.values(PRESETS).forEach(preset => {
+    preset.groups.flat().forEach(item => {
+      if (!item) return;
+      if (item.img) item.img = rebase(item.img);
+      if (item.bg && /^assets\//.test(item.bg)) item.bg = rebase(item.bg);
+    });
+  });
+
+  /* ---------- Stories ----------
+     The circles row and its viewer are the stand's own component, called the same
+     way the stand's Stories tab calls them. The page holds no markup, spacing or
+     hover of its own for this block.
+
+     The component's image paths are root-relative to the stand (`assets/stories/…`)
+     because that is where the component lives; this page is one level down, so they
+     are rebased here — the same reason the section presets are rebased above. The
+     data is not edited, only the copy the page hands in. */
+  const storiesHost = document.getElementById('mpStories');
+  if (storiesHost && window.CoralStories) {
+    const cards = window.CoralStories.cardsOf().map(c => ({
+      ...c,
+      img: rebase(c.img),
+      frames: c.frames.map(f => ({
+        ...f,
+        src: /^https?:/.test(f.src) ? f.src : rebase(f.src),
+        poster: f.poster ? rebase(f.poster) : f.poster
+      }))
+    }));
+    window.CoralStories.row(storiesHost, { cards });
+  }
+
+  place('mpCats', 'categories');                              // Popular categories
+  place('mpAnyPromotions', 'products', { title: 'Promotions', slider: true, arrows: true, cols: 'four' });
+  place('mpAnyDetox', 'products', { title: 'Detox & Cleansing', slider: false, arrows: false, cols: 'four' });
+  place('mpAnyBenefits', 'benefits', { showTitle: false, slider: false, cols: 1 });
+  place('mpAnyHeart', 'products', { title: 'Heart and Vessels', slider: false, arrows: false, cols: 'four' });
+  /* The closing full-width photo banner: the preset carries its own headline, so the
+     section title is off and there is nothing to slide — both as in the builder's mk(),
+     which also pins it to a single column across the whole width. It sits right below
+     Heart and Vessels. */
+  place('mpBenefits', 'benefits', { showTitle: false, slider: false, cols: 1 });
+  /* Bestsellers: the mixed preset carries a wide banner and an announcement between
+     the products; here every card is a product, four equal columns per page. */
+  place('mpBestsellers', 'products', { cols: 'four' });     // Bestsellers
+  /* Events — content from Figma (DSGN — E-shop 2.0, node 6263:1687425), placed
+     right above Coral Blog.
+     The section is the stand's own Section component with the `promos` preset
+     (Announce Item cards, the same ones Coral Blog uses); only the copy is Events'.
+     Two groups of three: six columns total, the second three repeat the same
+     announcements. Title "Events", "Show all" link, slider and arrows on. */
+  place('mpAnyEvents', 'promos', {
+    title: 'Events', link: 'Show all', slider: true, arrows: true,
+    extra: [],
+    groups: (() => {
+      const events = [
+        { type: 'promo', title: 'Summer Forum', sub: '12.04, Prague (CZ)', img: '../assets/events/summer-forum.webp' },
+        { type: 'promo', title: 'Siberian Wave', sub: '12.04, Omsk (RU)', img: '../assets/events/siberian-wave.webp' },
+        { type: 'promo', title: 'Chicago Wave', sub: '15.04, New York (US)', img: '../assets/events/chicago-wave.webp' }
+      ];
+      return [events, events.map(e => ({ ...e }))];
+    })(),
+    groupOn: [true, true],
+    colOn: [[true, true, true], [true, true, true]]
+  });
+  /* Coral Blog — the same Announce Item `promos` Section and the same settings as
+     Events: title "Coral Blog", link "All articles", four columns in view, slider and
+     arrows on. No `extra`: the two preset groups are 8 cards, exactly like Events. */
+  place('mpPromos', 'promos', { title: 'Coral Blog', link: 'All articles', slider: true, arrows: true, extra: [] });
+})();
+</script>
+</body>
+</html>
