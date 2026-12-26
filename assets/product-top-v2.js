@@ -354,12 +354,5 @@
     });
   }
 
-  const originalBind = PT.bind;
-  PT.bind = function (root) {
-    if (originalBind) originalBind(root);
-    if (!root || !root.querySelectorAll) return;
-    root.querySelectorAll('[data-pgf]').forEach(bindGallery);
-    root.querySelectorAll('[data-ptop-drawer]').forEach(bindDrawer);
-    bindDrawerClose();
-  };
+  // Add certificates through assets/product-drawer-types.js.
 })();
