@@ -18,8 +18,9 @@
 .ptop__gallery{min-width:0;padding:0}
 .ptop__main{display:flex;flex-direction:column;gap:16px;min-width:0;padding:16px 16px 0}
 /* Product block: 24 px between the price and the page Add to cart button. */
-.ptop__buy{margin-top:24px}
-.ptop__buy .pm-block{gap:24px}
+.ptop__price{padding-bottom:0}
+.ptop__buy{margin-top:0}
+.ptop__buy .pm-block{gap:24px;padding:0}
 .ptop__crumbs{display:flex;min-width:0}
 .ptop__crumbs .c3-breadcrumbs{display:flex;align-items:center;flex-wrap:wrap;gap:var(--c3-st-global-distance-space-inset-md);
   min-width:0;max-width:100%;padding-block:var(--c3-st-global-distance-space-inset-2xl)}
@@ -76,7 +77,9 @@
 .ptop__buy .pm-price{flex:0 0 auto;width:100%;height:76px;min-width:0}
 .ptop__buy .pm-price__body{gap:8px}
 .ptop__buy .pm-price__right{gap:8px}
-.ptop__buy .pm-block__bottom{gap:16px;min-width:0;padding:8px 0;justify-content:stretch}
+.ptop__buy .pm-block__bottom{gap:16px;min-width:0;padding:0;justify-content:stretch}
+.ptop__buy .pm-block__bottom .pm-count{display:none}
+.ptop__buy .pm-block__bottom>.pm-cta{flex:1 1 100%;width:100%}
 .ptop__buy .pm-block__bottom>.pm-cta{
   /* C3 Button Primary size=lg — its size comes from the C3 lg class, not --pm-cta-h:
      this keeps the 48 px lg height set by that class at every Product Top width. */
@@ -136,7 +139,7 @@
   .ptop .ptop__title{font-size:var(--c3-ot-typography-fontSize-size-scale-200);
     line-height:var(--c3-ot-typography-lineHeight-250)}
   .ptop__titleblock{padding-bottom:8px}
-  .ptop__buy .pm-block{padding:16px 0}
+  .ptop__buy .pm-block{padding:0}
   .ptop__buy .pm-prices{flex-direction:row;gap:8px}
   .ptop__buy .pm-price{flex:1 1 0;width:auto;height:56px}
   .ptop__buy .pm-price__title,.ptop__buy .pm-price__amount{font-size:var(--c3-ot-typography-fontSize-size-scale-87);
@@ -204,8 +207,8 @@
   .ptop__crumbs-air{display:none}
   .ptop__buy .pm-prices{flex-direction:column;gap:8px}
   .ptop__buy .pm-price{flex:0 0 auto;width:100%;height:76px}
-  .ptop__buy .pm-block{padding:24px 0 16px}
-  .ptop__buy .pm-block__bottom{padding:4px 0}
+  .ptop__buy .pm-block{padding:0}
+  .ptop__buy .pm-block__bottom{padding:0}
 }
 @container ptop (max-width:767px){
   /* The tabs stay on the phone as in the 375 mockup: rating, disclaimer, then
