@@ -38,9 +38,14 @@ if (!customElements.get(TAG)) {
       // C3 Media registers the cartridge separately from the component's data URI.
       // Render the package's original cart glyph once the Vue button is in the DOM.
       const button=mount.querySelector('button.c3-button')
-      const icon=button?.querySelector('.c3-icon .c3-image__background')
+      // C3Media renders a span.c3-image__background (not a child of .c3-image).
+      const icon=button?.querySelector('.c3-icon .c3-icon__icon')
       if (icon && typeof sf==='string') {
         icon.style.setProperty('background-image','url("'+sf.replace(/"/g,'%22')+'")','important')
+        icon.style.setProperty('background-color','white','important')
+        icon.style.setProperty('background-position','center','important')
+        icon.style.setProperty('background-repeat','no-repeat','important')
+        icon.style.setProperty('background-size','20px 20px','important')
         icon.setAttribute('aria-hidden','true')
       }
       // Keep the actual C3Button (native label/icon/click/focus) and its primary states.

@@ -10,8 +10,15 @@ if (hero && header) {
   host.className='cta-on-product-page'
   host.setAttribute('aria-label','Product actions')
   host.dataset.ctaState='hidden'
-  host.style.cssText='position:fixed;left:0;right:0;top:105px;z-index:19;box-sizing:border-box;width:100%;height:72px;display:none;pointer-events:none;padding:0;background:rgb(var(--c3-st-content-background-color-info-surface));border-top:1px solid transparent;border-bottom:1px solid transparent'
+  host.style.cssText='position:fixed;left:0;right:0;top:105px;z-index:21;box-sizing:border-box;width:100%;height:72px;display:none;pointer-events:none;padding:0;background:rgb(var(--c3-st-content-background-color-info-surface));border-top:1px solid transparent;border-bottom:1px solid transparent'
   host.append(bar)
+  // Make the floating row the hit target on its full 72px high surface.
+  host.style.setProperty('pointer-events','none')
+  bar.style.pointerEvents='inherit'
+  const setClickable=visible=>{
+    host.style.pointerEvents=visible?'auto':'none'
+    bar.style.pointerEvents=visible?'auto':'none'
+  }
   header.after(host)
   bar.addEventListener('product-cta-action',event=>host.dispatchEvent(new CustomEvent('product-cta-action',{detail:event.detail,bubbles:true})))
   const update=()=>{
@@ -26,7 +33,7 @@ if (hero && header) {
     host.style.top=(barBottom+(window.visualViewport?.offsetTop||0))+'px'
     host.style.height=height+'px'
     host.style.display=visible?'block':'none'
-    host.style.pointerEvents=visible?'auto':'none'
+    setClickable(visible)
     host.style.borderTopColor=barBottom>16&&visible?'rgb(209, 216, 221)':'transparent'
     host.style.borderBottomColor=host.style.borderTopColor
     host.dataset.ctaState=visible?'shown':'hidden'
