@@ -10,11 +10,12 @@ if (host) {
   app.component('C3Button',ma)
   host.textContent=''
   app.mount(host)
-  // Vue mounts directly on the product-cta node. Keep this stylesheet inside its
-  // component ShadowRoot, not on the parent section (where element selectors miss it).
+  globalThis.__ctaFloatingCSS+='\n'+root.querySelector('style')?.textContent
+  // This host is the product CTA's inner shadow root. The stylesheet belongs here,
+  // not on the product-cta node that Vue owns.
   const css=document.createElement('style')
   css.dataset.cta='native'
   css.textContent=globalThis.__ctaFloatingCSS
-  host.append(css)
+  host.closest('.cta-on-product-page').shadowRoot.append(css)
   delete globalThis.__ctaFloatingCSS
 }
