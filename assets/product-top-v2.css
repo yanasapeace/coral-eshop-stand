@@ -139,7 +139,7 @@
   .ptop .ptop__title{font-size:var(--c3-ot-typography-fontSize-size-scale-200);
     line-height:var(--c3-ot-typography-lineHeight-250)}
   .ptop__titleblock{padding-bottom:8px}
-  .ptop__buy .pm-block{padding:0}
+  .ptop__buy .pm-block{padding:16px 0}
   .ptop__buy .pm-prices{flex-direction:row;gap:8px}
   .ptop__buy .pm-price{flex:1 1 0;width:auto;height:56px}
   .ptop__buy .pm-price__title,.ptop__buy .pm-price__amount{font-size:var(--c3-ot-typography-fontSize-size-scale-87);
@@ -207,8 +207,8 @@
   .ptop__crumbs-air{display:none}
   .ptop__buy .pm-prices{flex-direction:column;gap:8px}
   .ptop__buy .pm-price{flex:0 0 auto;width:100%;height:76px}
-  .ptop__buy .pm-block{padding:0}
-  .ptop__buy .pm-block__bottom{padding:0}
+  .ptop__buy .pm-block{padding:24px 0 16px}
+  .ptop__buy .pm-block__bottom{padding:4px 0}
 }
 @container ptop (max-width:767px){
   /* The tabs stay on the phone as in the 375 mockup: rating, disclaimer, then
