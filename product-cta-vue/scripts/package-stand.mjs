@@ -12,6 +12,11 @@ const html = `<!doctype html>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css"><link rel="icon" href="data:,">
 <style>${css.replace(/<\/style/gi, '<\\/$&')}</style></head><body><div id="productCtaStand"></div><script type="module">${js}</script></body></html>`
 await writeFile(out, html)
+const chunk = js.match(/from\s*"\.\/(cta-chunk-[0-9A-Za-z_-]+\.js)"/)?.[1]
+if (!chunk) throw Error('Missing widget runtime chunk import')
+// The standalone widget is a sibling of the product-page adapter. Place its static
+// runtime alongside them; dist/assets is for the self-contained preview assets.
+await writeFile(out.replace('product-cta.html', chunk), await readFile(dist + chunk))
 const pageIntegration = await readFile(fileURLToPath(new URL('../product-page-integration.html', import.meta.url)), 'utf8')
 const cssLogic = pageIntegration.match(/<style>([\s\S]+?)<\/style>/)?.[1]
 const scriptLogic = pageIntegration.match(/<script>([\s\S]+?)<\/script>/)?.[1]
