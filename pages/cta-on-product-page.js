@@ -34,9 +34,9 @@ if (hero && header) {
     const initial=window.scrollY<=1
     frame.style.setProperty('position','relative','important')
     frame.style.setProperty('box-shadow',!visible&&!initial?'0 2px 8px rgba(4,8,13,.08), 0 2px 2px rgba(4,8,13,.08)':'none','important')
-    // Original header shadow is inside its iframe. Suppress it at the top and
-    // while the connected subheader is visible; keep only the scroll interval.
-    frame?.contentDocument?.querySelector('.hd')?.style.setProperty('box-shadow',initial||visible?'none':'','important')
+    // Match the other stand pages: the initial header ends in its regular line,
+    // scrolling swaps that for the raised shadow, and the CTA hides the shadow.
+    frame?.contentDocument?.querySelector('.hd')?.style.setProperty('box-shadow',initial?'inset 0 -1px 0 var(--line)':visible?'none':'','important')
     host.style.boxShadow='none'
   }
   addEventListener('scroll',update,{passive:true})
