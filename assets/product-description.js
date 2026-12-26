@@ -1,3 +1,7 @@
+if (typeof document !== 'undefined') {
+  const mountPageDescription=()=>{const mount=document.getElementById('ppDescription');if(!mount||mount.querySelector('.pd-host'))return;const inner=mount.firstElementChild;if(!inner?.classList.contains('pd'))return;const wrapper=document.createElement('div');wrapper.className='pd-host';wrapper.dataset.pdDevice='auto';mount.replaceChildren(wrapper);wrapper.append(inner)};
+  document.addEventListener('DOMContentLoaded',mountPageDescription);new MutationObserver(mountPageDescription).observe(document.documentElement,{childList:true,subtree:true});
+}
 /* Product Description — public module for the stand and the product page.
  * Figma: RFD - Product Page - ES 2.0, Product Description (11793:117971).
  * Child components are composed here; the public surface is parallel to PurchaseModule.
@@ -101,7 +105,7 @@
   function render(o = {}) {
     const data = o.data || o;
     const kind = o.device || data.device;
-    const paragraphs = (data.paragraphs || []).map(p => paragraph(typeof p === 'string' ? { text: p } : p));
+    const paragraphs = (data.paragraphs || []).map(p => paragraph(typeof p === 'string' ? { text: p } : {...p, text: (typeof p.text === 'string' && !p.text.trim() && (!p.list && !p.title)) ? '' : p.text})).filter(s => s);
     return `<div class="pd-host" data-pd-device="${escape(kind || 'auto')}"${o.artboard ? ' data-pd-artboard="true"' : ''}><div class="pd${data.features ? '' : ' pd--text'}">`
       + `<div class="pd__col">${paragraphs.join('')}</div>`
       + (data.features ? features(data.features) : '') + '</div></div>';
