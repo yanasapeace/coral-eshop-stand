@@ -51,14 +51,11 @@ if (!customElements.get(TAG)) {
         const image=slot?.querySelector('.c3-icon__icon')
         if (slot) for(const extra of [...slot.querySelectorAll('*')]) if(extra!==image) extra.remove()
         if (image) {
-          // C3Media combines a mask-image and background. We only set background,
-          // so its built-in mask stayed on top and distorted the visible cart.
-          for (const prop of ['mask-image','-webkit-mask-image','mask'] ) image.style.setProperty(prop,'none','important')
-          image.style.setProperty('background-image','url('+JSON.stringify(sf)+')','important')
+          // C3 Media already paints the cart in the button's white foreground.
+          // An additional manual background was layered underneath its SVG mask;
+          // leave the package's white icon/mask intact and paint only it.
           image.style.setProperty('background-color','white','important')
-          image.style.setProperty('background-position','center','important')
-          image.style.setProperty('background-repeat','no-repeat','important')
-          image.style.setProperty('background-size','20px 20px','important')
+          image.style.setProperty('background-image','none','important')
           image.setAttribute('aria-hidden','true')
         }
       }
