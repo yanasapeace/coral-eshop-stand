@@ -28,7 +28,11 @@ if (hero && header) {
     if(!button)return
     const height=window.innerWidth<=420?88:window.innerWidth<1024?64:72
     const visible=button.getBoundingClientRect().top<=barBottom+height
-    const gutter=window.innerWidth<768?16:window.innerWidth<1280?32:window.innerWidth<1536?80:100
+    /* The bar's own row keeps a 24 px inset beyond --page-pad, which put the button 24 px
+       short of the sections' right line. Compensating that here lands the CTA on the line
+       the product header and every section end on. */
+    const pagePad=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--page-pad'))||100
+    const gutter=Math.max(0, pagePad-24)
     host.style.setProperty('--page-pad',gutter+'px')
     host.style.top=(barBottom+(window.visualViewport?.offsetTop||0))+'px'
     host.style.height=height+'px'

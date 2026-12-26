@@ -495,10 +495,39 @@ img{max-width:100%;display:block}
      1024), otherwise the sheet mounts into an invisible node and never opens. -->
 <span id="ppInfoSheet" data-info-mount></span>
 <script type="module" src="../assets/sort-vue.js"></script>
-<script type="module" src="./cta-on-product-page.js"></script>
+<script type="module" src="./cta-on-product-page.js?v=align2"></script>
+<script type="module" src="./cta-primary-css.js"></script>
+<!-- Floating product bar in the sub header: the dock is placed right under the header,
+     exactly as `product-page-cta.js` does, and `cta-primary-css`/`cta-primary-button`
+     build the real `<product-cta>` inside it. The bar shows once the hero's own
+     "Add to cart" reports the click — the same contract the catalog pages use. -->
 <script type="module" src="./cta-primary-css.js"></script>
 <script type="module" src="./cta-primary-button.js"></script>
-
+<section class="product-cta-dock" id="ppCtaDock" aria-label="Product bar" data-cta-state="hidden">
+  <product-cta name="Promarine Collagen Tripeptides"></product-cta>
+</section>
+<style id="product-cta-dock">
+/* The sub header: full width, the page gutter on both sides, on the header's surface. */
+.product-cta-dock {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-start: var(--cp-bar-h, 117px);
+  z-index: 19;
+  display: none;
+  padding-inline: var(--page-pad);
+  background: rgb(var(--c3-st-content-background-color-info-surface));
+  border-bottom: 1px solid rgb(var(--c3-st-content-border-color-neutral-onsubtle));
+}
+.product-cta-dock.is-visible { display: block; }
+.product-cta-dock > product-cta { display: block; width: 100%; }
+/* The bar's own row is centred in its host, which put the button ~24 px inside the page
+   edge; here the row spans the gutter and the button ends on the same right line as the
+   sections and the header actions. */
+.product-cta-dock .product-cta,
+.product-cta-dock .product-cta__row { width: 100%; max-width: none; margin: 0; padding-inline: 0; }
+.product-cta-dock .product-cta__action { margin-inline-end: 0; }
+.product-cta-dock .product-cta__title { padding-inline: 0; }
+</style>
 <script>
 (() => {
   /* The header (its height, its full-screen menu overlay and the mobile hide-on-scroll)
