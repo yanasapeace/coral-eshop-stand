@@ -284,11 +284,12 @@
 .li__expiry{height:24px;padding-bottom:var(--c3-st-global-distance-space-stack-xs);display:flex}
 .li__price{display:flex;flex-direction:column;gap:var(--li-pgap)}
 .li__top{display:flex;flex-direction:var(--li-pdir);gap:var(--c3-st-global-distance-space-inline-xs);align-items:var(--li-palign);flex-wrap:wrap}
-.li__now{white-space:nowrap;                                                                                                 /* heading--xxs */
+.li__now{white-space:normal;overflow-wrap:anywhere;                                                                         /* heading--xxs; prices wrap in narrow cards */
   color:rgba(var(--c3-st-content-foreground-color-primary-primary), var(--c3-st-content-foreground-color-primary-primary-opacity,1))}
 .li__sub{display:flex;gap:var(--c3-st-global-distance-space-inline-md);align-items:center;padding-bottom:var(--li-subpb)}
-.li__old{white-space:nowrap;font-size:var(--li-opfs);                                                                        /* strikethrough--xs|sm */
-  color:rgba(var(--c3-st-content-foreground-color-neutral-tetriary), var(--c3-st-content-foreground-color-neutral-tetriary-opacity,1))}
+/* The second amount (club price) is not shown on listing cards; only the first price is. */
+.li__sub:has(.li__old){display:none}
+.li__old,.li__qty{display:none}
 .li__pts{display:inline-flex;gap:var(--c3-st-global-distance-space-inline-xs);align-items:center;white-space:nowrap;          /* label--xxs + C3Icon diamond-02 2xs */
   color:rgba(var(--c3-st-content-foreground-color-primary-primary), var(--c3-st-content-foreground-color-primary-primary-opacity,1))}
 .li__qty{white-space:nowrap;                                                                                                 /* label--xs */
@@ -908,57 +909,112 @@ body{margin:0;background:#eef1f3;font:400 14px/20px "Inter",system-ui,sans-serif
 .pi__tbl-cell--span{grid-column:span 2}
 .pi__tbl-head .pi__tbl-cell{color: rgba(var(--c3-st-content-foreground-color-neutral-secondary), var(--c3-st-content-foreground-color-neutral-secondary-opacity, 1));font-weight:600}
 .pi__note{color: rgba(var(--c3-st-content-foreground-color-neutral-secondary), var(--c3-st-content-foreground-color-neutral-secondary-opacity, 1));padding-top:var(--c3-st-global-distance-space-inset-md)}
-/* ---------- Product Description (Figma “Product Description”, node 12941:177821) ----------
-   A long copy column with a sticky media card beside it. The column is a run of
-   Paragraph blocks (title + text, or title + list) separated by 32 px spacers;
-   lists come in two kinds — a 6 px bullet dot, and a 40 px ringed icon. The card
-   is an image with a black gradient overlay and the feature list on top.
-   Figma geometry: outer padding 280 px, 24 px between the columns, 808 px text
-   column, paragraph title 32/36, body 16/24, list items 16/24, dot 6 px. */
-.pd{display:flex;gap:var(--c3-st-global-distance-space-stack-4xl);width:100%;
- padding:0 var(--c3-st-global-distance-space-inset-9xl);box-sizing:border-box}
-/* The mock only defines the wide layout. Below 1280 the two columns stack and the
-   card stops being a fixed 628 px rail, so the page stays usable on tablet and
-   phone without the fixed card pushing the document sideways. */
-@media screen and (max-width:1279px){
- .pd{flex-direction:column;padding:0 var(--c3-st-global-distance-space-inset-4xl)}
- .pd__col{flex:1 1 auto;max-width:none}
- .pd__float{position:static;flex:1 1 auto;width:100%}
- .pd__card{width:100%;height:auto;min-height:420px}
-}
-.pd__col{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-4xl);flex:1 1 808px;min-width:0;max-width:808px}
-.pd__p{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-md)}
-.pd__title{color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
-.pd__text{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
-/* the two list kinds share the C3 list structure and differ by their leading */
-.pd__list{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-md);
- padding:var(--c3-st-global-distance-space-inset-md) 0}
-.pd__item{display:flex;align-items:flex-start;gap:var(--c3-st-global-distance-space-inline-xs)}
-.pd__dot{flex:none;display:inline-flex;justify-content:center;width:6px;padding-top:var(--c3-st-global-distance-space-inset-md)}
-.pd__dot::before{content:"";width:6px;height:6px;border-radius:50%;
- background:rgb(var(--c3-ot-light-semantic-color-carmine-300))}
-.pd__item-text{color: rgba(var(--c3-st-content-foreground-color-neutral-primary), var(--c3-st-content-foreground-color-neutral-primary-opacity, 1));flex:1;min-width:0}
-/* icon rows: a 40 px ring around a 24 px glyph, 24 px to the label */
-.pd__item--icon{gap:var(--c3-st-global-distance-space-inline-2xl);align-items:center}
-.pd__ring{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;
- border-radius:50%;border:1px solid rgb(var(--c3-ot-light-semantic-color-slate-200));
- color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
-.pd__item--icon .pd__item-text{padding:var(--c3-st-global-distance-space-inset-md) 0}
-/* the media card: image, gradient scrim, then the content on top */
-.pd__float{flex:0 0 628px;align-self:flex-start;position:sticky;top:var(--c3-st-global-distance-space-inset-9xl)}
+/* ---------- Product Description (RFD Product Page ES 2.0, node 11793:117971) ----------
+   The block adapts to the width of its mount — the same rules on the page and on
+   the stand. Reference frames (375 / 768 / 1024 / 1280 / 1440 / 1800 / 2200):
+   the page gutter is part of the mount at each frame in Figma.
+     Mobile 360+ / 375:   card full width first 375x480; text below, 24 gaps
+     Tablet 768 / 1023:   card first (768x320; the photo covers the full width,
+                            text 0/16, gap 24)
+     Tablet 1024:         Text (left) + Floating Column (right), gap 16; the
+                          Floating Column has 16 top / 100 left inset and holds a
+                          centred Product Features card 372x465; text sizes 28/36
+   Desktop 1280+:       Text (left) + Floating Column (right), gap 24; card
+                        448x597 (1280), 504x672 (1440), 628x837 (1800+); title
+                        32/40 from 1440, 36/44 on 1800+.
+   The side inset of the outer block comes from the page gutter (--page-pad): 16
+   mobile, 32 tablet, 80/100/180/280 desktop; the block itself adds no inner side
+   padding. All numbers below are the mount's content width (viewport minus that
+   gutter): the container query measures the mount, not the viewport. */
+
+.pd{display:flex;flex-direction:column;gap:24px;width:100%;min-width:0;box-sizing:border-box}
+.pd-host{container-type:inline-size;width:100%;min-width:0}
+.pd__float{order:-1;align-self:center;width:100%;min-width:0}
 .pd__card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;
- width:628px;height:837px;max-width:100%;border-radius:var(--c3-st-selectable-borderRadius-size-xs);overflow:hidden;
- background:rgb(var(--c3-ot-light-semantic-color-slate-200))}
+  flex:none;width:100%;height:480px;max-width:100%;overflow:hidden;
+  background:rgb(var(--c3-ot-light-semantic-color-slate-200))}
 .pd__card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pd__scrim{position:absolute;inset:0;
- background:linear-gradient(to top, rgb(0 0 0 / 1), rgb(0 0 0 / .4))}
-.pd__card-body{position:relative;display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-2xl);
- padding:var(--c3-st-global-distance-space-inset-9xl)}
-.pd__card-title{color:rgb(var(--c3-ot-light-semantic-color-alpha-white-1000))}
-.pd__feats{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-stack-2xl)}
-.pd__feat{display:flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-2xl);
- color:rgb(var(--c3-ot-light-semantic-color-alpha-white-1000))}
+  background:linear-gradient(to top, rgb(0 0 0 / 1), rgb(0 0 0 / .4))}
+.pd__card-body{position:relative;display:flex;flex-direction:column;align-items:flex-start;
+  gap:16px;padding:24px 16px}
+.pd__card-title{margin:0;color:rgb(var(--c3-ot-light-semantic-color-alpha-white-1000));
+  font-size:var(--c3-ot-typography-fontSize-size-scale-150);
+  line-height:var(--c3-ot-typography-lineHeight-200);
+  font-weight:var(--c3-ot-typography-fontWeight-600)}
+.pd__feats{display:flex;flex-direction:column;gap:0;padding:0;margin:0}
+.pd__feat{display:flex;align-items:center;gap:24px;padding:8px 0;
+  color:rgb(var(--c3-ot-light-semantic-color-alpha-white-1000))}
 .pd__feat .c3-icon{flex:none;opacity:.94}
+
+.pd__col{display:flex;flex-direction:column;min-width:0;flex:1 1 0}
+.pd__col .pd__p + .pd__p{margin-top:24px}
+.pd__p{display:flex;flex-direction:column;gap:8px;min-width:0}
+.pd__title{margin:0;color:rgb(var(--c3-st-content-foreground-color-neutral-primary));
+  font-size:var(--c3-ot-typography-fontSize-size-scale-150);
+  line-height:var(--c3-ot-typography-lineHeight-200);
+  font-weight:var(--c3-ot-typography-fontWeight-600)}
+.pd__text{margin:0;color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+.pd__list{display:flex;flex-direction:column;gap:0;padding:8px 0;margin:0;min-width:0}
+.pd__item{display:flex;align-items:flex-start;gap:8px;padding:4px 0;min-width:0}
+.pd__dot{flex:none;display:inline-flex;justify-content:center;width:6px;padding-top:var(--c3-st-global-distance-space-inset-md)}
+.pd__dot::before{content:"";width:6px;height:6px;border-radius:50%;
+  background:rgb(var(--c3-ot-light-semantic-color-carmine-300))}
+.pd__item-text{color:rgb(var(--c3-st-content-foreground-color-neutral-primary));flex:1;min-width:0;
+  font-size:var(--c3-ot-typography-fontSize-size-scale-100);
+  line-height:var(--c3-ot-typography-lineHeight-150);font-weight:var(--c3-ot-typography-fontWeight-400)}
+.pd__item--icon{gap:24px;align-items:flex-start;padding:8px 0}
+.pd__ring{flex:none;display:inline-flex;align-items:center;justify-content:center;
+  color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.pd__ring .c3-icon{width:32px;height:32px}
+.pd__item--icon .pd__item-text{font-size:var(--c3-ot-typography-fontSize-size-scale-112);
+  line-height:var(--c3-ot-typography-lineHeight-175);font-weight:var(--c3-ot-typography-fontWeight-400)}
+
+/* Tablet 768–1023 — card first, full column width; text inset 0/16. */
+@container (min-width:704px) and (max-width:959px){
+  .pd__card{height:320px}
+  .pd__card-body{padding:48px 32px}
+  .pd__col{padding:0 16px}
+}
+/* Tablet 1024+ / desktop — two columns: copy left, the Product Features banner
+   on the right, flush with the column's right edge. The right column's height is
+   tied to the copy column (min-height is measured by the script) and the banner is
+   sticky: it pins its TOP edge 20 px below the live site header until the whole
+   Product Description block scrolls out. At 1800+ the banner is 20% smaller:
+   502×670. */
+@container (min-width:960px){
+  .pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:start}
+  .pd__col{width:auto;min-width:0}
+  .pd__float{grid-column:2;grid-row:1;position:sticky;top:calc(var(--ptop-head-h, 105px) + 20px);display:block;width:auto;margin-left:0;padding-top:20px;align-self:start}
+  .pd__card{width:100%;margin-left:auto}
+  .pd__col .pd__p + .pd__p{margin-top:28px}
+  .pd__title{font-size:var(--c3-ot-typography-fontSize-size-scale-175);
+    line-height:var(--c3-ot-typography-lineHeight-225)}
+}
+@container (min-width:960px) and (max-width:1119px){
+  .pd{column-gap:16px}
+  .pd__card{height:465px}
+  .pd__card-body{padding:32px;gap:16px}
+}
+@container (min-width:1120px){
+  .pd{column-gap:24px}
+  .pd__card{height:597px}
+  .pd__card-body{padding:48px;gap:16px}
+  .pd__card-title{font-size:var(--c3-ot-typography-fontSize-size-scale-175);
+    line-height:var(--c3-ot-typography-lineHeight-225)}
+  .pd__title{font-size:var(--c3-ot-typography-fontSize-size-scale-200);
+    line-height:var(--c3-ot-typography-lineHeight-250)}
+}
+@container (min-width:1240px){
+  .pd__card{height:672px}
+}
+@container (min-width:1440px){
+  /* Wider than 1440 (content box ≥1440 = viewport 1800+): 20% smaller card,
+     proportionally: 628×837 → 502×670, flush right. */
+  .pd__card{height:670px;width:502px}
+  .pd__title{font-size:var(--c3-ot-typography-fontSize-size-scale-225);
+    line-height:var(--c3-ot-typography-lineHeight-275)}
+}
 code{font:500 12px/16px ui-monospace,Menlo,monospace;background:#eef1f3;border-radius:4px;padding:1px 5px}
 /* playground chrome keeps its own compact type; .c3-main on <body> provides the C3 tokens and Inter */
 body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:normal}
@@ -2829,6 +2885,13 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
 .st-frame--375 .st-host { width: 375px; }
 
 </style>
+<link rel="stylesheet" href="assets/product-top-v2.css">
+<style>
+/* The stand preview already sits below the component chrome: no site header to
+   clear, so its sticky gallery parks at the top of the preview box. */
+#ptResponsive .ptop-host{--ptop-head-h:0px}
+#ptResponsive .ptop__gallery{top:0}
+</style>
 </head>
 <body class="c3-main">
 <nav class="tabs" aria-label="Sections">
@@ -2900,6 +2963,9 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
   <a href="#section">Section</a>
   <a href="#card">Listing Item</a>
   <a href="#announce">Announce Item</a>
+  <a href="#faq-items">FAQ Items</a>
+  <a href="#related-queries">Related queries</a>
+  <a href="#spacer">Spacer</a>
   <a href="#category-head">Category Head</a>
   <a href="#action-sheet">Action Sheet</a>
   <a href="#stories">Stories</a>
@@ -2917,7 +2983,7 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
   <a href="#page">Page builder</a>
   <a href="#header">Header</a>
   <a href="#suggest">Search suggest</a>
-  <a href="#footer">Footer</a>
+  <a href="#footer" data-embed="header.html?view=footer">Footer</a>
   <a href="#region-language">Region &amp; Language</a>
 </div>
 <div class="tabs__in" id="coTabs" hidden>
@@ -2986,7 +3052,7 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
     <p><b>Flows:</b> Home delivery ⇄ Pickup; expandable blocks with Selector lists; add / edit / remove address; add card → phone verification → success; pickup map → search → choose; quick payment methods; promocode <code>CORAL10</code>; Coral Wallet; Pay now → thank-you page → Continue shopping returns to Shop. Additional pages (quick payment methods, address and card forms with verification, pickup map and search, row actions) open in a right drawer — Storybook <i>Ui/Windows/Window</i> <code>adaptive="actionSheetRight"</code>, via C3ActionSheet <code>windowAttrs</code>.</p>
     <p><b>Colour:</b> actions, radios, links and accents use the C3 primary (jade) palette as in Storybook, instead of the mockup's green (success) intent. <b>Deviations:</b> Expandable, Selector, Summary Floater, wallet card, provider buttons and the map are composed from C3 primitives; the bank verification step is a neutral C3 screen; desktop prices are shown in USD like the mobile state (the mockup uses RUB).</p>
   </div>
-</details>
+ </details>
 <script>
 (() => {
   const stage = document.getElementById('coStage'), frame = document.getElementById('coFrame'), meta = document.getElementById('coMeta');
@@ -3038,6 +3104,9 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
 </script>
 
 </div>
+<script type="module" src="assets/faq-items.js"></script>
+<link rel="stylesheet" href="assets/related-queries.css">
+<script type="module" src="assets/related-queries.js"></script>
 <div class="view" id="view-footer" hidden>
 <div class="co-bar">
   <div class="seg" id="ftDev" aria-label="Viewport">
@@ -3055,7 +3124,7 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
   <button class="btn-ghost" type="button" onclick="hdReload()">Restart</button>
   <a class="btn-ghost co-bar__open" href="header.html" target="_blank" rel="noopener">Open full screen ↗</a>
 </div>
-<div class="co-stage" id="ftStage"><iframe id="ftFrame" src="header.html#view=footer" title="Footer — adaptive"></iframe></div>
+<div class="co-stage" id="ftStage"><iframe id="ftFrame" src="header.html?view=footer" title="Footer — adaptive"></iframe></div>
 <details class="co-notes">
   <summary>Notes — the Footer component</summary>
   <div class="co-notes__in">
@@ -3083,11 +3152,110 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
     w = b.dataset.w; document.querySelectorAll('#ftDev button').forEach(x => x.setAttribute('aria-pressed', x === b)); fit();
   });
   addEventListener('resize', fit);
-  window.hdReload = () => { frame.src = 'about:blank'; setTimeout(() => { frame.src = 'header.html#view=footer'; }, 30); };
+  window.hdReload = () => { frame.src = 'about:blank'; setTimeout(() => { frame.src = 'header.html?view=footer'; }, 30); };
 })();
 </script>
 
 </div>
+<script>
+/* ---------- Region & Language from the Footer tab ----------
+   The footer is its own frame (header.html?view=footer); its "Other countries" link
+   cannot mount an overlay there, because that frame is only as tall as the footer. So
+   the frame posts `footer:region-language:open` to this window and the stand mounts
+   the overlay: the same component the Region & Language tab shows,
+   ./region-language.html.
+
+   Two things about that page. It is a STAND page, not a dialog: it carries its own
+   chrome (the `.stand-head` bar with the brand and "← E-shop 2.0") and, once its sheet
+   is dismissed, it draws the "Open Region & Language" button in its canvas. In an
+   overlay neither belongs: the chrome is hidden, the closed sheet is a close, and what
+   is shown is the component's own `.lang-window` — its sheet.
+
+   Because of that last point the overlay does not keep one frame open: the panel is
+   opened in the frame, and when the sheet is gone the frame is removed too. So ✕, the
+   scrim, Escape and the component's own "← E-shop 2.0" all end the same way — the
+   overlay disappears and the stand stays where it was. */
+(() => {
+  let scrim = null, frame = null, closing = false;
+
+  function onKey(e) { if (e.key === 'Escape') close(); }
+
+  function close() {
+    if (!scrim || closing) return;
+    closing = true;
+    scrim.remove();
+    scrim = frame = null;
+    closing = false;
+    removeEventListener('keydown', onKey);
+  }
+
+  function open() {
+    if (scrim) return;
+    scrim = document.createElement('div');
+    scrim.id = 'rlScrim';
+    /* The scrim only: neutral-mute with its paired opacity token, the same pairing
+       the stories viewer uses. The sheet's surface belongs to the component. */
+    Object.assign(scrim.style, {
+      position: 'fixed', inset: '0', zIndex: '2147483000', overflow: 'auto',
+      background: 'rgba(var(--c3-st-content-background-color-neutral-mute), var(--c3-st-content-background-color-neutral-mute-opacity, .4))'
+    });
+    frame = document.createElement('iframe');
+    frame.src = 'region-language.html';
+    frame.title = 'Region & Language';
+    Object.assign(frame.style, {
+      display: 'block', width: '100%', height: '100vh', border: '0',
+      background: 'transparent', colorScheme: 'light'
+    });
+    frame.addEventListener('load', () => {
+      let win, doc;
+      try {
+        win = frame.contentWindow;
+        doc = frame.contentDocument;
+      } catch (_) { return; }              // not same-origin: the sheet stays as loaded
+
+      /* The stand's own chrome inside the page, and the page's background: the sheet
+         draws its own scrim, so the page behind it must be transparent or the stand's
+         white would paint over the overlay. */
+      const css = doc.createElement('style');
+      css.textContent = `
+        .stand-head { display: none !important; }
+        html, body { background: transparent !important; }
+        .stand-region__canvas { padding-block: 0 !important; }`;
+      doc.head.appendChild(css);
+
+      /* "← E-shop 2.0" is a link to the Region & Language tab. In an overlay that is a
+         close, never a navigation. */
+      doc.addEventListener('click', ev => {
+        const a = ev.target && ev.target.closest && ev.target.closest('a[href*="#region-language"]');
+        if (a) { ev.preventDefault(); ev.stopPropagation(); close(); }
+      }, true);
+
+      /* The sheet is the only content: when the component has dismissed it, the frame
+         goes with it. That is what makes ✕ (and every other close path inside the
+         component) end the overlay instead of leaving the stand page behind it. */
+      const sheet = doc.querySelector('.lang-window');
+      if (sheet) {
+        const gone = () => {
+          const nowSheet = doc.querySelector('.lang-window');
+          if (!nowSheet || nowSheet.hidden || nowSheet.getClientRects().length === 0) close();
+        };
+        const mo = new MutationObserver(gone);
+        mo.observe(doc.body, { attributes: true, subtree: true, attributeFilter: ['style', 'hidden', 'class'] });
+        win.setTimeout(gone, 0);
+      }
+    });
+    scrim.addEventListener('click', ev => { if (ev.target === scrim) close(); });
+    scrim.appendChild(frame);
+    document.body.appendChild(scrim);
+    addEventListener('keydown', onKey);
+  }
+
+  addEventListener('message', e => {
+    if (!e.data || e.data.type !== 'footer:region-language:open') return;
+    open();
+  });
+})();
+</script>
 <div class="view" id="view-affiliate" hidden>
 <div class="co-bar">
   <div class="seg" id="affDev" aria-label="Viewport">
@@ -3591,8 +3759,10 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
 </script>
 
 </div>
+<!-- Shared price formatter for every Listing Item on the stand. -->
+<script src="assets/product-real.js"></script>
 <div class="view" id="view-region-language" hidden>
-<iframe src="../switch-language-vue/stand-slot/region-language.html" title="Region & Language — component" style="display:block;width:100%;height:calc(100vh - 100px);min-height:650px;border:0;background:#fff"></iframe>
+<iframe src="region-language.html" title="Region & Language — component" style="display:block;width:100%;height:calc(100vh - 100px);min-height:650px;border:0;background:#fff"></iframe>
 </div>
 <div class="view" id="view-section">
 <div class="stand">
@@ -4183,7 +4353,13 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
 <div class="view" id="view-product-top" hidden>
 <div class="stand">
  <h1>Product Top · Overview</h1>
- <p class="lead">The upper block of the product page from Figma (<b>Product Top</b>, node 3871:61224). Stage 1 is <b>Overview</b>: breadcrumbs, category, title, SKU with the copy, favourite and share actions, the rating line, the release-form parameters with previews and chips, and the synopsis. Everything is built on components from <b>@coralclub/c3</b> — C3Breadcrumbs, C3Chip, C3TextLabel / C3TextDescription, C3Icon and the link button. The rating star is the one thing the icon catalogue does not have, so it is drawn from the STAR vector exported out of Figma.</p>
+ <p class="lead">The upper block of the product page from Figma (<b>Product Top</b>, node 17693:195046). The assembled block is shown first at its four reference widths. On desktop the gallery starts at the left edge while the product header takes the right half with the page gutter; at 1024 the gallery is the tablet grid; below 1024 it is a full-width swipe slider with the same photos. The small pieces below remain as the individual formatters used by the assembled block.</p>
+
+ <section class="block">
+ <h2>Responsive Product Top</h2>
+ <p class="note">ProductTop.render() at 1440 / 1024 / 768 / 375. The preview widths are containers, so the same component adapts inside the stand without changing the viewport. The left gallery is sticky and scrolls in its own box when it is taller than the viewport; the right header continues with the page.</p>
+ <div class="row" id="ptResponsive"></div>
+ </section>
 
  <section class="block">
  <h2>Overview</h2>
@@ -4258,7 +4434,25 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
 </div>
 
 </div>
+<link rel="stylesheet" href="assets/product-description.css">
+<link rel="stylesheet" href="assets/product-description-demo.css">
+<script src="assets/product-description-demo.js" defer></script>
 <div class="view" id="view-product-desc" hidden>
+ <div class="stand pd-demo">
+  <a class="pd-demo__standalone" href="product-description.html">Edition 2.0: Product Description · separate publication</a>
+  <h1>Product Description · RFD Product Page ES 2.0</h1>
+  <p class="lead">Составной блок и дочерние компоненты в Figma <a href="https://www.figma.com/design/6CIsuOSQyqdOLRqkDG6Ohj/RFD---Product-Page---ES-2.0?node-id=11793-117971&amp;sublayer-id=I11793-117971%3B3967-34711" target="_blank" rel="noreferrer">Product Description · 11793:117971</a>. На продуктовой выбран режим <b>Publishing Type=Product Page</b>. В секции описания видна одна текстовая колонка с заголовком, абзацами, списками и обычными карточками продукта, без обрезки по колонкам исходного фрейма. Составные абзацы и их дочерние элементы доступны ниже.</p>
+  <div class="panel" data-pd-controls id="pdControls">
+   <div class="grp"><b>Publishing Type</b><div class="seg" data-ctl="format"><button type="button" data-v="product-page" aria-pressed="true">Product Page</button><button type="button" data-v="information" aria-pressed="false">Information Page</button></div></div>
+   <div class="grp"><b>Artboard</b><div class="seg" data-ctl="mobile"><button type="button" data-v="false" aria-pressed="true">Desktop</button><button type="button" data-v="true" aria-pressed="false">Mobile</button></div></div>
+  </div>
+  <section class="block"><h2>Current composition</h2><div class="row pd-demo__row" id="pdCurrent"></div></section>
+  <section class="block"><h2>Composite and independent children</h2><div class="pd-demo__cards" id="pdSections"></div></section>
+  <section class="block"><h2>Product Description · character variants</h2><div class="pd-demo__cards" id="pdAtoms"></div></section>
+  <section class="block"><h2>Original Product Page artboards</h2><div class="pd-demo__row" id="pdArea"></div></section>
+ </div>
+</div>
+<div class="view" id="view-product-desc-legacy" hidden>
 <div class="stand">
  <h1>Product Description</h1>
  <p class="lead">Long copy block from Figma (<b>Product Description</b>, node 12941:177821). A column of <b>Paragraph</b> blocks — each a title with either a text or a list — beside a sticky <b>Product Features</b> card: an image with a black gradient scrim and the feature list on top. Lists come in two kinds: a 6 px bullet dot and a 40 px ringed icon. Every glyph is a C3 icon from the catalogue — <code>browser</code> in the icon rows, <code>maximize</code> in the card.</p>
@@ -4354,6 +4548,39 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
   </div>
 </div>
 
+</div>
+<div class="view" id="view-faq-items" hidden>
+<div class="stand faq-demo">
+  <div>
+    <h1>Faq Items</h1>
+    <p class="lead">The product-page <code>Faq Items</code> component (Figma 11793-117958). Built on <code>C3Accordion</code>, <code>C3Cell</code> and the C3 chevron icon. Questions and answers use <code>text/body/md</code> (16/24). The section heading keeps its 28/36 px Semi Bold primary style; question copy and the chevron are secondary. On hover the question copy and chevron switch to the primary accent without a background change. Click a question or press Enter/Space to toggle its answer. The first answer is the one shown in the mockup; the other two use sample copy pending approved FAQ content.</p>
+    <div class="panel">
+      <div class="grp"><b>Props</b><span class="hint"><code>items: [{ id, question, answer }]</code> · open state is controlled by the parent</span></div>
+    </div>
+  </div>
+  <style id="faq-demo-styles">
+  </style>
+  <div class="block faq-demo__sample" id="faqItemsDemo"></div>
+  <div class="block faq-demo__sample" id="faqItemsOpened"></div>
+</div>
+</div>
+<div class="view" id="view-related-queries" hidden>
+<div class="stand">
+  <h1>Related queries</h1>
+  <p class="lead">The chip group of the product-page Section 11793-117999. Uses the C3 Chip component from the installed package (Size md, Pill, Mode Outline); the parent controls selection. Demo labels: an approved query list for the product is still needed.</p>
+  <div class="block" id="relatedQueriesDemo"></div>
+  <div class="block" id="relatedQueriesSingle"></div>
+</div>
+</div>
+<div class="view" id="view-spacer" hidden>
+<style id="spacer-stand-section">#spacerFrame { display:block; width:100%; height:1220px; border:0; border-radius:var(--c3-st-selectable-borderRadius-size-lg); box-sizing:border-box; background:rgb(var(--c3-st-content-background-color-default-solid-normal)); }</style>
+<div class="stand">
+  <h1>Spacer</h1>
+  <p class="lead">Компонент RFD Product Page ES 2.0. В наборе <code>Spacer · 1:1958</code> — <b>Size</b> (15 значений), <b>Type</b> (Cell / Section / Module), <b>Vertical</b> (False / True) и <b>isDivider</b>. Отдельная песочница показывает все свойства и все 34 варианта, включая темную поверхность стенда.</p>
+  <section class="block">
+    <iframe id="spacerFrame" title="Spacer — все свойства и варианты" src="spacer-vue/index.html"></iframe>
+  </section>
+</div>
 </div>
 <div class="view" id="view-page" hidden>
 <div class="stand">
@@ -4469,7 +4696,7 @@ const C3 = (() => {
   }
   return { ICONS, icon, button, badge, esc };
 })();
-/* The renderers above are scoped to this <script>, but the stand's own component
+/* The renderers above are scoped to this script, but the stand's own component
    files (assets/stories-component.js and friends) load as separate files and need
    the same registry. Publishing it is what lets them build their icons and buttons
    through C3 instead of falling back to bare markup. */
@@ -4774,9 +5001,7 @@ const ListingItem = (() => {
     const expiryRow = o.showExpiryRow === 'auto' ? !!(d.expiry && o.showExpiryTag) : o.showExpiryRow;
     const expiry = expiryRow
       ? `<div class="li__expiry">${o.showExpiryTag && d.expiry ? C3.badge({ label:d.expiry, size:'sm', look:'primary', palette:'neutral', cls:'li__tag' }) : ''}</div>` : '';
-    const sub = (d.old || d.points) ? `<span class="li__sub">
-        ${d.old ? `<span class="li__old c3-font--strikethrough--xs">${esc(d.old)}</span>` : ''}
-        ${d.points ? `<span class="li__pts c3-font--label--xxs">${C3.icon('diamond-02', { size:'2xs' })}${esc(d.points)}</span>` : ''}</span>` : '';
+    const sub = d.points ? `<span class="li__pts c3-font--label--xxs">${C3.icon('diamond-02', { size:'2xs' })}${esc(d.points)}</span>` : '';
     return `<article class="li li--${size}${state === 'hover' ? ' is-hover' : ''}${disabled ? ' is-disabled' : ''}"${disabled ? ' aria-disabled="true"' : ''}>
       <div class="li__preview"${d.bg ? ` style="--li-bg:${esc(d.bg)}"` : ''}>
         <img class="li__img" src="${esc(d.img || SITE_PHOTO[d.name] || '')}" alt="${esc(d.name)}" loading="lazy"${d.bg ? '' : ' onload="ListingItem.tint(this)"'}>
@@ -4788,7 +5013,7 @@ const ListingItem = (() => {
         <div class="li__main"><p class="li__name c3-font--label--md">${esc(d.name)}</p>${cat}</div>
         <div class="li__pe">${expiry}
           <div class="li__price">
-            <div class="li__top"><span class="li__now c3-font--heading--xxs">${esc(d.price)}</span>${sub}</div>
+            <div class="li__top"><span class="li__now c3-font--heading--xxs">${esc(window.productDisplayPrice ? window.productDisplayPrice(d.price) : d.price)}</span>${sub}</div>
           </div>
         </div>
       </div>
@@ -5703,7 +5928,7 @@ const ProductTop = (() => {
  + `</div>`;
  }
 
- return { overview, breadcrumbs, chip, rating, param, star, delivery, attributes, compositionTable, collapsible, details, bind };
+ return { overview, breadcrumbs, chip, rating, param, star, delivery, attributes, compositionTable, collapsible, details, bind, icon: C3.icon };
 })();
 </script>
 
@@ -5822,69 +6047,6 @@ const ProductInfo = (() => {
  }
 
  return { row, steps, video, file, ingredientTable, manufacturing, howToUse, delivery, certificates };
-})();
-</script>
-
-<script>
-/* ============================================================
- PRODUCT DESCRIPTION — JS module (Figma “Product Description”, node 12941:177821)
- The long copy block of the product page plus the sticky media card beside it.
- The copy is a run of Paragraph blocks: title + text, or title + a list. Lists are
- of two kinds and both are the C3 list pattern — a 6 px bullet dot, and a 40 px
- ringed icon. Every glyph comes from the C3 catalogue (C3Icon): the icon rows use
- `browser`, the feature list in the card uses `maximize`.
- ============================================================ */
-const ProductDescription = (() => {
- const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
- /* one list row: a bullet dot, or a ringed C3 icon */
- function item(o = {}){
- if (o.icon) {
- return `<li class="pd__item pd__item--icon">`
- + `<span class="pd__ring">${C3.icon(o.icon, { size:'md' })}</span>`
- + `<span class="pd__item-text c3-text c3-font--body--md">${esc(o.text)}</span></li>`;
- }
- return `<li class="pd__item"><span class="pd__dot" aria-hidden="true"></span>`
- + `<span class="pd__item-text c3-text c3-font--body--md">${esc(o.text)}</span></li>`;
- }
-
- /* a list: bullet rows or icon rows, chosen by the data */
- const list = (items = [], kind = 'bullet') => `<ul class="pd__list c3-list">`
- + items.map(t => item(typeof t === 'string' ? { text:t, icon: kind === 'icon' ? 'browser' : null } : t)).join('')
- + `</ul>`;
-
- /* one Paragraph: a title with either a text or a list under it */
- function paragraph(o = {}){
- return `<section class="pd__p">`
- + `<h2 class="pd__title c3-font--heading--md">${esc(o.title)}</h2>`
- + (o.text ? `<p class="pd__text c3-text c3-font--body--md">${esc(o.text)}</p>` : '')
- + (o.list ? list(o.list, o.kind) : '')
- + `</section>`;
- }
-
- /* the sticky card: image, gradient scrim, title and the feature list */
- function features(o = {}){
- return `<aside class="pd__float"><div class="pd__card">`
- + (o.src ? `<img src="${esc(o.src)}" alt="${esc(o.alt || '')}" loading="lazy">` : '')
- + `<span class="pd__scrim" aria-hidden="true"></span>`
- + `<div class="pd__card-body">`
- + `<p class="pd__card-title c3-font--heading--sm">${esc(o.title)}</p>`
- + `<ul class="pd__feats c3-list">`
- + (o.items || []).map(t => `<li class="pd__feat c3-text c3-font--body--md">`
- + C3.icon(o.icon || 'maximize', { size:'lg' }) + esc(t) + `</li>`).join('')
- + `</ul></div></div></aside>`;
- }
-
- /* the whole block: the copy column and the card */
- function render(o = {}){
- const d = o.data || {};
- return `<div class="pd">`
- + `<div class="pd__col">${(d.paragraphs || []).map(paragraph).join('')}</div>`
- + features(d.features || {})
- + `</div>`;
- }
-
- return { render, paragraph, list, item, features };
 })();
 </script>
 
@@ -6011,7 +6173,7 @@ const PurchaseModule = (() => {
  const withPrices = type !== 'distributor' && o.noreg !== false;
  const withCounter = type !== 'register';
  const top = withPrices
- ? priceGroup({ mobile:o.mobile })
+ ? priceGroup({ mobile:o.mobile, items:o.items })
  : `<div class="pm-block__price"><div class="pm-block__line">`
  + `<span class="pm-block__amount c3-font--heading--sm">${esc(o.price || '23 500 ₽')}</span>`
  + points({ label:o.points })
@@ -6060,6 +6222,7 @@ const PurchaseModule = (() => {
  return { ctaButton, counter, productCTA, priceItem, priceGroup, points, notify, purchaseBlock, floating, bind };
 })();
 </script>
+<script src="assets/product-top-v2.js"></script>
 
 <script>
 /* ============================================================
@@ -6144,9 +6307,8 @@ const PurchaseModule = (() => {
  }), 592);
 
  document.getElementById('ptDetails').innerHTML = cell('Product details', 'about + table + collapse', ProductTop.details({ data:{
- attributes:ATTRS,
  aboutTitle:'About the product',
- about:'Helps improve memory and concentration, contributing to more effective intellectual activity.<br><br><b>Patented complex Memophenol™</b><br>The Memophenol™ complex, made from extracts of French grapes and wild Canadian blueberries, is rich in various polyphenols, which ensure its high bioavailability and effectiveness.',
+ about:'Helps improve memory and concentration, contributing to more effective intellectual activity. <b>Patented complex Memophenol™</b> The Memophenol™ complex, made from extracts of French grapes and wild Canadian blueberries, is rich in various polyphenols, which ensure its high bioavailability and effectiveness.',
  ingTitle:'Ingredients & supplement facts',
  ingText:'Vitamin C (ascorbyl palmitate), bamboo extract (Bambusa vulgaris), manganese (manganese gluconate).',
  table:{ caption:'Amount per serving: 1 capsule', head:['Ingredients','Amount','%DV*'], rows:TABLE_ROWS, visible:6,
@@ -6158,6 +6320,86 @@ const PurchaseModule = (() => {
  disclaimer:'Dietary supplement. Not intended to diagnose, treat, cure, or prevent any disease'
  } }), 592);
 
+ ProductTop.bind(PV);
+
+ /* ---------- Responsive Product Top (the assembled component) ---------- */
+ const RT_GALLERY = [
+ { src:'assets/product-top/collagen-hero.webp', alt:'Collagen Promarine Tripeptides bottle in hand' },
+ { src:'assets/product-top/collagen-box.webp', alt:'Collagen Promarine Tripeptides pack' },
+ { src:'assets/product-top/collagen-woman.webp', alt:'Woman drinking Collagen Promarine Tripeptides' },
+ { src:'assets/product-top/collagen-splash.webp', alt:'Collagen Promarine Tripeptides in water' }
+ ];
+ /* Product Info drawer content for the responsive Product Top: the same data as
+    ProductInfo.manufacturing / howToUse, including the ingredient table. */
+ const RT_INGREDIENT_ROWS = [
+ ['Vitamin C (ascorbyl palmitate)','50 mg','56%'],
+ ['Bamboo (Bambusa vulgaris) extract','7.5 mg','-'],
+ ['Manganese (manganese gluconate)','0.3 mg','13%'],
+ ['Bamboo (Bambusa vulgaris) extract','7.5 mg','-'],
+ ['Manganese (manganese gluconate)','0.3 mg','13%'],
+ ['Bamboo (Bambusa vulgaris) extract','7.5 mg','-']
+ ];
+ const RT_HOWTO = {
+ steps:[
+ 'Take 1 capsule a day until well-being improves',
+ 'In 3 rows, gently wipe with a dry, fluffy cloth',
+ 'Paint against the grain'
+ ],
+ video:{ src:'assets/product-top/collagen-hero.webp', time:'00:00:15', alt:'Product video' },
+ rows:[
+ { title:'Use it when', desc:'Your skin gets dry and you feel exhausted' },
+ { title:'Allergens', desc:'Penicillin, aspirin' },
+ { title:'Counter Indications', desc:'Certain cosmetic or beauty treatments might be contraindicated for pregnant or breastfeeding mothers because of potential risks to the child' }
+ ]
+ };
+ const RT_MANUFACTURING = {
+ rows:[
+ { icon:'location-pin', title:'Country of Origin', desc:'Germany, Australia' },
+ { icon:'delivery-package-01', title:'Shipping weight', desc:'0.61 kg' },
+ { icon:'calendar', title:'Expiration date', desc:'2 years from the date of manufacture' },
+ { icon:'safe', title:'Storage method', desc:'Store in a dry place, protected from direct sunlight, out of reach of children at a temperature not exceeding +25°C. After opening, store the bottle in the refrigerator' },
+ { icon:'location-globe', title:'Region of register', desc:'Source' }
+ ],
+ listTitle:'Ingridient list ',
+ list:'Vitamin C (ascorbyl palmitate), bamboo extract (Bambusa vulgaris), manganese (manganese gluconate).',
+ factsTitle:'Supplement Facts',
+ table:{ head:['Amount Per Serving 1 capsule','%DV*'], rows:RT_INGREDIENT_ROWS,
+ note:'* Percent Daily Values are based on a 2.000 calorie diet' },
+ legal:'Dietary supplement. Not a medicine.'
+ };
+ const RT_DATA = {
+ crumbs:['Products','Beauty','Collagen Promarine Tripeptides'],
+ category:'Emu Oil',
+ title:'Collagen Promarine Tripeptides Glow from Within',
+ sku:'#5710', note:'#5710, Emu Oil',
+ rating:3.4, caption:'25 ratings, 12 reviews',
+ synopsis:[
+ 'Imagine your skin looking <b>smoother</b>, your hair <b>shinier</b>, your nails <b>stronger</b> – all in just one daily vial.',
+ 'Thousands already trust <b>Collagen Promarine Tripeptides</b> as their go-to beauty upgrade. Quick to take, delicious in taste, and scientifically formulated – your beauty from within starts here.'
+ ],
+ params:[{ label:'Release form:', value:'2 x 500 ml' }],
+ price:'23 500 ₽', points:'+16 points', priceNote:'2 bottles / lasts 1 month', value:1,
+ prices:[
+ { type:'regular', title:'Regular Price', price:'25 250 ₽', checked:true },
+ { type:'club', title:'Club Price', note:'25% Savings', price:'20 250 ₽' }
+ ],
+ tabs:[
+ { id:'howto', title:'How to use', html:ProductInfo.howToUse({ data:RT_HOWTO }) },
+ { id:'manufacturing', title:'Manufacturing details', html:ProductInfo.manufacturing({ data:RT_MANUFACTURING }) }
+ ],
+ disclaimer:'This product is a dietary supplement and is not a medicine.',
+ disclaimerNote:'Products of satisfactory quality cannot be exchanged or returned.'
+ };
+ const rtPreview = (w, label, sub) => `<div class="cell" style="width:${w}px"><div class="cell__label">${label}<i>${sub}</i></div>`
+ + `<div style="--ptop-head-h:0px;width:${w}px;max-height:720px;overflow:auto;box-shadow:0 0 0 1px #d1d8dd inset;background:#fff">`
+ + ProductTop.render({ level:'h2', gallery:{ images:RT_GALLERY, badges:[{ text:'−20%', sale:true }, { text:'Hit' }] }, data:RT_DATA })
+ + `</div></div>`;
+ document.getElementById('ptResponsive').innerHTML = [
+ rtPreview(1440, '1440 · Desktop', '50/50 columns · gallery 668 · header 608'),
+ rtPreview(1024, '1024 · Tablet', '50/50 columns · 2 × 2 gallery · header 480'),
+ rtPreview(768, '768 · Tablet', 'full-width slider · header 736'),
+ rtPreview(375, '375 · Mobile', 'full-width slider · header 375')
+ ].join('');
  ProductTop.bind(PV);
 })();
 </script>
@@ -6257,377 +6499,324 @@ const PurchaseModule = (() => {
 })();
 </script>
 
+<script src="assets/product-description.js"></script>
 <script>
 /* ============================================================
- PRODUCT DESCRIPTION — stand. Copy is the one from the mock.
+ PRODUCT DESCRIPTION — publication recipes on the product stand.
+ The composite and every child call the same public module as the shop page.
  ============================================================ */
 (() => {
- const DV = document.getElementById('view-product-desc');
- if (!DV) return;
- const cell = (label, sub, html, w) => `<div class="cell" style="width:${w}px"><div class="cell__label">${label}<i>${sub}</i></div>${html}</div>`;
- const CARD_IMG = 'assets/hero-photo.png';
-
- const DATA = { paragraphs:[
- { title:'Why you will love Collagen Promarine Tripeptides',
- text:'Forget complicated beauty approaches. You like results? We, too!' },
- { title:'What it gives you', kind:'bullet', list:[
- 'You want radiant, well-hydrated skin that feels plump and youthful',
- 'You’re looking for stronger nails and shinier hair without extra effort',
- 'You value quick absorption and visible results with advanced tripeptides',
- 'You prefer a clean formula: natural flavors, lactose-free, non-GMO, pescatarian-friendly',
- 'Your beauty routine on the go'
- ]},
- { title:'Why it is convenient', kind:'icon', list:[
- 'Visible results in only 7 days',
- 'Can be combined with our Ocean glow face masks'
- ]},
- { title:'What Collagen Promarine Tripeptides does for you',
- text:'Collagen Promarine Tripeptides delivers 15,000 mg of advanced liquid collagen enriched with hyaluronic acid, hibiscus, white currant extract, and essential vitamins – supporting beauty from the inside out.' },
- { title:'Benefits at a glance', kind:'bullet', list:[
- 'Keeps your skin plump & radiant — locks in hydration and helps maintain elasticity',
- 'Supports stronger nails & shinier hair — with biotin and B-vitamins for daily care from within',
- 'Boosts collagen production naturally — vitamin C contributes to normal collagen formation',
- 'Notice results faster — tripeptides with ultra-low molecular weight ensure optimal absorption',
- 'Simple, clean & convenient — easy daily use, naturally flavored, non-GMO'
- ]},
- { title:'Clean formula', kind:'icon', list:[
- 'Naturally flavored & sweetened',
- 'Suitable for pescatarians',
- 'Non-GMO'
- ]},
- { title:'How to take it',
- text:'Take one measuring cup a day, on its own or mixed into your favourite drink. Consistent daily use gives the best visible result.' }
- ],
- features:{ src:CARD_IMG, alt:'Clean & Conscious Beauty', title:'Clean & Conscious Beauty',
- items:['Naturally flavored & sweetened','Suitable for pescatarians','Non-GMO'] }
+ const V = document.getElementById('view-product-desc');
+ if (!V) return;
+ const cell = (label, sub, html, w) => `<div class="cell" style="width:${w}px" data-pd-cell><div class="cell__label">${label}<i>${sub}</i></div>${html}</div>`;
+ const card = {
+  src:'assets/product-top/description-portrait-1440.webp', alt:'Woman with dewy skin surrounded by foliage',
+  title:'Clean & Conscious Beauty',items:['Naturally flavored & sweetened','Suitable for pescatarians','Non-GMO']
  };
-
- document.getElementById('pdFull').innerHTML = cell('Block', 'copy column + card', ProductDescription.render({ data:DATA }), 1400);
-
- document.getElementById('pdParas').innerHTML = [
- cell('Title + text', '', ProductDescription.paragraph(DATA.paragraphs[0]), 500),
- cell('Title + bullet list', 'bullet dot', ProductDescription.paragraph(DATA.paragraphs[1]), 500),
- cell('Title + icon list', '40 px ringed icon', ProductDescription.paragraph(DATA.paragraphs[2]), 500)
- ].join('');
-
- document.getElementById('pdLists').innerHTML = [
- cell('Bullet list', '6 px dot', ProductDescription.list(['Vitamin C contributes to normal collagen formation','Helps maintain skin elasticity'], 'bullet'), 460),
- cell('Icon list', 'browser glyph', ProductDescription.list(['Visible results in only 7 days','Can be combined with our Ocean glow face masks'], 'icon'), 460),
- cell('Icon list · maximize', 'the card glyph', ProductDescription.list([
- { icon:'maximize', text:'Naturally flavored & sweetened' },
- { icon:'maximize', text:'Suitable for pescatarians' }
- ], 'icon'), 460)
- ].join('');
-
- document.getElementById('pdCard').innerHTML = cell('Product Features', '628 × 837', ProductDescription.features(DATA.features), 628);
+ const copy = {
+  intro:{title:'Why you will love Collagen Promarine Tripeptides',text:'Forget complicated beauty approaches. You like results? We, too!',size:'xl'},
+  bullets:{title:'What it gives you',size:'xl',list:[
+   'You want radiant, well-hydrated skin that feels plump and youthful',
+   'You’re looking for stronger nails and shinier hair without extra effort',
+   'You value quick absorption and visible results with advanced tripeptides',
+   'You prefer a clean formula: natural flavors, lactose-free, non-GMO, pescatarian-friendly',
+   'Your beauty routine on the go'
+  ]},
+  icons:{title:'Why it is convenient',size:'xl',kind:'icon',list:['Visible results in only 7 days','Can be combined with our Ocean glow face masks']},
+  accent:{title:'Benefits at a glance',size:'xl',state:'secondary',text:'Keeps your skin plump & radiant — locks in hydration and helps maintain elasticity.'},
+  introSecondary:{title:'Cherry flavor',size:'xl',state:'secondary',text:'Collagen Promarine Tripeptides delivers 15,000 mg of advanced liquid collagen enriched with hyaluronic acid, hibiscus, white currant extract, and essential vitamins.'},
+  status:{size:'lg',header:false,text:'Collagen Promarine Tripeptides delivers 15,000 mg of advanced liquid collagen.',afterText:[{lead:'Keeps your skin plump & radiant',detail:'Locks in hydration and helps maintain elasticity'}]},
+  cardList:{title:'Clean formula',size:'md',list:['Naturally flavored & sweetened','Suitable for pescatarians','Non-GMO']},
+  howto:{title:'How to take it',size:'lg',header:false,text:'Take one measuring cup a day, on its own or mixed into your favourite drink. Consistent daily use gives the best visible result.'}
+ };
+ const actualProduct = [{"title":"Why you will love Collagen Promarine Tripeptides","text":"Forget complicated beauty approaches. You like results? We, too!","size":"xl"},{"title":"What it gives you","size":"xl","kind":"bullet","list":["You want radiant, well-hydrated skin that feels plump and youthful","You’re looking for stronger nails and shinier hair without extra effort","You value quick absorption and visible results with advanced tripeptides","You prefer a clean formula: natural flavors, lactose-free, non-GMO, pescatarian-friendly","Your beauty routine on the go"]},{"title":"Why it is convenient","size":"xl","kind":"icon","list":["Visible results in only 7 days  ","Can be combined with our Ocean glow face masks "]},{"title":"What Collagen Promarine Tripeptides does for you","size":"xl","text":"Collagen Promarine Tripeptides delivers 15,000 mg of advanced liquid collagen enriched with hyaluronic acid, hibiscus, white currant extract, and essential vitamins – supporting beauty from the inside out.","afterText":[{"lead":"Keeps your skin plump & radiant","detail":"Locks in hydration and helps maintain elasticity"},{"lead":"Supports stronger nails & shinier hair","detail":"With biotin and B-vitamins for daily care from within"},{"lead":"Boosts collagen production naturally","detail":"Vitamin C contributes to normal collagen formation for skin structure"},{"lead":"Notice results faster","detail":"Tripeptides with ultra-low molecular weight ensure optimal absorption"},{"lead":"Simple, clean & convenient","detail":"Easy daily use, naturally flavored, non-GMO, pescatarian-friendly"}]},{"title":"Benefits at a glance","size":"xl","kind":"bullet","list":["Keeps your skin plump & radiant — locks in hydration and helps maintain elasticity","Supports stronger nails & shinier hair — with biotin and B-vitamins for daily care from within","Boosts collagen production naturally — vitamin C contributes to normal collagen formation","Notice results faster — tripeptides with ultra-low molecular weight ensure optimal absorption","Simple, clean & convenient — easy daily use, naturally flavored, non-GMO"]}];
+ const info = [{"title":"Why you will love Oh! Mega-3 TG","header":false,"size":"xl","number":"50","text":"Cold-water marine fish oil is a natural source of omega-3 PUFAs, including EPA and DHA.","list":[{"type":"bullet","size":"sm","text":"Rare substanses, your body needs","detail":"Cold-water marine fish oil is a natural and virtually the only source of valuable omega-3 PUFAs - EPA and DHA. The human body cannot produce them by itself."},{"type":"bullet","size":"sm","text":"Immunity, Cardio, Vision and more","detail":"Omega-3 PUFAs perform a number of important biological functions, due to which the health of the cardiovascular, immune and nervous systems is maintained."},{"type":"bullet","size":"sm","text":"Positive thinking and Hapiness itself","detail":"EPA helps increase levels of serotonin. DHA has a positive effect on brain function and visual acuity."}]},{"title":"How to support your daily routine","size":"xl","text":"A carefully sourced formula with natural omega-3 fatty acids, designed for a convenient daily routine.","afterText":[{"lead":"Supports heart health","detail":"Omega-3 fatty acids contribute to the normal function of the heart."}]},{"title":"Daily routine notes","size":"lg","header":false,"state":"secondary","text":"Follow the directions on the product label and consult a qualified healthcare professional before changing your routine."}];
+ const tableRow = info[0];
+ const product = {paragraphs:actualProduct,features:card};
+ const information = {paragraphs:info};
+ const note = info[0];
+ V.__st = { format:'product-page', page:'desctop', mobile:false };
+ const controls = (() => {
+  const root = document.getElementById('pdControls');
+  const buttons = [...(root?.querySelectorAll('button') || [])];
+  const sync = () => {
+   const state = V.__st;
+   buttons.forEach(button => {
+    const key = button.parentElement.dataset.ctl;
+    const selected = key === 'mobile' ? (state.mobile ? 'true' : 'false') : String(state[key]);
+    button.setAttribute('aria-pressed', String(selected === button.dataset.v));
+   });
+  };
+  V.addEventListener('product-description:rendered', sync);
+  root?.addEventListener('click', event => {
+   const button = event.target.closest('button'); if (!button) return;
+   const raw = button.dataset.v;
+   V.__st[button.parentElement.dataset.ctl] = raw === 'true' ? true : raw === 'false' ? false : raw;
+   V.dispatchEvent(new Event('product-description:changed'));
+  });
+  return {sync};
+ })();
+ const draw = () => {
+  const st = V.__st;
+  const desktop = st.mobile ? 'mobile' : 'desctop';
+  const width = st.mobile ? 390 : 1440;
+  const mount = {device:st.mobile ? 'mobile' : 'auto'};
+  const current = st.format === 'product-page' ? {data:product,...mount} : {data:{paragraphs:desktop === 'desctop' ? info : [note]},device:desktop,artboard:true};
+  document.getElementById('pdCurrent').innerHTML = cell('Publishing Type=' + (st.format === 'product-page' ? 'Product Page' : 'Information Page'), st.format === 'product-page' ? 'at the mounted width' : 'Device=Desktop', ProductDescription.render(current),width);
+  document.getElementById('pdSections').innerHTML = [
+   cell('Title + Text', 'Paragraph · title and text', ProductDescription.render({data:{paragraphs:[copy.intro]},...mount}),st.mobile?340:1400),
+   cell('Text + Status list', 'Header=false', ProductDescription.render({data:{paragraphs:[actualProduct[3]]},...mount}),st.mobile?360:720),
+   cell('Product Features', 'side card with features', ProductDescription.features(card),st.mobile?360:628),
+   cell('Daily amount + statuses', 'typical composition from Figma', ProductDescription.render({data:{paragraphs:[{...note,title:'Why you will love Oh! Mega-3 TG',header:true}]},...mount}),st.mobile?360:808),
+   cell('List items', 'Bullet · ringed icon', ProductDescription.list([{type:'bullet',text:'Bullet'},{type:'icon',icon:'maximize',text:'Ringed icon'}],'bullet'),st.mobile?320:560)
+  ].join('');
+  document.getElementById('pdArea').innerHTML = [
+   cell('Desktop · Product Page','Description + side card',ProductDescription.render({data:product,device:'desctop',artboard:true}),1400),
+   cell('Mobile · Product Page','single column, card first',ProductDescription.render({data:product,device:'mobile',artboard:true}),360)
+  ].join('');
+  document.getElementById('pdAtoms').innerHTML = [
+   cell('Paragraph Title', 'lg / md', [['lg',28],['md',24]].map(([size])=>ProductDescription.title({title:'Collagen Promarine',size})).join(''),420),
+   cell('Paragraph Text', 'Primary or Secondary', ProductDescription.text({text:copy.accent.text,size:'xl'})+ProductDescription.text({text:copy.introSecondary.text,state:'secondary',size:'lg'}),536),
+   cell('Paragraph List / List Item', 'Bullet · Drawn Icon · numeric marker · ringed icon', ProductDescription.list([
+    {type:'bullet',text:'Bullet · body/md'},
+    {type:'bullet',text:'Rare substanses, your body needs',detail:'Body/md — supporting paragraph'},
+    {type:'drawn-icon',text:'Drawn icon · body/md'},
+    {type:'bullet',text:'310',size:'sm'},
+    {type:'icon',icon:'maximize',text:'Body/md'}
+   ]),420),
+   cell('Paragraph · title hidden', 'Status list as a Paragraph child', ProductDescription.paragraph({...actualProduct[3],title:'Collagen Promarine',number:undefined}),420)
+  ].join('');
+  controls.sync(); draw();
+ }
+ V.addEventListener('product-description:changed', draw);
+ draw();
 })();
-</script>
 
-<script>
 /* ============================================================
- PURCHASE MODULE — stand (Purchase block / Price Item / Product CTA /
- Notifications / CTA Floating / Product CTA Button)
- ============================================================ */
-(() => {
- const cell = (label, sub, html, w) => `<div class="cell" style="width:${w}px"><div class="cell__label">${label}<i>${sub}</i></div>${html}</div>`;
- /* one listener per segment: the segment that was clicked names its own state key
-    through data-ctl, so several segments can share one view without clobbering
-    each other (a single listener per view used to write every key) */
- const seg = (view, draw) => {
- if (!view) return;
- view.querySelectorAll('[data-ctl]').forEach(s => s.addEventListener('click', e => {
- const b = e.target.closest('button');
- if (!b) return;
- view.__st[s.dataset.ctl] = b.dataset.v; draw();
- }));
- };
- const sync = (view, st) => view.querySelectorAll('[data-ctl] button')
- .forEach(b => b.setAttribute('aria-pressed', st[b.parentElement.dataset.ctl] === b.dataset.v));
-
- /* ---------- Purchase block ---------- */
- const PV = document.getElementById('view-purchase');
- if (PV) {
- PV.__st = { type:'distributor', mobile:'off' };
- const draw = () => {
- const st = PV.__st, mob = st.mobile === 'on';
- const opts = t => ({ type:t, mobile:mob, noreg:true, value:4 });
- document.getElementById('pmBlocks').innerHTML = [
- cell(`Type=${st.type}`, 'Mobile=Off', PurchaseModule.purchaseBlock(opts(st.type)), mob ? 433 : 597),
- cell('Mobile', 'Mobile=On', PurchaseModule.purchaseBlock(opts(st.type)), 433)
- ].join('');
- document.getElementById('pmAll').innerHTML = [
- cell('Distributor', 'price + counter + cart', PurchaseModule.purchaseBlock({ type:'distributor', value:1 }), 597),
- cell('Distributor · mobile', 'stacks, button full width', PurchaseModule.purchaseBlock({ type:'distributor', mobile:true, value:1 }), 433),
- cell('Customer_register', 'cards + cart only', PurchaseModule.purchaseBlock({ type:'register' }), 597),
- cell('Customer_cart', 'cards + counter and cart in a row', PurchaseModule.purchaseBlock({ type:'cart', value:1 }), 597)
- ].join('');
- sync(PV, st);
- PurchaseModule.bind(PV);
- };
- seg(PV, draw); draw();
- }
-
- /* ---------- Price Item ---------- */
- const RV = document.getElementById('view-price');
- if (RV) {
- RV.__st = { sel:'club', mobile:'off' };
- const draw = () => {
- const st = RV.__st, mob = st.mobile === 'on';
- const pair = (sel) => PurchaseModule.priceGroup({ mobile:mob, items:[
- { type:'club', checked: sel === 'club', price:'23 500 ₽' },
- { type:'regular', checked: sel === 'regular', price:'25, 250 ₽' }
- ]});
- document.getElementById('pmPrices').innerHTML = cell('Selected=' + st.sel, mob ? 'Mobile=On · 76 px' : 'Mobile=Off', pair(st.sel), 343);
- document.getElementById('pmPriceStates').innerHTML = [
- cell('Club · Selected', '60 px', PurchaseModule.priceItem({ type:'club', checked:true, mobile:mob, price:'23 500 ₽' }), 343),
- cell('Club · Default', '60 px', PurchaseModule.priceItem({ type:'club', checked:false, mobile:mob, price:'23 500 ₽' }), 343),
- cell('Regular · Selected', '56 px', PurchaseModule.priceItem({ type:'regular', checked:true, mobile:mob, price:'25, 250 ₽' }), 343),
- cell('Regular · Default', '56 px', PurchaseModule.priceItem({ type:'regular', checked:false, mobile:mob, price:'25, 250 ₽' }), 343)
- ].join('');
- sync(RV, st);
- PurchaseModule.bind(RV);
- };
- seg(RV, draw); draw();
- }
-
- /* ---------- Product CTA ---------- */
- const CV = document.getElementById('view-cta');
- if (CV) {
- CV.__st = { dir:'horizontal', counter:'on', mobile:'off' };
- const draw = () => {
- const st = CV.__st, mob = st.mobile === 'on';
- const opts = d => ({ mobile:mob, direction:d, counter: st.counter === 'on', value:4 });
- document.getElementById('pmCta').innerHTML = cell(`Direction=${st.dir}`, `Counter=${st.counter}`, PurchaseModule.productCTA(opts(st.dir)), 433);
- document.getElementById('pmCtaDirs').innerHTML = [
- cell('Horizontal', '64 px · 72 mobile', PurchaseModule.productCTA(opts('horizontal')), 433),
- cell('Vertical', '144 px', PurchaseModule.productCTA(opts('vertical')), 433),
- cell('Horizontal · no counter', 'button only', PurchaseModule.productCTA({ mobile:mob, direction:'horizontal', counter:false }), 433)
- ].join('');
- sync(CV, st);
- PurchaseModule.bind(CV);
- };
- seg(CV, draw); draw();
- }
-
- /* ---------- Notifications ---------- */
- const NV = document.getElementById('view-notify');
- if (NV) {
- NV.__st = { state:'off' };
- const draw = () => {
- const st = NV.__st;
- document.getElementById('pmNotify').innerHTML = [
- cell('Njtificationc=Off', '350 px', PurchaseModule.notify({ state:'off' }), 433),
- cell('Njtificationc=On', '378 px', PurchaseModule.notify({ state:'on' }), 433)
- ].join('');
- sync(NV, st);
- };
- seg(NV, draw); draw();
- }
-
- /* ---------- CTA Floating ---------- */
- const FV = document.getElementById('view-float');
- if (FV) {
- FV.__st = { dev:'desctop' };
- const draw = () => {
- const st = FV.__st;
- document.getElementById('pmFloat').innerHTML = [
- cell('Device=Desctop', '1440 × 72', `<div style="width:1180px;max-width:100%">${PurchaseModule.floating({ device:'desctop' })}</div>`, 1180),
- cell('Device=Mobile', '375 × 88', `<div style="width:375px">${PurchaseModule.floating({ device:'mobile' })}</div>`, 375)
- ].join('');
- sync(FV, st);
- };
- seg(FV, draw); draw();
- }
-
- /* ---------- Product CTA Button ---------- */
- const BV2 = document.getElementById('view-cta-button');
- if (BV2) {
- const items = [];
- for (const type of ['register','cart']) {
- for (const place of ['header','desctop','mobile']) {
- const label = place.charAt(0).toUpperCase() + place.slice(1);
- /* the cell is wider than the button so the label is never clipped; the real
-    button widths are Register 110 / Add to cart 126 (Header) and 132 / 150 (Desktop) */
- const w = place === 'mobile' ? 360 : 170;
- const html = place === 'mobile'
- ? `<div style="width:360px">${PurchaseModule.ctaButton({ type, place })}</div>`
- : PurchaseModule.ctaButton({ type, place });
- items.push(cell(`Type=${type === 'cart' ? 'Add to cart' : 'Register'}`, `Placement=${label}`, html, w));
- }
- }
- document.getElementById('pmButtons').innerHTML = items.join('');
- }
-})();
-</script>
-
-
-
-<script>
-(() => {
-const AV = document.getElementById('view-announce');
-const BLOGS = BLOG;   // same photos as in the section data
-const st = { state:'normal', sub:'date', visual:true, long:false, img:true };
-const W = { lg:296, md:240, sm:240 };
-const data = i => ({
-  img: st.img ? BLOGS[i % 3] : null,
-  title: st.long ? 'How to create a Nutrition Program that actually works for the whole family' : ['All about Facial Masks','How to create a Nutrition Program','Excersising with Benefit'][i % 3],
-  sub: st.sub === 'date' ? '14.05' : st.sub === 'cat' ? 'Immune Support' : '',
-  visual: ['article','article','video'][i % 3]
-});
-const cell = (label, sub, html, w) => `<div class="cell" style="width:${w}px"><div class="cell__label">${label}<i>${sub}</i></div>${html}</div>`;
-const NAMES = { normal:'Normal', hover:'Hover', disabled:'Disabled', skeleton:'Sceleton' };
-function draw(){
-  AV.querySelector('#aiSizes').innerHTML = ['lg','md','sm'].map((k, i) =>
-    cell(`Size=${k}`, `${W[k]} px${k === 'lg' ? ' · desktop' : ''}`, AnnounceItem.render(data(i), { size:k, state:st.state, visual:st.visual }), W[k])).join('');
-  AV.querySelector('#aiStatesLg').innerHTML = Object.keys(NAMES).map((s, i) =>
-    cell(`State=${NAMES[s]}`, '', AnnounceItem.render(data(i), { size:'lg', state:s, visual:st.visual }), W.lg)).join('');
-  AV.querySelector('#aiStatesSm').innerHTML = Object.keys(NAMES).map((s, i) =>
-    cell(`State=${NAMES[s]}`, '', AnnounceItem.render(data(i), { size:'sm', state:s, visual:st.visual }), W.sm)).join('');
-  AV.querySelectorAll('[data-actl] button').forEach(b => b.setAttribute('aria-pressed', st[b.parentElement.dataset.actl] === b.dataset.v));
-  AV.querySelectorAll('[data-ap]').forEach(i => { i.checked = st[i.dataset.ap]; });
-}
-AV.querySelectorAll('[data-actl]').forEach(seg => seg.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (b) { st[seg.dataset.actl] = b.dataset.v; draw(); }
-}));
-AV.querySelectorAll('[data-ap]').forEach(i => i.addEventListener('change', () => { st[i.dataset.ap] = i.checked; draw(); }));
-draw();
-})();
-
-</script>
-<script>
-(() => {
-const BV = document.getElementById('view-banner');
-const st = { content:'top', mode:'dark', state:'normal', bg:'color', act:'icons', showIcon:true, showMeta:true, showText:true, showActions:true };
-const W = { xl:380, lg:380, md:380, sm:344, xs:224, xxs:224 };
-const data = (o = {}) => Object.assign({
-  title: 'Up to −30% off vitamins', meta: 'Promo', text: 'Until the end of the month', icon: 'gift',
-  bg: st.mode === 'light' ? null : null,
-  img: st.bg === 'img' ? BANNER_IMG : null,
-  button: st.act === 'button' ? 'Shop now' : null,
-  mode: st.mode
-}, o);
-const opts = (o = {}) => Object.assign({ content:st.content, state:st.state, showIcon:st.showIcon, showMeta:st.showMeta, showText:st.showText, showActions:st.showActions }, o);
-const cell = (label, sub, html, w) => `<div class="cell" style="width:${w}px"><div class="cell__label">${label}<i>${sub}</i></div>${html}</div>`;
-function draw(){
-  BV.querySelector('#bnSizes').innerHTML = Object.keys(W).map(k => cell(`Size=${k}`, `${W[k]} px`, Banner.render(data(), opts({ size:k })), W[k])).join('');
-  BV.querySelector('#bnMatrix').innerHTML = [['top','dark'],['bottom','dark'],['top','light'],['bottom','light']].map(([c, m]) =>
-    cell(`Content=${c[0].toUpperCase() + c.slice(1)}`, `Mode=${m[0].toUpperCase() + m.slice(1)}`,
-      Banner.render(data({ mode:m, bg: m === 'light' ? null : null, img:null }), opts({ size:'lg', content:c })), 380)).join('');
-  BV.querySelector('#bnStates').innerHTML = ['normal','hover','disabled'].map(s =>
-    cell(`State=${s[0].toUpperCase() + s.slice(1)}`, '', Banner.render(data(), opts({ size:'md', state:s })), 380)).join('');
-  BV.querySelector('#bnCase').innerHTML = cell('Size=md', '343 × 370', `<div style="height:370px;display:flex">${Banner.render(
-    { title:'Get a suitable Set of Products', img:BANNER_IMG, button:'Take the Survey' },
-    { size:'md', content:'top', align:'end', showIcon:false, showMeta:false, showText:false })}</div>`, 343);
-  BV.querySelectorAll('[data-bctl2] button').forEach(b => b.setAttribute('aria-pressed', st[b.parentElement.dataset.bctl2] === b.dataset.v));
-  BV.querySelectorAll('[data-bp]').forEach(i => { i.checked = st[i.dataset.bp]; });
-}
-BV.querySelectorAll('[data-bctl2]').forEach(seg => seg.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (b) { st[seg.dataset.bctl2] = b.dataset.v; draw(); }
-}));
-BV.querySelectorAll('[data-bp]').forEach(i => i.addEventListener('change', () => { st[i.dataset.bp] = i.checked; draw(); }));
-draw();
-})();
-
-</script>
-<script>
-/* ============================================================
-   HERO VIEW — full-height sandbox, no page scroll
+   CATEGORY HEAD — stand
+   The composition and the copy are the mockup's (set 10169:43222);
+   the blocks themselves are the components — CategoryHead supplies the
+   breadcrumbs, the page title, the synopsis and the chips, and the slider is
+   the stand's own Section with the `categories` content.
    ============================================================ */
 (() => {
-const HV = document.getElementById('view-hero');
-if (!HV) return;
+  const V = document.getElementById('view-category-head');
+  if (!V) return;
+  const cell = (label, sub, html, w) => `<div class="cell" style="width:${w}px"><div class="cell__label">${label}<i>${sub}</i></div>${html}</div>`;
 
-const FRAME_H = { '1800': 476, '1440': 476, '1024': 380, '768': 380 };
-const MOBILE_OFFSET = 229;            /* header 145 + spacer 32 + half stories 52 */
+  /* the copy from the mockup (Platform=Desctop) */
+  const DATA = {
+    crumbs: ['Products', 'All products'],
+    title: 'All products',
+    count: '205 items',
+    synopsis: {
+      text: 'Getting enough vitamins and minerals through the foods and beverages you consume is not always easy. Our catalog brings together supplements, functional foods and personal-care products, grouped by the goal you are after — from daily immunity support to recovery after training.',
+      clamp: true,
+      moreLabel: 'Read more'
+    },
+    chips: ['Detox', 'Hydration', 'Immunity', 'Heart & Circulation', 'Brain & Focus', 'Coral-Mine -50%', 'Healthy Gut', 'Fitness'],
+    chipSelected: ['Immunity'],
+    sort: true,
+    sortLabel: 'Sort'
+  };
 
-const st = { device: '1800', vh: '812', state: 'normal' };
+  /* The three platforms differ only in the spacer rungs, which the mockup records
+     as separate gaps between the same five blocks. The desktop rung after the
+     synopsis is 40, not 20 — that is the value in the mockup's own Category Head
+     (Figma 10169:42787: 16 / 16 / 16 / 20 / 40), and the gap before the chip row is
+     visibly wider there than the one above it. */
+  const PLATFORM = {
+    mobile:  { w: 375,  padTop: 0,  gapAfterCrumbs: 8,  gapAfterTitle: 8,  gapAfterSlider: 8,  gapAfterSyn: 16, toggle: true },
+    tablet:  { w: 1024, padTop: 8,  gapAfterCrumbs: 4,  gapAfterTitle: 8,  gapAfterSlider: 8,  gapAfterSyn: 8,  toggle: false },
+    desktop: { w: 1024, padTop: 16, gapAfterCrumbs: 16, gapAfterTitle: 16, gapAfterSlider: 20, gapAfterSyn: 40, toggle: false }
+  };
 
-const frame = HV.querySelector('#hFrame');
-const box = HV.querySelector('.hero-sandbox__frame');
-const stage = HV.querySelector('.hero-sandbox__stage');
-
-function sizeFor(){
-  const w = +st.device;
-  if (st.device === '375') return { w, h: Math.max(480, (+st.vh) - MOBILE_OFFSET) };
-  return { w, h: FRAME_H[st.device] || 476 };
-}
-
-let loadedSrc = '';
-function syncSrc(){
-  const src = 'hero-vue/index.html' + (st.state === 'hover' ? '?state=hover' : '');
-  if (src !== loadedSrc){ loadedSrc = src; frame.src = src; }
-}
-
-/* the chrome above the sandbox: the tab bar's real height */
-function setChrome(){
-  const tabs = document.querySelector('.tabs');
-  const h = tabs ? Math.round(tabs.getBoundingClientRect().height) : 102;
-  document.documentElement.style.setProperty('--sandbox-chrome', h + 'px');
-}
-
-function fit(){
-  const { w, h } = sizeFor();
-
-  /* the iframe keeps its real size; it is scaled down inside a box that takes
-     exactly the scaled size, so nothing overflows and nothing scrolls */
-  frame.style.width = w + 'px';
-  frame.style.height = h + 'px';
-
-  const availW = stage.clientWidth;
-  const availH = stage.clientHeight;
-  /* the preview may shrink, but not below a readable floor */
-  const scale = Math.max(0.25, Math.min(1, availW / w, availH / h));
-
-  frame.style.transform = scale < 1 ? 'scale(' + scale + ')' : '';
-  box.style.width = Math.round(w * scale) + 'px';
-  box.style.height = Math.round(h * scale) + 'px';
-
-  const meta = HV.querySelector('#hMeta');
-  if (meta) meta.textContent = w + ' × ' + h + (scale < 1 ? ' · ' + Math.round(scale * 100) + '%' : '');
-
-  HV.querySelectorAll('[data-hctl] button').forEach(b => {
-    const g = b.parentElement.dataset.hctl;
-    b.setAttribute('aria-pressed', String(st[g] === b.dataset.v));
-  });
-}
-
-HV.querySelectorAll('[data-hctl]').forEach(seg => seg.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  st[seg.dataset.hctl] = b.dataset.v;
-  if (seg.dataset.hctl === 'state') syncSrc();
-  fit();
-}));
-
-/* choose the starting device once, from the WINDOW (not the stage: the sandbox
-   is still 0-wide until its tab becomes visible, which would pick 375 on a desktop) */
-let picked = false;
-function pickDevice(){
-  if (picked) return;
-  picked = true;
-  if (innerWidth < 900){
-    st.device = '375';
-    st.vh = String(Math.round(innerHeight));
+  /* ---------- the slider ----------
+     The Category Slider is the Section component with the `categories` content:
+     its own preset (six items, Announce Item, square preview) rendered on the
+     stand's own strip — so the items, the snap scrolling and the hover arrows
+     are the component's, not a copy of it. */
+  function slider(host, opts = {}){
+    if (!host) return;
+    const preset = PRESETS.categories;
+    createSection(host, {
+      title: preset.title, link: preset.link, content: preset.content,
+      groups: preset.groups, stretch: preset.stretch,
+      extra: preset.extra || [],
+      /* no section header: the Page Title above the strip is the heading */
+      showTitle: false,
+      slider: true,
+      arrows: opts.arrows !== false,
+      cols: 0,
+      groupOn: [true, true],
+      colOn: [[true, true, true, true], [true, true]]
+    });
   }
-}
 
-setChrome();
-pickDevice();
-syncSrc();
-fit();
+  const SLIDER_ID = 'chSliderOnly';
+  function block(o = {}){
+    const p = PLATFORM[o.platform || 'desktop'];
+    /* render() emits its own .ch-host, so this only pins the width — the same
+       375 / 1024 / 1024 the mockup's three variants are drawn at. */
+    const html = CategoryHead.render({
+      data: Object.assign({}, DATA, o.data || {}),
+      level: o.level || 'h2',
+      platform: o.platform || 'desktop',
+      sliderId: o.sliderId || '',
+      toggle: p.toggle,
+      padTop: p.padTop, gapAfterCrumbs: p.gapAfterCrumbs, gapAfterTitle: p.gapAfterTitle,
+      gapAfterSlider: p.gapAfterSlider, gapAfterSyn: p.gapAfterSyn
+    });
+    return html.replace('<div class="ch-host"', `<div class="ch-host" style="width:${p.w}px;max-width:100%"`);
+  }
 
-new ResizeObserver(() => { setChrome(); fit(); }).observe(stage);
-addEventListener('resize', () => { setChrome(); fit(); });
-/* the tab starts hidden: refit as soon as it becomes visible */
-new MutationObserver(() => {
-  if (HV.hidden) return;
-  requestAnimationFrame(() => {
-    setChrome();
-    fit();
+  /* ---------- Whole block, three platforms ---------- */
+  const whole = document.getElementById('chWhole');
+  whole.innerHTML = ['mobile','tablet','desktop'].map(pl =>
+    cell(`Platform=${pl}`, `${PLATFORM[pl].w} px`, block({ platform: pl }), PLATFORM[pl].w)).join('');
+  /* every platform renders its own slider, so an id would be ambiguous: the
+     sections are created after the markup by querying the host that asked for one */
+  whole.querySelectorAll('.ch__slider').forEach((host, i) => {
+    slider(host, { arrows: i !== 0 });
   });
-}).observe(HV, { attributes: true, attributeFilter: ['hidden'] });
-})();
+  CategoryHead.bind(whole);
 
+  /* ---------- the pinned chip row ----------
+     The same block, pinned inside a scroll box so the sticking can be watched. The row
+     is moved into the box by CategoryHead.pin() — the block's own element, not a copy —
+     and the filler below gives it something to travel over. */
+  (() => {
+    const box = document.getElementById('chPin');
+    if (!box) return;
+    box.innerHTML = `<div class="ch-host"><div id="chPinHead"></div></div>`
+      + `<div id="chPinFiller">${new Array(3).fill(0).map(() =>
+          `<div class="chpin__gap" style="height:150px"></div>`).join('')}</div>`;
+    const head = document.getElementById('chPinHead');
+    head.innerHTML = CategoryHead.render({ data: DATA, level: 'h3', platform: 'desktop', slider: false, toggle: true });
+    CategoryHead.bind(head);
+    /* pinned against the scroll box, so `top` is the box's own top edge */
+    CategoryHead.pin(head, box, 0);
+  })();
+
+  /* ---------- the blocks on their own ---------- */
+  document.getElementById('chCrumbsRow').innerHTML = [
+    cell('2 items', 'the last one is current', CategoryHead.breadcrumbs(DATA.crumbs), 400),
+    cell('4 items', 'long trail', CategoryHead.breadcrumbs(['Main','Catalog','Phytonutrients','Oh! Mega-3 TG']), 480)
+  ].join('');
+
+  document.getElementById('chTitleRow').innerHTML = [
+    cell('Desktop', 'heading xl · 36/44', CategoryHead.pageTitle({ data:{ title:'All products', count:'205 items' }, level:'h3' }), 480),
+    cell('Mobile', 'with the list toggle', CategoryHead.pageTitle({ data:{ title:'All products', count:'205 items' }, level:'h3', toggle:true }), 375)
+  ].join('');
+
+  const sliderRow = document.getElementById('chSliderRow');
+  sliderRow.innerHTML = cell('Category Slider', '6 categories · Announce Item, square', `<div class="ch-host" style="width:1024px;max-width:100%"><div class="ch"><div class="ch__slider"></div></div></div>`, 1024);
+  slider(sliderRow.querySelector('.ch__slider'), { arrows: false });
+
+  document.getElementById('chSynRow').innerHTML = [
+    cell('Clamped', 'Read more expands', CategoryHead.synopsis({ data: DATA.synopsis }), 592),
+    cell('Short text', 'the control hides itself', CategoryHead.synopsis({ data:{ text:'Everything for your daily routine.', clamp:true, moreLabel:'Read more' } }), 400)
+  ].join('');
+  CategoryHead.bind(document.getElementById('chSynRow'));
+
+  document.getElementById('chFilterRow').innerHTML = [
+    cell('With the sort chip', 'multi-select, scrolls sideways', CategoryHead.filterChips({ chips:DATA.chips, selected:DATA.chipSelected, sort:true, sortLabel:DATA.sortLabel }), 900),
+    cell('Chips only', 'no sort control', CategoryHead.filterChips({ chips:DATA.chips.slice(0,4) }), 600)
+  ].join('');
+  CategoryHead.bind(document.getElementById('chFilterRow'));
+
+  /* ---------- panel ---------- */
+  const P = { crumbs:true, slider:true, syn:true, filter:true };
+  function applyProps(){
+    whole.querySelectorAll('.ch').forEach(ch => {
+      const kids = [...ch.children];
+      /* the markup order is: spacer, crumbs, spacer, title, spacer, slider,
+         spacer, synopsis, spacer, filter — so the switches hide blocks by index */
+      const map = { crumbs:1, slider:5, syn:7, filter:9 };
+      Object.entries(map).forEach(([k, i]) => { if (kids[i]) kids[i].hidden = !P[k]; });
+    });
+  }
+  V.querySelectorAll('[data-chp]').forEach(el => el.addEventListener('change', () => {
+    P[el.dataset.chp] = el.checked; applyProps();
+  }));
+  applyProps();
+})();
 </script>
+
+<script src="assets/stories-component.js"></script>
+<script>
+/* ============================================================
+   STORIES — stand
+   The block itself lives in assets/stories-component.js and is the site's own
+   markup (see the note at the top of that file). This script only lays it out on
+   the stand: the device frames, the property switches and the viewer demo.
+   ============================================================ */
+(() => {
+  const V = document.getElementById('view-stories');
+  if (!V) return;
+  const cards = Stories.cardsOf();
+  const cell = (label, sub, html) => `<div class="cell"><div class="cell__label">${label}<i>${sub}</i></div>${html}</div>`;
+
+  /* ---------- panel ---------- */
+  const P = { names:true, dots:true, arrows:true, overflow:true };
+  const FRAME = { auto:0, 1440:1440, 1024:1024, 375:375 };
+
+  const rowHtml = `<div class="st-frame"><div class="st-host" id="stRowHost"></div></div>`;
+
+  V.querySelector('#stRow').innerHTML = rowHtml;
+  const rowHost = V.querySelector('#stRowHost');
+  Stories.row(rowHost, { cards });
+
+  /* the four card states, drawn with the component's own renderer */
+  const preview = (i, isNew) => Stories.cardPreview({ ...cards[i], isNew: isNew === undefined ? cards[i].isNew : isNew });
+  const cardStates = [
+    ['Default', 'circle + name', preview(0, false)],
+    ['Unread', 'dot in the jade palette', preview(0, true)],
+    ['Long name', 'ellipsised to 92px', preview(1)],
+    ['Header (is-card)', 'in the viewer', `<div style="padding:16px;background:rgb(var(--c3-st-content-background-color-default-subtle-invert));width:260px">${Stories.headerCard(cards[0])}</div>`]
+  ];
+
+  V.querySelector('#stCards').innerHTML = cardStates.map(([l, s, h]) => cell(l, s, h)).join('');
+
+  /* the viewer's chrome, shown in place so it can be inspected without opening it */
+  V.querySelector('#stFrames').innerHTML = [
+    cell('Viewer', 'opened over the stand', `<div style="font:inherit"><button type="button" class="c3-button c3-button--size--md c3-button--primary" id="stOpen2">Open viewer</button></div>`)
+  ].join('');
+
+  /* ---------- device frames ---------- */
+  function applyDevice(w){
+    V.querySelectorAll('.st-frame').forEach(f => {
+      f.classList.remove('st-frame--1440', 'st-frame--1024', 'st-frame--375');
+      if (w) f.classList.add('st-frame--' + w);
+    });
+  }
+  V.querySelectorAll('[data-stctl="device"] button').forEach(b => b.addEventListener('click', () => {
+    V.querySelectorAll('[data-stctl="device"] button').forEach(x => x.classList.toggle('is-on', x === b));
+    applyDevice(FRAME[b.dataset.v]);
+  }));
+  V.querySelector('[data-stctl="device"] button')?.classList.add('is-on');
+
+  /* ---------- property switches ---------- */
+  function applyProps(){
+    const rowEl = rowHost.querySelector('.stories');
+    if (!rowEl) return;
+    rowEl.querySelectorAll('.stories-card__name').forEach(n => { n.hidden = !P.names; });
+    rowEl.querySelectorAll('.c3-badge').forEach(d => { d.hidden = !P.dots; });
+    rowEl.querySelectorAll('.stories__nav').forEach(a => { a.hidden = !P.arrows; });
+    rowEl.classList.toggle('stories--no-overflow', !P.overflow);
+    rowEl.style.marginInline = P.overflow ? '' : '0';
+  }
+  V.querySelectorAll('[data-stprop]').forEach(el => el.addEventListener('change', () => {
+    P[el.dataset.stprop] = el.checked; applyProps();
+  }));
+  applyProps();
+
+  /* ---------- viewer ---------- */
+  V.querySelector('#stOpen')?.addEventListener('click', () => Stories.open(cards, 0));
+  V.addEventListener('click', e => { if (e.target && e.target.id === 'stOpen2') Stories.open(cards, 0); });
+})();
+</script>
+
 <script>
 /* ============================================================
    PAGE BUILDER — several stacked sections
@@ -6918,7 +7107,7 @@ all();
    TABS / ROUTING BY #hash
    ============================================================ */
 (() => {
-  const ROUTES = { 'region-language':'view-region-language', section:'view-section', card:'view-card', announce:'view-announce', 'category-head':'view-category-head', 'action-sheet':'view-action-sheet', stories:'view-stories', gallery:'view-gallery', 'product-top':'view-product-top', 'product-info':'view-product-info', 'product-desc':'view-product-desc', purchase:'view-purchase', price:'view-price', cta:'view-cta', 'cta-button':'view-cta-button', notify:'view-notify', float:'view-float', banner:'view-banner', hero:'view-hero', page:'view-page', checkout:'view-checkout', dashboard:'view-dashboard', menubar:'view-menubar', boheader:'view-boheader', bolayout:'view-bolayout', header:'view-header', suggest:'view-suggest', footer:'view-footer', affiliate:'view-affiliate' };
+  const ROUTES = { 'product-desc':'view-product-desc', 'region-language':'view-region-language', section:'view-section', card:'view-card', announce:'view-announce', 'category-head':'view-category-head', 'action-sheet':'view-action-sheet', stories:'view-stories', gallery:'view-gallery', 'product-top':'view-product-top', 'product-info':'view-product-info', 'product-desc':'view-product-desc', purchase:'view-purchase', price:'view-price', cta:'view-cta', 'cta-button':'view-cta-button', notify:'view-notify', float:'view-float', banner:'view-banner', hero:'view-hero', page:'view-page', checkout:'view-checkout', dashboard:'view-dashboard', menubar:'view-menubar', boheader:'view-boheader', bolayout:'view-bolayout', header:'view-header', suggest:'view-suggest', footer:'view-footer', affiliate:'view-affiliate' };
   const NAMES = { 'region-language':'Region & Language', section:'Section', card:'Listing Item', announce:'Announce Item', 'category-head':'Category Head', 'action-sheet':'Action Sheet', stories:'Stories', gallery:'Product Gallery', 'product-top':'Product Top', 'product-info':'Product Info', 'product-desc':'Product Description', purchase:'Purchase block', price:'Price Item', cta:'Product CTA', 'cta-button':'Product CTA Button', notify:'Notifications', float:'CTA Floating', banner:'Banner', hero:'Hero banner', page:'Page builder', checkout:'Checkout', dashboard:'Dashboard', menubar:'Menu Bar', boheader:'Header', bolayout:'Backoffice layout', header:'Header', suggest:'Search suggest', footer:'Footer', affiliate:'Affiliate area' };
 
   /* Every route belongs to exactly one of the three projects, and (optionally) to
@@ -6938,7 +7127,16 @@ all();
   const ROW = { shop:'shopTabs', checkout:'coTabs', backoffice:'boTabs', affiliate:'affTabs' };
 
   function go(){
-    const r = ROUTES[location.hash.slice(1)] ? location.hash.slice(1) : 'section';
+    /* The hash is the route, but the hash is also used for in-page anchors
+       (index.html#footer is the Footer tab; header.html#view=footer is the
+       component's own view switch). Accept either spelling of a route name — with
+       an optional `view=` prefix — before falling back to Section, which is why
+       #footer used to open Section. */
+    const h = location.hash.slice(1);
+    const route = ROUTES[h] ? h
+      : ROUTES[h.replace(/^view=/, '')] ? h.replace(/^view=/, '')
+      : 'section';
+    const r = route;
     Object.entries(ROUTES).forEach(([k, id]) => { document.getElementById(id).hidden = k !== r; });
 
     const area = AREA[r] || 'shop';
@@ -6973,7 +7171,34 @@ all();
     if (r === 'page') window.BuilderView?.show();
     window.scrollTo(0, 0);
   }
-  addEventListener('hashchange', go); go();
+  addEventListener('hashchange', go);
+
+  /* A tab whose component takes a QUERY switch (header.html?view=footer) cannot pass
+     it through the hash: the router owns the hash and the component reads only
+     `location.search`. Tab links therefore carry the real file as `data-embed`, and
+     the router points that tab's frame at it once. Without this the Footer tab kept
+     the frame at its original src, and any reload dropped the `view` again. */
+  const EMBEDS = {};
+  document.querySelectorAll('#shopTabs a[data-embed]').forEach(a => { EMBEDS[a.hash.slice(1)] = a.dataset.embed; });
+  let embedRoute = null;
+  const pointEmbed = r => {
+    const src = EMBEDS[r];
+    if (!src) { embedRoute = null; return; }
+    if (embedRoute === r) return;
+    const host = document.getElementById(ROUTES[r]);
+    const f = host && host.querySelector('iframe');
+    if (!f) return;
+    const before = f.getAttribute('src');
+    if (before !== src) f.setAttribute('src', src);
+    embedRoute = r;
+  };
+  const goWithEmbeds = () => {
+    go();
+    const h = location.hash.slice(1);
+    const r = ROUTES[h] ? h : ROUTES[h.replace(/^view=/, '')] ? h.replace(/^view=/, '') : 'section';
+    pointEmbed(r);
+  };
+  addEventListener('hashchange', goWithEmbeds); goWithEmbeds();
   /* Pages dropdowns: one per project, and <details> has no close-on-outside-click,
      so the stand adds it. Escape closes whichever menu is open and returns focus to
      its summary. Menus are independent: opening one does not close another, because
@@ -7374,7 +7599,6 @@ if (typeof window !== 'undefined') window.ActionSheet = ActionSheet;</script>
 })();
 </script>
 
-<script src="assets/stories-component.js"></script>
 <script>
 /* ============================================================
    STORIES — stand

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Main page — E-shop 2.0</title>
@@ -162,7 +163,6 @@ img{max-width:100%;display:block}
 .mp-ph{border:1px dashed #cfd8dd;border-radius:12px;background:#f7f9fa;padding:24px;color:#75828b;font:400 14px/20px Inter,system-ui,sans-serif}
 .mp-ph b{display:block;font:600 16px/22px Inter,system-ui,sans-serif;color:#39444c;margin-bottom:4px}
 
-
 /* ---------- Footer slot ---------- */
 .mp-foot{position:relative;margin-top:64px;background:#f7f9fa}
 .mp-foot iframe{display:block;width:100%;border:0}
@@ -173,6 +173,68 @@ img{max-width:100%;display:block}
 .mp-top{display:flex;align-items:center;gap:8px;padding:8px var(--page-pad);background:#eef1f3;border-bottom:1px solid #e1e6ea;font:500 12px/16px Inter,system-ui,sans-serif;color:#5b6872}
 .mp-top a{color:#004c50}
 .mp-top .mp-top__sp{margin-left:auto}
+
+/* Product card sections: strictly 4 columns at every width, incl. phone.
+   The Section component ships its own grid for slider=false later in the cascade
+   and under a more specific selector, so these rules pin the layout here. */
+.sec-host.mp-four-cols .sec[data-content="four-cols"] .sec-items{
+  display:grid !important;
+  grid-template-columns:none !important;
+  grid-auto-flow:column !important;
+  grid-auto-columns:calc((100% - 72px) / 4) !important;
+  gap:24px !important;overflow-x:auto !important;overflow-y:hidden !important;
+  margin:0 !important;padding:0 !important;
+  scroll-snap-type:x mandatory !important;scroll-padding-left:0;
+}
+.sec-host.mp-four-cols .sec[data-content="four-cols"] .sec-items > .sec-col{
+  grid-column:auto !important;grid-row:auto !important;width:auto !important;min-width:0 !important;
+  flex:none !important;padding:0 !important;scroll-snap-align:start;
+}
+.sec-host.mp-four-cols .sec[data-content="four-cols"] .sec-items > .sec-col > *{min-width:0}
+.sec-host.mp-four-cols .sec[data-content="four-cols"] .sec-items > .sec-col > .li{width:100%}
+.sec-host.mp-four-cols .sec[data-content="four-cols"] .sec-items > .sec-col > .li .li__name,
+.sec-host.mp-four-cols .sec[data-content="four-cols"] .sec-items > .sec-col > .li p{min-width:0;white-space:normal}
+
+/* Events (Figma 6263:1687425) and Coral Blog share one geometry here: the stand's
+   Announce Item cards in the `promos` Section. Three cards in view on desktop (24px
+   gap), the strip scrolls/snaps; title 28/36, link at the right; 2 lines for title,
+   date as the second line. */
+:is(#mpAnyEvents, #mpPromos) .sec[data-content="promos"]{--events-cols:3}
+:is(#mpAnyEvents, #mpPromos) .sec[data-content="promos"] .sec-items{
+  display:grid;grid-auto-flow:column;
+  grid-auto-columns:calc((100% - (var(--events-cols) - 1) * var(--ev-gap,24px)) / var(--events-cols));
+  gap:var(--ev-gap,24px);overflow-x:auto;margin:0;padding:0;scroll-snap-type:x mandatory;
+}
+:is(#mpAnyEvents, #mpPromos) .sec[data-content="promos"] .sec-col{width:auto;min-width:0;padding:0;scroll-snap-align:start}
+/* the Section sets a 10px row gap on each column, which the grid puts between rows
+   of the strip; the card's own gap is already in --ai-gap (32px) */
+:is(#mpAnyEvents, #mpPromos) .sec[data-content="promos"] .sec-col{gap:0}
+:is(#mpAnyEvents, #mpPromos) .sec[data-content="promos"] .sec-title__link{text-decoration:underline;text-underline-offset:3px}
+/* The Announce Item keeps the stand's own geometry, exactly like Coral Blog:
+   the component's `.sec .ai--auto{--ai-gap:…}` (16 / 20 / 24 by platform).
+   Measured in Figma (DSGN — E-shop 2.0, node 6263:1687425): the gap between the
+   preview and Main Title is 20px — the same value the component sets on desktop,
+   so the card needs no gap override here. */
+:is(#mpAnyEvents, #mpPromos) .sec[data-content="promos"] .ai__preview{aspect-ratio:3 / 2}
+:is(#mpAnyEvents, #mpPromos) .sec[data-content="promos"] .ai__visual{display:none}
+:is(#mpAnyEvents, #mpPromos) .sec[data-content="promos"] .ai--auto .ai__main{gap:8px}
+/* The title colour comes from the component's own states: the page rule here only
+   sets the typography, so the hover (title → secondary) and focus-visible states work
+   exactly as in Coral Blog. The dark title is the neutral-primary token. */
+:is(#mpAnyEvents, #mpPromos) .sec[data-content="promos"] .ai--auto .ai__title{
+  font:600 20px/28px Inter,system-ui,sans-serif;--ai-clamp:2;
+}
+:is(#mpAnyEvents, #mpPromos) .sec[data-content="promos"] .ai--auto .ai__sub{
+  font:400 14px/20px Inter,system-ui,sans-serif;color:rgba(var(--c3-st-content-foreground-color-neutral-secondary), var(--c3-st-content-foreground-color-neutral-secondary-opacity,1));
+}
+:is(#mpAnyEvents, #mpPromos) .sec[data-content="promos"] .ai--square .ai__img,
+:is(#mpAnyEvents, #mpPromos) .sec[data-content="promos"] .ai:not(.is-disabled):not(.is-skeleton):hover .ai__img{transform:none}
+@media (max-width:1023px){
+  :is(#mpAnyEvents, #mpPromos) .sec[data-content="promos"]{--events-cols:2;--ev-gap:16px}
+}
+@media (max-width:599px){
+  :is(#mpAnyEvents, #mpPromos) .sec[data-content="promos"]{--events-cols:1}
+}
 </style>
 </head>
 <body class="c3-main">
@@ -207,23 +269,29 @@ img{max-width:100%;display:block}
     <div class="sec-host mp-section" id="mpCats"></div>
   </section>
 
-  <!-- Navigation to the new pages -->
-  <section class="mp-sec" id="navigation">
-    <div class="mp-sec__head">
-      <h2 class="mp-sec__title">Pages</h2>
-    </div>
-    <div class="mp-ph">
-      <b>Navigation — waiting for a source</b>
-      The storefront navigation already works on this page: it is the header's own
-      <code>nav.hd__items</code> (Products with its mega-menu, Events, Promotions),
-      loaded with <code>../header.html</code> — not re-drawn here.
-      It is not a separate block yet because <code>header.html</code> is a finished build
-      with no source in this tree: the mega-menu is rendered by Vue on click and is not
-      in the DOM while closed, so there is no markup to lift, and the file is shared with
-      the stand and the back office. Once a <code>header-vue</code> source exists, the nav
-      moves into its own component and the stand and this page load that one component.
-      See the README, “Storefront navigation”.
-    </div>
+  <!-- Promotions — product cards in the Section slider -->
+  <section class="mp-sec">
+    <div class="sec-host mp-section" id="mpAnyPromotions"></div>
+  </section>
+
+  <!-- Detox & Cleansing — same product cards, without the slider -->
+  <section class="mp-sec">
+    <div class="sec-host mp-section" id="mpAnyDetox"></div>
+  </section>
+
+  <!-- Full-width banner — same preset as Get all the Coral Club benefits -->
+  <section class="mp-sec">
+    <div class="sec-host mp-section" id="mpAnyBenefits"></div>
+  </section>
+
+  <!-- Heart and Vessels — product cards, without the slider -->
+  <section class="mp-sec">
+    <div class="sec-host mp-section" id="mpAnyHeart"></div>
+  </section>
+
+  <!-- The closing banner of the page, right below Heart and Vessels -->
+  <section class="mp-sec">
+    <div class="sec-host mp-section" id="mpBenefits"></div>
   </section>
 
   <!-- Remaining sections of the main page, each the stand's own Section component
@@ -232,16 +300,13 @@ img{max-width:100%;display:block}
     <div class="sec-host mp-section" id="mpBestsellers"></div>
   </section>
 
+  <!-- Events — same announce cards as Coral Blog, shown above it -->
+  <section class="mp-sec">
+    <div class="sec-host mp-section" id="mpAnyEvents"></div>
+  </section>
+
   <section class="mp-sec">
     <div class="sec-host mp-section" id="mpPromos"></div>
-  </section>
-
-  <section class="mp-sec">
-    <div class="sec-host mp-section" id="mpTiles"></div>
-  </section>
-
-  <section class="mp-sec">
-    <div class="sec-host mp-section" id="mpBenefits"></div>
   </section>
 </main>
 
@@ -255,6 +320,7 @@ img{max-width:100%;display:block}
      hide-on-scroll — is shared by every Shop page, so it lives in one file rather than
      being re-declared per page. The stand's Page builder is the reference for it. -->
 <script src="../assets/page-header.js"></script>
+<script src="../assets/product-real.js"></script>
 <script src="../assets/section-component.js"></script>
 <!-- Stories is its own stand component, so the page loads it the same way: the
      component renders the row and the viewer, the page only gives it a host. -->
@@ -420,15 +486,27 @@ img{max-width:100%;display:block}
 
      So the markup, the spacing and the hover all come from the component. A section
      on this page and the same section on the stand are the same code. */
-  const { createSection, PRESETS } = window.CoralSection;
+  const { createSection, PRESETS, RENDER } = window.CoralSection;
 
   function place(hostId, presetName, opts = {}) {
     const preset = PRESETS[presetName];
     if (!preset || !document.getElementById(hostId)) return;
-    createSection(document.getElementById(hostId), {
-      title: preset.title, link: preset.link, content: preset.content,
-      groups: preset.groups, stretch: preset.stretch,
-      extra: preset.extra || [],
+    /* Product sections on this page show four columns on every width: a snap grid
+       that scrolls on narrow screens (or slides via the arrows when the slider is on)
+       instead of squeezing the product cards. Only `product` items are affected. */
+    const isProductCard = item => !!item && item.type === 'product';
+    const allProductCards = preset.groups.flat().concat(preset.extra || []).every(isProductCard);
+    const fourCols = opts.cols === 'four' && allProductCards;
+    const content = fourCols ? 'four-cols' : preset.content;
+    if (fourCols) {
+      RENDER['four-cols'] = RENDER['four-cols'] || RENDER.product;
+    }
+    const groups = opts.groups || preset.groups;
+    const host = document.getElementById(hostId);
+    const section = createSection(host, {
+      title: opts.title || preset.title, link: opts.link || preset.link, content,
+      groups, stretch: preset.stretch,
+      extra: opts.extra !== undefined ? opts.extra : (preset.extra || []),
       showTitle: opts.showTitle !== false,
       slider: opts.slider !== false,
       arrows: !!opts.arrows,
@@ -436,10 +514,35 @@ img{max-width:100%;display:block}
          the builder adds it in mk() (1 for the benefits banner, 0 = the content type's
          own count otherwise). The CSS derives --col-w from it, so leaving it out
          collapses the full-width banner into a single narrow column. */
-      cols: opts.cols || 0,
-      groupOn: [true, true],
-      colOn: [[true, true, true, true], [true, true, true, true]]
+      cols: fourCols ? 4 : opts.cols || 0,
+      groupOn: opts.groupOn || [true, true],
+      colOn: opts.colOn || [[true, true, true, true], [true, true, true, true]]
     });
+    if (fourCols && section) fixFourCols(section);
+  }
+
+  /* Four columns at every width, including 390px mobile. The Section's own data-cols
+     strips keep a 148px minimum and still flex; product sections here always have 4
+     equal tracks that share the section width and scroll/snap horizontally when narrow. */
+  function fixFourCols(sec) {
+    sec.classList.add('mp-four-cols');
+    if (sec.parentElement) sec.parentElement.classList.add('mp-four-cols');
+    const items = sec.querySelector('.sec-items');
+    if (!items) return;
+    const gap = () => parseFloat(getComputedStyle(items).columnGap) || 24;
+    /* The component's arrows scroll by its own column width; for a card section on
+       this page one press moves exactly one page of four cards. */
+    const step = dir => items.scrollBy({ left: dir * (items.firstElementChild ? items.firstElementChild.getBoundingClientRect().width * 4 + gap() * 4 : items.clientWidth), behavior: 'smooth' });
+    sec.querySelectorAll('.sec-arrow--prev').forEach(b => { b.onclick = () => step(-1); });
+    sec.querySelectorAll('.sec-arrow--next').forEach(b => { b.onclick = () => step(1); });
+    const update = () => {
+      const max = items.scrollWidth - items.clientWidth;
+      const scrollable = sec.dataset.slider === 'true' && max > 2;
+      sec.querySelectorAll('.sec-arrow--prev').forEach(b => b.toggleAttribute('data-off', !scrollable || items.scrollLeft <= 2));
+      sec.querySelectorAll('.sec-arrow--next').forEach(b => b.toggleAttribute('data-off', !scrollable || items.scrollLeft >= max - 2));
+    };
+    items.addEventListener('scroll', update, { passive: true });
+    requestAnimationFrame(update);
   }
 
   /* The stand's data carries root-relative paths ('assets/…', 'hero-vue/…'), because
@@ -480,13 +583,42 @@ img{max-width:100%;display:block}
   }
 
   place('mpCats', 'categories');                              // Popular categories
-  place('mpBestsellers', 'mixed');                            // Bestsellers
-  place('mpPromos', 'promos');                                // Coral Blog
-  place('mpTiles', 'tiles');                                  // Categories
-  /* One full-width photo banner: the preset carries its own headline, so the section
-     title is off and there is nothing to slide — both as in the builder's mk(), which
-     also pins it to a single column across the whole width. */
+  place('mpAnyPromotions', 'products', { title: 'Promotions', slider: true, arrows: true, cols: 'four' });
+  place('mpAnyDetox', 'products', { title: 'Detox & Cleansing', slider: false, arrows: false, cols: 'four' });
+  place('mpAnyBenefits', 'benefits', { showTitle: false, slider: false, cols: 1 });
+  place('mpAnyHeart', 'products', { title: 'Heart and Vessels', slider: false, arrows: false, cols: 'four' });
+  /* The closing full-width photo banner: the preset carries its own headline, so the
+     section title is off and there is nothing to slide — both as in the builder's mk(),
+     which also pins it to a single column across the whole width. It sits right below
+     Heart and Vessels. */
   place('mpBenefits', 'benefits', { showTitle: false, slider: false, cols: 1 });
+  /* Bestsellers: the mixed preset carries a wide banner and an announcement between
+     the products; here every card is a product, four equal columns per page. */
+  place('mpBestsellers', 'products', { cols: 'four' });     // Bestsellers
+  /* Events — content from Figma (DSGN — E-shop 2.0, node 6263:1687425), placed
+     right above Coral Blog.
+     The section is the stand's own Section component with the `promos` preset
+     (Announce Item cards, the same ones Coral Blog uses); only the copy is Events'.
+     Two groups of three: six columns total, the second three repeat the same
+     announcements. Title "Events", "Show all" link, slider and arrows on. */
+  place('mpAnyEvents', 'promos', {
+    title: 'Events', link: 'Show all', slider: true, arrows: true,
+    extra: [],
+    groups: (() => {
+      const events = [
+        { type: 'promo', title: 'Summer Forum', sub: '12.04, Prague (CZ)', img: '../assets/events/summer-forum.webp' },
+        { type: 'promo', title: 'Siberian Wave', sub: '12.04, Omsk (RU)', img: '../assets/events/siberian-wave.webp' },
+        { type: 'promo', title: 'Chicago Wave', sub: '15.04, New York (US)', img: '../assets/events/chicago-wave.webp' }
+      ];
+      return [events, events.map(e => ({ ...e }))];
+    })(),
+    groupOn: [true, true],
+    colOn: [[true, true, true], [true, true, true]]
+  });
+  /* Coral Blog — the same Announce Item `promos` Section and the same settings as
+     Events: title "Coral Blog", link "All articles", four columns in view, slider and
+     arrows on. No `extra`: the two preset groups are 8 cards, exactly like Events. */
+  place('mpPromos', 'promos', { title: 'Coral Blog', link: 'All articles', slider: true, arrows: true, extra: [] });
 })();
 </script>
 </body>

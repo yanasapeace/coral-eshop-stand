@@ -1,41 +1,19 @@
-/* Mount wrapper for the original static Product Description render, on the actual .pd. */
-.pd{--pd-card-gap:var(--c3-st-global-distance-space-inset-4xl);display:flex;flex-direction:column;gap:24px;width:100%;min-width:0;box-sizing:border-box}
-#ppDescription>.pd-host{display:block;container-name:pd;container-type:inline-size;width:100%;min-width:0;max-width:none;margin-inline:0;padding-inline:var(--page-pad);box-sizing:border-box}
-#ppDescription>.pd-host>.pd:not(.pd--text){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:start}
-#ppDescription>.pd-host>.pd:not(.pd--text)>.pd__col{width:auto;min-width:0}
-#ppDescription>.pd-host>.pd:not(.pd--text)>.pd__col .pd__p+.pd__p{margin-top:24px}
-@media (min-width:960px){#ppDescription>.pd-host>.pd:not(.pd--text)>.pd__float{grid-column:2;grid-row:1;position:sticky;align-self:start;width:auto;min-height:0;margin-left:0;order:0}}
-/* Fit the media card in the visible viewport: exclude the measured sticky header
-   and the 24px space above it; keep 24px below. The 2:3 cap remains unchanged. */
-#ppDescription .pd{
-  --pd-zone-height:calc(100vh - var(--ptop-head-h, 105px) - var(--pd-card-gap) * 2);
-  --pd-top-offset:calc(var(--ptop-head-h, 105px) + var(--pd-card-gap));
-}
-@supports (height:100dvh){
-  #ppDescription .pd{--pd-zone-height:calc(100dvh - var(--ptop-head-h, 105px) - var(--pd-card-gap) * 2)}
-}
-@supports (height:100svh){
-  #ppDescription .pd{--pd-zone-height:calc(100svh - var(--ptop-head-h, 105px) - var(--pd-card-gap) * 2)}
-}
-@media (min-width:960px){
-  #ppDescription .pd>.pd__float{top:var(--pd-top-offset)}
-}
 /* Product Description — shared component, children and publication view.
  * The renderer owns the markup; this stylesheet owns calibrated PD layout only.
  * The RFD source: Product Page ES 2.0, Product Description 11793:117971.
  */
 .pd{--pd-card-gap:var(--c3-st-global-distance-space-inset-4xl);display:flex;flex-direction:column;gap:24px;width:100%;min-width:0;box-sizing:border-box}
-.pd-host{container-name:pd;container-type:inline-size;width:100%;min-width:0}
-/* Banner height: viewport - sticky header ×2 - 24px above and below.
+.pd-host{container: pd / inline-size;width:100%;min-width:0}
+/* Banner height: viewport - sticky header - 24px above and below.
  * Width is 2:3 of that until the column caps it; aspect-ratio then makes
  * the card shrink from height-led to width-led. */
-.pd{--pd-zone-height:calc(100vh - var(--ptop-head-h, 105px) * 2 - var(--pd-card-gap) * 2)}
+.pd{--pd-zone-height:calc(100vh - var(--ptop-head-h, 105px) - var(--pd-card-gap) * 2)}
 .pd__float{--pd-card-width:calc(var(--pd-zone-height) * 2 / 3);order:-1;align-self:stretch;display:flex;flex-direction:column;align-items:flex-end;width:100%;min-width:0;height:var(--pd-zone-height);min-height:0}
 .pd__card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;
-  flex:none;width:100%;max-width:min(100%,var(--pd-card-width));min-width:0;min-height:0;height:auto;aspect-ratio:2 / 3;align-self:flex-start;overflow:hidden;
+  flex:none;width:100%;max-width:min(100%,var(--pd-card-width));min-width:0;min-height:0;height:var(--pd-zone-height);max-height:var(--pd-zone-height);aspect-ratio:2 / 3;align-self:flex-start;overflow:hidden;
   background:rgb(var(--c3-ot-light-semantic-color-slate-200))}
 @supports (height:100dvh){
-  .pd{--pd-zone-height:calc(100dvh - var(--ptop-head-h, 105px) * 2 - var(--pd-card-gap) * 2)}
+  .pd{--pd-zone-height:calc(100dvh - var(--ptop-head-h, 105px) - var(--pd-card-gap) * 2)}
 }
 .pd__card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pd__scrim{position:absolute;inset:0;
@@ -140,9 +118,8 @@
 @container pd (min-width:960px){
   .pd:not(.pd--text){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:start}
   .pd:not(.pd--text) .pd__col{width:auto;min-width:0}
-  .pd:not(.pd--text) .pd__float{grid-column:2;grid-row:1;position:sticky;top:calc(var(--ptop-head-h, 105px) * 2 + var(--pd-card-gap));align-self:start;width:auto;margin-left:0;min-height:0}
-  .pd:not(.pd--text) .pd__float:has(>.pd__card){align-items:flex-end}
-  .pd:not(.pd--text) .pd__card{align-self:flex-end;margin-inline:0;margin-left:auto}
+  .pd:not(.pd--text) .pd__float{grid-column:2;grid-row:1;position:sticky;align-self:start;width:auto;margin-left:0;min-height:0}
+  .pd:not(.pd--text) .pd__card{align-self:flex-end;margin-inline:0}
   .pd:not(.pd--text) .pd__col .pd__p + .pd__p{margin-top:28px}
   .pd:not(.pd--text) .pd__col{padding-bottom:var(--pd-card-gap)}
   .pd:not(.pd--text) .pd__title{font-size:var(--c3-ot-typography-fontSize-size-scale-175);line-height:var(--c3-ot-typography-lineHeight-225)}

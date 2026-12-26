@@ -80,7 +80,7 @@
     const gray = o.state === 'secondary';
     const listKind = o.kind || 'bullet';
     return `<section class="pd__p" data-pd-paragraph data-pd-device="${escape(o.device || 'desctop')}"${gray ? ' data-pd-state="secondary"' : ''}${o.header === false ? ' data-pd-header="false"' : ''}${o.number ? ` data-pd-number="${escape(o.number)}"` : ''}>`
-      + (typeof o.title === 'string' && o.title.trim() && o.header !== false ? title({ title: o.title, size: o.size }) : '')
+      + (o.title && o.header !== false ? title({ title: o.title, size: o.size }) : '')
       + (o.text ? text({ text: o.text, size: o.body === 'lg' ? 'lg' : o.size, state: gray ? 'secondary' : 'primary' }) : '')
       + (o.afterText ? statusList(o.afterText) : '')
       + (o.list ? list(o.list, listKind) : '')
@@ -100,15 +100,13 @@
    * reference: the Figma component alone does not change variant automatically. */
   function render(o = {}) {
     const data = o.data || o;
-    const kind = 'auto';
-    const keep = p => typeof p === 'string' && p.trim() || p && (typeof p.title === 'string' && p.title.trim() || Array.isArray(p.list) && p.list.some(i=>typeof i==='string' && i.trim() || i && i.text));
-    const paragraphs = (data.paragraphs || []).filter(keep).map(p=>paragraph(typeof p==='string' ? {text:p} : {...p, title:typeof p.title==='string'&&p.title.trim()?p.title:undefined,text:typeof p.text==='string'&&p.text.trim()?p.text:undefined})).join('');
-    return `<div class="pd-host" data-pd-device="auto"><div class="pd pd--text">`
-      + `<div class="pd__col">${paragraphs}</div>`
+    const kind = o.device || data.device;
+    const paragraphs = (data.paragraphs || []).map(p => paragraph(typeof p === 'string' ? { text: p } : p));
+    return `<div class="pd-host" data-pd-device="${escape(kind || 'auto')}"${o.artboard ? ' data-pd-artboard="true"' : ''}><div class="pd${data.features ? '' : ' pd--text'}">`
+      + `<div class="pd__col">${paragraphs.join('')}</div>`
       + (data.features ? features(data.features) : '') + '</div></div>';
   }
 
   const ProductDescription = Object.freeze({ render, paragraph, statusList, list, item, title, text, features });
   root.ProductDescription = ProductDescription;
 })(typeof window === 'undefined' ? globalThis : window);
-

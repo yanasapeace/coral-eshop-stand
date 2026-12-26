@@ -340,12 +340,12 @@
    Figma geometry: outer padding 280 px, 24 px between the columns, 808 px text
    column, paragraph title 32/36, body 16/24, list items 16/24, dot 6 px. */
 .pd{display:flex;gap:var(--c3-st-global-distance-space-stack-4xl);width:100%;
- padding:0 var(--c3-st-global-distance-space-inset-9xl);box-sizing:border-box}
+ box-sizing:border-box}
 /* The mock only defines the wide layout. Below 1280 the two columns stack and the
    card stops being a fixed 628 px rail, so the page stays usable on tablet and
    phone without the fixed card pushing the document sideways. */
 @media screen and (max-width:1279px){
- .pd{flex-direction:column;padding:0 var(--c3-st-global-distance-space-inset-4xl)}
+ .pd{flex-direction:column}
  .pd__col{flex:1 1 auto;max-width:none}
  .pd__float{position:static;flex:1 1 auto;width:100%}
  .pd__card{width:100%;height:auto;min-height:420px}

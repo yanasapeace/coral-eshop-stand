@@ -96,6 +96,8 @@
   margin:0;padding:0 var(--items-px);
 }
 .sec[data-slider="false"] .sec-col{width:auto;grid-column:span var(--span,1)}
+.sec[data-cols="1"][data-slider="false"] .sec-items{grid-template-columns:minmax(0,1fr)}
+.sec[data-cols="1"] .sec-col{min-width:0;width:100%;max-width:100%}
 .sec[data-slider="false"][data-content="tiles"]{--grid-min:80px}
 /* ---------- Popular categories (Figma: Section + Category Slider, node 9090:106646) ----------
    Mobile / 768: horizontal strip, tiles 128 px, 12 px apart, title text/label/sm 14/16
@@ -135,17 +137,59 @@
   }
 }
 
-/* ---------- Section Arrows — C3Button outlined · roundedFull · icon (md at 1024, lg on desktop) ---------- */
+/* ---------- Section Arrows — C3Button outlined · roundedFull · icon (md at 1024, lg on desktop) ----------
+   One block, one source of truth: placement, hit area and visibility.
+
+   The arrows sit OUTSIDE the strip, 16px from its visible edge (--arrow-gap), centred
+   on the picture row (--sec-preview-center). positionArrows() in section-component.js
+   publishes the numbers, in px:
+     --sec-strip-w        the strip's visible width (the content width of .sec-items)
+     --sec-preview-center the preview centre inside .sec-body
+  
+   Both buttons are anchored from the section's LEFT edge (the arrows' containing block
+   is .sec, the arrows' offsetParent) at the strip's visible left edge, which is the
+   section's own side padding --pad-x (0 on the assembled pages, where the gutter is
+   the page's and the section is already inset by it):
+     prev: left = --pad-x − gap, drawn entirely to the left of that point
+           (translate(-100%) pulls the button back by its own width)
+     next: left = --pad-x + strip width + gap
+   The gap is --arrow-gap: 16px. */
 .sec-arrow{
-  position:absolute;top:50%;z-index:3;transform:translateY(-50%);
+  position:absolute;top:var(--sec-preview-center, 50%);z-index:3;
+  transform:translateY(-50%);
   display:none;opacity:0;pointer-events:none;
   transition:opacity var(--d-sys-transitionDuration-standard,.2s) ease;
 }
-/* arrows live in .sec-body (the strip wrapper) — vertically centred on the columns */
-.sec-body{position:relative}
-.sec-arrow--prev{left:calc(var(--arrow-inset) - var(--pad-x))}
-.sec-arrow--next{right:calc(var(--arrow-inset) - var(--pad-x))}
+.sec-body{position:relative;overflow:visible}
+.sec[data-slider="true"][data-arrows="true"] .sec-arrow.sec-arrow--prev{
+  left:calc(var(--pad-x) - var(--arrow-gap, 16px));
+  right:auto;transform:translate(-100%,-50%);
+}
+.sec[data-slider="true"][data-arrows="true"] .sec-arrow.sec-arrow--next{
+  left:calc(var(--pad-x) + var(--sec-strip-w, 100%) + var(--arrow-gap, 16px));
+  right:auto;transform:translateY(-50%);
+}
+
 .sec-arrow:focus-visible{opacity:1;pointer-events:auto}
+
+/* HIT AREA. The arrows are outside the strip, so the strip alone is not enough of a
+   target: reaching for a button would leave the section and hide it. A section with
+   arrows keeps overflow:visible and its .sec-body gets a transparent band (::before)
+   over the whole row: the strip, the side gutters right out to the viewport edges and
+   the section's own vertical padding. The band takes pointer events (pointer-events:
+   auto) so the browser considers the pointer "inside" .sec-body there and keeps
+   :hover alive while the user travels from the cards to the arrows. The arrow buttons
+   sit above it (z-index 3) and stay clickable; the band is transparent and has
+   z-index 0, it does not cover the cards. --sec-gutter-x is the page gutter measured
+   by positionArrows(); on the component's own stand .sec already pads itself and the
+   variable stays 0. */
+.sec[data-slider="true"][data-arrows="true"]{overflow:visible}
+.sec[data-slider="true"][data-arrows="true"] .sec-body::before{
+  content:"";position:absolute;z-index:0;pointer-events:auto;
+  left:calc(-1 * (var(--pad-x) + var(--sec-gutter-x, 0px)));
+  right:calc(-1 * (var(--pad-x) + var(--sec-gutter-x, 0px)));
+  top:calc(-1 * var(--pad-y) - 4px);bottom:calc(-1 * var(--pad-y) - 4px);
+}
 
 /* ---------- Platforms ---------- */
 /* Tablet 768+ */
@@ -162,6 +206,7 @@
   .sec .c3-header__label{padding-inline-start:0;font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-150);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-600);--sys-line-height:var(--c3-ot-typography-lineHeight-200);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-75)}
   .sec-title__chevron{display:none}
   .sec-title__link{display:inline-flex}
+  /* Tablet step (1024): the medium (36px) buttons are the ones on screen. */
   .sec[data-slider="true"][data-arrows="true"] .sec-arrow{display:inline-flex}
   .sec-arrow--lg{display:none!important}
 }
@@ -174,20 +219,27 @@
   .sec .c3-section__header{min-height:60px;padding:0}
   .sec .c3-header__label{font-family:var(--c3-ot-typography-fontFamily-base), sans-serif;--sys-font-size:var(--c3-ot-typography-fontSize-size-scale-175);font-size:var(--sys-font-size);font-weight:var(--c3-ot-typography-fontWeight-600);--sys-line-height:var(--c3-ot-typography-lineHeight-225);line-height:var(--sys-line-height);letter-spacing:var(--c3-ot-typography-tracking-lg);text-transform:var(--c3-ot-typography-textCase-none);-webkit-text-decoration:var(--c3-ot-typography-textDecoration-none);text-decoration:var(--c3-ot-typography-textDecoration-none);--sys-paragraph-spacing:var(--c3-ot-typography-paragraphSpacing-size-scale-87)}
   .sec-title__link{align-self:flex-end;margin-bottom:var(--c3-st-global-distance-space-stack-2xl)}
+  /* Desktop step (container ≥1120): the 48px (lg) buttons on screen, the md pair off.
+     IMPORTANT rule of the cascade: `!important` declarations in container queries
+     compete on specificity first, and `.sec-arrow--lg{display:none!important}` in
+     the tablet block above has only ONE class — an override needs the same or higher
+     specificity with a later or equal order, hence the repeated attribute selector. */
   .sec[data-slider="true"][data-arrows="true"] .sec-arrow--lg{display:inline-flex!important}
-  .sec-arrow--md{display:none!important}
+  .sec[data-slider="true"][data-arrows="true"] .sec-arrow--md{display:none!important}
 }
 /* Wider desktops keep the same gutter scale as the hero, the header and the footer:
    1440+ 100 · 1800+ 180 · 2200+ 280 (Figma "Margin" collection). */
 @container sec (min-width:1240px){ .sec{--pad-x:100px} }
 @container sec (min-width:1240px){ .sec{--pad-x:180px} }
 @container sec (min-width:1640px){ .sec{--pad-x:280px} }
-/* Arrows appear on hover over the WHOLE section, and only when there is something to scroll */
+/* Arrows appear on hover over the WHOLE section, and only when there is something to scroll.
+   Where the pointer cannot hover (touch-only devices) they are simply never shown:
+   opacity stays 0 and pointer-events:none keeps them out of the way, so no media
+   override of `display` is needed and no engine able to answer `:hover` loses them. */
 @media (hover:hover){
-  .sec:hover .sec-arrow:not([data-off]){opacity:1;pointer-events:auto}
+  .sec:hover .sec-arrow:not([data-off]),
+  .sec-body:hover .sec-arrow:not([data-off]){opacity:1;pointer-events:auto}
 }
-/* On touch screens (1024 tablet without a mouse) arrows aren't needed — swipe works */
-@media (hover:none){ .sec-arrow{display:none!important} }
 
 /* ============================================================
    COLUMN CONTENT
@@ -217,7 +269,7 @@
    painted the photo's own background colour (--li-bg, read off the picture), so the
    picture's edges meet the box's edges with no seam. This is the card's rule, not a
    page override: every Listing Item benefits. */
-.li__preview .li__img{width:100%;height:auto;left:0;transform:none;object-fit:contain;top:auto;bottom:var(--li-ib)}
+.li__preview .li__img{width:100%;height:var(--li-ih);left:0;transform:none;object-fit:contain;top:auto;bottom:var(--li-ib)}
 /* On a phone the picture sits 16 px higher in its box — the box keeps its height and
    only the picture moves up. Written as a media query so it does not depend on a section
    container being present: the card can be used anywhere. */
@@ -269,11 +321,12 @@
 .li__expiry{height:24px;padding-bottom:var(--c3-st-global-distance-space-stack-xs);display:flex}
 .li__price{display:flex;flex-direction:column;gap:var(--li-pgap)}
 .li__top{display:flex;flex-direction:var(--li-pdir);gap:var(--c3-st-global-distance-space-inline-xs);align-items:var(--li-palign);flex-wrap:wrap}
-.li__now{white-space:nowrap;                                                                                                 /* heading--xxs */
+.li__now{white-space:normal;overflow-wrap:anywhere;                                                                         /* heading--xxs; prices wrap in narrow cards */
   color:rgba(var(--c3-st-content-foreground-color-primary-primary), var(--c3-st-content-foreground-color-primary-primary-opacity,1))}
 .li__sub{display:flex;gap:var(--c3-st-global-distance-space-inline-md);align-items:center;padding-bottom:var(--li-subpb)}
-.li__old{white-space:nowrap;font-size:var(--li-opfs);                                                                        /* strikethrough--xs|sm */
-  color:rgba(var(--c3-st-content-foreground-color-neutral-tetriary), var(--c3-st-content-foreground-color-neutral-tetriary-opacity,1))}
+/* The second amount (club price) is not shown on listing cards; only the first price is. */
+.li__sub:has(.li__old){display:none}
+.li__old,.li__qty{display:none}
 .li__pts{display:inline-flex;gap:var(--c3-st-global-distance-space-inline-xs);align-items:center;white-space:nowrap;          /* label--xxs + C3Icon diamond-02 2xs */
   color:rgba(var(--c3-st-content-foreground-color-primary-primary), var(--c3-st-content-foreground-color-primary-primary-opacity,1))}
 .li__qty{white-space:nowrap;                                                                                                 /* label--xs */
@@ -532,11 +585,27 @@
 .sec[data-cols] .sec-items{
   --col-w:max(var(--col-min), calc((100cqw - 2 * var(--col-inset) - (var(--cols) - 1) * var(--col-gap)) / var(--cols)));
 }
-/* Slider=false: the same column width, but wrapping — a narrow screen gets fewer per row
-   instead of columns squeezed below the card's own size. The grid starts at the same edges,
-   so --col-inset stays as it is: the track is already measured from the section's inner width. */
-.sec[data-cols][data-slider="false"] .sec-items{
-  grid-template-columns:repeat(auto-fill, minmax(min(100%, var(--col-w)), 1fr));
+/* Product grids have no horizontal slide; space the cards as grid cells. */
+.sec[data-slider="false"] .sec-items.is-static-grid{
+  display:grid;grid-template-columns:none;grid-auto-flow:column;
+  grid-auto-columns:min(100%,max(var(--col-min,148px),calc((100% - (var(--grid-cols,4) - 1) * var(--col-gap,12px)) / var(--grid-cols,4))));
+  gap:var(--col-gap,12px);overflow-x:auto;margin:0;padding:0 var(--items-px);scroll-padding-inline:var(--items-px);
+  overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.sec[data-slider="false"] .sec-items.is-static-grid::-webkit-scrollbar{display:none}
+@container sec (min-width:704px){
+  .sec[data-slider="false"] .sec-items.is-static-grid{padding-inline:0;scroll-padding-inline:0}
+  .sec[data-slider="false"] .sec-items.is-static-grid > .sec-col{padding-inline:0}
+}
+.sec[data-slider="false"] .sec-items.is-static-grid > .sec-col{width:auto;grid-column:auto;min-width:0;flex:none;scroll-snap-align:start}
+.sec[data-slider="false"] .sec-items.is-static-grid > .sec-col > .li{width:100%}
+@container sec (min-width:704px) and (max-width:1023px){
+  .sec[data-slider="false"] .li--auto{--li-ph:229px;--li-ih:160px;--li-iw:140px;--li-ib:22px}
+}
+@container sec (max-width:767px){
+  .sec[data-slider="false"] .li--auto .li__preview{height:auto!important;aspect-ratio:140 / 180}
+  .sec[data-slider="false"] .li--auto{--li-ph:180px;--li-ih:152px;--li-iw:100%;--li-ib:8px}
 }
 /* The gutter between chosen columns follows the same steps as the rest of the page:
    12 px on mobile, 16 on tablet, 24 on desktop and above. */

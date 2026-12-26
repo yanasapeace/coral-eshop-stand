@@ -48,11 +48,18 @@
 }
 .faq-items .c3-cell__label { color: rgb(var(--c3-st-content-foreground-color-neutral-primary)); }
 .faq-items .c3-cell__label::before,.faq-items .c3-cell__label::after { content: none; }
-/* The nested C3Accordion divider receives its line from the previous row. */
+/* The nested C3Accordion divider receives its line from the previous row. These three
+   tokens belong to the bundle that is not in this repository, so they are pinned to the
+   design system's own values instead of resolving to nothing (which drew no line). */
+.faq-items {
+  --c3-accordion-borderWidth: var(--c3-ot-dimension-6);
+  --c3-accordion-borderColor: var(--c3-st-content-border-color-neutral-onsubtle);
+  --c3-accordion-borderOpacity: 1;
+}
 .faq-items__row + .faq-items__row > .c3-accordion .c3-motionTransform__head {
   border-top-width: var(--c3-accordion-borderWidth);
   border-top-style: solid;
-  border-top-color: rgb(var(--c3-accordion-borderColor));
+  border-top-color: rgba(var(--c3-accordion-borderColor), var(--c3-accordion-borderOpacity));
 }
 .faq-items .c3-cell__trailing { padding: 0; }
 .faq-items .c3-accordion__body { padding-inline: var(--c3-st-global-distance-space-inset-none); }

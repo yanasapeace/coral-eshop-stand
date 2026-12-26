@@ -20,3 +20,6 @@ imgwork/
 
 # Проектные скиллы DSH — локальная установка, в репозиторий не идёт
 .dsh/
+
+# Local backup of the gh-pages sync (not part of the site)
+.gh-pages-sync-backup-*/

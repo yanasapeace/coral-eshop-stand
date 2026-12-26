@@ -20,7 +20,18 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let seq = 0;
 
-  const ic = (name, size) => PT.icon ? PT.icon(name, { size: size || 'sm' }) : '';
+  /* Product Top has no icon helper of its own: the gallery's registry is the one that
+     carries the C3 vectors, so a trail chevron is drawn with the same masked span the
+     gallery uses. Without it the trail silently lost its chevrons. */
+  const CHEVRON = "data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M9%206L15%2012L9%2018'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e";
+  const ic = (name, size) => {
+    if (PG && typeof PG.icon === 'function') {
+      try { return PG.icon(name, { size: size || 'sm' }); } catch (_) {}
+    }
+    const px = name === 'chevron-right' ? 16 : 16;
+    return '<span class="c3-icon c3-icon--noPointerEvents" style="--c3-icon-width:' + px + 'px" aria-hidden="true">'
+      + '<span class="c3-image c3-image--type--public c3-image--background c3-icon__icon" style="-webkit-mask-image:url(&quot;' + CHEVRON + '&quot;);mask-image:url(&quot;' + CHEVRON + '&quot;);"></span></span>';
+  };
 
   function badge(o, size) {
     const look = o.look || (o.sale ? 'secondary' : 'outlined');
@@ -304,7 +315,7 @@
       + (d.rating !== undefined ? `<div class="ptop__rating">${PT.rating({ value: d.rating, caption: d.caption })}</div>` : '')
       + metaBlock(d, lks)
       + detailsBlock(d, uid)
-      + `<span class="ptop__info-mount" data-info-mount></span>`
+      + `<span class="ptop__info-mount"></span>`
       + `</div></div></div></div>`;
   }
 
@@ -318,7 +329,10 @@
     trigger.__ptopDrawerBound = true;
     trigger.addEventListener('click', () => {
       const top = trigger.closest('.ptop');
-      const host = top && top.querySelector('[data-info-mount]');
+      /* The sheet host lives in the page's document, not inside Product Top: above
+         1024 the component is hidden behind its tablet layout, and a sheet mounted there
+         never opens. */
+      const host = document.querySelector('#ppInfoSheet, [data-info-mount]');
       const tpl = document.getElementById(trigger.dataset.ptopDrawerTemplate || '');
       if (!host || !tpl) return;
       if (activeDrawerTrigger && activeDrawerTrigger !== trigger) {
@@ -326,11 +340,13 @@
       }
       activeDrawerTrigger = trigger;
       trigger.setAttribute('aria-expanded', 'true');
-      host.dataset.infoTitle = trigger.dataset.ptopDrawerTitle || '';
-      host.dataset.infoText = '';
-      // Feed the template's original PI children to the existing Vue Info Sheet.
-      host.dataset.infoHtml = '';
-      host.dataset.infoText = tpl.innerHTML;;
+      /* The sheet reads its copy from `data-info-text`: the template's markup is handed
+         over as text, the same way the catalog's Read more does it. */
+      const title = trigger.dataset.ptopDrawerTitle || '';
+      const html = tpl.innerHTML;
+      host.dataset.infoTitle = title;
+      host.dataset.infoText = html;
+      host.dataset.infoHtml = html;
       document.dispatchEvent(new CustomEvent('catalog:info-open', { detail: { host } }));
     });
   }
@@ -359,14 +375,6 @@
   const originalBind = PT.bind;
   PT.bind = function (root) {
     if (originalBind) originalBind(root);
-    const mount = document.querySelector('#ppDescription');
-    const inner = mount?.querySelector(':scope > .pd');
-    if (inner && !inner.parentElement.classList.contains('pd-host')) {
-      const wrapper = document.createElement('div');
-      wrapper.className = 'pd-host';
-      mount.replaceChildren(wrapper);
-      wrapper.append(inner);
-    }
     if (!root || !root.querySelectorAll) return;
     root.querySelectorAll('[data-pgf]').forEach(bindGallery);
     root.querySelectorAll('[data-ptop-drawer]').forEach(bindDrawer);

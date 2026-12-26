@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="stylesheet" href="../assets/footer-region.css">
-<script src="../assets/footer-region.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Product page</title>
@@ -23,17 +21,25 @@
 <!-- Match the catalog's cascade: the sort build's generic C3 rules must precede the card styles. -->
 <link rel="stylesheet" href="../assets/sort-vue.css">
 <link rel="stylesheet" href="../assets/section-component.css">
+<!-- Product cards on this page: cache-busted copy of the card rules (square preview,
+     picture inside it) so a stale section-component.css cannot resize the pictures. -->
+<link rel="stylesheet" href="../assets/section-component.css?v=cards">
+<!-- Product cards: the stand's card keeps its square preview and the picture inside it
+     (haystack of the products sections). The page must not resize it per section. -->
 <!-- The product-page components' own styles — Product Gallery, Purchase module,
      Product Top and Product Info — copied verbatim out of the stand's index.html.
      Without it the components render as unstyled markup: the star SVG below grows
      to the width of its container, and the blocks lose every token they bind to. -->
-<link rel="stylesheet" href="../assets/product-description.css?v=viewport-fit-87ab0d6">
-<link rel="stylesheet" href="../assets/product-components.css">
-<link rel="stylesheet" href="../assets/product-top-v2.css">
-<link rel="stylesheet" href="../assets/faq-items.css">
+<!-- The live cascade, then the page's mount rules: the gutter of the copy, the side
+     the card sticks on and the viewport-fitted height of its photo. -->
+<link rel="stylesheet" href="../assets/product-description.css?v=sticky-top">
+<link rel="stylesheet" href="../assets/product-description-mount.css?v=10">
+<link rel="stylesheet" href="../assets/product-components.css?v=pd-gutter">
+<link rel="stylesheet" href="../assets/product-top-v2.css?v=crumbs">
+<link rel="stylesheet" href="../assets/faq-items.css?v=divider">
+<link rel="stylesheet" href="../assets/related-queries.css?v=c3">
 <script type="module" src="../assets/faq-items.js"></script>
-<link rel="stylesheet" href="../assets/related-queries.css">
-<script type="module" src="../assets/related-queries.js"></script>
+<script type="module" src="../assets/related-queries.js?v=c3"></script>
 
 <style id="related-products-viewport">
 /* The catalog also keeps the picture inside the ListingItem's preview box.
@@ -378,7 +384,9 @@ img{max-width:100%;display:block}
        the same as the Section below and the right column of Product Top; the block
        itself only carries its two inner columns.
        ============================================================ -->
-  <section class="mp-sec pp pp--desc" style="padding-inline:0">
+  <section class="mp-sec pp pp--desc">
+    <!-- The block carries its own page gutter (#ppDescription>.pd-host), so the section
+         must not add a second one: that doubling squeezed the copy column to 200px. -->
     <div id="ppDescription"></div>
     <!-- Maskible C3 source icon size registration for the Paragraph children. -->
     <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><symbol id="pd-c3-browser" viewBox="0 0 24 24"><path d="M3 10L21 10M18 7H18.01M6 21H18C19.6569 21 21 19.6569 21 18V7C21 5.34315 19.6569 4 18 4H6C4.34315 4 3 5.34315 3 7V18C3 19.6569 4.34315 21 6 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol><symbol id="pd-c3-maximize" viewBox="0 0 24 24"><path d="M9 3H5C3.89543 3 3 3.89543 3 5V9M15 3H19C20.1046 3 21 3.89543 21 5V9M15 21H19C20.1046 21 21 20.1046 21 19V15M3 15V19C3 20.1046 3.89543 21 5 21H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol><symbol id="pd-c3-status-dot" viewBox="0 0 24 24"><path d="M16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12Z" fill="currentColor"/></symbol></svg>
@@ -441,9 +449,10 @@ img{max-width:100%;display:block}
 
 </main>
 
-<!-- Footer: the real component, embedded -->
+<!-- Footer: the real component, embedded. The dedicated footer-region bundle is not
+     in the repository, so the page falls back to the header component's footer view. -->
 <div class="mp-foot" id="mpFoot">
-  <iframe id="mpFootFrame" class="ft-region-embed" src="../footer-region.html" title="Site footer"></iframe>
+  <iframe id="mpFootFrame" src="../header.html?embed=1&view=footer" title="Site footer"></iframe>
 </div>
 
 <!-- The Section component (the shelf below the product), loaded from the stand's own source -->
@@ -451,16 +460,14 @@ img{max-width:100%;display:block}
      hide-on-scroll — is shared by every Shop page, so it lives in one file rather than
      being re-declared per page. The stand's Page builder is the reference for it. -->
 <script src="../assets/page-header.js"></script>
-<!-- Published storefront titles, photos, ordinary prices and badges for the listing cards. -->
-<script src="../assets/product-real.js"></script>
 <script src="../assets/section-component.js"></script>
 <!-- The product-page components — Product Gallery, Product Top, Product Info and the
      Purchase module — copied verbatim out of the stand's index.html. A page loads
      these instead of re-declaring their markup, so a block here and the same block
      on the stand are the same code. -->
-<script src="../assets/product-description.js?v=orig-clean2"></script>
 <script src="../assets/product-components.js"></script>
-<script src="../assets/product-top-v2.js"></script>
+<script src="../assets/product-description.js?v=live-8"></script>
+<script src="../assets/product-top-v2.js?v=drawers3"></script>
 <script>
 </script>
 <script>
@@ -483,12 +490,15 @@ img{max-width:100%;display:block}
 </script>
 
 <!-- The same Vue Action Sheet / info sheet the catalog's Read more uses. -->
+<!-- The info sheet: the SAME SortMenu build the catalog uses, in its text mode. The
+     host must sit in the document (not inside .ptop, which is display:none above
+     1024), otherwise the sheet mounts into an invisible node and never opens. -->
+<span id="ppInfoSheet" data-info-mount></span>
 <script type="module" src="../assets/sort-vue.js"></script>
 <script type="module" src="./cta-on-product-page.js"></script>
 <script type="module" src="./cta-primary-css.js"></script>
 <script type="module" src="./cta-primary-button.js"></script>
 
-<script type="module" src="../product-page-cta.js"></script>
 <script>
 (() => {
   /* The header (its height, its full-screen menu overlay and the mobile hide-on-scroll)
@@ -497,6 +507,7 @@ img{max-width:100%;display:block}
 
   /* Space between the description media card and the viewport edges is a gap,
      not extra height: subtract it together with the measured sticky header. */
+  const headSlot = document.querySelector('.mp-head');
   if (headSlot) {
     const syncDescriptionViewport = () => {
       const height = getComputedStyle(headSlot).getPropertyValue('--cp-bar-h').trim();
@@ -516,7 +527,6 @@ img{max-width:100%;display:block}
      page-header.js publishes the height of the visible bar in --cp-bar-h on the
      header slot (the bar collapses its upper strip while scrolling). Mirror that
      value to the document so the sticky gallery stays 24 px below the visible bar. */
-  const headSlot = document.querySelector('.mp-head');
   const syncPtopHead = () => {
     if (!headSlot) return;
     const cssHeight = parseFloat(getComputedStyle(headSlot).getPropertyValue('--cp-bar-h'));
@@ -813,21 +823,27 @@ img{max-width:100%;display:block}
     ]
   };
 
-  document.getElementById('ppTop').innerHTML = ProductTop.render({
-    level: 'h1',
-    gallery: {
-      images: GALLERY,
-      options: { limit: 6, hideBadges: true }
-    },
-    data: PRODUCT_TOP
-  });
+  /* Product Top, then each block on its own: an inline CTA (an `action` item, which the
+     stand's RENDER registry does not have) used to throw inside a Section and abort the
+     whole script before Product Top and everything below it were drawn. */
+  try {
+    document.getElementById('ppTop').innerHTML = ProductTop.render({
+      level: 'h1',
+      gallery: {
+        images: GALLERY,
+        options: { limit: 6, hideBadges: true }
+      },
+      data: PRODUCT_TOP
+    });
+  } catch (e) { console.error('Product Top:', e); }
 
   /* ---------- 6. Product Description ----------
      Same component as the Product Description block on the stand. The outer
      insets are the shared page gutter set by .mp-sec; the block adapts its inner
      layout to the platform: card first full width on mobile / tablet, two
      columns from 1024. */
-  document.getElementById('ppDescription').innerHTML = ProductDescription.render({data: { paragraphs: [
+  try {
+    document.getElementById('ppDescription').innerHTML = ProductDescription.render({data: { paragraphs: [
       {"title":"Why you will love Collagen Promarine Tripeptides","size":"xl","body":"lg","text":"Powered by MaxiCollagen™ Tripeptides – one of the most advanced forms of collagen, combined with hyaluronic acid, hibiscus, white currant extract, and essential vitamins. Scientifically developed for maximum absorption and effectiveness."},
       {"title":"What it gives you","size":"xl","kind":"bullet","list":["You want radiant, well-hydrated skin that feels plump and youthful","You’re looking for stronger nails and shinier hair without extra effort","You value quick absorption and visible results with advanced tripeptides","You prefer a clean formula: natural flavors, lactose-free, non-GMO, pescatarian-friendly","Your beauty routine on the go"]},
       {"header":false,"size":"xl","list":[
@@ -852,7 +868,8 @@ img{max-width:100%;display:block}
       title: 'Clean & Conscious Beauty',
       items: ['Naturally flavored & sweetened', 'Suitable for pescatarians', 'Non-GMO']
     } }
-  });
+    });
+  } catch (e) { console.error('Product Description:', e); }
   /* ---------- Behaviour ----------
      Bind once for the whole page: chips, previews, "See more", the collapsible
      rows, "Show all", the counter and the price radio group are all driven by

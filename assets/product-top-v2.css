@@ -38,6 +38,10 @@
 .ptop__crumbs .c3-breadcrumbItem:focus-visible{outline:2px solid rgb(var(--c3-st-content-foreground-color-primary-primary));outline-offset:2px;
   border-radius:var(--c3-st-selectable-borderRadius-size-xs)}
 .ptop__crumbs .c3-breadcrumbItem .c3-icon{flex:none;color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+/* The chevron is a bordered box in C3; the trail needs the bare glyph, centred inside the
+   item's 32 px line. Its box was collapsing above the label and the glyph never painted. */
+.ptop__crumbs .c3-breadcrumbItem .c3-icon{--c3-icon-width:16px;width:var(--c3-icon-width);height:var(--c3-icon-width);display:inline-flex;align-items:center;justify-content:center;border:0;background:none}
+.ptop__crumbs .c3-breadcrumbItem .c3-icon__icon{position:static;inset:auto;display:block;width:16px;height:16px;margin:0;--sys-color:var(--c3-st-content-foreground-color-neutral-secondary);--sys-color-opacity:1;background-color:rgb(var(--sys-color))}
 .ptop__header{display:flex;flex-direction:column;gap:16px;min-width:0}
 
 /* ---------- Product title / mobile first row ---------- */

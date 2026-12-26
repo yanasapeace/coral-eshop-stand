@@ -1,0 +1,100 @@
+/* Product Description on the product page — the mount, not the component.
+   The component (.pd) stays exactly as the design system ships it; these rules only
+   place it in the page: one page gutter inside the section, the card on the right and
+   its photo fitted to the viewport minus the measured sticky header.
+
+   This replaces the page overrides that had been appended to product-description.css
+   during the certificates work — those also rewrote .pd into a two-column grid, which
+   is the component's OWN layout and must not be touched. */
+
+/* The section keeps the page gutter like every other .mp-sec — the block adds none of
+   its own, so the copy column starts on the same line as the section titles. */
+.mp-sec.pp--desc { padding-inline: var(--page-pad); }
+#ppDescription > .pd-host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-inline: 0;
+  padding-inline: 0;
+  box-sizing: border-box;
+  container: pd / inline-size;
+}
+
+/* The photo card: fixed to the right column while the copy scrolls, and never taller
+   than the space between the visible header and the bottom of the viewport. */
+#ppDescription .pd { --pd-card-gap: var(--c3-st-global-distance-space-inset-4xl); --pd-top-gap: 0px; }
+#ppDescription .pd .pd--card,
+#ppDescription .pd .pd__float { --pd-card-gap: var(--c3-st-global-distance-space-inset-4xl); --pd-top-gap: 0px; }
+
+@media (min-width: 960px) {
+  /* The card rides under the visible header but never comes closer than 24 px to the
+     bottom of the viewport: its sticky top is whichever edge is lower. */
+  #ppDescription .pd:has(.pd__float) { grid-template-rows: none; align-items: start; }
+  #ppDescription .pd__col { align-self: start; }
+  #ppDescription .pd__float {
+    grid-column: 2;
+    grid-row: 1;
+    position: -webkit-sticky;
+    position: sticky;
+    top: max(
+      var(--ptop-head-h, 105px),
+      calc(100svh - var(--pd-zone-height, 718px) - 24px)
+    );
+    align-self: start;
+    width: auto;
+    margin-left: 0;
+    min-height: 0;
+  }
+}
+
+/* Banner height: the visible viewport minus the header twice, minus 48 px for the two
+   24 px gaps — 24 px above (below the header) and 24 px below the card. */
+#ppDescription .pd {
+  --pd-zone-height: calc(100vh - var(--ptop-head-h, 105px) * 2 - 48px);
+}
+@supports (height: 100dvh) {
+  #ppDescription .pd {
+    --pd-zone-height: calc(100dvh - var(--ptop-head-h, 105px) * 2 - 48px);
+  }
+}
+@supports (height: 100svh) {
+  #ppDescription .pd {
+    --pd-zone-height: calc(100svh - var(--ptop-head-h, 105px) * 2 - 48px);
+  }
+}
+/* 2:3 — the card grows with its height until the column caps its width; above that the
+   aspect ratio keeps it shrinking proportionally instead of overflowing the column. */
+/* The card itself is width-led by the component (`max-width = 2/3 of the zone`, the
+   column caps it). That cap is lifted here, so the picture keeps its 2:3 proportion at
+   the computed height: width = height × 2/3. */
+#ppDescription .pd:not(.pd--text) .pd__card {
+  width: min(100%, var(--pd-card-width));
+  max-width: min(100%, var(--pd-card-width));
+  height: var(--pd-zone-height);
+  max-height: var(--pd-zone-height);
+  aspect-ratio: 2 / 3;
+}
+
+/* The block carries the photo card, so it is not the text-only variant: `.pd--text`
+   additionally hides every drawn-icon row (that is why the block with the two icon
+   points disappeared). Without it, the copy column is 1fr — 560 px — and the headings
+   keep the heading scale. */
+#ppDescription .pd:has(.pd__float) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-items: start; }
+#ppDescription .pd__col { min-width: 0; }
+@container pd (max-width: 959px) {
+  #ppDescription .pd:has(.pd__float) { grid-template-columns: minmax(0, 1fr); }
+  #ppDescription .pd__float { position: static; grid-column: 1; grid-row: auto; }
+}
+#ppDescription .pd:not(.pd--text) .pd__title { font-size: var(--c3-ot-typography-fontSize-size-scale-225); line-height: var(--c3-ot-typography-lineHeight-275); }
+#ppDescription .pd:not(.pd--text) .pd__text { font-size: var(--c3-ot-typography-fontSize-size-scale-112); line-height: var(--c3-ot-typography-lineHeight-175); }
+#ppDescription .pd:not(.pd--text) .pd__text:first-of-type { color: rgb(var(--c3-st-content-foreground-color-neutral-secondary)); }
+
+/* Copy headings are text/heading/md: C3 heading--md — 32/40, 600, tracking lg. */
+#ppDescription .pd .pd__title,
+#ppDescription .pd .pd__p .pd__title {
+  font-family: var(--c3-ot-typography-fontFamily-base), sans-serif;
+  font-size: var(--c3-ot-typography-fontSize-size-scale-200);
+  line-height: var(--c3-ot-typography-lineHeight-250);
+  font-weight: var(--c3-ot-typography-fontWeight-600);
+  letter-spacing: var(--c3-ot-typography-tracking-lg);
+}
