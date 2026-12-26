@@ -32,7 +32,7 @@
     const label = escape(o.text);
     const content = o.detail
       ? `<p class="pd__status-text"><span class="pd__status-lead">${label}</span>${o.detail ? `<span class="pd__status-detail">${escape(o.detail)}</span>` : ''}</p>`
-      : `<span class="pd__item-text c3-font--${sizes[o.size] ? sizes[o.size].body : 'body--md'}">${escape(o.text ?? '')}</span>`;
+      : `<span class="pd__item-text c3-font--${sizes[o.size] ? sizes[o.size].body : 'body--md'}">${label}</span>`;
     const iconName = o.type === 'icon' || o.type === 'drawn-icon' ? (o.icon || 'browser') : o.icon;
     const framed = iconName && o.ring !== false;
     const drawn = o.type === 'drawn-icon';
@@ -61,7 +61,7 @@
   const title = (o = {}) => {
     const size = sizes[o.size] ? o.size : 'lg';
     const heading = sizes[size].heading;
-    return o.title ? `<h2 class="pd__title c3-font--${heading}" data-pd-title data-pd-leading="${leading[size]}"${o.size ? ` data-pd-size="${escape(size)}"` : ''}>${escape(o.title)}</h2>` : '';
+    return `<h2 class="pd__title c3-font--${heading}" data-pd-title data-pd-leading="${leading[size]}"${o.size ? ` data-pd-size="${escape(size)}"` : ''}>${escape(o.title)}</h2>`;
   };
   const text = (o = {}) => {
     const state = o.state === 'secondary' ? 'secondary' : 'primary';
@@ -101,19 +101,11 @@
   function render(o = {}) {
     const data = o.data || o;
     const kind = o.device || data.device;
-    const paragraphs = (data.paragraphs || []).map(p => {
-      if (typeof p === 'string') return paragraph({ text: p });
-      if (p.title) return paragraph({ title: p.title, text: typeof p.text === 'string' ? p.text : '', size: p.size });
-      if (p.list) return (p.list.some(row => typeof row === 'string' || row.text) ? paragraph({ list: p.list, kind: p.kind }) : '');
-      return '';
-    }).join('').replace(/<h2 class="pd__title[^>]*>undefined<\/h2>/g, '');
-    return `<div class="pd-host" data-pd-device="${escape(kind || 'auto')}"><div class="pd pd--text">`
-      + `<div class="pd__col">${paragraphs}</div>`
-      + features(data.features || {}) + '</div></div>';
+    const paragraphs = (data.paragraphs || []).map(p => typeof p === 'string' ? {text:p} : p).filter(p => p && (typeof p.title==='string' || typeof p.text==='string' || p.list)).map(p => paragraph(p)).join('');
+    const wrapped = `<div class="pd-host" data-pd-device="${escape(kind || 'auto')}"><div class="pd pd--text">` + `<div class="pd__col">${paragraphs}</div>` + features(data.features||{}) + `</div></div>`;
+    return wrapped;
   }
 
   const ProductDescription = Object.freeze({ render, paragraph, statusList, list, item, title, text, features });
-  // Keep body paragraphs with the type stylesheet's original `.pd .pd--text` scope.
-  ProductDescription.render.__page = true;
   root.ProductDescription = ProductDescription;
 })(typeof window === 'undefined' ? globalThis : window);
