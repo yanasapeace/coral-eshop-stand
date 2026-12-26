@@ -1,9 +1,8 @@
-import '../product-cta.js';
+import './product-cta.js';
 const css = document.createElement('style');
 css.dataset.component = 'product-cta-floating';
 css.textContent = "\n.product-cta-dock {\n  --product-cta-bar: 0px;\n  position: fixed;\n  inset-block-start: var(--product-cta-bar);\n  inset-inline: 0;\n  z-index: 19;\n  padding-inline: var(--page-pad);\n  pointer-events: none;\n  display: none;\n}\n.product-cta-dock.is-visible[data-cta-state=\"shown\"] { display: block; }\n.product-cta-dock > product-cta {\n  pointer-events: auto;\n  box-shadow: 0 4px 8px rgb(4 8 13 / .08);\n}\n@media (prefers-reduced-motion: reduce) {\n  .product-cta-dock { transition: none; }\n}\n";
 document.head.append(css);
-
 /* The product hero button is the trigger. The bar is only a consumer of the real
    product's CTA event; do not react to buttons in other cards or add-to-cart hints. */
 (() => {
