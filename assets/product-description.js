@@ -37,7 +37,7 @@ if(typeof document!=='undefined'){
     const label = escape(o.text);
     const content = o.detail
       ? `<p class="pd__status-text"><span class="pd__status-lead">${label}</span>${o.detail ? `<span class="pd__status-detail">${escape(o.detail)}</span>` : ''}</p>`
-      : `<span class="pd__item-text c3-font--${sizes[o.size] ? sizes[o.size].body : 'body--md'}">${escape(o.text ?? '')}</span>`;
+      : '';
     const iconName = o.type === 'icon' || o.type === 'drawn-icon' ? (o.icon || 'browser') : o.icon;
     const framed = iconName && o.ring !== false;
     const drawn = o.type === 'drawn-icon';
