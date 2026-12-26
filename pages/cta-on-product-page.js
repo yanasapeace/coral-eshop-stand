@@ -31,8 +31,12 @@ if (hero && header) {
     host.style.borderBottomColor=host.style.borderTopColor
     host.dataset.ctaState=visible?'shown':'hidden'
     const frame=header.querySelector('iframe')
+    const initial=window.scrollY<=1
     frame.style.setProperty('position','relative','important')
-    frame.style.setProperty('box-shadow',visible?'none':'0 2px 8px rgba(4,8,13,.08), 0 2px 2px rgba(4,8,13,.08)','important')
+    frame.style.setProperty('box-shadow',!visible&&!initial?'0 2px 8px rgba(4,8,13,.08), 0 2px 2px rgba(4,8,13,.08)':'none','important')
+    // Original header shadow is inside its iframe. Suppress it at the top and
+    // while the connected subheader is visible; keep only the scroll interval.
+    frame?.contentDocument?.querySelector('.hd')?.style.setProperty('box-shadow',initial||visible?'none':'','important')
     host.style.boxShadow='none'
   }
   addEventListener('scroll',update,{passive:true})
