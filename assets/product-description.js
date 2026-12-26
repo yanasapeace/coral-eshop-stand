@@ -1,8 +1,3 @@
-// Original cached Product Description, with a wrapper for the product page's older mount.
-if(typeof document!=='undefined'){
- const mountPageDescription=()=>{const mount=document.getElementById('ppDescription');if(!mount||mount.querySelector('.pd-host'))return;const inner=mount.firstElementChild;if(!inner?.classList.contains('pd'))return;const wrapper=document.createElement('div');wrapper.className='pd-host';wrapper.dataset.pdDevice='auto';mount.replaceChildren(wrapper);wrapper.append(inner)};
- document.addEventListener('DOMContentLoaded',mountPageDescription);new MutationObserver(mountPageDescription).observe(document.documentElement,{childList:true,subtree:true});
-}
 /* Product Description — public module for the stand and the product page.
  * Figma: RFD - Product Page - ES 2.0, Product Description (11793:117971).
  * Child components are composed here; the public surface is parallel to PurchaseModule.
@@ -37,7 +32,7 @@ if(typeof document!=='undefined'){
     const label = escape(o.text);
     const content = o.detail
       ? `<p class="pd__status-text"><span class="pd__status-lead">${label}</span>${o.detail ? `<span class="pd__status-detail">${escape(o.detail)}</span>` : ''}</p>`
-      : '';
+      : `<span class="pd__item-text c3-font--${sizes[o.size] ? sizes[o.size].body : 'body--md'}">${label}</span>`;
     const iconName = o.type === 'icon' || o.type === 'drawn-icon' ? (o.icon || 'browser') : o.icon;
     const framed = iconName && o.ring !== false;
     const drawn = o.type === 'drawn-icon';
@@ -82,12 +77,10 @@ if(typeof document!=='undefined'){
   }).join('') + '</ul>';
 
   function paragraph(o = {}) {
-    // Supplementary icon-only specimen rows have no caption in the product payload.
     const gray = o.state === 'secondary';
     const listKind = o.kind || 'bullet';
     return `<section class="pd__p" data-pd-paragraph data-pd-device="${escape(o.device || 'desctop')}"${gray ? ' data-pd-state="secondary"' : ''}${o.header === false ? ' data-pd-header="false"' : ''}${o.number ? ` data-pd-number="${escape(o.number)}"` : ''}>`
-      + (o.title && typeof o.title==='string' && o.title.trim() && o.header !== false ? title({ title: o.title, size: o.size }) : '')
-      + ''
+      + (o.title && o.header !== false ? title({ title: o.title, size: o.size }) : '')
       + (o.text ? text({ text: o.text, size: o.body === 'lg' ? 'lg' : o.size, state: gray ? 'secondary' : 'primary' }) : '')
       + (o.afterText ? statusList(o.afterText) : '')
       + (o.list ? list(o.list, listKind) : '')
@@ -108,17 +101,9 @@ if(typeof document!=='undefined'){
   function render(o = {}) {
     const data = o.data || o;
     const kind = o.device || data.device;
-    const paragraphs = data.paragraphs || [];
-    const rendered = [];
-    for(const p of paragraphs){
-      if(!p)continue;
-      if(p.header === false && !p.title && !p.text && !p.list && !p.afterText)continue;
-      const html=paragraph(typeof p==='string'?{text:p}:p);
-      if(html)rendered.push(html);
-    }
- 
+    const paragraphs = (data.paragraphs || []).map(p => paragraph(typeof p === 'string' ? { text: p } : p));
     return `<div class="pd-host" data-pd-device="${escape(kind || 'auto')}"${o.artboard ? ' data-pd-artboard="true"' : ''}><div class="pd${data.features ? '' : ' pd--text'}">`
-      + `<div class="pd__col">${rendered.join('')}</div>`
+      + `<div class="pd__col">${paragraphs.join('')}</div>`
       + (data.features ? features(data.features) : '') + '</div></div>';
   }
 
