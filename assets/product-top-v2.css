@@ -1,0 +1,284 @@
+/* Product Top — responsive composition (Figma "Product Top", 17693:195046).
+ *
+ * The component is laid out by its own width, not by the viewport: the stand
+ * shows 1440, 1024, 768 and 375 previews in one row, and the page embeds the
+ * same component at full bleed.  The wrapper is therefore the query container.
+ *
+ * Desktop: gallery at the left edge, product header in the right half with the
+ * page gutter.  The gallery sticks under the sticky site header and scrolls in
+ * its own box when it is taller than the viewport.  Mobile and tablet use the
+ * full-width swipe gallery and put the header below it.
+ */
+
+.ptop-host{container:ptop / inline-size;width:100%;min-width:0}
+.ptop{display:block;width:100%;min-width:0}
+.ptop [hidden]{display:none !important}
+
+/* The gallery is the first child in DOM and is placed first on every width. */
+.ptop__gallery{min-width:0;padding:0}
+.ptop__main{display:flex;flex-direction:column;gap:16px;min-width:0;padding:16px 16px 0}
+/* Product block: 24 px between the price and the page Add to cart button. */
+.ptop__buy{margin-top:24px}
+.ptop__buy .pm-block{gap:24px}
+.ptop__crumbs{display:flex;min-width:0}
+.ptop__crumbs .c3-breadcrumbs{display:flex;align-items:center;flex-wrap:wrap;gap:var(--c3-st-global-distance-space-inset-md);
+  min-width:0;max-width:100%;padding-block:var(--c3-st-global-distance-space-inset-2xl)}
+/* Only the last item may shrink inside the trail, so on a narrow row the chevron
+   of the previous step stays with its label instead of wrapping alone. */
+.ptop__crumbs .c3-breadcrumbItem{flex:0 1 auto}
+.ptop__crumbs .c3-breadcrumbItem--readonly{flex:1 1 auto}
+.ptop__crumbs .c3-breadcrumbItem{display:flex;align-items:center;gap:var(--c3-st-global-distance-space-inset-md);
+  min-width:0;max-width:100%;padding-block:var(--c3-st-global-distance-space-inset-sm);text-decoration:none}
+.ptop__crumbs .c3-breadcrumbItem__label{overflow-wrap:anywhere;min-width:0;
+  color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.ptop__crumbs .c3-breadcrumbItem--readonly .c3-breadcrumbItem__label,
+.ptop__crumbs .c3-breadcrumbItem[aria-current] .c3-breadcrumbItem__label{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+.ptop__crumbs .c3-breadcrumbItem:not(.c3-breadcrumbItem--readonly):hover .c3-breadcrumbItem__label{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+.ptop__crumbs .c3-breadcrumbItem:focus-visible{outline:2px solid rgb(var(--c3-st-content-foreground-color-primary-primary));outline-offset:2px;
+  border-radius:var(--c3-st-selectable-borderRadius-size-xs)}
+.ptop__crumbs .c3-breadcrumbItem .c3-icon{flex:none;color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+.ptop__header{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+/* ---------- Product title / mobile first row ---------- */
+.ptop__titleblock{display:flex;flex-direction:column;gap:16px;align-items:flex-start;min-width:0}
+.ptop__top-actions{display:flex;align-items:center;gap:24px}
+.ptop__top-actions .pt__link{padding:0}
+.ptop__cat{display:block;color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+.ptop .ptop__title{margin:0;max-width:100%;color:rgb(var(--c3-st-content-foreground-color-neutral-primary));
+  font-size:var(--c3-ot-typography-fontSize-size-scale-150);
+  line-height:var(--c3-ot-typography-lineHeight-200);
+  font-weight:var(--c3-ot-typography-fontWeight-600);overflow-wrap:anywhere}
+.ptop__sku-mobile{display:flex;align-items:center;gap:4px;max-width:100%;
+  color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.ptop__sku-mobile .pt__sku-copy{width:20px;height:20px;flex:none}
+.ptop__sku-mobile .pt__sku-copy .c3-icon{width:16px;height:16px}
+.ptop__meta{display:none}
+
+/* ---------- Synopsis, parameters, price ---------- */
+.ptop__intro{display:flex;flex-direction:column;gap:16px;min-width:0}
+.ptop__intro p{margin:0;color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.ptop__intro b{font-weight:600}
+.ptop__params{display:flex;flex-direction:column;gap:16px;min-width:0}
+.ptop__params .pt__param{width:100%;min-width:0}
+.ptop__params .pt__param-line{flex-wrap:wrap}
+.ptop__price{display:flex;flex-direction:column;gap:0;min-width:0;padding:16px 0 8px}
+.ptop__price-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ptop__price-note{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+.ptop__buy{min-width:0}
+
+/* Purchase module inside Product Top: the two price cards share the column
+   instead of keeping their standalone 343 px width, so the CTA is never cropped. */
+.ptop__buy .pm-block{width:100%;min-width:0}
+/* Price plan switcher is hidden above the CTA in Product Top: one price stays
+   in the product summary, and the purchase action is Add to cart only. */
+.ptop__buy .pm-prices{display:none!important}
+.ptop__buy .pm-prices{width:100%;flex-direction:column;gap:8px}
+.ptop__buy .pm-price{flex:0 0 auto;width:100%;height:76px;min-width:0}
+.ptop__buy .pm-price__body{gap:8px}
+.ptop__buy .pm-price__right{gap:8px}
+.ptop__buy .pm-block__bottom{gap:16px;min-width:0;padding:8px 0;justify-content:stretch}
+.ptop__buy .pm-block__bottom>.pm-cta{
+  /* C3 Button Primary size=lg — its size comes from the C3 lg class, not --pm-cta-h:
+     this keeps the 48 px lg height set by that class at every Product Top width. */
+  flex:1 1 auto;width:auto;min-width:0;height:var(--sys-height);--pm-cta-h:48px;
+}
+
+.ptop__rating{padding:16px 0 24px}
+.ptop__rating .pt__rating{flex-wrap:wrap}
+
+/* ---------- Lower product information ---------- */
+.ptop__info{display:flex;flex-direction:column;gap:16px;min-width:0}
+.ptop__tabs{min-width:0}
+.ptop__tabs .pt-acc{width:100%}
+.ptop__tab{display:flex;align-items:center;gap:var(--c3-st-global-distance-space-inline-xl);width:100%;
+  padding:var(--c3-st-global-distance-space-inset-3xl) 0;border:0;border-top:1px solid rgb(var(--c3-ot-light-semantic-color-slate-60));
+  background:none;cursor:pointer;text-align:left}
+.ptop__tab:first-child{border-top-width:0}
+.ptop__tab:focus-visible{outline:2px solid rgb(var(--c3-st-content-foreground-color-primary-secondary));outline-offset:2px}
+.ptop__tab .pt-acc__ico{transition:transform .15s ease}
+.ptop__tab[aria-expanded="true"] .pt-acc__ico{transform:rotate(45deg)}
+.ptop__info-mount{display:none}
+.ptop__disclaimer{display:flex;flex-direction:column;gap:8px;padding-top:16px;
+  border-top:1px solid rgb(var(--c3-ot-light-semantic-color-slate-60))}
+.ptop__disclaimer p{margin:0}
+.ptop__disclaimer p:first-child{color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.ptop__disclaimer p:last-child{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+.ptop__disclaimer-mobile{display:none;flex-direction:column;gap:8px}
+.ptop__disclaimer-mobile p{margin:0}
+.ptop__disclaimer-mobile p:first-child{color:rgb(var(--c3-st-content-foreground-color-neutral-primary))}
+.ptop__disclaimer-mobile p:last-child{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+
+/* ---------- Desktop / tablet: two columns ---------- */
+/* The columns travel together; only the shorter one follows the header. */
+@container ptop (min-width:1024px){
+  .ptop{--ptop-sticky-top:var(--ptop-head-h, 65px)}
+  .ptop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:0;align-items:stretch}
+  /* The gallery wrapper spans the full height of the right-hand column and is the
+     only sticky box. Its top is offset by the site-header height (same as the
+     right column) so the gallery sticks at the bottom edge of the header after scroll. */
+  .ptop__gallery{position:relative;display:flex;flex-direction:column;align-self:stretch;
+    min-height:0;overflow:visible;max-height:none;padding-right:16px;margin-top:0}
+  .ptop__gallery>.pgf{position:sticky;top:var(--ptop-head-h, 65px);align-self:flex-start;
+    display:flex;flex-direction:column;justify-content:space-between;
+    height:calc(100svh - var(--ptop-head-h, 65px))}
+  /* .pgf--fill keeps the gallery pinned flush under the header with no gap and no
+     inner scroll; the hero box keeps its 3:2 proportion from the base rule. */
+  .ptop__gallery>.pgf--fill{height:auto;min-height:0}
+  /* Header column: the same air under the header as Catalog — 32 px under the bar
+     (12 starter on the header + 16 air row + 4/16 inside the trail), gap inside the
+     column 24. Right gutter: 32 at tablet, 80/100/180/280 at desktop widths. */
+  .ptop__main{padding:12px 32px 0 0;gap:24px}
+  .ptop__crumbs{display:block}
+  .ptop__crumbs-air{height:var(--c3-st-global-distance-space-inset-2xl)}
+  .ptop__top-actions,.ptop__cat,.ptop__sku-mobile{display:none}
+  .ptop__meta{display:flex;align-items:center;gap:24px;flex-wrap:wrap;min-width:0}
+  .ptop__meta .pt__links{gap:24px}
+  .ptop .ptop__title{font-size:var(--c3-ot-typography-fontSize-size-scale-200);
+    line-height:var(--c3-ot-typography-lineHeight-250)}
+  .ptop__titleblock{padding-bottom:8px}
+  .ptop__buy .pm-block{padding:16px 0}
+  .ptop__buy .pm-prices{flex-direction:row;gap:8px}
+  .ptop__buy .pm-price{flex:1 1 0;width:auto;height:56px}
+  .ptop__buy .pm-price__title,.ptop__buy .pm-price__amount{font-size:var(--c3-ot-typography-fontSize-size-scale-87);
+    line-height:var(--c3-ot-typography-lineHeight-125)}
+  .ptop__buy .pm-price{padding:12px}
+  .ptop__tabs{display:block}
+  .ptop__tabs .pt-acc__title{font-size:var(--c3-ot-typography-fontSize-size-scale-112);
+    line-height:var(--c3-ot-typography-lineHeight-150);font-weight:var(--c3-ot-typography-fontWeight-500)}
+  .ptop__disclaimer-mobile{display:none}
+  .ptop__disclaimer{display:flex}
+}
+
+/* On desktop a 2:3-proportioned image ratio lets the hero scale with its column
+   width (Figma 1800: 848x565) — the photo is never cropped into a different
+   aspect, it stretches proportionally as the gallery changes width. */
+@container ptop (min-width:1024px){
+  .ptop__gallery>.pgf--fill .pgf__cell--hero{aspect-ratio:3 / 2}
+  .ptop__gallery>.pgf--fill .pgf__cell--hero .pgf__img{object-fit:cover}
+}
+
+/* Tablet (the 1024 frame): equal halves, the gallery keeps its own 16 px inset. */
+@container ptop (min-width:1024px) and (max-width:1279px){
+  .ptop{column-gap:0}
+  .ptop__gallery{padding-right:16px}
+  .ptop__main{padding:10px 32px 0 0;gap:24px}
+}
+
+/* Desktop: the gutter between the columns grows with the page. */
+@container ptop (min-width:1280px){
+  .ptop{column-gap:24px}
+  .ptop__gallery{padding-right:32px}
+  .ptop__main{padding:12px 80px 0 0;gap:42px}
+  .ptop .ptop__title{font-size:var(--c3-ot-typography-fontSize-size-scale-250);
+    line-height:var(--c3-ot-typography-lineHeight-300)}
+  .ptop__buy .pm-prices{flex-direction:row;gap:8px}
+  .ptop__buy .pm-price{height:56px}
+  .ptop__buy .pm-price__title,.ptop__buy .pm-price__amount{font-size:var(--c3-ot-typography-fontSize-size-scale-100);
+    line-height:var(--c3-ot-typography-lineHeight-150)}
+  .ptop__buy .pm-price{padding:16px}
+}
+@container ptop (min-width:1440px){
+  .ptop__gallery{padding-right:40px}
+  .ptop__main{padding-right:100px}
+}
+@container ptop (min-width:1800px){
+  .ptop__main{padding:12px 180px 0 0}
+}
+@container ptop (min-width:2200px){
+  .ptop{column-gap:0}
+  .ptop__gallery{padding-right:24px}
+  .ptop__main{padding:12px 280px 0 80px}
+}
+
+/* ---------- Mobile: full-width swipe gallery, then the header ---------- */
+@container ptop (max-width:1023px){
+  .ptop__main{padding:16px 16px 0}
+  .ptop__gallery{overflow:visible}
+  .ptop__header{gap:16px}
+  .ptop__titleblock{gap:16px}
+  .ptop__top-actions{display:flex}
+  .ptop__cat{display:block}
+  .ptop__sku-mobile{display:flex}
+  .ptop__meta{display:none}
+  .ptop__crumbs{display:block}
+  .ptop__crumbs-air{display:none}
+  .ptop__buy .pm-prices{flex-direction:column;gap:8px}
+  .ptop__buy .pm-price{flex:0 0 auto;width:100%;height:76px}
+  .ptop__buy .pm-block{padding:24px 0 16px}
+  .ptop__buy .pm-block__bottom{padding:4px 0}
+}
+@container ptop (max-width:767px){
+  /* The tabs stay on the phone as in the 375 mockup: rating, disclaimer, then
+     How to use and Manufacturing details, both opening the bottom sheet. */
+  .ptop__tabs{display:block}
+  .ptop__disclaimer-mobile{display:flex}
+  .ptop__disclaimer{display:none}
+}
+
+/* ---------- Responsive gallery (the same images in every layout) ---------- */
+.pgf{width:100%;min-width:0}
+.pgf__grid{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pgf__line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;min-width:0}
+.pgf__cell{position:relative;margin:0;overflow:hidden;min-width:0;border-radius:0;
+  background:rgb(var(--c3-st-content-background-color-neutral-surface))}
+.pgf__cell--hero{aspect-ratio:3 / 2}
+.pgf__line .pgf__cell{aspect-ratio:1 / 1}
+.pgf__img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.pgf__img--empty{width:100%;height:100%}
+.pgf__cell.is-video .pgf__img{filter:brightness(.55)}
+.pgf__badges{position:absolute;top:32px;right:32px;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;text-align:right;
+  gap:var(--c3-st-global-distance-space-stack-xs) var(--c3-st-global-distance-space-inline-xs)}
+.pgf__slider{display:none;position:relative;min-width:0}
+.pgf__track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+  overscroll-behavior-x:contain;min-width:0}
+.pgf__track::-webkit-scrollbar{display:none}
+.pgf__slide{flex:0 0 100%;min-width:0;height:360px;scroll-snap-align:start;scroll-snap-stop:always}
+.pgf__slide .pgf__cell{height:100%;aspect-ratio:auto}
+.pgf__dots{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:10px;
+  align-items:center;height:16px;padding:0;border-radius:var(--c3-st-selectable-borderRadius-size-pill);
+  background:rgba(var(--c3-ot-light-semantic-color-slate-700), .35)}
+.pgf__dot{width:8px;height:8px;flex:none;padding:0;border:0;border-radius:50%;cursor:pointer;
+  background:rgb(var(--c3-ot-light-semantic-color-alpha-white-1000));opacity:.35}
+.pgf__dot[aria-selected="true"]{opacity:1}
+
+@container ptop (min-width:1024px){
+  /* More photos: the thumbnail grid is still three across, with the same gutter
+     on the outer edges as between cells. Selecting a thumbnail promotes it. */
+  .pgf__grid:has(.pgf__line > :nth-child(3)){padding:8px;gap:8px}
+  .pgf__grid:has(.pgf__line > :nth-child(3)) .pgf__line{gap:8px}
+  .pgf__grid:has(.pgf__line > :nth-child(3)) .pgf__cell{padding:0}
+  .pgf__grid:has(.pgf__cell--hero + .pgf__line .pgf__cell--hero){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .pgf__grid:has(.pgf__cell--hero + .pgf__line .pgf__cell--hero) .pgf__cell:not(.pgf__cell--hero){order:2}
+  .pgf__grid:has(.pgf__cell--hero + .pgf__line .pgf__cell--hero) .pgf__line{display:contents}
+  .pgf__grid:has(.pgf__cell--hero + .pgf__line .pgf__cell--hero) .pgf__cell--hero{grid-column:1 / -1;grid-row:1}
+}
+@container ptop (min-width:1024px) and (max-width:1279px){
+  .pgf__line{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pgf__badges{top:24px;right:24px}
+}
+@container ptop (max-width:1023px){
+  .pgf__grid{display:none}
+  .pgf__slider{display:block}
+  .pgf__badges{top:16px;right:32px}
+}
+@container ptop (max-width:767px){
+  .pgf__badges{top:16px;right:16px}
+}
+@media (min-width:1024px){
+  .ptop__gallery>.pgf--fill.pgf--showing-card{position:static}
+}
+@media (max-width:1023px){
+  .pgf--showing-card .pgf__grid>.pgf__cell:first-child{display:none}
+}
+.pgf__badges[hidden]{display:none}
+
+/* Keep the full-height gallery wrapper from dragging the right panel with it.
+   The gallery follows the header only when the right column is taller. */
+/* Keep gallery pinning up to date with the selected length. When the gallery is
+   longer, the right column follows the header and the gallery continues beneath it. */
+@container ptop (min-width:1024px){
+  .ptop.ptop--cols > .ptop__gallery > .pgf{position:relative;inset:auto;height:auto}
+  .ptop.ptop--sticky-gallery>.ptop__main{position:static}
+  .ptop.ptop--sticky-gallery > .ptop__gallery > .pgf{position:sticky;top:var(--ptop-sticky-top)}
+  .ptop.ptop--sticky-price>.ptop__main{position:sticky;top:var(--ptop-sticky-top);align-self:start}
+}
