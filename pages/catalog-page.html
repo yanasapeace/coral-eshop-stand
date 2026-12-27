@@ -408,6 +408,117 @@ main:has(> .cp-sec--last) + .cp-foot{margin-top:56px}
   <iframe id="cpFootFrame" src="../header.html?embed=1&amp;view=footer" title="Site footer"></iframe>
 </div>
 
+<style id="stray-chip">/* An empty C3 chip the sort bundle mounts on <body> for the info sheet ends up as a stray
+   row under the footer on every Shop page. It carries no label and no purpose there. */
+body > span.c3-chip:empty,body > span:has(> .c3-chip) > .c3-chip{display:none}
+</style>
+
+<!-- The Region & Language selector is a modal of THIS page, not of the footer: it lives in
+     a fixed layer over the whole document, so it covers the page the way it does on the
+     reference sites. The footer only holds the button and asks for it. -->
+<style id="region-modal-layer">
+/* One list of transitions, used both ways: the layer fades, its frame fades and un-zooms.
+   The layer is painted first (display) and faded on the next frame, so the close and the
+   open run over the same 180 ms and nothing snaps. */
+/* `display` cannot be transitioned from `none`, so the fade runs on the frame — which is
+   laid out from the moment the layer is shown. Opening and closing therefore use the very
+   same 180 ms curve. */
+.region-modal { position: fixed; inset: 0; z-index: 2147483000; display: none; }
+.region-modal.is-open { display: block; }
+.region-modal.is-closing { display: block; pointer-events: none; }
+.region-modal__backdrop { position: absolute; inset: 0; border: 0; padding: 0; margin: 0;
+  background: rgb(4 8 13 / 32%); cursor: pointer; }
+.region-modal__frame { position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+  margin: 0; padding: 0; border: 0; border-radius: 0; overflow: hidden;
+  background: rgb(var(--c3-st-content-background-color-default-solid-normal)); }
+/* The fade lives on the frame, below every hiding rule, so it is not overridden by them.
+   Opening and closing run the same 180 ms curve. */
+.region-modal__frame { transition: transform .18s ease, opacity .18s ease; transform: scale(1); opacity: 1; }
+.region-modal:not(.is-open) .region-modal__frame { transform: scale(.985); opacity: 0; }
+.region-modal__backdrop { transition: opacity .18s ease; opacity: 1; }
+.region-modal:not(.is-open) .region-modal__backdrop { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .region-modal__frame, .region-modal__backdrop { transition: none; } }
+}
+body.is-region-modal { overflow: hidden; }
+</style>
+<div class="region-modal" id="regionModal" role="dialog" aria-modal="true" aria-label="Region and language" hidden>
+  <button type="button" class="region-modal__backdrop" data-region-close aria-label="Close"></button>
+  <iframe class="region-modal__frame" id="regionModalFrame" title="Region and language"></iframe>
+</div>
+<script>
+(() => {
+  const modal = document.getElementById('regionModal');
+  const frame = document.getElementById('regionModalFrame');
+  const triggerFrame = document.getElementById('cpFootFrame');
+  /* The footer's own "Other countries" control opens OUR overlay: the footer stays the
+     untouched component from header.html, the language widget lives over the whole page. */
+  triggerFrame.addEventListener('load', () => {
+    const doc = triggerFrame.contentDocument;
+    const control = [...doc.querySelectorAll('.ft__contact')].find(el => /Other countries/i.test(el.textContent));
+    if (!control) return;
+    /* The label only: the control keeps its markup, icon and hover. */
+    const label = [...control.childNodes].find(node => node.nodeType === 3 && /Other countries/.test(node.nodeValue));
+    if (label) label.nodeValue = label.nodeValue.replace('Other countries', 'Region & language');
+    control.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      open();
+    }, true);
+  });
+  const MODAL_DOC = '../assets/footer-region-modal.html';
+  const open = () => {
+    /* The widget keeps its own state: once closed it stays closed inside the frame, so
+       every open mounts a fresh instance. Re-setting the same URL would be a no-op. */
+    frame.setAttribute('src', MODAL_DOC + '?t=' + Date.now());
+    clearTimeout(closeTimer);
+    modal.hidden = false;
+    /* The layer is shown closed, laid out, and flipped on the next frame — the frame fades
+       in over the same 180 ms curve the close uses. */
+    modal.classList.remove('is-open', 'is-closing');
+    void modal.offsetHeight;
+    requestAnimationFrame(() => modal.classList.add('is-open'));
+    document.body.classList.add('is-region-modal');
+    document.getElementById('cpFootFrame').focus?.();
+  };
+  let closeTimer = 0;
+  const close = () => {
+    if (!modal.classList.contains('is-open')) return;
+    modal.classList.remove('is-open');
+    modal.classList.add('is-closing');
+    document.body.classList.remove('is-region-modal');
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => {
+      modal.classList.remove('is-closing');
+      modal.hidden = true;
+    }, 180);
+  };
+  /* The footer's own copy must never open inside the frame: it only asks for this one. */
+  addEventListener('message', event => {
+    if (event.source !== triggerFrame.contentWindow) return;
+    if (event.data && event.data.type === 'footer:region-open') open();
+  });
+  /* The widget's own close button only hides the card: the page's layer (its frame and the
+     dimmed backdrop) stays behind it. The widget reports the close, the page closes. */
+  const watchWidget = () => {
+    const win = frame.contentDocument?.querySelector('.lang-window');
+    if (!win) return;
+    const onHide = () => { if (win.hasAttribute('hidden')) close(); };
+    new MutationObserver(onHide).observe(win, { attributes: true, attributeFilter: ['hidden'] });
+    onHide();
+  };
+  frame.addEventListener('load', watchWidget);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && modal.classList.contains('is-open')) close();
+  });
+  modal.addEventListener('click', event => {
+    if (event.target.closest('[data-region-close]')) close();
+  });
+  addEventListener('keydown', event => {
+    if (event.key === 'Escape' && modal.classList.contains('is-open')) close();
+  });
+})();
+</script>
+
 <!-- The components the page composes. Order matters: category-head.js resolves the C3
      renderers and the icon registry from window.CoralSection, which section-component.js
      publishes — and that registry must know the two glyphs the block uses

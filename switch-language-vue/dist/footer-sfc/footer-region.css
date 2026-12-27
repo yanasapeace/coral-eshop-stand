@@ -550,7 +550,7 @@
   --sys-border: rgb(var(--c3-st-action-foreground-color-primary-normal));
   border-color: rgba(var(--sys-border), var(--sys-border-opacity, var(--sys-border-opacity-custom, 1)));
 }
-.lang-window[data-v-3f7de4c7] {
+.lang-window[data-v-a1d896ef] {
   container: region-language/inline-size;
   --sys-color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
   color: rgba(var(--sys-color), var(--sys-color-opacity, var(--sys-color-opacity-custom, 1)));
@@ -561,7 +561,7 @@
   inline-size: min(100%, 1440px);
   block-size: auto;
 }
-.lang-window__body[data-v-3f7de4c7] {
+.lang-window__body[data-v-a1d896ef] {
   display: flex;
   flex-direction: column;
   gap: var(--c3-st-global-distance-space-stack-3xl);
@@ -572,7 +572,7 @@
 }
 
 /* Закрытие — крайний справа элемент шапки, заголовок — слева. */
-.lang-window__desktop-header[data-v-3f7de4c7] {
+.lang-window__desktop-header[data-v-a1d896ef] {
   display: flex;
   justify-content: flex-end;
   align-items: center;
@@ -581,10 +581,10 @@
   margin-block-end: var(--c3-st-global-distance-space-stack-3xl);
   flex: none;
 }
-.lang-window__desktop-header[data-v-3f7de4c7] .c3-button {
+.lang-window__desktop-header[data-v-a1d896ef] .c3-button {
   margin-inline-end: calc(var(--c3-st-global-distance-space-inset-2xl) * -1);
 }
-.lang-window__title[data-v-3f7de4c7] {
+.lang-window__title[data-v-a1d896ef] {
   position: absolute;
   inset-block-start: var(--c3-st-global-distance-space-inset-xl);
   /* 24 px от края диалога: та же вертикаль, что у имён стран (16 + 8). */
@@ -593,10 +593,10 @@
   text-align: start;
   pointer-events: none;
 }
-.lang-window__body[data-v-3f7de4c7] {
+.lang-window__body[data-v-a1d896ef] {
   position: relative;
 }
-.lang-window__tabs[data-v-3f7de4c7] {
+.lang-window__tabs[data-v-a1d896ef] {
   --c3-tabItem-indicator-height: var(--c3-st-global-distance-space-inline-xs);
   --c3-tabItem-indicator-top: auto;
   --c3-tabItem-paddingX: var(--c3-st-global-distance-space-inset-xl);
@@ -606,22 +606,22 @@
 
 /* Между вкладками 20 px; половину зазора даёт каждая соседняя вкладка
    через собственные внешние поля, поэтому у первой слева отступа нет. */
-.lang-window__tabs[data-v-3f7de4c7] [role='tab'] {
+.lang-window__tabs[data-v-a1d896ef] [role='tab'] {
   margin-inline: var(--c3-ot-dimension-62);
 }
-.lang-window__tabs[data-v-3f7de4c7] [role='tab']:first-child {
+.lang-window__tabs[data-v-a1d896ef] [role='tab']:first-child {
   margin-inline-start: 0;
 }
-.lang-window__tabs[data-v-3f7de4c7] [role='tab']:last-child {
+.lang-window__tabs[data-v-a1d896ef] [role='tab']:last-child {
   margin-inline-end: 0;
 }
-.lang-window__tabs[data-v-3f7de4c7] .c3-tabsNavigation__list,
-.lang-window__tabs[data-v-3f7de4c7] .c3-horizontalScroll {
+.lang-window__tabs[data-v-a1d896ef] .c3-tabsNavigation__list,
+.lang-window__tabs[data-v-a1d896ef] .c3-horizontalScroll {
   gap: 0;
   justify-content: flex-start;
   scroll-padding-inline-start: var(--c3-st-global-distance-space-inset-2xl);
 }
-.lang-window__tabs[data-v-3f7de4c7] .c3-tabItem {
+.lang-window__tabs[data-v-a1d896ef] .c3-tabItem {
   flex-grow: 0;
   --sys-background: transparent !important;
   background-color: rgba(var(--sys-background), var(--sys-background-opacity, var(--sys-background-opacity-custom, 1)));
@@ -637,12 +637,12 @@
   font-weight: var(--c3-ot-typography-fontWeight-400);
   transition: color var(--d-sys-transitionDuration-standard) ease;
 }
-.lang-window__tabs[data-v-3f7de4c7] .c3-tabItem--selected {
+.lang-window__tabs[data-v-a1d896ef] .c3-tabItem--selected {
   --sys-color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
   color: rgba(var(--sys-color), var(--sys-color-opacity, var(--sys-color-opacity-custom, 1)));
   font-weight: var(--c3-ot-typography-fontWeight-500);
 }
-.lang-window__tabs[data-v-3f7de4c7] .c3-tabItem--selected::before {
+.lang-window__tabs[data-v-a1d896ef] .c3-tabItem--selected::before {
   content: "";
   position: absolute;
   inset-inline: var(--c3-st-global-distance-space-inset-xl);
@@ -655,7 +655,7 @@
 
 /* C3 breakpoint xl = 1280 px: до него три колонки, от него — четыре.
    Неполный последний ряд занимает левые колонки. */
-.lang-window__countries[data-v-3f7de4c7] {
+.lang-window__countries[data-v-a1d896ef] {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-auto-flow: column;
@@ -669,69 +669,70 @@
   list-style: none;
 }
 @container (min-width: 1280px) {
-.lang-window__countries--grid[data-v-3f7de4c7] {
+  /* The full-screen overlay uses the free width instead of a fixed 4 × 12 card grid. */
+.lang-window--bare & .lang-window__countries--grid[data-v-a1d896ef] {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-template-rows: repeat(12, minmax(var(--c3-ot-dimension-300), auto));
 }
-.lang-window__countries--grid > li[data-v-3f7de4c7]:nth-child(12n+1) {
+.lang-window--bare & .lang-window__countries--grid > li[data-v-a1d896ef]:nth-child(12n+1) {
     grid-column: 1;
     grid-row: 1;
 }
-.lang-window__countries--grid > li[data-v-3f7de4c7]:nth-child(12n+2) {
+.lang-window--bare & .lang-window__countries--grid > li[data-v-a1d896ef]:nth-child(12n+2) {
     grid-column: 1;
     grid-row: 2;
 }
-.lang-window__countries--grid > li[data-v-3f7de4c7]:nth-child(12n+3) {
+.lang-window--bare & .lang-window__countries--grid > li[data-v-a1d896ef]:nth-child(12n+3) {
     grid-column: 1;
     grid-row: 3;
 }
-.lang-window__countries--grid > li[data-v-3f7de4c7]:nth-child(12n+4) {
+.lang-window--bare & .lang-window__countries--grid > li[data-v-a1d896ef]:nth-child(12n+4) {
     grid-column: 1;
     grid-row: 4;
 }
-.lang-window__countries--grid > li[data-v-3f7de4c7]:nth-child(12n+5) {
+.lang-window--bare & .lang-window__countries--grid > li[data-v-a1d896ef]:nth-child(12n+5) {
     grid-column: 1;
     grid-row: 5;
 }
-.lang-window__countries--grid > li[data-v-3f7de4c7]:nth-child(12n+6) {
+.lang-window--bare & .lang-window__countries--grid > li[data-v-a1d896ef]:nth-child(12n+6) {
     grid-column: 1;
     grid-row: 6;
 }
-.lang-window__countries--grid > li[data-v-3f7de4c7]:nth-child(12n+7) {
+.lang-window--bare & .lang-window__countries--grid > li[data-v-a1d896ef]:nth-child(12n+7) {
     grid-column: 1;
     grid-row: 7;
 }
-.lang-window__countries--grid > li[data-v-3f7de4c7]:nth-child(12n+8) {
+.lang-window--bare & .lang-window__countries--grid > li[data-v-a1d896ef]:nth-child(12n+8) {
     grid-column: 1;
     grid-row: 8;
 }
-.lang-window__countries--grid > li[data-v-3f7de4c7]:nth-child(12n+9) {
+.lang-window--bare & .lang-window__countries--grid > li[data-v-a1d896ef]:nth-child(12n+9) {
     grid-column: 1;
     grid-row: 9;
 }
-.lang-window__countries--grid > li[data-v-3f7de4c7]:nth-child(12n+10) {
+.lang-window--bare & .lang-window__countries--grid > li[data-v-a1d896ef]:nth-child(12n+10) {
     grid-column: 1;
     grid-row: 10;
 }
-.lang-window__countries--grid > li[data-v-3f7de4c7]:nth-child(12n+11) {
+.lang-window--bare & .lang-window__countries--grid > li[data-v-a1d896ef]:nth-child(12n+11) {
     grid-column: 1;
     grid-row: 11;
 }
-.lang-window__countries--grid > li[data-v-3f7de4c7]:nth-child(12n+12) {
+.lang-window--bare & .lang-window__countries--grid > li[data-v-a1d896ef]:nth-child(12n+12) {
     grid-column: 1;
     grid-row: 12;
 }
-.lang-window__countries--grid > li[data-v-3f7de4c7]:nth-child(n+13) {
+.lang-window--bare & .lang-window__countries--grid > li[data-v-a1d896ef]:nth-child(n+13) {
     grid-column: 2;
 }
-.lang-window__countries--grid > li[data-v-3f7de4c7]:nth-child(n+25) {
+.lang-window--bare & .lang-window__countries--grid > li[data-v-a1d896ef]:nth-child(n+25) {
     grid-column: 3;
 }
-.lang-window__countries--grid > li[data-v-3f7de4c7]:nth-child(n+37) {
+.lang-window--bare & .lang-window__countries--grid > li[data-v-a1d896ef]:nth-child(n+37) {
     grid-column: 4;
 }
 }
-.lang-window__countries--mobile[data-v-3f7de4c7] {
+.lang-window__countries--mobile[data-v-a1d896ef] {
   display: flex;
   flex-direction: column;
   gap: var(--c3-st-global-distance-space-stack-none);
@@ -739,8 +740,8 @@
 }
 
 /* li — непосредственные ячейки C3-сетки. */
-.lang-window__countries .c3-listItem[data-v-3f7de4c7],
-.lang-window__countries .c3-listItem.c3-listItem[data-v-3f7de4c7] {
+.lang-window__countries .c3-listItem[data-v-a1d896ef],
+.lang-window__countries .c3-listItem.c3-listItem[data-v-a1d896ef] {
   position: relative;
   display: flex;
   align-items: center;
@@ -766,24 +767,24 @@
   letter-spacing: var(--c3-ot-typography-tracking-lg);
   transition: color var(--d-sys-transitionDuration-standard) ease;
 }
-.lang-window__countries .c3-listItem--selected[data-v-3f7de4c7] {
+.lang-window__countries .c3-listItem--selected[data-v-a1d896ef] {
   font-weight: var(--c3-ot-typography-fontWeight-500);
 }
-.lang-window__countries .c3-listItem[data-v-3f7de4c7]:focus-visible {
+.lang-window__countries .c3-listItem[data-v-a1d896ef]:focus-visible {
   outline: 2px solid rgb(var(--c3-st-action-border-color-primary-solid-active));
   outline-offset: 2px;
   border-radius: var(--c3-st-selectable-borderRadius-size-xs);
 }
-.lang-window__countries .c3-listItem[data-v-3f7de4c7]:hover,
-.lang-window__countries .c3-listItem[data-v-3f7de4c7]:focus-visible,
-.lang-window__countries .c3-listItem[data-region-hover][data-v-3f7de4c7] {
+.lang-window__countries .c3-listItem[data-v-a1d896ef]:hover,
+.lang-window__countries .c3-listItem[data-v-a1d896ef]:focus-visible,
+.lang-window__countries .c3-listItem[data-region-hover][data-v-a1d896ef] {
   --sys-background: transparent;
   --sys-background-opacity: 0;
 }
-.lang-window__countries .c3-listItem__suffix[data-v-3f7de4c7]:empty {
+.lang-window__countries .c3-listItem__suffix[data-v-a1d896ef]:empty {
   display: none;
 }
-.lang-window__countries .c3-listItem .c3-listItem__context[data-v-3f7de4c7] {
+.lang-window__countries .c3-listItem .c3-listItem__context[data-v-a1d896ef] {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
@@ -792,10 +793,10 @@
   min-block-size: var(--c3-ot-dimension-300);
   flex-wrap: nowrap;
 }
-.lang-window__countries .c3-listItem__prefix[data-v-3f7de4c7] {
+.lang-window__countries .c3-listItem__prefix[data-v-a1d896ef] {
   display: none;
 }
-.lang-window__countries .c3-listItem__suffix[data-v-3f7de4c7] {
+.lang-window__countries .c3-listItem__suffix[data-v-a1d896ef] {
   position: absolute;
   inset-block: 0;
   inset-inline: 0 var(--c3-st-global-distance-space-inset-xl);
@@ -808,16 +809,16 @@
 
 /* Зазор 24 px между названием страны и блоком языков. Название не двигается,
    потому что блок позиционирован независимо от его текста. */
-.lang-window__countries--grid .c3-listItem__suffix[data-v-3f7de4c7] {
+.lang-window__countries--grid .c3-listItem__suffix[data-v-a1d896ef] {
   inset-inline-start: auto;
   margin-inline-start: 0;
   padding-inline-start: 0;
 }
-.lang-window__countries--grid .c3-listItem > .c3-listItem__label[data-v-3f7de4c7] {
+.lang-window__countries--grid .c3-listItem > .c3-listItem__label[data-v-a1d896ef] {
   margin-inline-start: 0;
   margin-inline-end: var(--c3-ot-dimension-150);
 }
-.lang-window__countries--grid .c3-listItem > .c3-listItem__label[class][data-v-3f7de4c7] {
+.lang-window__countries--grid .c3-listItem > .c3-listItem__label[class][data-v-a1d896ef] {
   margin-inline-start: 0;
   margin-inline-end: var(--c3-ot-dimension-150);
   flex: 0 0 auto;
@@ -825,7 +826,7 @@
   max-inline-size: 100%;
   font-family: var(--c3-ot-typography-fontFamily-base), sans-serif;
 }
-.lang-window__countries--grid .c3-listItem > .c3-listItem__label[class][data-v-3f7de4c7] {
+.lang-window__countries--grid .c3-listItem > .c3-listItem__label[class][data-v-a1d896ef] {
   font-weight: var(--c3-ot-typography-fontWeight-500);
 }
 
@@ -833,11 +834,11 @@
    сдвигает левый край текста и блока языков. */
 /* Граница относится только к содержимому строки: название и языковой блок.
    Оставшееся место колонки — удобная область наведения, но не часть рамки. */
-.lang-window__countries--grid > .c3-listItem[class][data-v-3f7de4c7] {
+.lang-window__countries--grid > .c3-listItem[class][data-v-a1d896ef] {
   inline-size: fit-content;
   min-inline-size: var(--c3-ot-dimension-300);
 }
-.lang-window__countries .c3-listItem .c3-listItem__label[data-v-3f7de4c7] {
+.lang-window__countries .c3-listItem .c3-listItem__label[data-v-a1d896ef] {
   overflow: hidden;
   text-overflow: ellipsis;
   max-inline-size: 100%;
@@ -845,7 +846,7 @@
   line-height: var(--sys-line-height);
   white-space: nowrap;
 }
-.lang-window__countries .c3-listItem__prefix[data-v-3f7de4c7] {
+.lang-window__countries .c3-listItem__prefix[data-v-a1d896ef] {
   align-self: center;
   display: flex;
   justify-content: flex-start;
@@ -855,7 +856,7 @@
 }
 
 /* Ширина места под селектор не прыгает при переключении страны. */
-.lang-window__countries .c3-listItem__suffix[data-v-3f7de4c7] {
+.lang-window__countries .c3-listItem__suffix[data-v-a1d896ef] {
   order: 2;
   flex: none;
   display: flex;
@@ -869,7 +870,7 @@
   font-weight: var(--c3-ot-typography-fontWeight-400);
   text-align: end;
 }
-.lang-window__options[data-v-3f7de4c7] {
+.lang-window__options[data-v-a1d896ef] {
   display: inline-flex;
   align-items: center;
   justify-content: flex-end;
@@ -881,21 +882,61 @@
   line-height: var(--sys-line-height);
   font-weight: var(--c3-ot-typography-fontWeight-400);
 }
-.lang-window--mobile[data-v-3f7de4c7] {
+.lang-window--bare[data-v-a1d896ef] {
+  /* The overlay's header row: the title sits in the normal flow (in the same container as
+     the tabs and the grid), the close button is lifted to the dialog's top-right corner. */
+  /* The close button keeps 40 px from the dialog's right edge (the dialog adds 16 px of its
+     own padding, so 24 px here lands the glyph's outer edge on the 40 px line). */
+}
+.lang-window--bare .lang-window__desktop-header[data-v-a1d896ef] {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 24px;
+  block-size: auto;
+  margin: 0;
+}
+.lang-window--bare .lang-window__desktop-header[data-v-a1d896ef] .c3-button {
+  margin-right: 0;
+}
+.lang-window--bare .lang-window__title[data-v-a1d896ef] {
+  position: static;
+  inset: auto;
+  margin: 0;
+  pointer-events: auto;
+}
+.lang-window--bare[data-v-a1d896ef] {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  /* A full-screen overlay, not a card: it fills the viewport instead of standing at its
+     own 1440 px cap in the middle of the page. Scoped to this variant. */
+  inline-size: 100vw;
+  max-inline-size: 100vw;
+  min-block-size: 100vh;
+  margin: 0;
+  padding: 16px;
+  box-sizing: border-box;
+}
+@media (min-height: 1px) {
+.lang-window--bare[data-v-a1d896ef] {
+    min-block-size: 100dvh;
+}
+}
+.lang-window--mobile[data-v-a1d896ef] {
   inline-size: min(100%, 375px);
   border-radius: 0;
   --sys-color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
   color: rgba(var(--sys-color), var(--sys-color-opacity, var(--sys-color-opacity-custom, 1)));
 }
-.lang-window--mobile .lang-window__body[data-v-3f7de4c7] {
+.lang-window--mobile .lang-window__body[data-v-a1d896ef] {
   gap: var(--c3-st-global-distance-space-stack-2xl);
   padding: 0;
 }
-.lang-window--mobile .lang-window__tabs[data-v-3f7de4c7],
-.lang-window--mobile .lang-window__countries[data-v-3f7de4c7] {
+.lang-window--mobile .lang-window__tabs[data-v-a1d896ef],
+.lang-window--mobile .lang-window__countries[data-v-a1d896ef] {
   padding-inline: var(--c3-st-global-distance-space-inset-2xl);
 }
-.lang-window__mobile-header[data-v-3f7de4c7] {
+.lang-window__mobile-header[data-v-a1d896ef] {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -904,51 +945,51 @@
   padding-inline-start: var(--c3-st-global-distance-space-inset-2xl);
   padding-inline-end: var(--c3-st-global-distance-space-inset-3xl);
 }
-.lang-window__mobile-header[data-v-3f7de4c7] .c3-button {
+.lang-window__mobile-header[data-v-a1d896ef] .c3-button {
   margin-inline-end: var(--c3-st-global-distance-space-inline-xs);
 }
-.lang-window--mobile .lang-window__tabs[data-v-3f7de4c7] .c3-tabsNavigation__list,
-.lang-window--mobile .lang-window__tabs[data-v-3f7de4c7] .c3-horizontalScroll {
+.lang-window--mobile .lang-window__tabs[data-v-a1d896ef] .c3-tabsNavigation__list,
+.lang-window--mobile .lang-window__tabs[data-v-a1d896ef] .c3-horizontalScroll {
   gap: 0;
   scroll-padding-inline-start: var(--c3-st-global-distance-space-inset-2xl);
 }
-.lang-window--mobile .lang-window__tabs[data-v-3f7de4c7] .c3-tabItem {
+.lang-window--mobile .lang-window__tabs[data-v-a1d896ef] .c3-tabItem {
   padding-inline: var(--c3-st-global-distance-space-inset-md);
 }
-.lang-window--mobile .lang-window__tabs[data-v-3f7de4c7] .c3-tabItem--selected::before {
+.lang-window--mobile .lang-window__tabs[data-v-a1d896ef] .c3-tabItem--selected::before {
   inset-inline: var(--c3-st-global-distance-space-inset-md);
 }
-.lang-window--mobile .lang-window__countries[data-v-3f7de4c7] {
+.lang-window--mobile .lang-window__countries[data-v-a1d896ef] {
   margin-block-start: 0;
 }
-.lang-window--mobile .lang-window__countries .c3-listItem[data-v-3f7de4c7],
-.lang-window--mobile .lang-window__countries .c3-listItem.c3-listItem[data-v-3f7de4c7] {
+.lang-window--mobile .lang-window__countries .c3-listItem[data-v-a1d896ef],
+.lang-window--mobile .lang-window__countries .c3-listItem.c3-listItem[data-v-a1d896ef] {
   min-block-size: var(--c3-ot-dimension-350);
   column-gap: var(--c3-st-global-distance-space-inline-2xl);
 }
-.lang-window--mobile .lang-window__countries .c3-listItem[data-v-3f7de4c7]::after {
+.lang-window--mobile .lang-window__countries .c3-listItem[data-v-a1d896ef]::after {
   display: none;
 }
-.lang-window--mobile .lang-window__countries .c3-listItem .c3-listItem__context[data-v-3f7de4c7] {
+.lang-window--mobile .lang-window__countries .c3-listItem .c3-listItem__context[data-v-a1d896ef] {
   min-block-size: var(--c3-ot-dimension-350);
 }
-.lang-window--mobile .lang-window__countries .c3-listItem__prefix[data-v-3f7de4c7] {
+.lang-window--mobile .lang-window__countries .c3-listItem__prefix[data-v-a1d896ef] {
   display: none;
 }
-.lang-window__countries--mobile .c3-listItem[data-v-3f7de4c7] {
+.lang-window__countries--mobile .c3-listItem[data-v-a1d896ef] {
   min-block-size: var(--c3-ot-dimension-350);
   column-gap: var(--c3-st-global-distance-space-inline-2xl);
 }
-.lang-window--mobile .lang-window__countries .c3-listItem__suffix[data-v-3f7de4c7] {
+.lang-window--mobile .lang-window__countries .c3-listItem__suffix[data-v-a1d896ef] {
   inset-inline-end: 0;
 }
-.lang-window--mobile .lang-window__countries .c3-listItem__suffix[data-v-3f7de4c7] {
+.lang-window--mobile .lang-window__countries .c3-listItem__suffix[data-v-a1d896ef] {
   min-block-size: var(--c3-ot-dimension-350);
   align-items: center;
 }
 @media (prefers-reduced-motion: reduce) {
-.lang-window__tabs[data-v-3f7de4c7] .c3-tabItem,
-  .lang-window__countries .c3-listItem[data-v-3f7de4c7] {
+.lang-window__tabs[data-v-a1d896ef] .c3-tabItem,
+  .lang-window__countries .c3-listItem[data-v-a1d896ef] {
     transition: none;
 }
 }/* C3 ListItem styling; state is bound to the current country, not the last hover. */

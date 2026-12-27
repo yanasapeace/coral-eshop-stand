@@ -23,3 +23,6 @@ imgwork/
 
 # Local backup of the gh-pages sync (not part of the site)
 .gh-pages-sync-backup-*/
+
+# Build outputs
+.window-styles.css

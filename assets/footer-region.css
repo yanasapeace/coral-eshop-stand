@@ -1,2 +1,5 @@
-# Shared Region & Language integration for the iframe preview.
+/* Shared Region & Language integration for the footer embed.
+   The footer only owns the button; the selector is a modal of the PAGE, mounted over
+   the whole document by the page, because inside the footer's iframe it can only cover
+   the footer and is clipped by the frame. */
 @media (prefers-reduced-motion: no-preference){.lang-window{scroll-behavior:auto}}

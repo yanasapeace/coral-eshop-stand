@@ -21,7 +21,7 @@ const options = computed(() => {
   const source = preferred?.countries.find(item => item.code === country) ?? regions.flatMap(region => region.countries).find(item => item.code === country)
   return source?.translations?.map(item => ({ ...item, active: item.value === language })) ?? []
 })
-const selectable = option => hovered || inline || current || option.active
+const selectable = () => true
 // Стабильные слоты для коротких обозначений языков. Не зависит от того, какой
 // чипс выбран и какой длинный текстовый язык сейчас в меню.
 const chipWidths = { es: 52, en: 64, de: 64, ru: 72 }

@@ -4279,16 +4279,16 @@ function hasPropValueChanged(nextProps, prevProps, key) {
   }
   return nextProp !== prevProp;
 }
-function updateHOCHostEl({ vnode, parent, suspense }, el2) {
-  while (parent) {
-    const root = parent.subTree;
+function updateHOCHostEl({ vnode, parent: parent2, suspense }, el2) {
+  while (parent2) {
+    const root = parent2.subTree;
     if (root.suspense && root.suspense.activeBranch === vnode) {
       root.suspense.vnode.el = root.el = el2;
       vnode = root;
     }
     if (root === vnode) {
-      (vnode = parent.vnode).el = el2;
-      parent = parent.parent;
+      (vnode = parent2.vnode).el = el2;
+      parent2 = parent2.parent;
     } else {
       break;
     }
@@ -5286,14 +5286,14 @@ function baseCreateRenderer(options, createHydrationFns) {
       if (!instance.isMounted) {
         let vnodeHook;
         const { el: el2, props } = initialVNode;
-        const { bm, m: m5, parent, root, type } = instance;
+        const { bm, m: m5, parent: parent2, root, type } = instance;
         const isAsyncWrapperVNode = isAsyncWrapper(initialVNode);
         toggleRecurse(instance, false);
         if (bm) {
           invokeArrayFns(bm);
         }
         if (!isAsyncWrapperVNode && (vnodeHook = props && props.onVnodeBeforeMount)) {
-          invokeVNodeHook(vnodeHook, parent, initialVNode);
+          invokeVNodeHook(vnodeHook, parent2, initialVNode);
         }
         toggleRecurse(instance, true);
         {
@@ -5321,17 +5321,17 @@ function baseCreateRenderer(options, createHydrationFns) {
         if (!isAsyncWrapperVNode && (vnodeHook = props && props.onVnodeMounted)) {
           const scopedInitialVNode = initialVNode;
           queuePostRenderEffect(
-            () => invokeVNodeHook(vnodeHook, parent, scopedInitialVNode),
+            () => invokeVNodeHook(vnodeHook, parent2, scopedInitialVNode),
             parentSuspense
           );
         }
-        if (initialVNode.shapeFlag & 256 || parent && isAsyncWrapper(parent.vnode) && parent.vnode.shapeFlag & 256) {
+        if (initialVNode.shapeFlag & 256 || parent2 && isAsyncWrapper(parent2.vnode) && parent2.vnode.shapeFlag & 256) {
           instance.a && queuePostRenderEffect(instance.a, parentSuspense);
         }
         instance.isMounted = true;
         initialVNode = container = anchor = null;
       } else {
-        let { next, bu, u: u2, parent, vnode } = instance;
+        let { next, bu, u: u2, parent: parent2, vnode } = instance;
         {
           const unresolvedAsyncRoot = locateUnresolvedAsyncRoot(instance);
           if (unresolvedAsyncRoot) {
@@ -5367,7 +5367,7 @@ function baseCreateRenderer(options, createHydrationFns) {
           invokeArrayFns(bu);
         }
         if (vnodeHook = next.props && next.props.onVnodeBeforeUpdate) {
-          invokeVNodeHook(vnodeHook, parent, next, vnode);
+          invokeVNodeHook(vnodeHook, parent2, next, vnode);
         }
         toggleRecurse(instance, true);
         const nextTree = renderComponentRoot(instance);
@@ -5396,7 +5396,7 @@ function baseCreateRenderer(options, createHydrationFns) {
         }
         if (vnodeHook = next.props && next.props.onVnodeUpdated) {
           queuePostRenderEffect(
-            () => invokeVNodeHook(vnodeHook, parent, next, vnode),
+            () => invokeVNodeHook(vnodeHook, parent2, next, vnode),
             parentSuspense
           );
         }
@@ -6467,14 +6467,14 @@ let uid = 0;
 function getNextUid() {
   return uid;
 }
-function createComponentInstance(vnode, parent, suspense) {
+function createComponentInstance(vnode, parent2, suspense) {
   const type = vnode.type;
-  const appContext = (parent ? parent.appContext : vnode.appContext) || emptyAppContext;
+  const appContext = (parent2 ? parent2.appContext : vnode.appContext) || emptyAppContext;
   const instance = {
     uid: uid++,
     vnode,
     type,
-    parent,
+    parent: parent2,
     appContext,
     root: null,
     // to be immediately set
@@ -6494,8 +6494,8 @@ function createComponentInstance(vnode, parent, suspense) {
     exposed: null,
     exposeProxy: null,
     withProxy: null,
-    provides: parent ? parent.provides : Object.create(appContext.provides),
-    ids: parent ? parent.ids : ["", 0, 0],
+    provides: parent2 ? parent2.provides : Object.create(appContext.provides),
+    ids: parent2 ? parent2.ids : ["", 0, 0],
     accessCache: null,
     renderCache: [],
     // local resolved assets
@@ -6549,7 +6549,7 @@ function createComponentInstance(vnode, parent, suspense) {
   {
     instance.ctx = { _: instance };
   }
-  instance.root = parent ? parent.root : instance;
+  instance.root = parent2 ? parent2.root : instance;
   instance.emit = emit.bind(null, instance);
   if (vnode.ce) {
     vnode.ce(instance);
@@ -6802,13 +6802,13 @@ const mathmlNS = "http://www.w3.org/1998/Math/MathML";
 const doc = typeof document !== "undefined" ? document : null;
 const templateContainer = doc && /* @__PURE__ */ doc.createElement("template");
 const nodeOps = {
-  insert: (child, parent, anchor) => {
-    parent.insertBefore(child, anchor || null);
+  insert: (child, parent2, anchor) => {
+    parent2.insertBefore(child, anchor || null);
   },
   remove: (child) => {
-    const parent = child.parentNode;
-    if (parent) {
-      parent.removeChild(child);
+    const parent2 = child.parentNode;
+    if (parent2) {
+      parent2.removeChild(child);
     }
   },
   createElement: (tag, namespace, is, props) => {
@@ -6836,11 +6836,11 @@ const nodeOps = {
   // Reason: innerHTML.
   // Static content here can only come from compiled templates.
   // As long as the user only uses trusted templates, this is safe.
-  insertStaticContent(content, parent, anchor, namespace, start, end) {
-    const before = anchor ? anchor.previousSibling : parent.lastChild;
+  insertStaticContent(content, parent2, anchor, namespace, start, end) {
+    const before = anchor ? anchor.previousSibling : parent2.lastChild;
     if (start && (start === end || start.nextSibling)) {
       while (true) {
-        parent.insertBefore(start.cloneNode(true), anchor);
+        parent2.insertBefore(start.cloneNode(true), anchor);
         if (start === end || !(start = start.nextSibling)) break;
       }
     } else {
@@ -6855,13 +6855,13 @@ const nodeOps = {
         }
         template.removeChild(wrapper);
       }
-      parent.insertBefore(template, anchor);
+      parent2.insertBefore(template, anchor);
     }
     return [
       // first
-      before ? before.nextSibling : parent.firstChild,
+      before ? before.nextSibling : parent2.firstChild,
       // last
-      anchor ? anchor.previousSibling : parent.lastChild
+      anchor ? anchor.previousSibling : parent2.lastChild
     ];
   }
 };
@@ -16468,11 +16468,10 @@ const _sfc_main$1 = {
       const source = (preferred == null ? void 0 : preferred.countries.find((item) => item.code === __props.country)) ?? __props.regions.flatMap((region) => region.countries).find((item) => item.code === __props.country);
       return ((_a3 = source == null ? void 0 : source.translations) == null ? void 0 : _a3.map((item) => ({ ...item, active: item.value === __props.language }))) ?? [];
     });
-    const selectable = (option) => __props.hovered || __props.inline || __props.current || option.active;
     const chipWidths = { es: 52, en: 64, de: 64, ru: 72 };
     function choose(option, event) {
       event.stopPropagation();
-      if (selectable(option)) emit2("pick", option.value);
+      emit2("pick", option.value);
     }
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("span", {
@@ -16555,7 +16554,8 @@ const _sfc_main = {
     formatLanguage: { type: Function, default: (it3, language) => it3.label },
     /** Логотип шапки. В макете это марка Coral Club, а не заголовок окна. */
     brand: { type: String, default: "" },
-    lang: { type: String, default: "en" }
+    lang: { type: String, default: "en" },
+    bare: { type: Boolean, default: false }
   },
   emits: ["update:open", "update:modelValue", "change", "pick-language"],
   setup(__props, { emit: __emit }) {
@@ -16746,7 +16746,7 @@ const _sfc_main = {
       return withDirectives((openBlock(), createElementBlock("dialog", {
         ref_key: "dialog",
         ref: dialog,
-        class: normalizeClass(["lang-window lang-dialog", { "lang-window--mobile": phone.value }]),
+        class: normalizeClass(["lang-window lang-dialog", { "lang-window--mobile": phone.value, "lang-window--bare": __props.bare }]),
         open: __props.open,
         hidden: !__props.open,
         role: "dialog",
@@ -16868,7 +16868,7 @@ const _sfc_main = {
                     value: country.code,
                     language: country.code === __props.modelValue.country ? __props.modelValue.language : ((_b2 = (_a3 = country.translations) == null ? void 0 : _a3[0]) == null ? void 0 : _b2.value) ?? __props.lang,
                     current: country.code === __props.modelValue.country,
-                    hovered: !phone.value && hovered.value === country.code && country.code !== __props.modelValue.country,
+                    hovered: !phone.value && hovered.value === country.code,
                     inline: phone.value,
                     format: (option, languageCode) => `${__props.formatLanguage(option, languageCode)}, ${country.label}`,
                     onMouseleave: leaveOptions,
@@ -16889,7 +16889,7 @@ const _sfc_main = {
     };
   }
 };
-const RegionLanguage = /* @__PURE__ */ _export_sfc(_sfc_main, [["__scopeId", "data-v-3f7de4c7"]]);
+const RegionLanguage = /* @__PURE__ */ _export_sfc(_sfc_main, [["__scopeId", "data-v-a1d896ef"]]);
 var n$2 = class n5 extends s$5 {
   constructor(e11, t6, n8, r4, i8, a2) {
     super(e11, t6, n8, i8, a2);
@@ -19200,14 +19200,53 @@ const regionCopy = {
 const Root = {
   name: "FooterWithRegionLanguage",
   setup() {
-    const open = /* @__PURE__ */ ref(false);
+    const MODAL = new URLSearchParams(location.search).has("modal");
+    const open = /* @__PURE__ */ ref(MODAL);
+    const requestRegion = () => {
+      if (MODAL) return;
+      try {
+        parent.postMessage({ type: "footer:region-open" }, "*");
+      } catch (e11) {
+        open.value = true;
+      }
+      parent !== window && parent.postMessage ? null : open.value = true;
+    };
     const value = /* @__PURE__ */ ref({ country: "gb", region: "europe", language: "en" });
     const activeLocale = () => regionCopy.locales.includes(value.value.language) ? value.value.language : regionCopy.defaultLocale;
     const regions = () => regionListSource(DEMO_REGIONS, regionCopy, activeLocale());
+    if (MODAL) {
+      const pick = (next) => {
+        if (!next) return;
+        const country = next.country || next.code;
+        const language = next.language || next.value;
+        if (!country || !language) return;
+        value.value = { country, region: next.region || value.value.region, language };
+      };
+      window.__footerRegionPick = pick;
+      return () => h$4(Fragment, null, [h$4(RegionLanguage, {
+        open: open.value,
+        "onUpdate:open": (next) => {
+          open.value = next;
+        },
+        bare: true,
+        modelValue: value.value,
+        "onUpdate:modelValue": (next) => {
+          value.value = next;
+        },
+        /* A language chip reports its choice only through these two events; without the
+           handlers the state never changed and the chip looked dead on the second click. */
+        onChange: pick,
+        "onPick-language": pick,
+        regions: regions(),
+        initialRegion: "europe",
+        lang: activeLocale(),
+        title: regionCopy.strings[activeLocale()].title,
+        closeLabel: regionCopy.strings[activeLocale()].close,
+        formatLanguage: (option, code) => option.previewLocale ? regionCopy.strings[code].languages[option.previewLocale] : option.label
+      })]);
+    }
     return () => h$4("div", { class: "footer-region-root", style: open.value ? void 0 : { height: "0" } }, [
-      h$4(Footer, { onRegion: () => {
-        open.value = true;
-      } }),
+      h$4(Footer, { onRegion: requestRegion }),
       h$4("div", { class: "region-footer-layer", "data-region-footer": "", style: { display: open.value ? "flex" : "none" } }, [h$4(RegionLanguage, {
         open: open.value,
         "onUpdate:open": (next) => {

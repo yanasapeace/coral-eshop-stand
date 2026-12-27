@@ -27,6 +27,7 @@ const props = defineProps({
   /** Логотип шапки. В макете это марка Coral Club, а не заголовок окна. */
   brand: { type: String, default: '' },
   lang: { type: String, default: 'en' },
+  bare: { type: Boolean, default: false },
 })
 
 const emit = defineEmits(['update:open', 'update:modelValue', 'change', 'pick-language'])
@@ -236,7 +237,7 @@ watchPostEffect(() => {
   <dialog
     v-show="open"
     ref="dialog"
-    class="lang-window lang-dialog" :class="{ 'lang-window--mobile': phone }"
+    class="lang-window lang-dialog" :class="{ 'lang-window--mobile': phone, 'lang-window--bare': bare }"
     :open="open" :hidden="!open" role="dialog" aria-modal="false" :aria-label="title"
     :inert="!open"
   >
@@ -272,7 +273,7 @@ watchPostEffect(() => {
             <span class="c3-listItem__label">{{ country.label }}</span>
             <RegionLanguageOptions v-if="showsOptions(country)" :regions="regions" :country="country.code" :value="country.code"
               :language="country.code === modelValue.country ? modelValue.language : country.translations?.[0]?.value ?? lang"
-              :current="country.code === modelValue.country" :hovered="!phone && hovered === country.code && country.code !== modelValue.country" :inline="phone"
+              :current="country.code === modelValue.country" :hovered="!phone && hovered === country.code" :inline="phone"
               :format="(option, languageCode) => `${formatLanguage(option, languageCode)}, ${country.label}`"
               @mouseleave="leaveOptions" @focusin="optionsFocusIn" @focusout="optionsFocusOut"
               @pick="language => pickLanguage(language, country.code)" />
@@ -408,25 +409,28 @@ watchPostEffect(() => {
   list-style: none;
 }
 @container (min-width: 1280px) {
-  .lang-window__countries--grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-template-rows: repeat(12, minmax(var(--c3-ot-dimension-300), auto));
+  /* The full-screen overlay uses the free width instead of a fixed 4 × 12 card grid. */
+  .lang-window--bare & {
+    .lang-window__countries--grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: repeat(12, minmax(var(--c3-ot-dimension-300), auto));
+    }
+    .lang-window__countries--grid > li:nth-child(12n+1) { grid-column: 1; grid-row: 1; }
+    .lang-window__countries--grid > li:nth-child(12n+2) { grid-column: 1; grid-row: 2; }
+    .lang-window__countries--grid > li:nth-child(12n+3) { grid-column: 1; grid-row: 3; }
+    .lang-window__countries--grid > li:nth-child(12n+4) { grid-column: 1; grid-row: 4; }
+    .lang-window__countries--grid > li:nth-child(12n+5) { grid-column: 1; grid-row: 5; }
+    .lang-window__countries--grid > li:nth-child(12n+6) { grid-column: 1; grid-row: 6; }
+    .lang-window__countries--grid > li:nth-child(12n+7) { grid-column: 1; grid-row: 7; }
+    .lang-window__countries--grid > li:nth-child(12n+8) { grid-column: 1; grid-row: 8; }
+    .lang-window__countries--grid > li:nth-child(12n+9) { grid-column: 1; grid-row: 9; }
+    .lang-window__countries--grid > li:nth-child(12n+10) { grid-column: 1; grid-row: 10; }
+    .lang-window__countries--grid > li:nth-child(12n+11) { grid-column: 1; grid-row: 11; }
+    .lang-window__countries--grid > li:nth-child(12n+12) { grid-column: 1; grid-row: 12; }
+    .lang-window__countries--grid > li:nth-child(n+13) { grid-column: 2; }
+    .lang-window__countries--grid > li:nth-child(n+25) { grid-column: 3; }
+    .lang-window__countries--grid > li:nth-child(n+37) { grid-column: 4; }
   }
-  .lang-window__countries--grid > li:nth-child(12n+1) { grid-column: 1; grid-row: 1; }
-  .lang-window__countries--grid > li:nth-child(12n+2) { grid-column: 1; grid-row: 2; }
-  .lang-window__countries--grid > li:nth-child(12n+3) { grid-column: 1; grid-row: 3; }
-  .lang-window__countries--grid > li:nth-child(12n+4) { grid-column: 1; grid-row: 4; }
-  .lang-window__countries--grid > li:nth-child(12n+5) { grid-column: 1; grid-row: 5; }
-  .lang-window__countries--grid > li:nth-child(12n+6) { grid-column: 1; grid-row: 6; }
-  .lang-window__countries--grid > li:nth-child(12n+7) { grid-column: 1; grid-row: 7; }
-  .lang-window__countries--grid > li:nth-child(12n+8) { grid-column: 1; grid-row: 8; }
-  .lang-window__countries--grid > li:nth-child(12n+9) { grid-column: 1; grid-row: 9; }
-  .lang-window__countries--grid > li:nth-child(12n+10) { grid-column: 1; grid-row: 10; }
-  .lang-window__countries--grid > li:nth-child(12n+11) { grid-column: 1; grid-row: 11; }
-  .lang-window__countries--grid > li:nth-child(12n+12) { grid-column: 1; grid-row: 12; }
-  .lang-window__countries--grid > li:nth-child(n+13) { grid-column: 2; }
-  .lang-window__countries--grid > li:nth-child(n+25) { grid-column: 3; }
-  .lang-window__countries--grid > li:nth-child(n+37) { grid-column: 4; }
 }
 .lang-window__countries--mobile {
   display: flex;
@@ -579,6 +583,41 @@ watchPostEffect(() => {
   font-size: var(--c3-ot-typography-fontSize-size-scale-100);
   line-height: var(--c3-ot-typography-lineHeight-150);
   font-weight: var(--c3-ot-typography-fontWeight-400);
+}
+
+.lang-window--bare {
+  /* The overlay's header row: the title sits in the normal flow (in the same container as
+     the tabs and the grid), the close button is lifted to the dialog's top-right corner. */
+  /* The close button keeps 40 px from the dialog's right edge (the dialog adds 16 px of its
+     own padding, so 24 px here lands the glyph's outer edge on the 40 px line). */
+  .lang-window__desktop-header {
+    position: absolute;
+    inset-block-start: 8px;
+    inset-inline-end: 24px;
+    block-size: auto;
+    margin: 0;
+  }
+  .lang-window__desktop-header :deep(.c3-button) { margin-right: 0; }
+  .lang-window__title {
+    position: static;
+    inset: auto;
+    margin: 0;
+    pointer-events: auto;
+  }
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  /* A full-screen overlay, not a card: it fills the viewport instead of standing at its
+     own 1440 px cap in the middle of the page. Scoped to this variant. */
+  inline-size: 100vw;
+  max-inline-size: 100vw;
+  min-block-size: 100vh;
+  margin: 0;
+  padding: 16px;
+  box-sizing: border-box;
+}
+@media (min-height: 1px) {
+  .lang-window--bare { min-block-size: 100dvh; }
 }
 
 .lang-window--mobile {
