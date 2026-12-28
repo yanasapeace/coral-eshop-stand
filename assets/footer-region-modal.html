@@ -1153,6 +1153,26 @@ to the primary ink for the chosen one, like the rest of the C3 neutral UI. */}
 .region-options__choice.c3-chip--selected .c3-chip__label,
 .region-options__choice[aria-pressed="true"] .c3-chip__label{color:rgb(var(--c3-st-content-foreground-color-neutral-primary)) !important}
 .region-options__choice:hover,.region-options__choice.c3-chip--selected,.region-options__choice[aria-pressed="true"]{border-color:rgba(var(--c3-st-content-foreground-color-neutral-primary), .32) !important}</style>
+<style id="region-iframe-size">{/* The overlay is read in a frame. A frame body had no height and no width, so the widget
+   saw a 300 × 150 box: its own 375 px mobile layout overflowed it and got centred on the
+   long axis, and matchMedia reported phone width whatever the real viewport was. The frame
+   body now takes the frame's size. */}html,body{inline-size:100%;block-size:100%;margin:0;overflow:hidden}
+/* The shell's inline-size:100vw / justify-items:stretch only work if the dialog is a grid
+   item. It is not: without a flex/grid on .lang-window the dialog is a block that shrinks
+   to its content (300 px in a frame body), which squeezed the mobile rows and centred them.
+   The body centres itself in that grid, so the dialog is a flex ITEM instead. */
+.lang-window :where(.lang-window__body){justify-self:stretch !important;align-self:stretch !important;flex:1 1 auto;min-inline-size:0;max-inline-size:none !important}
+#app > .lang-window{align-self:stretch;justify-self:stretch;justify-items:normal}
+#app:has(> .lang-window){display:flex;flex-direction:column;align-items:stretch}
+#app > .lang-window{place-items:normal;inline-size:100% !important;max-inline-size:100% !important;margin:0 !important}
+.lang-window > .lang-window__body{display:flex !important;flex-direction:column;align-items:stretch}
+.lang-window{display:flex !important;flex-direction:column;justify-content:flex-start;align-items:stretch;place-items:normal}
+.lang-window > .lang-window__body{flex:1 1 auto;min-inline-size:0;min-block-size:0}
+@media (max-width: 767px){html,body{inline-size:auto;overflow:auto;overscroll-behavior:contain;overflow-x:hidden}}</style>
+<script>{/* A frame's own width is only its containing block, so the widget's (max-width: 767px) never
+   matched inside the page's full-screen frame and the phone got the card layout. The page
+   sets window.__regionViewport to a query on the real viewport before opening the frame;
+   stand-alone (no host) the widget keeps its own query. */}</script>
 
 <style id="footer-modal-host">html,body{margin:0;height:100%;background:transparent;overflow:hidden}
 /* Full-screen overlay: the widget is the whole surface, not a card sitting in the middle
@@ -1247,9 +1267,158 @@ every country row 16 px, which is why those three columns were staggered. */
 .lang-window--bare .lang-window__tabs[class] > *{padding-inline-start:0 !important}
 
 .lang-window .lang-window__body > *{inline-size:100% !important;max-inline-size:none !important;margin-inline:0 !important;align-self:stretch !important;flex:none 0 auto}
+/* Mobile: the page gutter (16 px) is the whole inset, so it moves from the inline padding
+   to the margins and the component's own 16 px row padding no longer doubles it. */
+@media (max-width: 767px){
+  /* Same weight as the bare shell's own padding (html,0,4,0), else its 120 px wins. */
+  .lang-window.lang-window--bare .lang-window__body{padding:0 0 48px !important;margin:0;gap:24px !important}
+  /* The mobile title is the header's own line: it starts on the gutter, not centred. */
+  .lang-window .lang-window__mobile-header{justify-content:flex-start;gap:0;padding:0 0 24px;box-sizing:border-box}
+  .lang-window .lang-window__mobile-header .c3-button{margin-inline-start:auto;margin-inline-end:0}
+  /* The close button is a frame-sized box with the glyph centred: a "revert" rule on the
+     strip zeroed its block padding, so the X was clipped by the header's top edge. */
+  .lang-window .lang-window__mobile-header .c3-button,
+  .lang-window .lang-window__mobile-header .c3-button .c3-icon,
+  .lang-window .lang-window__mobile-header .c3-button .c3-icon__icon{flex:none;overflow:visible;margin-block:auto}
+  .lang-window .lang-window__mobile-header .c3-button{inline-size:auto;min-inline-size:var(--sys-height,32px);block-size:var(--sys-height,32px);aspect-ratio:1;padding:0;border-radius:var(--c3-st-selectable-borderRadius-size-pill)}
+  .lang-window .lang-window__mobile-header .c3-button .c3-icon__icon{-webkit-mask-image:var(--c3-glyph-close) !important;mask-image:var(--c3-glyph-close) !important;-webkit-mask-size:20px 20px !important;mask-size:20px 20px !important;-webkit-mask-repeat:no-repeat !important;mask-repeat:no-repeat !important;-webkit-mask-position:center !important;mask-position:center !important;background-color:rgb(var(--c3-st-content-foreground-color-neutral-primary)) !important;inline-size:20px;block-size:20px}
+  /* The cards' rows take the full width: their frame is drawn by ::before at inset 0. */
+  .lang-window .lang-window__countries > li.c3-listItem.c3-listItem{padding-inline:0 !important}
+  /* The row is a C3 grid, and that grid has its own 8 px column gap: it sits between the
+     marker, the name and the chips and leaves a lane at both ends of the cell. */
+  .lang-window .lang-window__countries > li.c3-listItem,
+  .lang-window .lang-window__countries > li.c3-listItem.c3-listItem{display:flex !important;column-gap:0 !important;row-gap:0 !important;gap:0 !important}
+  .lang-window .lang-window__countries > li.c3-listItem > *{margin-inline:0 !important}
+  /* The pill is only as wide as its label (the fixed 72 px slot came from the card layout and
+     left two lanes inside the outline). The label itself carries no box of its own. */
+  .lang-window .lang-window__countries > li.c3-listItem .region-options__choices{flex:none;gap:4px !important;inline-size:auto}
+  .lang-window .lang-window__countries > li.c3-listItem .region-options__choice,
+  .lang-window .lang-window__countries > li.c3-listItem .region-options__choice[class]{inline-size:auto !important;min-inline-size:0 !important;flex:0 0 auto !important;block-size:28px;min-block-size:0;max-block-size:none;padding:0 16px !important;gap:0 !important;border-radius:var(--c3-st-selectable-borderRadius-size-pill);box-sizing:border-box;overflow:visible}
+  .lang-window .lang-window__countries > li.c3-listItem .region-options__choice .c3-chip__label,
+  .lang-window .lang-window__countries > li.c3-listItem .region-options__choice .c3-chip__label[class],
+  .lang-window .lang-window__countries > li.c3-listItem .region-options__choice .c3-chip__label.c3-text{inline-size:auto !important;flex:0 1 auto !important;min-inline-size:0;padding:0 !important;margin:0 !important;gap:0 !important;inset:auto !important;position:static !important;white-space:nowrap;display:inline-block;text-align:center}
+  /* The chip's label is its whole inner line: the pill keeps its outline, the text sits in
+     the middle and nothing (C3's own icon slot, the base label rule) adds a lane inside it. */
+  /* Selected country: the name, the chosen chip's label and that chip's outline are primary. */
+  .lang-window .lang-window__countries > li.c3-listItem[data-state='current'] > .c3-listItem__label,
+  .lang-window .lang-window__countries > li.c3-listItem.c3-listItem--selected > .c3-listItem__label{color:rgb(var(--c3-st-content-foreground-color-primary-primary)) !important;font-weight:var(--c3-ot-typography-fontWeight-500)}
+  .lang-window .lang-window__countries > li.c3-listItem[data-state='current'] .region-options__choice[aria-pressed='true'],
+  .lang-window .lang-window__countries > li.c3-listItem.c3-listItem--selected .region-options__choice[aria-pressed='true']{border-color:rgb(var(--c3-st-content-foreground-color-primary-primary)) !important}
+  .lang-window .lang-window__countries > li.c3-listItem[data-state='current'] .region-options__choice[aria-pressed='true'] .c3-chip__label,
+  .lang-window .lang-window__countries > li.c3-listItem.c3-listItem--selected .region-options__choice[aria-pressed='true'] .c3-chip__label{color:rgb(var(--c3-st-content-foreground-color-primary-primary)) !important}
+  /* The list stays a grid, but without its 24 px column gaps: a single column on the phone. */
+  .lang-window .lang-window__countries,
+  .lang-window .lang-window__countries.lang-window__countries--mobile{grid-template-columns:minmax(0,1fr) !important;grid-auto-columns:minmax(0,1fr) !important;column-gap:0 !important;row-gap:0 !important}
+  /* grid-template-rows stayed from the card (16 rows of 48 px) and pinned every cell to a
+     column of its own index; the phone list is one auto row per country. */
+  .lang-window .lang-window__countries,
+  .lang-window .lang-window__countries.lang-window__countries--mobile{grid-template-rows:none !important;grid-auto-rows:auto !important;grid-auto-flow:row !important;align-items:stretch !important;justify-items:stretch !important}
+  .lang-window .lang-window__countries > li.c3-listItem{grid-column:auto !important;grid-row:auto !important;justify-self:stretch !important;align-self:stretch !important}
+  /* The list itself carries the card's 16 px gutter: on the phone it spans the full width. */
+  .lang-window .lang-window__countries,
+  .lang-window .lang-window__countries.lang-window__countries--mobile{padding:0 !important;margin:0 !important}
+  /* The phone runs off the bottom of the screen: the widget is the scroller (the shell pins
+     it to 100dvh and hides the body's overflow), so a long country list scrolls inside it. */
+  html,body{overflow:hidden !important;overscroll-behavior:none}
+  .lang-window.lang-window--bare{block-size:100dvh !important;max-block-size:100dvh !important;min-block-size:100dvh !important;overflow-y:auto !important;overflow-x:hidden !important;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y}
+  .lang-window.lang-window--bare > .lang-window__body{flex:0 0 auto !important;min-block-size:0 !important;-webkit-box-flex:0}
+  /* The title line and the tabs are pinned to the top of the dialog (a fixed header of the
+     whole overlay); the title keeps its 24 px inside the pinned block, so the rows pass
+     underneath a solid white band instead of showing through a transparent gap. */
+  .lang-window.lang-window--bare > .lang-window__body{display:flex;flex-direction:column}
+  .lang-window.lang-window--bare > .lang-window__body > .lang-window__mobile-header{order:0;flex:none;position:fixed;inset-block-start:0;inset-inline:0;z-index:5;block-size:64px;padding:8px 16px 0 !important;background:#fff !important;background-image:none !important}
+  .lang-window.lang-window--bare > .lang-window__body > .lang-window__tabs{order:1;flex:none;position:fixed;inset-block-start:56px;inset-inline:0;z-index:5;padding:12px 16px 0 !important;background:#fff !important;background-image:none !important}
+  .lang-window.lang-window--bare > .lang-window__body > .lang-window__countries{order:2;margin-block-start:calc(56px + 68px) !important;padding-block-end:24px}
+  /* A 16 px lane either side of the line the name starts on: left of the name, right of the chips. */
+  .lang-window .lang-window__countries > li.c3-listItem::before{inset-inline:calc(var(--c3-st-global-distance-space-inset-2xl) * -1) !important}
+  .lang-window .lang-window__countries > li.c3-listItem[data-state='current']::before,
+  .lang-window .lang-window__countries > li.c3-listItem[data-state='hover']::before{inset-inline-start:calc(var(--c3-st-global-distance-space-inset-2xl) * -1) !important}
+  /* The chips already sit in that lane; 36 px centers them in the 56 px row. */
+  .lang-window .lang-window__countries > li.c3-listItem > .region-options{margin-inline-end:0 !important}
+  .lang-window .lang-window__countries > li.c3-listItem .c3-listItem__suffix{inset-inline-end:2px !important}
+  /* The first tab starts on the same line as the country names. */
+  .lang-window .lang-window__tabs .c3-tabItem:first-child{padding-inline-start:0 !important}
+  .lang-window .lang-window__tabs .c3-tabItem--selected::before{inset-inline-start:0 !important}
+  /* The tab strip is a horizontal scroller: a tab that is half outside must widen nothing
+     but the strip itself, and the strip must start on the text, not on its own padding. */
+  /* The popup is the widget's own panel: it takes the column's width like the rest of the body. */
+  .lang-window > .lang-window__body > *{inline-size:auto !important}
+  .lang-window .lang-window__tabs,.lang-window .lang-window__tabs>.c3-horizontalScroll{overflow-x:auto;overflow-y:hidden;max-inline-size:100%}
+  .lang-window .lang-window__tabs .c3-tabsNavigation__list{scroll-padding-inline-start:0}
+  /* 20 px more between the tabs: the strip's gap plus 20 (the item margins are 0 here). */
+  .lang-window > .lang-window__body > .lang-window__tabs[role='tablist']{gap:calc(var(--c3-st-global-distance-space-inline-xl) + 12px) !important}
+  .lang-window > .lang-window__body > .lang-window__tabs .c3-tabsNavigation__list{column-gap:calc(var(--c3-st-global-distance-space-inline-xl) + 12px) !important}
+  /* The tab strip is a horizontal scroller: it must not widen the page, and it scrolls to
+     the text (its own padding would otherwise park the first tab half off the left edge). */
+  .lang-window .lang-window__countries > li.c3-listItem .c3-listItem__label{flex:1 1 0;min-inline-size:0;padding-inline-end:0;margin-inline-end:0 !important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* A long country name ellipsizes instead of pushing its language chip out of the row. */
+  .lang-window .lang-window__countries > li.c3-listItem .c3-listItem__suffix{width:max-content;flex:0 0 auto}
+  /* The chosen country keeps its heavier name and nothing else: no frame, no ring, no halo
+     on the cell or on the row's own focus layer, and the cell itself has no padding. */
+  .lang-window .lang-window__countries > li.c3-listItem,
+  .lang-window .lang-window__countries > li.c3-listItem.c3-listItem{padding:0 !important;margin:0 !important;border:0 !important;box-shadow:none !important;border-radius:0}
+  .lang-window .lang-window__countries > li.c3-listItem::after{content:none !important;border:0 !important;box-shadow:none !important;display:none !important}
+  /* The cell's own ::before draws the row divider (a hint line in the usual neutral). It is
+     the box the card uses for the selected frame, reused here as the separator. */
+  .lang-window .lang-window__countries > li.c3-listItem::before,
+  .lang-window .lang-window__countries > li.c3-listItem[data-state]::before{content:"" !important;display:block !important;position:absolute !important;inset:auto 0 0 0 !important;block-size:1px !important;border:0 !important;border-top:1px solid rgb(var(--c3-st-content-border-color-neutral-onsubtle)) !important;box-sizing:border-box;pointer-events:none;background:none !important;box-shadow:none !important}
+  /* The list's last cell closes the list: no dangling line under it. */
+  .lang-window .lang-window__countries > li.c3-listItem:last-child::before{content:none !important;display:none !important}
+  .lang-window .lang-window__countries > li.c3-listItem:focus-visible{outline:none}
+  .lang-window .lang-window__countries > li.c3-listItem .c3-listItem__context{padding:0 !important}
+  .lang-window .lang-window__countries > li.c3-listItem .c3-listItem__label{margin:0 !important;padding:0 !important}
+  .lang-window .lang-window__countries > li.c3-listItem .c3-listItem__suffix{margin:0 !important;padding:0 !important}
+  .lang-window .lang-window__countries > li.c3-listItem > .region-options{margin:0 !important;padding:0 0 0 16px !important}
+  /* C3 keeps a 16 px slot at each end of the cell (the prefix is display:none and still
+     takes its box); on the phone the name starts on the edge and the chips end on it. */
+  .lang-window .lang-window__countries > li.c3-listItem .c3-listItem__prefix,
+  .lang-window .lang-window__countries > li.c3-listItem .c3-listItem__prefix[class]{display:none !important;inline-size:0 !important;min-inline-size:0 !important;padding:0 !important;margin:0 !important}
+  .lang-window .lang-window__countries > li.c3-listItem .c3-listItem__context{column-gap:0 !important;row-gap:0 !important}
+  /* C3 pads the label's own line with its 16 px slot on both ends; on the phone the name
+     and the chips are the edges. */
+  .lang-window .lang-window__countries > li.c3-listItem,
+  .lang-window .lang-window__countries > li.c3-listItem *{padding-block:0 !important}
+  .lang-window .lang-window__countries > li.c3-listItem > .c3-listItem__label,
+  .lang-window .lang-window__countries > li.c3-listItem > .c3-listItem__label[class]{margin:0 !important;padding:0 !important;inset:auto !important}
+}
 .lang-window .lang-window__tabs,.lang-window .lang-window__tabs>.c3-horizontalScroll{inline-size:100% !important;max-inline-size:none !important;margin-inline:0 !important;padding-inline:0 !important}
 .lang-window .lang-window__countries{inline-size:100% !important;max-inline-size:none !important;margin:0 !important}
 :root{--page-pad:100px}</style></head>
+<script data-region-mobile-options>{/* On a phone a country's languages are revealed by the row itself: the component
+   renders them on every row and its only mobile rule is "inline", so all rows showed
+   their chips at once. Here the row opens its chips on tap; the chosen country's row is
+   the one that stays open, and the first chip is what the user then picks. */}
+(()=>{
+  const PHONE='(max-width: 767px)';
+  const phone=()=>matchMedia(PHONE).matches;
+  let openRow=null;
+  function sync(){
+    const list=document.querySelector('.lang-window');
+    if(!list) return;
+    list.querySelectorAll('.lang-window__countries > li.c3-listItem').forEach(row=>{
+      const options=row.querySelector(':scope > .region-options');
+      if(!options) return;
+      const shown=!phone() || row===openRow || row.getAttribute('data-state')==='current';
+      options.hidden=!shown;
+      if(!phone()) options.style.removeProperty('display');
+      else options.style.setProperty('display', shown?'inline-flex':'none','important');
+      row.setAttribute('data-options-open', shown?'true':'false');
+    });
+  }
+  document.addEventListener('click',event=>{
+    const chip=event.target.closest?.('.region-options__choice');
+    if(chip) return; /* the chip is the pick, the row must stay as it is */
+    const row=event.target.closest?.('.lang-window__countries > li.c3-listItem');
+    if(!row || !phone()) return;
+    /* One row at a time: tapping another country closes the previous one. */
+    openRow = openRow===row ? null : row;
+    sync();
+  });
+  addEventListener('resize',sync);
+  addEventListener('load',()=>{const app=document.getElementById('app');if(app)new MutationObserver(sync).observe(app,{childList:true,subtree:true});sync();});
+})();
+</script>
+<!-- No offset script: the pinned header is a plain fixed block, its height lives in CSS. -->
 <body><div id="app"></div><script type="module">var __defProp = Object.defineProperty;
 var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
@@ -16027,6 +16196,28 @@ const DEMO_REGIONS = [
     "label": "Европа",
     "countries": [
       {
+        "code": "ufii",
+        "label": "United Federation of Independent Islands",
+        "href": "https://global.coral.club/",
+        "translations": [
+          {
+            "value": "en",
+            "short": "Eng",
+            "label": "English"
+          },
+          {
+            "value": "ru",
+            "short": "Рус",
+            "label": "Русский"
+          },
+          {
+            "value": "it",
+            "short": "Ita",
+            "label": "Italiano"
+          }
+        ]
+      },
+      {
         "code": "global-delivery",
         "label": "Global delivery",
         "href": "https://global.coral.club/",
@@ -17357,7 +17548,13 @@ const _sfc_main = {
     const emit2 = __emit;
     const dialog = /* @__PURE__ */ ref(null);
     let tabsListElement;
-    const region = /* @__PURE__ */ ref(props.initialRegion);
+    /* The dialog opens where the user already is: the region that holds the current
+       country (global delivery first, the same order resolveOption uses), and only then
+       the initial region. */
+    const region = /* @__PURE__ */ ref((() => {
+      const ordered = [...props.regions.filter((r4) => r4.id === "global-delivery"), ...props.regions.filter((r4) => r4.id !== "global-delivery")];
+      return ordered.find((r4) => r4.countries.some((item) => item.code === props.modelValue.country))?.id ?? props.initialRegion;
+    })());
     const current = computed(() => resolveOption({ regions: props.regions, ...props.modelValue }));
     const activeRegion = computed(() => {
       var _a3;
@@ -17375,7 +17572,10 @@ const _sfc_main = {
     };
     onMounted(() => {
       if (props.presentation !== "auto") return;
-      viewport = window.matchMedia("(max-width: 767px)");
+      /* This widget is read inside the page's full-screen frame, which itself is the phone
+         breakpoint, so the frame measures as 768 and the card layout comes back. The frame
+         overrides the query with the window's own width. */
+      viewport = window.__regionViewport || window.matchMedia("(max-width: 767px)");
       onViewportChange(viewport);
       viewport.addEventListener("change", onViewportChange);
     });
@@ -17534,6 +17734,21 @@ const _sfc_main = {
       if (tabScrollPending.value) {
         (_d2 = (_c2 = dialog.value) == null ? void 0 : _c2.querySelector(".lang-window__tabs .c3-horizontalScroll")) == null ? void 0 : _d2.scrollTo({ left: 0 });
         tabScrollPending.value = false;
+      }
+      /* Opening shows where you are: the active tab (the strip can be wider than the
+         phone) and, on the phone, the current country's row (the list is long). */
+      if (props.open && dialog.value) {
+        const scroll = (container, target) => {
+          if (!container || !target) return;
+          const c = container.getBoundingClientRect();
+          const t = target.getBoundingClientRect();
+          const box = container === dialog.value;
+          if (box ? t.top < c.top || t.bottom > c.bottom : t.left < c.left + 8 || t.right > c.right - 8) {
+            target.scrollIntoView({ block: box ? "center" : "nearest", inline: box ? "nearest" : "center" });
+          }
+        };
+        scroll(dialog.value.querySelector(".lang-window__tabs .c3-horizontalScroll"), dialog.value.querySelector('.lang-window__tabs [role="tab"][aria-selected="true"]'));
+        if (phone.value) scroll(dialog.value, dialog.value.querySelector('.lang-window__countries > li[data-state="current"]'));
       }
     });
     return (_ctx, _cache) => {
@@ -17852,6 +18067,11 @@ const regionCopy = {
     }
   },
   "countries": {
+    "country/ufii": {
+      "en": "United Federation of Independent Islands",
+      "ru": "United Federation of Independent Islands",
+      "de": "United Federation of Independent Islands"
+    },
     "country/dz": {
       "en": "Algeria",
       "ru": "Алжир",

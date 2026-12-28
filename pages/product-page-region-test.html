@@ -580,6 +580,12 @@ body.is-region-modal { overflow: hidden; }
     /* The widget keeps its own state: once closed it stays closed inside the frame, so
        every open mounts a fresh instance. Re-setting the same URL would be a no-op. */
     frame.setAttribute('src', MODAL_DOC + '?t=' + Date.now());
+    /* The frame is as wide as the page, so inside it the widget's own (max-width: 767px)
+       would always match and a phone would get the desktop card. The widget asks for its
+       phone layout through this query on the real viewport; it is set before the frame loads. */
+    try {
+      frame.contentWindow.__regionViewport = frame.contentWindow.matchMedia('(max-width: 767px)');
+    } catch (error) { /* about:blank cross-document write refused — the widget falls back */ }
     clearTimeout(closeTimer);
     modal.hidden = false;
     /* The layer is shown closed, laid out, and flipped on the next frame — the frame fades
