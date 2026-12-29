@@ -292,7 +292,7 @@ img{max-width:100%;display:block}
    its box and let the page own both — the component's internals (grid, gaps, hover)
    stay untouched. `--pad-x` is what .sec computes its side padding from; `--pad-y`
    its vertical. */
-.mp-section .sec{--pad-x:0px;--pad-y:0px;background:none}
+.mp-section .sec{--pad-x:0px;--pad-y:var(--pad-y,8px);background:none}
 /* Section arrows (outside the strip, 16px gap, centred on the preview, hit band over
    the whole section + gutters) live in assets/section-component.css + .js. */
 
@@ -335,19 +335,76 @@ body > span.c3-chip:empty,body > span:has(> .c3-chip) > .c3-chip{display:none}
 .mp-top a{color:#004c50}
 .mp-top .mp-top__sp{margin-left:auto}
 
-/* The product sections share these cards, including the carousel's cloned nodes. */
-.sec[data-slider="false"] .sec-items:has(> .sec-col > .li){--grid-gap:var(--c3-st-global-distance-space-inline-xl);margin:0;padding:0;gap:var(--grid-gap);overflow:visible}
-.sec[data-slider="false"] .sec-items:has(> .sec-col > .li) > .sec-col{--span:1 !important;min-width:0;flex:auto;padding:0;width:auto}
-.sec[data-slider="false"] .sec-items > .sec-col > .li{width:100%}
+/* ---------- Product rows ----------
+   The product rows are the catalog page's cards, not the stand's slider preset: the same
+   static GRID, the same box the catalog gives its cells (the padding that sits outside the
+   card in the mockup), and the same spacing. The catalog page owns the card row; this page
+   copies that block for its own rows so `sec-col` keeps its inset instead of being flattened
+   into a gap. The phone step is the catalog's: the row scrolls sideways with the cards at
+   their column width, and the section keeps a block inset (that is what the catalog leaves
+   so the title and the row have equal air above and below). */
+.mp-section{
+  --pad-x:0px;
+  --pad-y:8px;   /* equal air above the row and below it, as the catalog section has */
+  --col-py:var(--pad-y);
+  --col-inset:calc(var(--page-pad) - var(--col-px, 0px));
+  --col-gap:max(var(--c3-st-global-distance-space-inline-md), calc(2 * var(--col-px, 0px)));
+}
+.mp-section .sec{--pad-x:0px;--pad-y:var(--pad-y);background:none;overflow:visible}
+@container sec (min-width:704px){ .mp-section .sec{--pad-y:16px} }
+/* Keep the Section's title on the same line as the cards. */
+.mp-section .sec .c3-header__label{padding-inline-start:0}
+/* The strip bleeds to the page edges and gives the cards their gutter back. */
+.mp-section .sec-items{
+  margin-inline:calc(-1 * var(--page-pad));
+  padding-inline:calc(var(--page-pad) - var(--col-px, 0px));
+  scroll-padding-inline:calc(var(--page-pad) - var(--col-px, 0px));
+}
+/* Static product rows are a grid, not a slider: at most four cards across, each as wide as
+   the slider would draw it. On the phone the row keeps its sideways scroll (the catalog's
+   own behaviour) and the cards are never smaller than the designed column. */
+.mp-section .sec[data-slider="false"] .sec-items.is-static-grid{
+  --grid-min:var(--col-w);
+  display:grid;
+  grid-auto-flow:column;
+  grid-template-columns:none;
+  grid-auto-columns:min(100%,max(var(--col-w,148px),calc((100% - (var(--grid-cols,4) - 1) * var(--col-gap,12px)) / var(--grid-cols,4))));
+  gap:var(--col-gap,12px);
+  margin-inline:calc(-1 * var(--page-pad));
+  padding-inline:calc(var(--page-pad) - var(--col-px, 0px));
+  scroll-padding-inline:calc(var(--page-pad) - var(--col-px, 0px));
+  overflow-x:auto;
+  align-items:start;
+}
+/* Desktop keeps the four-per-row grid the stand draws; the card inset is the column's. */
+@container sec (min-width:704px){
+  .mp-section .sec[data-slider="false"] .sec-items.is-static-grid{
+    grid-template-columns:repeat(auto-fill,minmax(max(var(--col-w),calc((100% - 3 * var(--col-gap)) / 4)),1fr));
+    grid-auto-flow:row;
+    padding-inline:0;
+    scroll-padding-inline:0;
+  }
+}
+/* The cards are spaced by the grid's gap alone (the catalog's rule); the column's inset is
+   the card's own air around it, never a second gap. `max(…, 2 * --col-px)` doubled it and
+   the extra was not a padding, so the cards looked flush. */
+.mp-section .sec[data-slider="false"] .sec-items.is-static-grid,
+.mp-section .sec[data-slider="false"] .sec-items:has(> .sec-col > .li){gap:var(--col-gap,12px)}
+/* The stand zeroes the column's inline padding inside a static grid (`.sec[data-slider="false"] .sec-items.is-static-grid > .sec-col{padding-inline:0}`,
+   specificity 0,5,0). This page puts it back with the same weight, so the cards keep the
+   outside inset the mockup draws — 6 px a side on the phone, 8 px from 704 and up. */
+.mp-section .sec[data-slider="false"] .sec-items.is-static-grid > .sec-col,
+.mp-section .sec[data-slider="false"] .sec-items > .sec-col{--span:1 !important;min-width:0;flex:auto;width:auto;padding:var(--col-py,8px) var(--col-px,0px)}
+@container sec (min-width:704px){.mp-section .sec[data-slider="false"] .sec-items.is-static-grid > .sec-col,
+.mp-section .sec[data-slider="false"] .sec-items > .sec-col{--col-px:8px}}
+.mp-section .sec[data-slider="false"] .sec-items > .sec-col > .li{width:100%}
 @container sec (max-width:1023px){
-  .sec[data-slider="false"] .li--auto{--li-ph:229px;--li-ih:160px;--li-iw:140px;--li-ib:22px}
+  .mp-section .sec[data-slider="false"] .li--auto{--li-ph:229px;--li-ih:160px;--li-iw:140px;--li-ib:22px}
 }
 @container sec (max-width:767px){
-  .sec[data-slider="false"] .li--auto{--li-ph:180px;--li-ih:152px;--li-iw:100%;--li-ib:8px}
-  .sec[data-slider="false"] .li--auto .li__preview{height:auto!important;aspect-ratio:140 / 180}
+  .mp-section .sec[data-slider="false"] .li--auto{--li-ph:180px;--li-ih:152px;--li-iw:100%;--li-ib:8px}
+  .mp-section .sec[data-slider="false"] .li--auto .li__preview{height:auto!important;aspect-ratio:140 / 180}
 }
-@container sec (min-width:704px){.sec[data-slider="false"] .sec-items:has(> .sec-col > .li){--grid-gap:var(--c3-st-global-distance-space-inline-2xl)}}
-@container sec (min-width:1120px){.sec[data-slider="false"] .sec-items:has(> .sec-col > .li){--grid-gap:var(--c3-st-global-distance-space-inline-4xl)}}
 .li__old,.li__qty{display:none}
 </style>
 </head>
@@ -763,7 +820,10 @@ body.is-region-modal { overflow: hidden; }
       groups: source ? groups : p.groups.map(g => g.map(fromSource)),
       stretch: p.stretch,
       extra: source ? [] : (over.extra !== undefined ? over.extra : p.extra).map(fromSource),
-      showTitle: title != null, slider: false, arrows: false, cols: 4,
+      /* No `cols` here: the catalog's rows carry none, and `data-cols` makes the Section
+         block pin its own gap and card padding over the page's — the cards settled flush.
+         The static grid still draws its four tracks. */
+      showTitle: title != null, slider: false, arrows: false, cols: 0,
       groupOn: source ? groups.map(() => true) : [true, true],
       colOn: source ? groups.map(g => g.map(() => true)) : [[true, true, true, true], [true, true, true, true]],
       ...over
@@ -847,8 +907,8 @@ body.is-region-modal { overflow: hidden; }
   });
   /* Standard products Section carousel placed directly after the CTA button. */
   place('ppAfterAction', 'products', { title: 'Similar products', showTitle: true, slider: true, arrows: true, link: allProductsLabel, ...realer({ source: 'digestion' }) });
-  place('ppAfterBestsellers', 'products', { title: 'Hot this summer', showTitle: true, slider: false, arrows: false, cols: 4, link: allProductsLabel, ...realer({ source: 'energy' }) });
-  place('ppAfterBestsellersMore', 'products', { showTitle: false, slider: false, arrows: false, cols: 4, ...realer({ source: 'digestion' }) });
+  place('ppAfterBestsellers', 'products', { title: 'Hot this summer', showTitle: true, slider: false, arrows: false, link: allProductsLabel, ...realer({ source: 'energy' }) });
+  place('ppAfterBestsellersMore', 'products', { showTitle: false, slider: false, arrows: false, ...realer({ source: 'digestion' }) });
   /* Keep the Section's controls and order, but replace its demo offers with real ones. */
   function useSiteCards(sec, offers) {
     const strip = sec?.querySelector('.sec-items');

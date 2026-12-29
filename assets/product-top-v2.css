@@ -46,8 +46,15 @@
 
 /* ---------- Product title / mobile first row ---------- */
 .ptop__titleblock{display:flex;flex-direction:column;gap:16px;align-items:flex-start;min-width:0}
-.ptop__top-actions{display:flex;align-items:center;gap:24px}
-.ptop__top-actions .pt__link{padding:0}
+.ptop__top-actions{display:flex;align-items:center;gap:24px;padding-block:8px}
+.ptop__top-actions .pt__link{gap:4px;width:auto;height:20px;min-height:20px;flex:none;padding:0;
+  font-size:var(--c3-ot-typography-fontSize-size-scale-87);
+  font-weight:var(--c3-ot-typography-fontWeight-500);
+  line-height:var(--c3-ot-typography-lineHeight-100);
+  color:rgb(var(--c3-st-content-foreground-color-neutral-primary) / 80%)}
+.ptop__top-actions .pt__link .c3-icon{width:20px;height:20px;flex:none}
+.ptop__top-actions .pt__link .c3-icon__icon{width:20px;height:20px}
+.ptop__top-actions .pt__link:first-child .c3-icon__icon{background:#f2779f;--sys-color:#f2779f}
 .ptop__cat{display:block;color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
 .ptop .ptop__title{margin:0;max-width:100%;color:rgb(var(--c3-st-content-foreground-color-neutral-primary));
   font-size:var(--c3-ot-typography-fontSize-size-scale-150);
@@ -118,6 +125,7 @@
 /* ---------- Desktop / tablet: two columns ---------- */
 /* The columns travel together; only the shorter one follows the header. */
 @container ptop (min-width:1024px){
+  .ptop__gallery{order:-1}
   .ptop{--ptop-sticky-top:var(--ptop-head-h, 65px)}
   .ptop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:0;align-items:stretch}
   /* The gallery wrapper spans the full height of the right-hand column and is the
@@ -215,6 +223,51 @@
   .ptop__buy .pm-block__bottom{padding:0}
 }
 @container ptop (max-width:767px){
+  .ptop{display:flex;flex-direction:column}
+  .ptop__main{display:contents}
+  .ptop__header{display:contents}
+  .ptop__crumbs{order:0}
+  .ptop__gallery{order:1}
+  .ptop__titleblock{order:2;padding:8px 16px;gap:16px;align-items:stretch;margin-top:8px}
+  .ptop__titleblock > .ptop__top-actions{width:100%;padding-block:8px}
+  .ptop__titleblock > .ptop__cat{display:none}
+  .ptop .ptop__title{
+    width:100%;
+    color:rgb(var(--c3-ot-light-semantic-color-slate-700));
+    overflow-wrap:normal;
+  }
+  .ptop__sku-mobile{color:rgb(var(--c3-st-content-foreground-color-neutral-secondary))}
+  .ptop__sku-mobile .pt__sku-copy{display:none}
+  .ptop__params,.ptop__price,.ptop__buy,.ptop__intro,.ptop__rating,.ptop__info{
+    order:3;
+    margin-inline:16px;
+    margin-top:16px;
+  }
+  /* Only the breadcrumb rail runs to the screen edge; the two action links
+     are an ordinary 24px-spaced row inside the page gutter in the mock. */
+  .ptop__main > .ptop__crumbs{
+    margin-inline:0;
+    padding-inline:16px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    overscroll-behavior-x:contain;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  .ptop__main > .ptop__crumbs::-webkit-scrollbar{display:none}
+  /* The phone trail is one line, clipped at the right edge and swiped sideways;
+     desktop and tablet keep the component's wrapping trail above. */
+  .ptop__crumbs{
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  .ptop__crumbs::-webkit-scrollbar{display:none}
+  .ptop__crumbs .c3-breadcrumbs{flex-wrap:nowrap;width:max-content;max-width:none}
+  .ptop__crumbs .c3-breadcrumbItem,
+  .ptop__crumbs .c3-breadcrumbItem--readonly{flex:0 0 auto;max-width:none}
+  .ptop__crumbs .c3-breadcrumbItem__label{white-space:nowrap;overflow-wrap:normal}
   /* The tabs stay on the phone as in the 375 mockup: rating, disclaimer, then
      How to use and Manufacturing details, both opening the bottom sheet. */
   .ptop__tabs{display:block}

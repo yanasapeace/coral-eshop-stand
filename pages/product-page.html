@@ -34,6 +34,9 @@
      the card sticks on and the viewport-fitted height of its photo. -->
 <link rel="stylesheet" href="../assets/product-description.css?v=sticky-top">
 <link rel="stylesheet" href="../assets/product-description-mount.css?v=10">
+<!-- Device=Mobile composition (11793:117231) — its own renderer and stylesheet, scoped
+     to `.pdm`; the desktop block above stays exactly as it was. -->
+<link rel="stylesheet" href="../assets/product-description-mobile.css?v=38">
 <link rel="stylesheet" href="../assets/product-components.css?v=pd-gutter">
 <link rel="stylesheet" href="../assets/product-top-v2.css?v=crumbs">
 <link rel="stylesheet" href="../assets/faq-items.css?v=divider">
@@ -308,8 +311,11 @@ img{max-width:100%;display:block}
    section rhythm step below, which would otherwise give 40/32/24). */
 .mp-sec.pp--top + .mp-sec{margin-top:128px}
 /* 128 px after Product Description, before Certificates (and therefore before the
-   section that follows Certificates, which touches it). */
-.mp-sec.pp--desc + .mp-sec{margin-top:128px}
+   section that follows Certificates, which touches it). Below 960 the Product
+   Description is the mobile block (`.pdm-mount`): same gap, so Certificates lands in
+   the same place on every width. */
+.mp-sec.pp--desc + .mp-sec,
+.pdm-mount + .mp-sec{margin-top:128px}
 
 /* ---------- Footer slot ---------- */
 .mp-foot{position:relative;margin-top:64px;background:#f7f9fa}
@@ -335,6 +341,25 @@ img{max-width:100%;display:block}
 }
 @container sec (min-width:704px){.sec[data-slider="false"] .sec-items:has(> .sec-col > .li){--grid-gap:var(--c3-st-global-distance-space-inline-2xl)}}
 @container sec (min-width:1120px){.sec[data-slider="false"] .sec-items:has(> .sec-col > .li){--grid-gap:var(--c3-st-global-distance-space-inline-4xl)}}
+/* The phone step of the same row: two cards across, no sideways scroll — the catalog
+   page's static-grid idea at the phone width. Product rows only (never the one-Col
+   certificate). */
+@media (width<=767px){
+  /* The page's rule above wraps the pair into a row that cannot fit: both cards in one
+     track. Two columns, no margin, no overflow of its own — the strip keeps the page's
+     edge-to-edge box. */
+  .sec[data-slider="false"] .sec-items:has(> .sec-col > .li){
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  /* Static product rows: the component starts them with a sideways flow; the phone
+     wants rows. One column per card, made wide by the page's own gap. */
+  .sec[data-slider="false"] .sec-items.is-static-grid{
+    grid-auto-flow:row!important;
+    grid-template-columns:none!important;
+    grid-auto-columns:auto!important;
+    align-items:start;
+  }
+}
 .li__old,.li__qty{display:none}
 </style>
 </head>
@@ -399,7 +424,7 @@ img{max-width:100%;display:block}
        The page gutter (.mp-sec) carries the Certificate's own horizontal inset.
        ============================================================ -->
   <section class="mp-sec pp pp--certificates">
-    <div class="sec-host mp-section" id="ppCertificates"></div>
+    <div class="sec-host mp-section certificates-host" id="ppCertificates"></div>
   </section>
 
   <!-- Related products: the stand's own Section and ListingItem; this page clips the picture to the component's preview frame. -->
@@ -581,6 +606,7 @@ body.is-region-modal { overflow: hidden; }
      on the stand are the same code. -->
 <script src="../assets/product-components.js"></script>
 <script src="../assets/product-description.js?v=icons"></script>
+<script src="../assets/product-description-mobile.js?v=6"></script>
 <script src="../assets/product-top-v2.js?v=plus"></script>
 <script>
 </script>
@@ -1011,8 +1037,7 @@ body.is-region-modal { overflow: hidden; }
      insets are the shared page gutter set by .mp-sec; the block adapts its inner
      layout to the platform: card first full width on mobile / tablet, two
      columns from 1024. */
-  try {
-    document.getElementById('ppDescription').innerHTML = ProductDescription.render({data: { paragraphs: [
+  const PD_DESKTOP_DATA = { paragraphs: [
       {"title":"Why you will love Collagen Promarine Tripeptides","size":"xl","body":"lg","text":"Powered by MaxiCollagen™ Tripeptides – one of the most advanced forms of collagen, combined with hyaluronic acid, hibiscus, white currant extract, and essential vitamins. Scientifically developed for maximum absorption and effectiveness."},
       {"title":"What it gives you","size":"xl","kind":"bullet","list":["You want radiant, well-hydrated skin that feels plump and youthful","You’re looking for stronger nails and shinier hair without extra effort","You value quick absorption and visible results with advanced tripeptides","You prefer a clean formula: natural flavors, lactose-free, non-GMO, pescatarian-friendly","Your beauty routine on the go"]},
       {"header":false,"size":"xl","list":[
@@ -1036,9 +1061,44 @@ body.is-region-modal { overflow: hidden; }
       alt: 'Woman with dewy skin surrounded by lush foliage in a rainforest',
       title: 'Clean & Conscious Beauty',
       items: ['Naturally flavored & sweetened', 'Suitable for pescatarians', 'Non-GMO']
-    } }
-    });
+    } };
+  try {
+    document.getElementById('ppDescription').innerHTML = ProductDescription.render({ data: PD_DESKTOP_DATA });
   } catch (e) { console.error('Product Description:', e); }
+
+  /* ---------- 6a. Product Description · Device=Mobile ----------
+     The same copy rendered by product-description-mobile.js, its own component: a
+     full-bleed Product Features banner above Paragraph blocks, exactly as the RFD
+     instance 11793:117231 is built. It is a separate module and a separate stylesheet
+     scoped to `.pdm`, so the desktop block above is produced and styled by its own code
+     and nothing here can reach it. The page owns the section's gutter: the banner needs
+     it at zero, so the section drops it and the copy restores it. */
+  const PD_MOBILE_DATA = {
+    paragraphs: PD_DESKTOP_DATA.paragraphs,
+    features: {
+      ...PD_DESKTOP_DATA.features,
+      mobile: {
+        src: '../assets/product-top/product-features-mobile-1125.webp',
+        alt: 'Woman drinking a green smoothie on a sunny balcony',
+        sources: [
+          { type: 'image/avif', srcset: '../assets/product-top/product-features-mobile-750.avif 750w, ../assets/product-top/product-features-mobile-1125.avif 1125w' },
+          { type: 'image/webp', srcset: '../assets/product-top/product-features-mobile-750.webp 750w, ../assets/product-top/product-features-mobile-1125.webp 1125w' }
+        ]
+      }
+    }
+  };
+  try {
+    const descSection = document.getElementById('ppDescription').closest('.pp--desc');
+    const mount = document.createElement('div');
+    mount.className = 'pdm-mount';
+    mount.innerHTML = ProductDescriptionMobile.render({ data: PD_MOBILE_DATA });
+    descSection.after(mount);
+    /* Below 960 px the sidebar hides the desktop block and the mobile one takes over;
+       from 960 up the desktop block is the only thing on the page, exactly as before. */
+    const syncDescription = () => { document.body.classList.toggle('is-pdm', window.innerWidth <= 959); };
+    syncDescription();
+    window.addEventListener('resize', syncDescription);
+  } catch (e) { console.error('Product Description · mobile:', e); }
   /* ---------- Behaviour ----------
      Bind once for the whole page: chips, previews, "See more", the collapsible
      rows, "Show all", the counter and the price radio group are all driven by

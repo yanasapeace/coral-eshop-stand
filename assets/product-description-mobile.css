@@ -1,0 +1,424 @@
+/* Product Description · Device=Mobile — RFD Product Page ES 2.0, 11793:117231.
+ *
+ * This is a SEPARATE render (`ProductDescription.renderMobile()`), not a variant of the
+ * desktop block. It exists so the desktop block keeps its own file, its own markup and
+ * its own cascade: nothing here mentions `.pd`, `.pd__card` or any desktop class, so the
+ * desktop composition cannot be reached from this stylesheet at all.
+ *
+ * Figma: Product Features is a 375×480 banner (0.781:1) running edge to edge with the
+ * screen, one linear overlay over the photo — black 40% at the top to black 100% at the
+ * bottom (the mock's own fill) — and the copy on it: 24/16 padding, heading/xs title,
+ * 16px stand-off, List Item rows 32px icon + 16px gap, body/lg 18/28, 8px row padding.
+ * Under it the copy comes from Paragraph instances, Device=Mobile: Paragraph Title
+ * 24/32 600 over 12/16 with a 16px stand-off, Paragraph Text 16/24 over 0/16,
+ * Paragraph List 8/16 with 4px rows, bullets 14/20 behind a 6px carmine dot on the cap
+ * line, drawn-icon rows 14/20; paragraphs 8px apart.
+ *
+ * Margins: the banner has none. The page removes its own gutter for this section
+ * (`.mp-sec.pp--desc`), the banner starts at x=0 and is as wide as the screen; the text
+ * under it carries the page gutter itself.
+ */
+
+/* ---------- Product Features · Mobile: banner ---------- */
+
+/* The block is one column: banner, then copy. */
+.pdm {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  font-family: var(--c3-ot-typography-fontFamily-base), sans-serif;
+}
+
+/* No side inset of its own: the page sets the section's gutter to 0 for mobile. */
+.pdm__banner {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 375 / 480;
+  overflow: hidden;
+  background: rgb(var(--c3-ot-light-semantic-color-slate-200));
+}
+
+.pdm__banner > picture,
+.pdm__banner > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.pdm__banner > picture > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* The mock's overlay: one linear fill, 40% black on top to solid black at the bottom. */
+.pdm__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 1), rgb(0 0 0 / .4));
+}
+
+/* Copy sits on the scrim, measured from the bottom of the banner. */
+.pdm__banner-body {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px 16px;
+  box-sizing: border-box;
+}
+
+.pdm__banner-title {
+  margin: 0;
+  color: rgb(var(--c3-ot-light-semantic-color-alpha-white-1000));
+  font-size: var(--c3-ot-typography-fontSize-size-scale-150);
+  line-height: var(--c3-ot-typography-fontSize-size-scale-200);
+  font-weight: var(--c3-ot-typography-fontWeight-600);
+  letter-spacing: var(--c3-ot-typography-tracking-lg);
+}
+
+.pdm__feats {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+.pdm__feat {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+  color: rgb(var(--c3-ot-light-semantic-color-alpha-white-1000));
+  font-size: var(--c3-ot-typography-fontSize-size-scale-112);
+  line-height: var(--c3-ot-typography-fontSize-size-scale-175);
+  font-weight: var(--c3-ot-typography-fontWeight-400);
+}
+
+.pdm__feat > .c3-icon {
+  flex: none;
+  --c3-icon-width: var(--c3-ot-dimension-200);
+}
+
+/* The masked C3 glyph: a solid block revealed through the icon's alpha. */
+.pdm__mask {
+  display: block;
+  width: var(--c3-icon-width);
+  height: var(--c3-icon-width);
+  background: currentColor;
+  -webkit-mask-position: 50%;
+  mask-position: 50%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+/* ---------- Paragraphs · Device=Mobile ---------- */
+
+/* The block owns its side inset as one token, and Figma already carries it on every
+   Paragraph (Title 16, Text 16, List 16, Drawn rows 16). So the copy column takes no
+   gutter of its own: one source of inset, no double count — 16px on the phone, the
+   `responsive` group's step on wider screens (see the end of this file). */
+/* Figma "Margin" collection, group `responsive` — the same six-step scale the stand uses
+   for `--page-pad` and the Section: 360+ 16 · 768+ 32 · 1280+ 80 · 1440+ 100 · 1800+ 180
+   · 2200+ 280. The block only renders below 960, so the steps it can reach are 16 and 32,
+   but the scale is written out whole so the token never drifts from the stand. */
+.pdm__copy {
+  --pdm-copy-pad: 16px;                      /* 360–767 */
+}
+@media (min-width: 768px) { .pdm__copy { --pdm-copy-pad: 32px; } }   /* 768–1279 */
+@media (min-width: 1280px) { .pdm__copy { --pdm-copy-pad: 80px; } }
+@media (min-width: 1440px) { .pdm__copy { --pdm-copy-pad: 100px; } }
+@media (min-width: 1800px) { .pdm__copy { --pdm-copy-pad: 180px; } }
+@media (min-width: 2200px) { .pdm__copy { --pdm-copy-pad: 280px; } }
+
+.pdm__copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-inline: 0;
+  box-sizing: border-box;
+}
+
+.pdm__p {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pdm__p + .pdm__p {
+  margin-top: 8px;
+}
+
+/* Paragraph Title: 12/pad around a 24/32 heading. */
+.pdm__p-title {
+  margin: 0;
+  padding: 12px var(--pdm-copy-pad);
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+  font-size: var(--c3-ot-typography-fontSize-size-scale-150);
+  line-height: var(--c3-ot-typography-fontSize-size-scale-200);
+  font-weight: var(--c3-ot-typography-fontWeight-600);
+  letter-spacing: var(--c3-ot-typography-tracking-lg);
+}
+
+/* Paragraph Text: 16/24, 16px under the title, 0/pad side inset. */
+.pdm__p-text {
+  margin: 0;
+  padding: 16px var(--pdm-copy-pad) 0;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+  font-size: var(--c3-ot-typography-fontSize-size-scale-100);
+  line-height: var(--c3-ot-typography-fontSize-size-scale-150);
+  font-weight: var(--c3-ot-typography-fontWeight-400);
+}
+
+/* Paragraph List: 8/pad box, 4px rows. */
+.pdm__p-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 16px var(--pdm-copy-pad) 0;
+  list-style: none;
+  min-width: 0;
+}
+
+.pdm__p-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 4px 0;
+}
+
+/* The bullet: a 6px carmine dot on the cap line of a 14/20 line. */
+.pdm__p-dot {
+  flex: none;
+  width: var(--c3-ot-dimension-37);
+  padding-top: var(--c3-ot-dimension-50);
+}
+
+.pdm__p-dot::before {
+  content: "";
+  display: block;
+  width: var(--c3-ot-dimension-37);
+  height: var(--c3-ot-dimension-37);
+  border-radius: 50%;
+  background: rgb(var(--c3-ot-light-semantic-color-carmine-300));
+}
+
+.pdm__p-item-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+  font-size: var(--c3-ot-typography-fontSize-size-scale-87);
+  line-height: var(--c3-ot-typography-fontSize-size-scale-125);
+  font-weight: var(--c3-ot-typography-fontWeight-400);
+}
+
+/* Drawn-icon rows under the text list: 8px top/bottom, still 14/20. */
+.pdm__p-item--drawn {
+  padding: 8px 0;
+}
+
+.pdm__p-ring {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--c3-ot-dimension-250);
+  height: var(--c3-ot-dimension-250);
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1px solid rgb(var(--c3-ot-light-semantic-color-slate-200));
+  color: rgb(var(--c3-ot-light-semantic-color-slate-800));
+}
+
+.pdm__p-ring {
+  --c3-icon-width: var(--c3-ot-dimension-125);
+}
+
+/* Icon mask inside the ring (same technique as the desktop `.pd__list`): the mask is
+   positioned against the ring, not against the icon's own box. */
+.pdm__p-ring {
+  position: relative;
+}
+
+.pdm__p-ring > .c3-icon {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--c3-ot-dimension-125);
+  height: var(--c3-ot-dimension-125);
+}
+
+.pdm__p-item--drawn > .pdm__p-item-text {
+  color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
+}
+
+/* ---------- The mount on the product page ----------
+   Only the Device=Mobile render is ever put in this mount (product-page.html), so it is
+   independent of the breakpoint: one block, banner on top, full width of the screen. */
+.pdm-mount {
+  margin-top: 40px;
+  padding: 0;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+@media (width<=1279px) { .pdm-mount { margin-top: 32px; } }
+@media (width<=767px) { .pdm-mount { margin-top: 24px; } }
+/* The gap after the description is the section rhythm in product-page.html
+   (`.pdm-mount + .mp-sec`), the same 128px the desktop section gets. */
+
+/* ---------- Which block is on the page ----------
+   The product page carries both: the desktop Product Description section (untouched,
+   `.pp--desc`) and this mobile block. Below 960 px — the same break at which the block
+   stacks its own columns — the mobile block is the one on the page and the desktop
+   section is hidden with no box at all; from 960 up the mobile block is absent and the
+   desktop section is the page, untouched. */
+@media (max-width: 959px) {
+  body.is-pdm > main > .mp-sec.pp--desc {
+    display: none;
+  }
+}
+
+@media (min-width: 960px) {
+  .pdm-mount {
+    display: none;
+  }
+}
+
+/* ---------- Product certificates · below 960 ----------
+   Same rule as the banner above: full bleed, no side margins, from the screen edge to
+   the screen edge. It is scoped to the page's own certificates section and only under
+   960 px, so the desktop section (gutter + 4px radius) is not touched. The box keeps no
+   side inset, so the block's width is the screen width. */
+@media (max-width: 959px) {
+  body.is-pdm > main > .mp-sec.pp--certificates {
+    padding-inline: 0;
+    margin-block: 24px 0;
+  }
+  body.is-pdm > main .mp-sec.pp--certificates .product-certificates {
+    width: 100%;
+    max-width: none;
+  }
+  body.is-pdm > main .mp-sec.pp--certificates .product-certificates__surface {
+    width: 100%;
+    max-width: none;
+  }
+  /* Mobile Certificate, 11793:117233: a uniform 64% slate overlay. The desktop
+     component's uniform black 30% is left unchanged. */
+  body.is-pdm > main .mp-sec.pp--certificates .product-certificates__surface::after {
+    background: rgb(57 68 76 / 64%);
+  }
+  /* The Section is still a static grid (the component marks every non-slider row as
+     `is-static-grid`, the certificate's too): `grid-auto-flow: column` put its single
+     Col in one of two 189 px columns — half the screen — and the surface could only be
+     that wide. One Col, one row: the certificate takes the whole width. */
+  body.is-pdm > main .mp-sec.pp--certificates .sec .sec-items,
+  body.is-pdm > main .mp-sec.pp--certificates .sec .sec-items.is-static-grid {
+    grid-auto-flow: row !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-columns: auto !important;
+  }
+}
+
+/* At the phone widths the certificate banner is full bleed all the way: the surface's
+   corner radius (kept on desktop) has nothing to round against at the screen edge, so
+   it goes with the gutter. Width, height and position stay the component's own. */
+@media (max-width: 767px) {
+  body.is-pdm > main > .mp-sec.pp--certificates .product-certificates__surface { border-radius: 0; }
+}
+
+/* On a phone the certificate banner is simply the width of the screen: a fixed
+   1920:540 aspect with a 228 px floor made the surface wider than the viewport (its
+   216 px of content inside a 189 px box), and the title spilled out of the picture.
+   The mock is 375 × 300: 32px above and below the copy, with a 236px minimum
+   content height keeping the whole surface at 300px on narrow screens. */
+@media (max-width: 767px) {
+  body.is-pdm > main > .mp-sec.pp--certificates .product-certificates__surface {
+    aspect-ratio: auto;
+    min-height: 300px;
+    max-height: none;
+    height: auto;
+    padding-block: 32px;
+  }
+  /* The photo is a 1920×540 band; its own `width: 100%` is resolved against the
+     certificate's box, but the `width`/`height` attributes (1920 × 540) still give it an
+     aspect ratio, so the surface never came out wider than its picture. Stated. */
+  body.is-pdm > main > .mp-sec.pp--certificates .product-certificates__surface { width: 100%; }
+}
+
+
+/* ---------- Product sections · below 960 ----------
+   Regulation only — no markup, no component rules. The stand's Section is told to drop
+   its gutter on this page (`.mp-section .sec{--pad-x:0}`), so on a phone the strip had
+   neither the page gutter nor a bleed: cards started on the screen edge and the last
+   one was cut by the section's own `overflow: hidden` mask.
+
+   Same construction as the catalog page (pages/catalog-all-products.html), restricted to
+   the mobile widths:
+
+     · Slider (the "Similar products" carousel) — the strip bleeds past the page gutter
+       and gets it back as its own padding, so the first card sits on the gutter line,
+       the other cards travel under the screen edge, and the section stops clipping
+       them. The strip's padding is the gutter alone (`--col-px` is 6 on the phone and
+       sits inside the column), so the card, not the column, lands on the line.
+     · Static grid — two columns of cards, the second pair underneath, no sideways
+       scroll and no arrows, the row inside the gutter with the phone step's card gap.
+
+   Headings: the section header and its label stay on the gutter line; nothing here adds
+   an inset to them. */
+
+@media (max-width: 959px) {
+  /* --- Slider: bleed, no mask ---
+     `!important` here is the mechanism, not a shortcut: the component's own `.sec-items`
+     rule (and its desktop step) is an unlayered `@container` rule, and a container query
+     beats a plain `@media` only by order — the container condition is evaluated on the
+     Section's container, which on this page is the host's own width. */
+  body.is-pdm > main .mp-section .sec[data-slider="true"] { overflow: visible !important; }
+  body.is-pdm > main .mp-section .sec[data-slider="true"] .sec-items {
+    margin-inline: calc(-1 * var(--page-pad)) !important;
+    padding-inline: calc(var(--page-pad) - var(--col-px, 0px)) !important;
+    scroll-padding-inline: calc(var(--page-pad) - var(--col-px, 0px)) !important;
+    /* The cards ride the strip's own swipes, not the page's sideways gesture. */
+    touch-action: pan-x;
+  }
+
+  /* --- Static grid: a pair of cards inside the gutter ---
+     The component lays a static product row out with `grid-auto-flow: column` and
+     implicit columns of a slider width, so the row runs sideways by design. Here the
+     row turns back to rows, every implicit column is released
+     (`grid-auto-columns: auto`), and the page-level rule states "two columns of half the
+     content width" — one geometry rule for all card heights and widths. The rule sits
+     on the page level on purpose: the page already sizes this row from its own sheet,
+     and this has to outrank it. The certificate row is a single full-width Col and has
+     its own rules further down, so it is left out here. */
+  /* The stand's tablet rung is `@container sec (min-width:704px)`: the host's 358 px
+     content falls under it, so the component falls back to its base `--title-gap:0`
+     and the title sits on the cards. The phone step is that gap — 8 — as the catalog
+     page and the stand show it; `--pad-y` is 0 on this page, so nothing else supplies
+     the air. */
+  body.is-pdm > main .mp-section .sec { --title-gap: 8px; }
+
+  /* The heading: box on the gutter, label flush with the cards below it. A title with a
+     "Show all" link keeps its shelf on the gutter, and at the phone width the chevron
+     the page shows instead of the link sits on the same 16px right edge. */
+  body.is-pdm > main .mp-section .sec .c3-section__header { padding-inline: 0; }
+  body.is-pdm > main .mp-section .sec .c3-header__label { padding-inline-start: 0; }
+  body.is-pdm > main .mp-section .sec .sec-title__chevron { margin-inline-end: 0; }
+
+}

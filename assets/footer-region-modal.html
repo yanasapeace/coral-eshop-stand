@@ -1382,7 +1382,24 @@ every country row 16 px, which is why those three columns were staggered. */
   .lang-window .lang-window__countries > li.c3-listItem > .c3-listItem__label[class]{margin:0 !important;padding:0 !important;inset:auto !important}
 }
 .lang-window .lang-window__tabs,.lang-window .lang-window__tabs>.c3-horizontalScroll{inline-size:100% !important;max-inline-size:none !important;margin-inline:0 !important;padding-inline:0 !important}
+/* Desktop pill sizing, the phone's rule: as wide as its label plus 16 px of air each side
+   (the card build fixed every pill at 72 px, which left two lanes inside the outline). */
+.lang-window__countries .region-options__choices > button.region-options__choice,
+.lang-window__countries .region-options__choices > button.region-options__choice[class]{inline-size:auto !important;min-inline-size:0 !important;flex:0 0 auto !important;block-size:28px;min-block-size:0;padding:0 16px !important;gap:0 !important;box-sizing:border-box}
+.lang-window__countries .region-options__choices > button.region-options__choice .c3-chip__label,
+.lang-window__countries .region-options__choices > button.region-options__choice .c3-chip__label[class]{inline-size:auto !important;flex:0 1 auto !important;min-inline-size:0;padding:0 !important;margin:0 !important;gap:0 !important;position:static !important;white-space:nowrap;display:inline-block;text-align:center}
+/* Desktop: the pills end on the row's right edge. Only the chips wrapper's own line is
+   anchored to the end of the row — the row's box and its label stay untouched. */
+.lang-window__countries--grid .c3-listItem > .region-options[class]{margin-inline-start:auto;margin-inline-end:-32px;justify-content:flex-end;align-self:center;inset-inline-end:0}
+/* The row's own end padding (16 px on the card) is the green lane right of the pills: the
+   chips sit 32 px past it, and the row's frame (::before at inset 0) covers it. */
+.lang-window__countries--grid .c3-listItem,
+.lang-window__countries--grid .c3-listItem.c3-listItem{padding-inline-end:0}
 .lang-window .lang-window__countries{inline-size:100% !important;max-inline-size:none !important;margin:0 !important}
+/* Desktop: 12 px more air between the tabs (the strip's own gap plus 12). */
+.lang-window .lang-window__tabs[role='tablist']{gap:calc(var(--c3-st-global-distance-space-inline-xl) + 12px) !important}
+.lang-window .lang-window__tabs[role='tablist'] > [role='tab']{column-gap:calc(var(--c3-st-tabItem-colGap, var(--c3-st-global-distance-space-inline-xl)) + 12px) !important}
+.lang-window .lang-window__tabs .c3-tabsNavigation__list{column-gap:calc(var(--c3-st-global-distance-space-inline-xl) + 12px) !important}
 :root{--page-pad:100px}</style></head>
 <script data-region-mobile-options>{/* On a phone a country's languages are revealed by the row itself: the component
    renders them on every row and its only mobile rule is "inline", so all rows showed

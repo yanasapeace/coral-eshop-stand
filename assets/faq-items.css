@@ -4,17 +4,33 @@
 .faq-items-mount, .faq-items { display: block; width: 100%; min-width: 0; }
 .faq-items > .c3-motionTransform__context { width: 100%; }
 
-/* The section heading keeps the C3 Section title scale. */
+/* The FAQ is an ordinary Section: its heading takes the stand's section title (24/32 at the
+   page gutter, 20/28 on the phone — the same box every other section's title uses), not a
+   larger scale of its own. */
 .faq-items-mount + .c3-section__header,
-[data-content="faq"] > .c3-section__header { padding-top: var(--c3-st-global-distance-space-inset-none); }
+[data-content="faq"] > .c3-section__header { min-height: 52px; padding: 0; }
+.faq-items-mount + .c3-section__header .c3-header,
+[data-content="faq"] > .c3-section__header .c3-header { flex: 1; min-width: 0; }
 .faq-items-mount + .c3-section__header .c3-header__label,
 [data-content="faq"] > .c3-section__header .c3-header__label {
+  padding: 0;
+  margin: 0;
   color: rgb(var(--c3-st-content-foreground-color-neutral-primary));
   font-family: var(--c3-ot-typography-fontFamily-base), sans-serif;
-  font-size: var(--c3-ot-typography-fontSize-size-scale-175);
-  line-height: var(--c3-ot-typography-lineHeight-225);
+  font-size: 24px;
+  line-height: 32px;
   font-weight: var(--c3-ot-typography-fontWeight-600);
   letter-spacing: var(--c3-ot-typography-tracking-lg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (width <= 767px) {
+  .faq-items-mount + .c3-section__header .c3-header__label,
+  [data-content="faq"] > .c3-section__header .c3-header__label {
+    font-size: 20px;
+    line-height: 28px;
+  }
 }
 
 /* No inset on the question or answer; use the C3 text classes for both. */

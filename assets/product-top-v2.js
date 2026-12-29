@@ -27,13 +27,17 @@
     'chevron-right': "data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M9%206L15%2012L9%2018'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e",
     /* The drawer triggers carry a plus in the product mockup, not a chevron. */
     'plus-md': "data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M12%205V19M5%2012H19'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'/%3e%3c/svg%3e"
+    /* Exact filled-heart state exported from the mock's Button Link instance. */
+    ,'heart-filled': "data:image/svg+xml,%3csvg%20width='20'%20height='20'%20viewBox='0%200%2020%2020'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M3.1%209.4C1.8%207.2%202.6%204.4%204.8%203.1C7.2%201.7%209.2%202.9%2010.8%205C12.5%202.9%2014.4%201.7%2016.8%203.1C19%204.4%2019.8%207.2%2018.5%209.4C17.2%2011.6%2013.3%2015.8%2010.8%2017.5C8.3%2015.8%204.4%2011.6%203.1%209.4Z'%20fill='black'/%3e%3c/svg%3e",
+    'share-01': "data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M7.33%2011H6.5A2.5%202.5%200%200%200%204%2013.5V17A2.5%202.5%200%200%200%206.5%2019.5H16.5A2.5%202.5%200%200%200%2019%2017V13.5A2.5%202.5%200%200%200%2016.5%2011H15.67M11.5%2014.5V4.5M11.5%204.5L8.17%207.83M11.5%204.5L14.83%207.83'%20stroke='black'%20stroke-width='1.5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e"
   };
   const ic = (name, size) => {
-    if (PG && typeof PG.icon === 'function') {
+    if (!VECTORS[name] && PG && typeof PG.icon === 'function') {
       try { return PG.icon(name, { size: size || 'sm' }); } catch (_) {}
     }
-    const vector = VECTORS[name] || VECTORS['chevron-right'];
-    const px = size === 'md' ? 24 : 16;
+    const vector = VECTORS[name];
+    if (!vector) return '';
+    const px = size === 'md' ? 24 : size === 'sm' ? 20 : 16;
     return '<span class="c3-icon c3-icon--noPointerEvents" style="--c3-icon-width:' + px + 'px" aria-hidden="true">'
       + '<span class="c3-image c3-image--type--public c3-image--background c3-icon__icon" style="-webkit-mask-image:url(&quot;' + vector + '&quot;);mask-image:url(&quot;' + vector + '&quot;);"></span></span>';
   };
@@ -201,8 +205,8 @@
   }
 
   function links(d) {
-    return `<button type="button" class="pt__link c3-text c3-font--label--sm">${ic('heart', 'sm')}${esc(d.favoriteLabel || 'Add to Favorites')}</button>`
-      + `<button type="button" class="pt__link c3-text c3-font--label--sm">${ic('share-01', 'sm')}Share</button>`;
+    return `<button type="button" class="pt__link c3-text c3-font--body--sm">${ic('heart-filled', 'sm')}${esc(d.favoriteLabel || 'In Favorites')}</button>`
+      + `<button type="button" class="pt__link c3-text c3-font--body--sm">${ic('share-01', 'sm')}Share</button>`;
   }
 
   /* C3Breadcrumbs — the same as the catalog Category Head (10169:42787): the trail
@@ -225,7 +229,7 @@
     return `<div class="ptop__titleblock">`
       + `<div class="ptop__top-actions">${lks}</div>`
       + (d.category ? `<p class="ptop__cat c3-text c3-font--body--md">${esc(d.category)}</p>` : '')
-      + `<${tag} class="ptop__title c3-font--heading--xl">${esc(d.title || '')}</${tag}>`
+      + `<${tag} class="ptop__title c3-font--heading--xs">${esc(d.title || '')}</${tag}>`
       + (d.sku ? `<div class="ptop__sku-mobile"><span class="c3-text c3-font--body--md">${esc(d.sku)}</span>`
         + `<button type="button" class="pt__sku-copy" aria-label="Copy SKU">${ic('copy', 'xs')}</button></div>` : '')
       + `</div>`;
@@ -310,9 +314,11 @@
           .replace(/<div class="pm-prices"[^>]*>[\s\S]*?(?=<div class="pm-block__bottom")/, '')}</div>`
       : '';
     return `<div class="ptop-host"><div class="ptop" data-ptop>`
-      + `<div class="ptop__gallery">${gallery}</div>`
       + `<div class="ptop__main">${crumbs}<div class="ptop__header">`
       + titleBlock(d, o.level, lks)
+      + `</div></div>`
+      + `<div class="ptop__gallery">${gallery}</div>`
+      + `<div class="ptop__main"><div class="ptop__header">`
       + paramsBlock(d)
       + priceBlock(d)
       + buy
