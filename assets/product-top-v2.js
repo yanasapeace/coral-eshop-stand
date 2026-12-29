@@ -314,11 +314,9 @@
           .replace(/<div class="pm-prices"[^>]*>[\s\S]*?(?=<div class="pm-block__bottom")/, '')}</div>`
       : '';
     return `<div class="ptop-host"><div class="ptop" data-ptop>`
+      + `<div class="ptop__gallery">${gallery}</div>`
       + `<div class="ptop__main">${crumbs}<div class="ptop__header">`
       + titleBlock(d, o.level, lks)
-      + `</div></div>`
-      + `<div class="ptop__gallery">${gallery}</div>`
-      + `<div class="ptop__main"><div class="ptop__header">`
       + paramsBlock(d)
       + priceBlock(d)
       + buy
