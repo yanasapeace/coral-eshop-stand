@@ -20,6 +20,7 @@
 <!-- The Section component's own styles, taken from the stand as-is: this is the
      stand's stylesheet, not a re-typed copy, so spacing and hover are identical. -->
 <link rel="stylesheet" href="../assets/section-component.css">
+<link rel="stylesheet" href="../assets/banner-map.css">
 <!-- Stories, the stand's own component stylesheet, likewise taken as-is. -->
 <link rel="stylesheet" href="../assets/stories-component.css">
 <style>
@@ -310,6 +311,18 @@ img{max-width:100%;display:block}
   <section class="mp-sec">
     <div class="sec-host mp-section" id="mpPromos"></div>
   </section>
+
+  <!-- Banner Map — the last content section before the footer, one full-width
+       column. Its map, copy and Full map action are owned by BannerMap. -->
+  <section class="mp-sec" aria-label="Our offices map">
+    <div id="mpBannerMap"><section class="banner-map" aria-label="Our offices">
+      <div class="banner-map__map">
+        <iframe title="Coral Club offices — Google Map" src="https://www.google.com/maps?q=Russia&amp;z=3&amp;output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="banner-map__legend" aria-label="Office types"><span><i class="banner-map__dot"></i>Company</span><span><i class="banner-map__dot banner-map__dot--distributor"></i>Distributor</span><span><i class="banner-map__dot banner-map__dot--partner"></i>Partner</span></div>
+      </div>
+      <div class="banner-map__content"><div class="banner-map__copy"><h2 class="banner-map__title">Our offices</h2><p class="banner-map__text">B-Luron helps to nourish and rejuvenate cartilage tissue while promoting the natural production of synovial fluid.</p></div><a class="banner-map__link" href="https://www.google.com/maps/search/Coral+Club+offices/" target="_blank" rel="noopener noreferrer">Full map</a></div>
+    </section></div>
+  </section>
 </main>
 
 <!-- Footer: the real component, embedded -->
@@ -435,6 +448,7 @@ body.is-region-modal { overflow: hidden; }
 <script src="../assets/page-header.js"></script>
 <script src="../assets/product-real.js"></script>
 <script src="../assets/section-component.js"></script>
+<script src="../assets/banner-map.js"></script>
 <!-- Stories is its own stand component, so the page loads it the same way: the
      component renders the row and the viewer, the page only gives it a host. -->
 <script src="../assets/stories-component.js"></script>
@@ -732,6 +746,7 @@ body.is-region-modal { overflow: hidden; }
      Events: title "Coral Blog", link "All articles", four columns in view, slider and
      arrows on. No `extra`: the two preset groups are 8 cards, exactly like Events. */
   place('mpPromos', 'promos', { title: 'Coral Blog', link: 'All articles', slider: true, arrows: true, extra: [] });
+  window.BannerMap.mount('mpBannerMap');
 })();
 </script>
 </body>

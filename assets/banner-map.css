@@ -1,0 +1,50 @@
+/* Banner Map — Rich components 2868:21624. The map is a real Google Maps embed,
+ * not the Yandex screenshot from the mock. The frame clips its surrounding UI;
+ * Google attribution remains visible, as required by the embed. */
+.banner-map{
+  container:banner-map / inline-size;
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  gap:var(--c3-st-global-distance-space-inset-2xl,16px);
+  width:100%;
+  min-width:0;
+  padding:var(--c3-st-global-distance-space-inset-2xl,16px) 0;
+  color:rgb(var(--c3-st-content-foreground-color-neutral-primary));
+  font-family:var(--c3-ot-typography-fontFamily-base),sans-serif;
+}
+.banner-map *,.banner-map *::before,.banner-map *::after{box-sizing:border-box}
+.banner-map__map{
+  position:relative;
+  height:340px;
+  overflow:hidden;
+  border-radius:var(--c3-st-selectable-borderRadius-size-xs);
+  background:rgb(var(--c3-ot-light-semantic-color-slate-200));
+}
+.banner-map__map iframe{
+  display:block;
+  position:absolute;
+  top:-124px;
+  left:0;
+  width:100%;
+  height:calc(100% + 174px);
+  border:0;
+  pointer-events:auto;
+}
+/* Google renders the place card and map controls inside its own document, so
+   they cannot be selected from here. The viewport crops the top card and the
+   bottom control row while retaining the map itself and its attribution. */
+.banner-map__map::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(var(--c3-ot-light-semantic-color-slate-700)/10%)}
+.banner-map__legend{position:absolute;left:8px;bottom:32px;display:flex;gap:12px;align-items:center;padding:6px 8px;border-radius:var(--c3-st-selectable-borderRadius-size-xs);background:#fff;box-shadow:0 1px 4px #0002;pointer-events:none;font-size:10px;line-height:16px;color:#39444c}
+.banner-map__legend span{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.banner-map__dot{width:6px;height:6px;border-radius:50%;background:#ee9c47}
+.banner-map__dot--distributor{background:#ee5422}
+.banner-map__dot--partner{background:#27b9e6}
+.banner-map__content{display:flex;flex-direction:column;gap:var(--c3-st-global-distance-space-inset-2xl,16px);padding-inline:0}
+.banner-map__copy{display:flex;flex-direction:column;gap:4px}
+.banner-map__title{margin:0;color:rgb(var(--c3-st-content-foreground-color-neutral-primary));font-size:var(--c3-ot-typography-fontSize-size-scale-150);line-height:var(--c3-ot-typography-lineHeight-200);font-weight:var(--c3-ot-typography-fontWeight-600)}
+.banner-map__text{margin:0;color:rgb(var(--c3-st-content-foreground-color-neutral-secondary));font-size:var(--c3-ot-typography-fontSize-size-scale-100);line-height:var(--c3-ot-typography-lineHeight-150)}
+.banner-map__link{display:inline-flex;align-self:flex-start;min-height:28px;align-items:center;padding:0;border:0;background:none;color:rgb(var(--c3-st-content-foreground-color-neutral-primary));text-decoration:none;font-size:var(--c3-ot-typography-fontSize-size-scale-112);line-height:var(--c3-ot-typography-lineHeight-150);font-weight:var(--c3-ot-typography-fontWeight-500);cursor:pointer}
+.banner-map__link:hover{text-decoration:underline;text-underline-offset:4px}
+.banner-map__link:focus-visible{outline:2px solid rgb(var(--c3-st-content-foreground-color-primary-primary));outline-offset:4px;border-radius:var(--c3-st-selectable-borderRadius-size-xs)}
+@container banner-map (min-width:600px){.banner-map{gap:32px}}

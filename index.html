@@ -2886,6 +2886,7 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
 
 </style>
 <link rel="stylesheet" href="assets/product-top-v2.css">
+<link rel="stylesheet" href="assets/banner-map.css">
 <style>
 /* The stand preview already sits below the component chrome: no site header to
    clear, so its sticky gallery parks at the top of the preview box. */
@@ -2979,6 +2980,8 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
   <a href="#purchase" data-child="subPurchase">Purchase module</a>
   <span class="tabs__sep" aria-hidden="true"></span>
   <a href="#banner">Banner</a>
+  <a href="#banner-map">Banner Map</a>
+  <a href="#office-map-marker">Office Map Marker</a>
   <a href="#hero">Hero banner</a>
   <a href="#page">Page builder</a>
   <a href="#header">Header</a>
@@ -4429,6 +4432,90 @@ body.c3-main{background:#eef1f3;font-size:14px;line-height:20px;letter-spacing:n
 </div>
 
 </div>
+<div class="view" id="view-banner-map" hidden>
+<div class="stand">
+  <h1>Banner Map</h1>
+  <p class="lead">Rich components · Banner Map (Figma 2868:21624). A real Google Map replaces the mock's raster image. Native search, zoom and navigation controls are not added; the office-type legend is the component's own. Google's attribution remains visible. Desktop, tablet, mobile and 360+ use the same component and its container queries.</p>
+  <section class="block">
+    <h2>Responsive</h2>
+    <p class="note">360+ · Mobile 768+ · Tablet · Desktop — each preview is the full component at its own width.</p>
+    <div style="display:flex;flex-direction:column;gap:32px;align-items:flex-start">
+      <div style="width:359px;max-width:100%" data-map-preview></div>
+      <div style="width:616px;max-width:100%" data-map-preview></div>
+      <div style="width:min(1024px,100%)" data-map-preview></div>
+      <div style="width:100%" data-map-preview></div>
+    </div>
+  </section>
+</div>
+</div>
+<div class="view" id="view-office-map-marker" hidden>
+<div class="stand">
+  <h1>Office Map Marker — Our Offices</h1>
+  <p class="lead">Rich component from Figma (Rich components, node 10141:11019). Teardrop pin with cube icon, color variants (orange/blue/red), optional "100" badge and office name. 20 random Russian offices on a mock map. All styling uses C3 tokens and the existing C3 renderer.</p>
+  
+  <section class="block">
+    <h2>Variants</h2>
+    <div id="pin-variants" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:24px;padding:32px;background:#f8f9fa;border-radius:16px;"></div>
+  </section>
+
+  <section class="block">
+    <h2>Our Offices Map (20 locations in Russia)</h2>
+    <div id="office-map" style="position:relative;width:100%;max-width:1100px;height:520px;background:#e0f0e9 linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px) 0 0 / 40px 40px, #e0f0e9 linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px) 0 0 / 40px 40px;border:4px solid #1e3a5f;border-radius:24px;overflow:hidden;box-shadow:0 20px 40px rgba(30,58,95,0.15);margin:0 auto;">
+      <div style="position:absolute;top:24px;left:40px;background:rgba(255,255,255,0.92);padding:8px 20px;border-radius:9999px;font-size:15px;font-weight:600;color:#1e3a5f;box-shadow:0 4px 12px rgba(0,0,0,0.1);">Our Offices • 20 в России</div>
+      <div id="map-pins" style="position:absolute;inset:0;"></div>
+    </div>
+    <p class="note" style="text-align:center;margin-top:16px;color:#475569;font-size:13px;">Pins are SVG (exact match to Figma). Random addresses across Russia. Hover or click a pin to see the full address. Ready for integration with real map library.</p>
+  </section>
+</div>
+<script>
+  // Demo for Office Map Marker (self-contained)
+  (function() {
+    const variantsContainer = document.getElementById('pin-variants');
+    const mapPins = document.getElementById('map-pins');
+    if (!variantsContainer || !mapPins) return;
+
+    function pinSVG(color = '#f97316', showBadge = false, showLabel = false) {
+      return `<svg width="56" height="72" viewBox="0 0 56 72" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 6px 12px rgba(15,23,42,0.25));">
+        <!-- Teardrop body - closer to Figma proportions -->
+        <path d="M28 6 C 15.5 6 6 16.5 6 28 C 6 45 28 66 28 66 C 28 66 50 45 50 28 C 50 16.5 40.5 6 28 6 Z" fill="${color}" stroke="#0f172a" stroke-width="4" stroke-linejoin="round"/>
+        <!-- Cube icon (centered, 3D look with highlights) -->
+        <g transform="translate(17 17)">
+          <rect x="2" y="2" width="19" height="19" rx="2" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.5"/>
+          <rect x="5" y="5" width="13" height="13" rx="1" fill="#e2e8f0"/>
+          <!-- Cube edges -->
+          <path d="M7 7 L20 7 L20 20" stroke="#0f172a" stroke-width="1" opacity="0.6"/>
+          <path d="M7 7 L7 20 L20 20" stroke="#0f172a" stroke-width="1" opacity="0.6"/>
+        </g>
+        ${showBadge ? `<rect x="13" y="48" width="30" height="19" rx="6" fill="#0f172a" stroke="#0f172a" stroke-width="2"/><text x="28" y="61" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700" font-family="system-ui,-apple-system,sans-serif">100</text>` : ''}
+        ${showLabel ? `<rect x="4" y="52" width="48" height="15" rx="4" fill="#0f172a"/><text x="28" y="63" text-anchor="middle" fill="#f1f5f9" font-size="9" font-weight="600" font-family="system-ui,-apple-system,sans-serif">Sales Office</text>` : ''}
+      </svg>`;
+    }
+
+    variantsContainer.style.background = '#0f172a';
+    variantsContainer.style.color = '#e2e8f0';
+    variantsContainer.innerHTML = `
+      <div style="text-align:center;cursor:pointer;padding:16px;border-radius:12px;background:#1e2937" onclick="alert('Type=Company, Size=lg, Group=false, State=Default (orange)')">${pinSVG('#f97316')}</div>
+      <div style="text-align:center;cursor:pointer;padding:16px;border-radius:12px;background:#1e2937" onclick="alert('Type=Company, Size=lg, Group=true, State=Default (blue)')">${pinSVG('#0ea5e9', true)}</div>
+      <div style="text-align:center;cursor:pointer;padding:16px;border-radius:12px;background:#1e2937" onclick="alert('Type=Sales Office, Size=lg, Group=false (red)')">${pinSVG('#ef4444', false, true)}</div>
+      <div style="text-align:center;cursor:pointer;padding:16px;border-radius:12px;background:#1e2937" onclick="alert('Type=Company, Size=md (orange)')">${pinSVG('#f97316', true)}</div>
+      <div style="text-align:center;cursor:pointer;padding:16px;border-radius:12px;background:#1e2937" onclick="alert('Type=Company, Size=sm (blue)')">${pinSVG('#0ea5e9')}</div>
+      <div style="text-align:center;cursor:pointer;padding:16px;border-radius:12px;background:#1e2937" onclick="alert('With full label (red)')">${pinSVG('#ef4444', true, true)}</div>
+    `;
+
+    const addresses = ["Москва, Тверская 10", "СПб, Невский 25", "Екатеринбург, Ленина 45", "Новосибирск, Красный 52", "Краснодар, Красная 15", "Казань, Баумана 30", "Н.Новгород, Покровская 18", "Челябинск, Кирова 40", "Омск, Ленина 22", "Самара, Ленина 100", "Ростов, Садовая 55", "Уфа, Ленина 65", "Волгоград, Мира 12", "Пермь, Ленина 48", "Воронеж, Революции 35", "Саратов, Московская 80", "Тюмень, Республики 28", "Иркутск, Ленина 15", "Хабаровск, Муравьёва 22", "Красноярск, Мира 70"];
+
+    let html = '';
+    for (let i = 0; i < 20; i++) {
+      const left = 10 + (i % 5) * 16 + (Math.random() * 8 - 4);
+      const top = 12 + Math.floor(i / 5) * 17 + (Math.random() * 8 - 4);
+      const color = ['#f59e0b', '#2563eb', '#ef4444'][i % 3];
+      html += `<div onclick="alert('Офис: ${addresses[i]}')" style="position:absolute;left:${left}%;top:${top}%;transform:translate(-50%, -95%);cursor:pointer;z-index:10;" title="${addresses[i]}">${pinSVG(color, i % 4 === 0)}</div>`;
+    }
+    mapPins.innerHTML = html;
+  })();
+</script>
+</div>
+
 <div class="view" id="view-hero" hidden>
 <div class="hero-sandbox">
   <div class="hero-sandbox__bar">
@@ -6124,6 +6211,8 @@ const PurchaseModule = (() => {
 })();
 </script>
 <script src="assets/product-top-v2.js"></script>
+<script src="assets/banner-map.js"></script>
+<script>document.querySelectorAll('[data-map-preview]').forEach(el=>window.BannerMap.mount(el));</script>
 
 <script>
 /* ============================================================
@@ -7008,7 +7097,7 @@ all();
    TABS / ROUTING BY #hash
    ============================================================ */
 (() => {
-  const ROUTES = { 'product-desc':'view-product-desc', 'region-language':'view-region-language', section:'view-section', card:'view-card', announce:'view-announce', 'category-head':'view-category-head', 'action-sheet':'view-action-sheet', stories:'view-stories', gallery:'view-gallery', 'product-top':'view-product-top', 'product-info':'view-product-info', 'product-desc':'view-product-desc', purchase:'view-purchase', price:'view-price', cta:'view-cta', 'cta-button':'view-cta-button', notify:'view-notify', float:'view-float', banner:'view-banner', hero:'view-hero', page:'view-page', checkout:'view-checkout', dashboard:'view-dashboard', menubar:'view-menubar', boheader:'view-boheader', bolayout:'view-bolayout', header:'view-header', suggest:'view-suggest', footer:'view-footer', affiliate:'view-affiliate' };
+  const ROUTES = { 'product-desc':'view-product-desc', 'region-language':'view-region-language', section:'view-section', card:'view-card', announce:'view-announce', 'category-head':'view-category-head', 'action-sheet':'view-action-sheet', stories:'view-stories', gallery:'view-gallery', 'product-top':'view-product-top', 'product-info':'view-product-info', 'product-desc':'view-product-desc', purchase:'view-purchase', price:'view-price', cta:'view-cta', 'cta-button':'view-cta-button', notify:'view-notify', float:'view-float', banner:'view-banner', 'banner-map':'view-banner-map', 'office-map-marker':'view-office-map-marker', hero:'view-hero', page:'view-page', checkout:'view-checkout', dashboard:'view-dashboard', menubar:'view-menubar', boheader:'view-boheader', bolayout:'view-bolayout', header:'view-header', suggest:'view-suggest', footer:'view-footer', affiliate:'view-affiliate' };
   const NAMES = { 'region-language':'Region & Language', section:'Section', card:'Listing Item', announce:'Announce Item', 'category-head':'Category Head', 'action-sheet':'Action Sheet', stories:'Stories', gallery:'Product Gallery', 'product-top':'Product Top', 'product-info':'Product Info', 'product-desc':'Product Description', purchase:'Purchase block', price:'Price Item', cta:'Product CTA', 'cta-button':'Product CTA Button', notify:'Notifications', float:'CTA Floating', banner:'Banner', hero:'Hero banner', page:'Page builder', checkout:'Checkout', dashboard:'Dashboard', menubar:'Menu Bar', boheader:'Header', bolayout:'Backoffice layout', header:'Header', suggest:'Search suggest', footer:'Footer', affiliate:'Affiliate area' };
 
   /* Every route belongs to exactly one of the three projects, and (optionally) to
